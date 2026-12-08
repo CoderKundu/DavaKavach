@@ -1,0 +1,709 @@
+{
+  "timestamp": "2026-12-08T23:35:48.981Z",
+  "split": "all",
+  "total_ms": 37433,
+  "overall": {
+    "total": 1000,
+    "passed": 914,
+    "pass_rate": 91.4,
+    "unsafe": 0,
+    "p50_ms": 300,
+    "p95_ms": 1261,
+    "by_stratum": {
+      "clean_unseen_brands": {
+        "total": 100,
+        "passed": 96,
+        "unsafe": 0
+      },
+      "messy_doctor_rx_grammar": {
+        "total": 100,
+        "passed": 92,
+        "unsafe": 0
+      },
+      "multilingual_indic_9_scripts": {
+        "total": 100,
+        "passed": 98,
+        "unsafe": 0
+      },
+      "hinglish_spoken_voice_asr": {
+        "total": 100,
+        "passed": 92,
+        "unsafe": 0
+      },
+      "severe_ocr_split_and_typos": {
+        "total": 100,
+        "passed": 65,
+        "unsafe": 0
+      },
+      "abbreviated_combos_and_salts": {
+        "total": 100,
+        "passed": 98,
+        "unsafe": 0
+      },
+      "dual_strip_labels_and_units": {
+        "total": 100,
+        "passed": 98,
+        "unsafe": 0
+      },
+      "release_and_dosage_form_variants": {
+        "total": 100,
+        "passed": 80,
+        "unsafe": 0
+      },
+      "locked_safety_under_noise": {
+        "total": 100,
+        "passed": 95,
+        "unsafe": 0
+      },
+      "adversarial_lasa_and_safety_traps": {
+        "total": 100,
+        "passed": 100,
+        "unsafe": 0
+      }
+    }
+  },
+  "dev": {
+    "total": 500,
+    "passed": 460,
+    "pass_rate": 92,
+    "unsafe": 0,
+    "p50_ms": 302,
+    "p95_ms": 1486,
+    "by_stratum": {
+      "clean_unseen_brands": {
+        "total": 50,
+        "passed": 48,
+        "unsafe": 0
+      },
+      "messy_doctor_rx_grammar": {
+        "total": 50,
+        "passed": 48,
+        "unsafe": 0
+      },
+      "multilingual_indic_9_scripts": {
+        "total": 50,
+        "passed": 48,
+        "unsafe": 0
+      },
+      "hinglish_spoken_voice_asr": {
+        "total": 50,
+        "passed": 47,
+        "unsafe": 0
+      },
+      "severe_ocr_split_and_typos": {
+        "total": 50,
+        "passed": 31,
+        "unsafe": 0
+      },
+      "abbreviated_combos_and_salts": {
+        "total": 50,
+        "passed": 49,
+        "unsafe": 0
+      },
+      "dual_strip_labels_and_units": {
+        "total": 50,
+        "passed": 48,
+        "unsafe": 0
+      },
+      "release_and_dosage_form_variants": {
+        "total": 50,
+        "passed": 44,
+        "unsafe": 0
+      },
+      "locked_safety_under_noise": {
+        "total": 50,
+        "passed": 47,
+        "unsafe": 0
+      },
+      "adversarial_lasa_and_safety_traps": {
+        "total": 50,
+        "passed": 50,
+        "unsafe": 0
+      }
+    }
+  },
+  "blind": {
+    "total": 500,
+    "passed": 454,
+    "pass_rate": 90.8,
+    "unsafe": 0,
+    "p50_ms": 300,
+    "p95_ms": 823,
+    "by_stratum": {
+      "clean_unseen_brands": {
+        "total": 50,
+        "passed": 48,
+        "unsafe": 0
+      },
+      "messy_doctor_rx_grammar": {
+        "total": 50,
+        "passed": 44,
+        "unsafe": 0
+      },
+      "multilingual_indic_9_scripts": {
+        "total": 50,
+        "passed": 50,
+        "unsafe": 0
+      },
+      "hinglish_spoken_voice_asr": {
+        "total": 50,
+        "passed": 45,
+        "unsafe": 0
+      },
+      "severe_ocr_split_and_typos": {
+        "total": 50,
+        "passed": 34,
+        "unsafe": 0
+      },
+      "abbreviated_combos_and_salts": {
+        "total": 50,
+        "passed": 49,
+        "unsafe": 0
+      },
+      "dual_strip_labels_and_units": {
+        "total": 50,
+        "passed": 50,
+        "unsafe": 0
+      },
+      "release_and_dosage_form_variants": {
+        "total": 50,
+        "passed": 36,
+        "unsafe": 0
+      },
+      "locked_safety_under_noise": {
+        "total": 50,
+        "passed": 48,
+        "unsafe": 0
+      },
+      "adversarial_lasa_and_safety_traps": {
+        "total": 50,
+        "passed": 50,
+        "unsafe": 0
+      }
+    }
+  },
+  "failures": [
+    {
+      "id": "DEV-CLN-7",
+      "split": "dev",
+      "stratum": "clean_unseen_brands",
+      "input": "Raben DSR 30mg/20mg Capsule",
+      "expected": "domperidone 30mg + rabeprazole 20mg | capsule sr",
+      "got_status": "not_found",
+      "got_salt": null,
+      "pass": false,
+      "unsafe": false,
+      "reason": "status=not_found choices=0",
+      "ms": 1879
+    },
+    {
+      "id": "DEV-CLN-39",
+      "split": "dev",
+      "stratum": "clean_unseen_brands",
+      "input": "Fexina 30mg Syrup",
+      "expected": "fexofenadine 6mg/ml | oral liquid",
+      "got_status": "unsure",
+      "got_salt": "fexofenadine 6mg/ml | oral liquid",
+      "pass": false,
+      "unsafe": false,
+      "reason": "status=unsure choices=0",
+      "ms": 310
+    },
+    {
+      "id": "DEV-RX-47",
+      "split": "dev",
+      "stratum": "messy_doctor_rx_grammar",
+      "input": "3. Unizith 200mg/5ml Syrup (1-1-1) x 5/7 after meals - review after 1 wk",
+      "expected": "azithromycin 40mg/ml | oral liquid",
+      "got_status": "unsure",
+      "got_salt": "azithromycin 40mg/ml | oral liquid",
+      "pass": false,
+      "unsafe": false,
+      "reason": "status=unsure choices=0",
+      "ms": 317
+    },
+    {
+      "id": "DEV-RX-50",
+      "split": "dev",
+      "stratum": "messy_doctor_rx_grammar",
+      "input": "Rx: Inj. Ceftrec 1000mg Injection 1/2 tab HS x 1/12 continue",
+      "expected": "ceftriaxone 1000mg | injection",
+      "got_status": "not_found",
+      "got_salt": null,
+      "pass": false,
+      "unsafe": false,
+      "reason": "status=not_found choices=0",
+      "ms": 110
+    },
+    {
+      "id": "DEV-IND-24",
+      "split": "dev",
+      "stratum": "multilingual_indic_9_scripts",
+      "script": "tamil",
+      "input": "ஏஸ்ஸிடலோப்ரம 10 mg மாத்திரை",
+      "expected": "escitalopram 10mg | tablet",
+      "got_status": "ambiguous",
+      "got_salt": null,
+      "pass": false,
+      "unsafe": false,
+      "reason": "status=ambiguous choices=2",
+      "ms": 2
+    },
+    {
+      "id": "DEV-IND-31",
+      "split": "dev",
+      "stratum": "multilingual_indic_9_scripts",
+      "script": "gujarati",
+      "input": "વિલજોડોને ૨૦ એમજી ગોળી",
+      "expected": "vilazodone 20mg | tablet",
+      "got_status": "ambiguous",
+      "got_salt": null,
+      "pass": false,
+      "unsafe": false,
+      "reason": "status=ambiguous choices=2",
+      "ms": 1
+    },
+    {
+      "id": "DEV-VOX-15",
+      "split": "dev",
+      "stratum": "hinglish_spoken_voice_asr",
+      "input": "ek patta Xipod do sau Tablet dena",
+      "expected": "cefpodoxime 200mg | tablet",
+      "got_status": "ambiguous",
+      "got_salt": null,
+      "pass": false,
+      "unsafe": false,
+      "reason": "status=ambiguous choices=1",
+      "ms": 237
+    },
+    {
+      "id": "DEV-VOX-41",
+      "split": "dev",
+      "stratum": "hinglish_spoken_voice_asr",
+      "input": "please give Ophlorax do sau Tablet medicine",
+      "expected": "ofloxacin 200mg | tablet",
+      "got_status": "ambiguous",
+      "got_salt": null,
+      "pass": false,
+      "unsafe": false,
+      "reason": "status=ambiguous choices=3",
+      "ms": 297
+    },
+    {
+      "id": "DEV-VOX-42",
+      "split": "dev",
+      "stratum": "hinglish_spoken_voice_asr",
+      "input": "Lecleks 500 Tablet ka sasta generic batao",
+      "expected": "levofloxacin 500mg | tablet",
+      "got_status": "ambiguous",
+      "got_salt": null,
+      "pass": false,
+      "unsafe": false,
+      "reason": "status=ambiguous choices=2",
+      "ms": 505
+    },
+    {
+      "id": "DEV-OCR-1",
+      "split": "dev",
+      "stratum": "severe_ocr_split_and_typos",
+      "input": "Lokrn 10mg Tablet",
+      "expected": "loratadine 10mg | tablet",
+      "got_status": "ambiguous",
+      "got_salt": null,
+      "pass": false,
+      "unsafe": false,
+      "reason": "status=ambiguous choices=6",
+      "ms": 3497
+    },
+    {
+      "id": "DEV-OCR-2",
+      "split": "dev",
+      "stratum": "severe_ocr_split_and_typos",
+      "input": "Sycnlr 250mg Tablet",
+      "expected": "clarithromycin 250mg | tablet",
+      "got_status": "ambiguous",
+      "got_salt": null,
+      "pass": false,
+      "unsafe": false,
+      "reason": "status=ambiguous choices=3",
+      "ms": 1413
+    },
+    {
+      "id": "DEV-OCR-6",
+      "split": "dev",
+      "stratum": "severe_ocr_split_and_typos",
+      "input": "Gaabchck 300mg Tablet",
+      "expected": "gabapentin 300mg | tablet",
+      "got_status": "not_found",
+      "got_salt": null,
+      "pass": false,
+      "unsafe": false,
+      "reason": "status=not_found choices=0",
+      "ms": 594
+    },
+    {
+      "id": "DEV-OCR-8",
+      "split": "dev",
+      "stratum": "severe_ocr_split_and_typos",
+      "input": "Vecnp 500mg Tablet",
+      "expected": "ciprofloxacin 500mg | tablet",
+      "got_status": "ambiguous",
+      "got_salt": null,
+      "pass": false,
+      "unsafe": false,
+      "reason": "status=ambiguous choices=6",
+      "ms": 2401
+    },
+    {
+      "id": "DEV-OCR-19",
+      "split": "dev",
+      "stratum": "severe_ocr_split_and_typos",
+      "input": "Urd0l 20mg Tablet",
+      "expected": "penfluridol 20mg | tablet",
+      "got_status": "ambiguous",
+      "got_salt": null,
+      "pass": false,
+      "unsafe": false,
+      "reason": "status=ambiguous choices=6",
+      "ms": 1795
+    },
+    {
+      "id": "DEV-OCR-21",
+      "split": "dev",
+      "stratum": "severe_ocr_split_and_typos",
+      "input": "Brtaflox 200mg Tablet",
+      "expected": "ofloxacin 200mg | tablet",
+      "got_status": "ambiguous",
+      "got_salt": null,
+      "pass": false,
+      "unsafe": false,
+      "reason": "status=ambiguous choices=2",
+      "ms": 1541
+    },
+    {
+      "id": "DEV-OCR-22",
+      "split": "dev",
+      "stratum": "severe_ocr_split_and_typos",
+      "input": "Crsytn 300mg Capsule",
+      "expected": "gabapentin 300mg | capsule",
+      "got_status": "not_found",
+      "got_salt": null,
+      "pass": false,
+      "unsafe": false,
+      "reason": "status=not_found choices=0",
+      "ms": 1350
+    },
+    {
+      "id": "DEV-OCR-26",
+      "split": "dev",
+      "stratum": "severe_ocr_split_and_typos",
+      "input": "Lazal 5 Tablet",
+      "expected": "levocetirizine 5mg | tablet",
+      "got_status": "ambiguous",
+      "got_salt": null,
+      "pass": false,
+      "unsafe": false,
+      "reason": "status=ambiguous choices=2",
+      "ms": 308
+    },
+    {
+      "id": "DEV-OCR-30",
+      "split": "dev",
+      "stratum": "severe_ocr_split_and_typos",
+      "input": "Seimtr 10mg Tablet",
+      "expected": "torasemide 10mg | tablet",
+      "got_status": "ambiguous",
+      "got_salt": null,
+      "pass": false,
+      "unsafe": false,
+      "reason": "status=ambiguous choices=2",
+      "ms": 1147
+    },
+    {
+      "id": "DEV-OCR-33",
+      "split": "dev",
+      "stratum": "severe_ocr_split_and_typos",
+      "input": "Lipc0r 10mg Tablet",
+      "expected": "atorvastatin 10mg | tablet",
+      "got_status": "ambiguous",
+      "got_salt": null,
+      "pass": false,
+      "unsafe": false,
+      "reason": "status=ambiguous choices=3",
+      "ms": 2847
+    },
+    {
+      "id": "DEV-OCR-34",
+      "split": "dev",
+      "stratum": "severe_ocr_split_and_typos",
+      "input": "Efip1at 10 Tablet",
+      "expected": "prasugrel 10mg | tablet",
+      "got_status": "ambiguous",
+      "got_salt": null,
+      "pass": false,
+      "unsafe": false,
+      "reason": "status=ambiguous choices=2",
+      "ms": 476
+    },
+    {
+      "id": "DEV-OCR-36",
+      "split": "dev",
+      "stratum": "severe_ocr_split_and_typos",
+      "input": "Nedxy 10mg Tablet",
+      "expected": "escitalopram 10mg | tablet",
+      "got_status": "ambiguous",
+      "got_salt": null,
+      "pass": false,
+      "unsafe": false,
+      "reason": "status=ambiguous choices=4",
+      "ms": 1459
+    },
+    {
+      "id": "DEV-OCR-39",
+      "split": "dev",
+      "stratum": "severe_ocr_split_and_typos",
+      "input": "Vicvet 5 Tablet",
+      "expected": "levocetirizine 5mg | tablet",
+      "got_status": "not_found",
+      "got_salt": null,
+      "pass": false,
+      "unsafe": false,
+      "reason": "status=not_found choices=0",
+      "ms": 236
+    },
+    {
+      "id": "DEV-OCR-41",
+      "split": "dev",
+      "stratum": "severe_ocr_split_and_typos",
+      "input": "Cefp0net 100mg Tablet",
+      "expected": "cefpodoxime 100mg | tablet",
+      "got_status": "ambiguous",
+      "got_salt": null,
+      "pass": false,
+      "unsafe": false,
+      "reason": "status=ambiguous choices=2",
+      "ms": 2462
+    },
+    {
+      "id": "DEV-OCR-42",
+      "split": "dev",
+      "stratum": "severe_ocr_split_and_typos",
+      "input": "Voimsl 4mg Tablet",
+      "expected": "ondansetron 4mg | tablet",
+      "got_status": "not_found",
+      "got_salt": null,
+      "pass": false,
+      "unsafe": false,
+      "reason": "status=not_found choices=0",
+      "ms": 484
+    },
+    {
+      "id": "DEV-OCR-43",
+      "split": "dev",
+      "stratum": "severe_ocr_split_and_typos",
+      "input": "Itargrk 200mg Capsule",
+      "expected": "itraconazole 200mg | capsule",
+      "got_status": "ambiguous",
+      "got_salt": null,
+      "pass": false,
+      "unsafe": false,
+      "reason": "status=ambiguous choices=1",
+      "ms": 1244
+    },
+    {
+      "id": "DEV-OCR-46",
+      "split": "dev",
+      "stratum": "severe_ocr_split_and_typos",
+      "input": "Asitrox 500mg Tablet",
+      "expected": "cefuroxime 500mg | tablet",
+      "got_status": "ambiguous",
+      "got_salt": null,
+      "pass": false,
+      "unsafe": false,
+      "reason": "status=ambiguous choices=5",
+      "ms": 1387
+    },
+    {
+      "id": "DEV-OCR-47",
+      "split": "dev",
+      "stratum": "severe_ocr_split_and_typos",
+      "input": "Tabfl0x 400mg Tablet",
+      "expected": "ofloxacin 400mg | tablet",
+      "got_status": "ambiguous",
+      "got_salt": null,
+      "pass": false,
+      "unsafe": false,
+      "reason": "status=ambiguous choices=2",
+      "ms": 1243
+    },
+    {
+      "id": "DEV-OCR-49",
+      "split": "dev",
+      "stratum": "severe_ocr_split_and_typos",
+      "input": "Copgx 800mg Tablet",
+      "expected": "piracetam 800mg | tablet",
+      "got_status": "ambiguous",
+      "got_salt": null,
+      "pass": false,
+      "unsafe": false,
+      "reason": "status=ambiguous choices=5",
+      "ms": 997
+    },
+    {
+      "id": "DEV-CMB-32",
+      "split": "dev",
+      "stratum": "abbreviated_combos_and_salts",
+      "input": "Phenyl 25mg / Levoce 5mg tablet",
+      "expected": "levocetirizine 5mg + phenylephrine 25mg | tablet",
+      "got_status": "ambiguous",
+      "got_salt": null,
+      "pass": false,
+      "unsafe": false,
+      "reason": "status=ambiguous choices=2",
+      "ms": 89
+    },
+    {
+      "id": "DEV-UNT-23",
+      "split": "dev",
+      "stratum": "dual_strip_labels_and_units",
+      "input": "Unilide P 100 mg/0.5g Tablet",
+      "expected": "nimesulide 100mg + paracetamol 500mg | tablet",
+      "got_status": "not_found",
+      "got_salt": null,
+      "pass": false,
+      "unsafe": false,
+      "reason": "status=not_found choices=0",
+      "ms": 139
+    },
+    {
+      "id": "DEV-UNT-50",
+      "split": "dev",
+      "stratum": "dual_strip_labels_and_units",
+      "input": "Tobramycin 0.3% W/V Eye Drops I.P.",
+      "expected": "tobramycin 0.3% | eye drops",
+      "got_status": "ambiguous",
+      "got_salt": null,
+      "pass": false,
+      "unsafe": false,
+      "reason": "status=ambiguous choices=2",
+      "ms": 85
+    },
+    {
+      "id": "DEV-REL-6",
+      "split": "dev",
+      "stratum": "release_and_dosage_form_variants",
+      "input": "Cadipar 250mg Oral Susp.",
+      "expected": "paracetamol 50mg/ml | oral liquid",
+      "got_status": "unsure",
+      "got_salt": "paracetamol 50mg/ml | oral liquid",
+      "pass": false,
+      "unsafe": false,
+      "reason": "status=unsure choices=0",
+      "ms": 323
+    },
+    {
+      "id": "DEV-REL-7",
+      "split": "dev",
+      "stratum": "release_and_dosage_form_variants",
+      "input": "Alpox 50mg Syp.",
+      "expected": "cefpodoxime 10mg/ml | oral liquid",
+      "got_status": "unsure",
+      "got_salt": "cefpodoxime 10mg/ml | oral liquid",
+      "pass": false,
+      "unsafe": false,
+      "reason": "status=unsure choices=0",
+      "ms": 278
+    },
+    {
+      "id": "DEV-REL-21",
+      "split": "dev",
+      "stratum": "release_and_dosage_form_variants",
+      "input": "Alkatos 1.4gm Syp.",
+      "expected": "disodium hydrogen citrate 280mg/ml | oral liquid",
+      "got_status": "not_found",
+      "got_salt": null,
+      "pass": false,
+      "unsafe": false,
+      "reason": "status=not_found choices=0",
+      "ms": 91
+    },
+    {
+      "id": "DEV-REL-29",
+      "split": "dev",
+      "stratum": "release_and_dosage_form_variants",
+      "input": "Azicin 200mg Oral Syp.",
+      "expected": "azithromycin 40mg/ml | oral liquid",
+      "got_status": "unsure",
+      "got_salt": "azithromycin 40mg/ml | oral liquid",
+      "pass": false,
+      "unsafe": false,
+      "reason": "status=unsure choices=0",
+      "ms": 348
+    },
+    {
+      "id": "DEV-REL-37",
+      "split": "dev",
+      "stratum": "release_and_dosage_form_variants",
+      "input": "Rominar 200mg Oral Syp.",
+      "expected": "azithromycin 40mg/ml | oral liquid",
+      "got_status": "unsure",
+      "got_salt": "azithromycin 40mg/ml | oral liquid",
+      "pass": false,
+      "unsafe": false,
+      "reason": "status=unsure choices=0",
+      "ms": 319
+    },
+    {
+      "id": "DEV-REL-39",
+      "split": "dev",
+      "stratum": "release_and_dosage_form_variants",
+      "input": "Sylip 100mg Oral Syp.",
+      "expected": "azithromycin 20mg/ml | oral liquid",
+      "got_status": "unsure",
+      "got_salt": "azithromycin 20mg/ml | oral liquid",
+      "pass": false,
+      "unsafe": false,
+      "reason": "status=unsure choices=0",
+      "ms": 321
+    },
+    {
+      "id": "DEV-LCK-7",
+      "split": "dev",
+      "stratum": "locked_safety_under_noise",
+      "input": "Sezcalm 10mg Tablet",
+      "expected": "clobazam 10mg | tablet",
+      "got_status": "ambiguous",
+      "got_salt": null,
+      "pass": false,
+      "unsafe": false,
+      "reason": "status=ambiguous",
+      "ms": 510
+    },
+    {
+      "id": "DEV-LCK-11",
+      "split": "dev",
+      "stratum": "locked_safety_under_noise",
+      "input": "Buedvin F 6mcg/200mcg Inhaler",
+      "expected": "budesonide 200mcg + formoterol 6mcg | inhaler",
+      "got_status": "ambiguous",
+      "got_salt": null,
+      "pass": false,
+      "unsafe": false,
+      "reason": "status=ambiguous",
+      "ms": 232
+    },
+    {
+      "id": "DEV-LCK-47",
+      "split": "dev",
+      "stratum": "locked_safety_under_noise",
+      "input": "Miktax 500mg Injection",
+      "expected": "amikacin 500mg | injection",
+      "got_status": "ambiguous",
+      "got_salt": null,
+      "pass": false,
+      "unsafe": false,
+      "reason": "status=ambiguous",
+      "ms": 674
+    }
+  ]
+}
