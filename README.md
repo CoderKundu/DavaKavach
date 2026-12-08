@@ -31,6 +31,8 @@ Set `USER_HASH_SALT` and `TICKET_KEY` to independent private values in the web a
 
 The patient search opens 2, 5 and 10 km waves, inviting every eligible pharmacy it has yet to contact, with up to 60 seconds for each wave. Within 2 km, the app awards a full prescription immediately if one pharmacy has it. Otherwise, it first confirms the pharmacy covering the most medicines and uses other nearby offers for any additional lines they can fill. Each wider wave receives only unreserved lines and prioritizes filling them, with fewer stops and shorter distances breaking ties. Confirmed orders stay with their pharmacies. The app assigns pickups automatically. In demo mode, patient searches contact simulated stores.
 
+Pharmacy requests still list medicines previously reported out of stock. A fresh six-hour report crosses the medicine out for that pharmacy. The pharmacist can select it, enter the current pack count, and submit to update the stock report.
+
 ### Try the architecture locally
 
 From `web/`, run `npm ci` and then `npm run sim:search`. Open [the local simulator](http://127.0.0.1:3230). The dashboard has a patient view, four signed-in pharmacy counters, and controls to end the current offer window or start over. It runs the real hold, counter and wave-advancement APIs against a disposable in-memory PostGIS database. The text field loads a sample prescription instead of calling the medicine-matching service. Phone notifications are disabled for the simulation. Press Ctrl+C to stop the simulator and discard the sample data.

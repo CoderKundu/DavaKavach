@@ -84,12 +84,39 @@ test("expanding prescription search and pickup", async (t) => {
       const key = `${tag}-${index} 10mg | tablet`;
       await db.query(`INSERT INTO ja_products (drug_code, generic_name, mrp, unit_size, parse_status, salt_key, salts)
         VALUES ($1, $2, 10, '10 tablets', 'ok', $3, ARRAY[$2])`, [code, `${tag}-${index}`, key]);
-      medicine.push({ code, ticket: sealTicket({ kind: "hold", line_no: index + 1, read_id: tag, salt_key: key, drug_code: code }) });
+      medicine.push({ code, key, ticket: sealTicket({ kind: "hold", line_no: index + 1, read_id: tag, salt_key: key, drug_code: code }) });
     }
     await db.query("REFRESH MATERIALIZED VIEW medicine_options");
     for (const lon of [80.909, 80.916, 80.937, 80.97]) await register(lon);
     const [near, backup, middle, far] = stores;
     const [a, b, c, d] = medicine.map(({ code }) => code);
+
+    await t.test("availability shows the store's fresh negative hints and a restock clears them", async () => {
+      const [keyA, keyB, keyC, keyD] = medicine.map(({ key }) => key);
+      for (const salt_key of [keyA, keyB, keyC]) {
+        checked(await call("store/stock", { cookie: near.cookie, input: { salt_key, in_stock: false } }));
+      }
+      checked(await call("store/stock", { cookie: near.cookie, input: { salt_key: keyD, in_stock: true } }));
+      checked(await call("store/stock", { cookie: backup.cookie, input: { salt_key: keyD, in_stock: false } }));
+      await db.query("UPDATE stock_answers SET expires_at = now() - interval '1 second' WHERE place_id = $1 AND salt_key = $2", [near.id, keyC]);
+
+      const search = await start([0, 1, 2, 3]);
+      const request = await pending(near, search);
+      assert.deepEqual(request.items.map(({ drug_code }) => drug_code), [a, b, c, d]);
+      assert.deepEqual(request.cached_out_of_stock_keys, [keyA, keyB]);
+      assert.deepEqual((await pending(backup, search)).cached_out_of_stock_keys, [keyD]);
+      checked(await offer(near, search, [a, c, d], request));
+      const { rows: [restocked] } = await db.query(`SELECT in_stock,
+        extract(epoch FROM expires_at - answered_at)::int AS ttl FROM stock_answers
+        WHERE place_id = $1 AND salt_key = $2`, [near.id, keyA]);
+      assert.deepEqual(restocked, { in_stock: true, ttl: 21600 });
+      await action(search, "stop");
+
+      const later = await start([0, 1, 2, 3]);
+      assert.deepEqual((await pending(near, later)).cached_out_of_stock_keys, [keyB]);
+      assert.deepEqual((await pending(backup, later)).cached_out_of_stock_keys, [keyD]);
+      await action(later, "stop");
+    });
 
     await t.test("parallel nearest wave, one full winner and device-scoped request", async () => {
       const search = await start([0, 1]);

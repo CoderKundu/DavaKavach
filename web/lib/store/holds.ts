@@ -78,6 +78,7 @@ const heldItems = `CASE WHEN NOT h.prescription_search THEN r.items ELSE coalesc
 ), '[]'::jsonb) END`;
 
 export async function alerts(placeId: string) {
+  const requestedItems = offerItems("requested_codes");
   const { rows: [store] } = await db().query(`
     SELECT p.store_uid, p.name, p.is_demo, now() AS server_time,
            coalesce(p.accepting_searches_until > now(), false) AS accepting_searches,
@@ -85,7 +86,11 @@ export async function alerts(placeId: string) {
              SELECT r.id AS request_id, coalesce(t.offer_expires_at - ${offerSeconds} * interval '1 second', r.created_at) AS pinged_at,
                     least(t.offer_expires_at, r.deadline_at) AS deadline_at,
                     ceil(extract(epoch FROM least(t.offer_expires_at, r.deadline_at) - now()))::int AS seconds_left,
-                    t.offer_id, ${presentItems(offerItems("requested_codes"))}
+                    t.offer_id, ${presentItems(requestedItems)},
+                    ARRAY(SELECT a.salt_key FROM jsonb_array_elements(${requestedItems}) AS requested(item)
+                      JOIN stock_answers a ON a.place_id = t.place_id AND a.salt_key = requested.item->>'salt_key'
+                      WHERE t.offer_id IS NOT NULL AND NOT a.in_stock AND a.expires_at > now()
+                      ORDER BY a.salt_key) AS cached_out_of_stock_keys
              FROM hold_request_targets t JOIN hold_requests r ON r.id = t.request_id
              WHERE t.place_id = p.id AND t.status = 'pinged' AND r.status = 'waiting'
                AND least(t.offer_expires_at, r.deadline_at) > now()

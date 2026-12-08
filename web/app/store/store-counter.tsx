@@ -5,7 +5,8 @@ import { playStoreAlert } from "./alert-sound";
 import PushToggle, { disableStorePush } from "./push-toggle";
 
 type Item = { salt_key: string; generic_name: string; qty_packs: number; drug_code: number };
-type Pending = { request_id: string; offer_id?: string; deadline_at: string; items: Item[]; prescription_required: boolean };
+type Pending = { request_id: string; offer_id?: string; deadline_at: string; items: Item[]; prescription_required: boolean;
+  cached_out_of_stock_keys?: string[] };
 type Hold = { token: string; expires_at: string; items: Item[]; status?: string; prescription_required?: boolean; prescription_search?: boolean };
 type Alerts = {
   store_uid: string; name: string; is_demo: boolean; pending: Pending[]; active_holds: Hold[]; server_time: string;
@@ -95,17 +96,24 @@ function AvailabilityCard({ request, busy, seconds, send }: {
     <fieldset>
       <legend>Medicines you can supply · उपलब्ध दवाएँ</legend>
       <p>Select what is in stock. Count all packs physically on hand, including packs already reserved here.</p>
-      {request.items.map((item) => <div key={item.drug_code}>
-        <label className="check"><input type="checkbox" checked={inStock.includes(item.drug_code)}
-          onChange={(event) => setInStock(event.target.checked ? [...inStock, item.drug_code] : inStock.filter((code) => code !== item.drug_code))} />
-          {item.generic_name} · {item.qty_packs} pack(s) requested
-        </label>
-        <small>{item.salt_key} · Code {item.drug_code}</small>
-        {inStock.includes(item.drug_code) && <label>Total packs on hand
-          <input type="number" min="1" max="100000" step="1" inputMode="numeric" required
-            value={packs[item.drug_code] ?? ""} onChange={(event) => setPacks({ ...packs, [item.drug_code]: event.target.value })} />
-        </label>}
-      </div>)}
+      {request.items.map((item) => {
+        const selected = inStock.includes(item.drug_code);
+        const previouslyOut = !selected && request.cached_out_of_stock_keys?.includes(item.salt_key);
+        const hintId = `${request.offer_id}-${item.drug_code}-prior-stock`;
+        return <div key={item.drug_code}>
+          <label className="check">
+            <input type="checkbox" checked={selected} aria-describedby={previouslyOut ? hintId : undefined}
+              onChange={(event) => setInStock(event.target.checked ? [...inStock, item.drug_code] : inStock.filter((code) => code !== item.drug_code))} />
+            <span>{previouslyOut ? <s>{item.generic_name}</s> : item.generic_name} · {item.qty_packs} pack(s) requested</span>
+          </label>
+          <small>{item.salt_key} · Code {item.drug_code}</small>
+          {previouslyOut && <p id={hintId}><small>Previously out of stock. Tick if restocked. · पहले स्टॉक में नहीं थी। अब उपलब्ध हो तो चुनें।</small></p>}
+          {selected && <label>Total packs on hand
+            <input type="number" min="1" max="100000" step="1" inputMode="numeric" required
+              value={packs[item.drug_code] ?? ""} onChange={(event) => setPacks({ ...packs, [item.drug_code]: event.target.value })} />
+          </label>}
+        </div>;
+      })}
     </fieldset>
     {request.prescription_required && <p>Check the original prescription at pickup.</p>}
     <button disabled={busy}>Send availability · उपलब्धता भेजें</button>
