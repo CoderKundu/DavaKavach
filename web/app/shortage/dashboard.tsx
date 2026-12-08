@@ -338,12 +338,20 @@ function DistrictMap({ cells, selected, onPick, lang }: { cells: Cell[]; selecte
       const L = (await import("leaflet")).default;
       if (cancelled || !box.current || map.current) return;
       const m = L.map(box.current, { zoomSnap: 0.25, attributionControl: true }).setView([27.0, 80.9], 6.25);
-      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 12,
-        minZoom: 5,
-        attribution: "© OpenStreetMap · districts: india-maps-data",
-      }).addTo(m);
       map.current = m;
+      m.attributionControl.addAttribution("District boundaries: india-maps-data");
+      // The bundled district map also works on the local preview without a tile provider.
+      const isLocal = ["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname);
+      if (!isLocal) {
+        const basemap = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          minZoom: 5,
+          maxZoom: 12,
+          referrerPolicy: "strict-origin-when-cross-origin",
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
+        });
+        basemap.once("tileerror", () => basemap.remove());
+        basemap.addTo(m);
+      }
       const geo = await fetch("/geo/up-districts.geojson").then((r) => r.json());
       if (cancelled) return;
       layer.current = L.geoJSON(geo, {

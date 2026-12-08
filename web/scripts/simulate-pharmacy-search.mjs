@@ -11,6 +11,7 @@ import { postgis } from "@electric-sql/pglite-postgis";
 import { PGLiteSocketServer } from "@electric-sql/pglite-socket";
 import { sealTicket } from "../lib/ticket.ts";
 import { loadPreviewReferenceData } from "./preview-reference-data.mjs";
+import { seedShortageDemo } from "./seed-shortage-demo.mjs";
 
 const host = "127.0.0.1";
 const website = process.argv.includes("--website");
@@ -153,6 +154,7 @@ async function run() {
     VAPID_PUBLIC_KEY: "", VAPID_PRIVATE_KEY: "", VAPID_SUBJECT: "",
   });
   if (!website) Object.assign(process.env, { GEMINI_API_KEY: "", OPENAI_API_KEY: "" });
+  if (website) await seedShortageDemo(process.env.DATABASE_URL);
 
   const { default: next } = await import("next");
   app = next({ dev: false, dir, hostname: host, port });

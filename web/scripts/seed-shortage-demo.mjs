@@ -6,15 +6,7 @@
 //
 // Needs migration davakavach-db/sql/013_shortage.sql. Never touches real (simulated = false) rows.
 import { Pool } from "pg";
-
-const url = process.env.DATABASE_URL;
-if (!url) throw new Error("Set DATABASE_URL");
-const db = new Pool({ connectionString: url, max: 2 });
-
-// Deterministic random numbers, so every run tells the same demo story.
-let seed = 20261208;
-const rand = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 2 ** 32);
-const poisson = (l) => { let k = 0, p = 1; const L = Math.exp(-l); do { k++; p *= rand(); } while (p > L); return k - 1; };
+import { pathToFileURL } from "node:url";
 
 const MEDICINES = [ // [salt_key, how often it is asked for, normal "not in stock" chance]
   ["metformin 500mg | tablet", 1.6, 0.08],
@@ -42,10 +34,16 @@ const STORIES = [
 ];
 const DAYS = 35;
 
-async function main() {
-  const clearOnly = process.argv.includes("--clear");
-  const client = await db.connect();
+export async function seedShortageDemo(connectionString, { clearOnly = false } = {}) {
+  if (!connectionString) throw new Error("Set DATABASE_URL");
+  const db = new Pool({ connectionString, max: 2 });
+  // Restart the sequence on every run so the sample consistently tells the same story.
+  let seed = 20261208;
+  const rand = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 2 ** 32);
+  const poisson = (l) => { let k = 0, p = 1; const L = Math.exp(-l); do { k++; p *= rand(); } while (p > L); return k - 1; };
+  let client;
   try {
+    client = await db.connect();
     await client.query("BEGIN");
     const del1 = await client.query("DELETE FROM stock_answer_log WHERE simulated");
     const del2 = await client.query("DELETE FROM demand_counts WHERE simulated");
@@ -115,12 +113,14 @@ async function main() {
     await client.query("COMMIT");
     console.log(`Seeded ${place.length} simulated stock answers and ${dN.length} demand rows across ${byDistrict.size} districts, ${meds.length} medicines, ${DAYS} days`);
   } catch (e) {
-    await client.query("ROLLBACK");
+    await client?.query("ROLLBACK");
     throw e;
   } finally {
-    client.release();
+    client?.release();
     await db.end();
   }
 }
 
-await main();
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  await seedShortageDemo(process.env.DATABASE_URL, { clearOnly: process.argv.includes("--clear") });
+}
