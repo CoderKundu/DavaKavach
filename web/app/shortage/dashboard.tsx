@@ -192,7 +192,7 @@ export default function ShortageDashboard() {
       </header>
 
       <div className="strip">
-        {totals?.includes_simulated && <span className="chip sim">{T.sim.hi} · {T.sim.en} ({pct(totals.simulated_share)})</span>}
+        {totals?.includes_simulated && <span className="chip sim">{T.sim.hi} · {T.sim.en} ({totals.simulated_share < 1 && totals.simulated_share >= 0.995 ? ">99%" : pct(totals.simulated_share)})</span>}
         {summary && <span>{new Date(summary.generated_at).toLocaleString(lang === "hi" ? "hi-IN" : "en-IN", { dateStyle: "medium", timeStyle: "short" })} {t("upto")}</span>}
         {error && <span className="err">{t("failed")}</span>}
         {!summary && !error && <span>{t("loading")}</span>}
@@ -260,7 +260,7 @@ export default function ShortageDashboard() {
                       {!detail && <td>{r.district}</td>}
                       <td className="pcol" style={{ minWidth: "5rem" }}><div className="bar"><span style={{ width: `${r.priority}%` }} /></div><div className="sub">{r.priority}</div></td>
                       <td className="num">{pct(r.shortage_rate)}</td>
-                      <td className={`tr-${r.trend}`} style={{ whiteSpace: "nowrap" }}>{trendIcon[r.trend]} {trendText[r.trend][lang]}</td>
+                      <td className={`tr-${r.trend}`} style={{ whiteSpace: "nowrap" }}><span aria-hidden="true">{trendIcon[r.trend]}</span> <span className="ttext">{trendText[r.trend][lang]}</span></td>
                     </tr>
                   ))}
                 </tbody>
@@ -338,11 +338,10 @@ function DistrictMap({ cells, selected, onPick, lang }: { cells: Cell[]; selecte
       const L = (await import("leaflet")).default;
       if (cancelled || !box.current || map.current) return;
       const m = L.map(box.current, { zoomSnap: 0.25, attributionControl: true }).setView([27.0, 80.9], 6.25);
-      L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-        subdomains: "abcd",
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
         maxZoom: 12,
         minZoom: 5,
-        attribution: "© OpenStreetMap · © CARTO · districts: india-maps-data",
+        attribution: "© OpenStreetMap · districts: india-maps-data",
       }).addTo(m);
       map.current = m;
       const geo = await fetch("/geo/up-districts.geojson").then((r) => r.json());
@@ -351,6 +350,8 @@ function DistrictMap({ cells, selected, onPick, lang }: { cells: Cell[]; selecte
         style: () => ({}),
         onEachFeature: (f, l) => {
           l.on("click", () => state.current.onPick(f.properties.district));
+          // Keep the 75 shapes out of the Tab order: the district list is the keyboard route.
+          l.on("add", () => { const el = (l as unknown as { getElement?: () => Element | undefined }).getElement?.(); el?.setAttribute("tabindex", "-1"); el?.setAttribute("aria-hidden", "true"); });
         },
       }).addTo(m);
       m.fitBounds(layer.current.getBounds(), { padding: [8, 8] });

@@ -1,3 +1,4 @@
+import { ShortageError } from "./http";
 import { db } from "@/lib/store/db";
 import {
   type AnswerAgg, type MedicineMeta, type RankedRow, districtCells, prettySaltKey, rank,
@@ -92,7 +93,7 @@ function totals(answers: AnswerAgg[]) {
     asked,
     not_in_stock: answers.reduce((s, a) => s + a.short, 0),
     includes_simulated: simulated > 0,
-    simulated_share: asked ? Math.round((simulated / asked) * 100) / 100 : 0,
+    simulated_share: asked ? Math.round((simulated / asked) * 1000) / 1000 : 0,
   };
 }
 
@@ -103,6 +104,7 @@ const medicineList = (rows: RankedRow[]) => {
 };
 
 export async function summary(f: Filters) {
+  if (f.district && !(await districtNames()).includes(f.district)) throw new ShortageError(404, "district_not_found");
   const [{ answers, rows }, series, all] = await Promise.all([
     ranked(f), daily(f), f.saltKey ? ranked({ days: f.days }) : null,
   ]);
