@@ -85,38 +85,71 @@ function AvailabilityCard({ request, busy, seconds, send }: {
   request: Pending; busy: boolean; seconds: number; send: (answer: object) => void;
 }) {
   const [packs, setPacks] = useState<Record<number, string>>({});
-  const [inStock, setInStock] = useState<number[]>([]);
+  const [statusByCode, setStatusByCode] = useState<Record<number, "unchecked" | "in_stock" | "out_of_stock">>({});
+  const allDecided = request.items.every((item) => {
+    const st = statusByCode[item.drug_code] ?? "unchecked";
+    if (st === "out_of_stock") return true;
+    if (st === "in_stock") {
+      const n = Number(packs[item.drug_code]);
+      return Number.isInteger(n) && n >= 1;
+    }
+    return false;
+  });
+
   return <form className="card" onSubmit={(event) => {
     event.preventDefault();
+    if (!allDecided) return;
     send({ offer_id: request.offer_id, items: request.items.map((item) => ({
-      drug_code: item.drug_code, on_hand_packs: inStock.includes(item.drug_code) ? Number(packs[item.drug_code]) : 0,
+      drug_code: item.drug_code,
+      on_hand_packs: statusByCode[item.drug_code] === "in_stock" ? Number(packs[item.drug_code]) : 0,
     })) });
   }}>
     <p><strong>{seconds}s left to reply · जवाब देने का समय</strong></p>
     <fieldset>
       <legend>Medicines you can supply · उपलब्ध दवाएँ</legend>
-      <p>Select what is in stock. Count all packs physically on hand, including packs already reserved here.</p>
+      <p>Mark every medicine as <strong>In Stock</strong> or <strong>Out of Stock</strong>. For In Stock items, enter total packs physically on hand, including packs already reserved here.</p>
       {request.items.map((item) => {
-        const selected = inStock.includes(item.drug_code);
-        const previouslyOut = !selected && request.cached_out_of_stock_keys?.includes(item.salt_key);
+        const st = statusByCode[item.drug_code] ?? "unchecked";
+        const previouslyOut = st !== "in_stock" && request.cached_out_of_stock_keys?.includes(item.salt_key);
         const hintId = `${request.offer_id}-${item.drug_code}-prior-stock`;
-        return <div key={item.drug_code}>
-          <label className="check">
-            <input type="checkbox" checked={selected} aria-describedby={previouslyOut ? hintId : undefined}
-              onChange={(event) => setInStock(event.target.checked ? [...inStock, item.drug_code] : inStock.filter((code) => code !== item.drug_code))} />
-            <span>{previouslyOut ? <s>{item.generic_name}</s> : item.generic_name} · {item.qty_packs} pack(s) requested</span>
-          </label>
+        return <div key={item.drug_code} style={{ marginBottom: "0.75rem", paddingBottom: "0.5rem", borderBottom: "1px solid #e2e8f0" }}>
+          <div>
+            <strong>{previouslyOut ? <s>{item.generic_name}</s> : item.generic_name}</strong> · {item.qty_packs} pack(s) requested
+          </div>
           <small>{item.salt_key} · Code {item.drug_code}</small>
-          {previouslyOut && <p id={hintId}><small>Previously out of stock. Tick if restocked. · पहले स्टॉक में नहीं थी। अब उपलब्ध हो तो चुनें।</small></p>}
-          {selected && <label>Total packs on hand
-            <input type="number" min="1" max="100000" step="1" inputMode="numeric" required
-              value={packs[item.drug_code] ?? ""} onChange={(event) => setPacks({ ...packs, [item.drug_code]: event.target.value })} />
+          {previouslyOut && <p id={hintId}><small>Previously out of stock. Choose In Stock if restocked. · पहले स्टॉक में नहीं थी।</small></p>}
+          <div className="actions" style={{ marginTop: "0.4rem" }}>
+            <button
+              type="button"
+              className={st === "in_stock" ? "" : "secondary"}
+              aria-pressed={st === "in_stock"}
+              onClick={() => {
+                setStatusByCode({ ...statusByCode, [item.drug_code]: "in_stock" });
+              }}
+            >
+              ✅ In Stock · उपलब्ध
+            </button>
+            <button
+              type="button"
+              className={st === "out_of_stock" ? "danger-button" : "secondary"}
+              aria-pressed={st === "out_of_stock"}
+              onClick={() => setStatusByCode({ ...statusByCode, [item.drug_code]: "out_of_stock" })}
+            >
+              ❌ Out of Stock · नहीं है
+            </button>
+          </div>
+          {st === "in_stock" && <label style={{ marginTop: "0.35rem" }}>Total packs on hand (including reserved)
+            <input type="number" min="1" max="100000" step="1" inputMode="numeric" required placeholder="Physical count"
+              value={packs[item.drug_code] ?? ""}
+              onChange={(event) => setPacks({ ...packs, [item.drug_code]: event.target.value })} />
           </label>}
         </div>;
       })}
     </fieldset>
     {request.prescription_required && <p>Check the original prescription at pickup.</p>}
-    <button disabled={busy}>Send availability · उपलब्धता भेजें</button>
+    <button disabled={busy || !allDecided}>
+      {allDecided ? "Send availability · उपलब्धता भेजें" : "Mark all items above · सभी दवाएँ चुनें"}
+    </button>
   </form>;
 }
 

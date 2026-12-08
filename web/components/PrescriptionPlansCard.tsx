@@ -1,13 +1,14 @@
 "use client";
 
 import type { LineResult } from "@/lib/levels";
-import { parsePackUnit } from "@/lib/unit-format";
+import { formatPackPriceComparison, parsePackUnit } from "@/lib/unit-format";
 import type { Lang } from "@/lib/useLang";
 
 interface PlanItem {
   name: string;
   cost: number | null;
   source: "govt_free" | "ja_hold" | "ja_walkin" | "l3_brand" | "retail";
+  packNote?: string | null;
 }
 
 function roundMoney(v: number): number {
@@ -45,6 +46,7 @@ export default function PrescriptionPlansCard({
   // Compute baseline retail cost (only across lines where prescribed_brand.mrp is known)
   let retailBaseline = 0;
   let retailKnownCount = 0;
+  let hasDifferentOrUnknownPackSizes = false;
 
   // Plan 1: Cheapest Possible (Govt Hospital Free L1 exact + Jan Aushadhi L2 + L3)
   let cheapestTotal = 0;
@@ -90,26 +92,88 @@ export default function PrescriptionPlansCard({
     const l3 = l.levels?.L3_cheaper_brand?.brands?.[0] ?? null;
 
     // Unit-normalized cost for L2 / L3 ONLY when both sides share the same unit dimension
-    // (e.g. tab vs tab, ml vs ml, g vs g, vial vs vial — never mixing ml with vials!)
-    const l2Dim = l2 ? parsePackUnit(l2.unit_size, lang).dimension : null;
+    // Automatically derives per_unit from unit_size (e.g. "60 ml", "15 gm", "10's") when DB per_unit is null.
+    const retailParsed = parsePackUnit(l.medicine?.prescribed_brand?.pack, lang);
+    const derivedPrescribedUnits =
+      prescribedUnits ?? (retailParsed.count && retailParsed.count > 0 ? retailParsed.count : null);
+
+    const l2Parsed = l2 ? parsePackUnit(l2.unit_size, lang) : null;
+    const l2Dim = l2Parsed ? l2Parsed.dimension : null;
+    const l2DerivedPerUnit = l2
+      ? l2.per_unit != null && l2.per_unit > 0
+        ? l2.per_unit
+        : l2Parsed && l2Parsed.count && l2Parsed.count > 0 && l2.mrp > 0
+          ? l2.mrp / l2Parsed.count
+          : null
+      : null;
+    const l2SameCount = Boolean(
+      l2 &&
+        derivedPrescribedUnits != null &&
+        l2Parsed?.count != null &&
+        l2Dim === retailDim &&
+        derivedPrescribedUnits === l2Parsed.count
+    );
+    const l2Normalized = Boolean(
+      l2 && derivedPrescribedUnits != null && l2DerivedPerUnit != null && l2Dim === retailDim
+    );
+    // Display actual pack checkout price when pack sizes differ (e.g. 100 sprays vs 120 sprays),
+    // and only treat whole-pack savings as exact-quantity when counts match or are normalized tablets/caps.
     const l2EquivCost = l2
-      ? prescribedUnits != null &&
-        l2.per_unit != null &&
-        l2.per_unit > 0 &&
-        l2Dim === retailDim
-        ? l2.per_unit * prescribedUnits
+      ? l2Normalized && l2SameCount && l2DerivedPerUnit != null && derivedPrescribedUnits != null
+        ? l2DerivedPerUnit * derivedPrescribedUnits
         : l2.mrp
       : null;
+    const l2Comparison = l2
+      ? formatPackPriceComparison({
+          retailMrp,
+          retailPack: l.medicine?.prescribed_brand?.pack,
+          altLabel: hi ? "जन औषधि" : "Jan Aushadhi",
+          altMrp: l2.mrp,
+          altPack: l2.unit_size,
+          lang,
+        })
+      : null;
+    if (l2 && (!l2SameCount || !l2Comparison?.exactSameQuantity)) {
+      hasDifferentOrUnknownPackSizes = true;
+    }
 
-    const l3Dim = l3 ? parsePackUnit(l3.pack, lang).dimension : null;
+    const l3Parsed = l3 ? parsePackUnit(l3.pack, lang) : null;
+    const l3Dim = l3Parsed ? l3Parsed.dimension : null;
+    const l3DerivedPerUnit = l3
+      ? l3.per_unit != null && l3.per_unit > 0
+        ? l3.per_unit
+        : l3Parsed && l3Parsed.count && l3Parsed.count > 0 && l3.mrp != null && l3.mrp > 0
+          ? l3.mrp / l3Parsed.count
+          : null
+      : null;
+    const l3SameCount = Boolean(
+      l3 &&
+        derivedPrescribedUnits != null &&
+        l3Parsed?.count != null &&
+        l3Dim === retailDim &&
+        derivedPrescribedUnits === l3Parsed.count
+    );
+    const l3Normalized = Boolean(
+      l3 && derivedPrescribedUnits != null && l3DerivedPerUnit != null && l3Dim === retailDim
+    );
     const l3EquivCost = l3
-      ? prescribedUnits != null &&
-        l3.per_unit != null &&
-        l3.per_unit > 0 &&
-        l3Dim === retailDim
-        ? l3.per_unit * prescribedUnits
+      ? l3Normalized && l3SameCount && l3DerivedPerUnit != null && derivedPrescribedUnits != null
+        ? l3DerivedPerUnit * derivedPrescribedUnits
         : l3.mrp
       : null;
+    const l3Comparison = l3
+      ? formatPackPriceComparison({
+          retailMrp,
+          retailPack: l.medicine?.prescribed_brand?.pack,
+          altLabel: l3.name,
+          altMrp: l3.mrp,
+          altPack: l3.pack,
+          lang,
+        })
+      : null;
+    if (l3 && !l2 && (!l3SameCount || !l3Comparison?.exactSameQuantity)) {
+      hasDifferentOrUnknownPackSizes = true;
+    }
 
     // --- Plan 1 (Cheapest Possible: strictly picks the lowest-cost option among L1 ₹0, L2 JA, L3 Brand) ---
     let p1Cost: number | null = null;
@@ -136,12 +200,22 @@ export default function PrescriptionPlansCard({
     }
     if (p1Cost != null) {
       cheapestTotal += p1Cost;
-      if (retailMrp != null && retailMrp > 0) {
+      const p1Comparable =
+        p1Source === "govt_free" ||
+        p1Source === "retail" ||
+        (p1Source === "l3_brand" ? l3SameCount : l2SameCount);
+      if (retailMrp != null && retailMrp > 0 && p1Comparable) {
         cheapestRetailComparable += retailMrp;
         cheapestComparableCost += p1Cost;
       }
     }
-    cheapestItems.push({ name: label, cost: p1Cost, source: p1Source });
+    const p1PackNote =
+      p1Source === "ja_hold" || p1Source === "ja_walkin"
+        ? l2Comparison?.lineText ?? null
+        : p1Source === "l3_brand"
+          ? l3Comparison?.lineText ?? null
+          : null;
+    cheapestItems.push({ name: label, cost: p1Cost, source: p1Source, packNote: p1PackNote });
 
     // --- Plan 2 (Confirmed Pickup — prioritizes live-confirmed JA Hold) ---
     let p2Cost: number | null = null;
@@ -169,12 +243,22 @@ export default function PrescriptionPlansCard({
     }
     if (p2Cost != null) {
       confirmedTotal += p2Cost;
-      if (retailMrp != null && retailMrp > 0) {
+      const p2Comparable =
+        p2Source === "govt_free" ||
+        p2Source === "retail" ||
+        (p2Source === "l3_brand" ? l3SameCount : l2SameCount);
+      if (retailMrp != null && retailMrp > 0 && p2Comparable) {
         confirmedRetailComparable += retailMrp;
         confirmedComparableCost += p2Cost;
       }
     }
-    confirmedItems.push({ name: label, cost: p2Cost, source: p2Source });
+    const p2PackNote =
+      p2Source === "ja_hold" || p2Source === "ja_walkin"
+        ? l2Comparison?.lineText ?? null
+        : p2Source === "l3_brand"
+          ? l3Comparison?.lineText ?? null
+          : null;
+    confirmedItems.push({ name: label, cost: p2Cost, source: p2Source, packNote: p2PackNote });
   }
 
   const p1Savings = Math.max(
@@ -243,10 +327,26 @@ export default function PrescriptionPlansCard({
           </h2>
           {retailKnownCount > 0 && (
             <p className="text-[11px] text-slate-500">
-              {hi
-                ? `अनुमानित बाज़ार दाम: ₹${roundMoney(retailBaseline)} (${retailKnownCount} दवाओं का · बराबर मात्रा पर तुलना)`
-                : `Estimated retail MRP: ₹${roundMoney(retailBaseline)} (${retailKnownCount} priced item${retailKnownCount > 1 ? "s" : ""} · matched to same quantity)`}
+              {hasDifferentOrUnknownPackSizes
+                ? hi
+                  ? `अनुमानित बाज़ार दाम: ₹${roundMoney(retailBaseline)} (${retailKnownCount} दवाओं का · पैक दाम और प्रति-यूनिट तुलना नीचे)`
+                  : `Estimated retail pack MRP: ₹${roundMoney(retailBaseline)} (${retailKnownCount} priced item${retailKnownCount > 1 ? "s" : ""} · pack prices & per-unit comparison below)`
+                : hi
+                  ? `अनुमानित बाज़ार दाम: ₹${roundMoney(retailBaseline)} (${retailKnownCount} दवाओं का · बराबर मात्रा पर तुलना)`
+                  : `Estimated retail MRP: ₹${roundMoney(retailBaseline)} (${retailKnownCount} priced item${retailKnownCount > 1 ? "s" : ""} · matched to same quantity)`}
             </p>
+          )}
+          {confirmedItems.some((it) => it.packNote) && (
+            <div className="mt-1.5 space-y-0.5 text-[11px] text-slate-600">
+              {confirmedItems
+                .filter((it) => it.packNote)
+                .map((it, idx) => (
+                  <div key={`pack-note-${idx}`}>
+                    <span className="font-semibold text-slate-800">{it.name}:</span>{" "}
+                    {it.packNote}
+                  </div>
+                ))}
+            </div>
           )}
         </div>
       </div>

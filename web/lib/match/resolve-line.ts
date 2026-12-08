@@ -54,14 +54,107 @@ function normQuery(s: string): string {
     .trim();
 }
 
-function extractStrengthHint(name: string, strength: string | null): string | null {
-  if (strength && strength.trim()) {
-    return strength.toLowerCase().replace(/\s+/g, "");
+const CONC_PATTERN =
+  /\b(\d+(?:\.\d+)?)\s*(mg|mcg|gm|g|iu)\s*(?:\/|\bper\b)\s*(\d+(?:\.\d+)?)?\s*(ml|l|gm|g)\b/i;
+
+function normalizeConcMatch(m: RegExpMatchArray): string {
+  const u1 = m[2].toLowerCase() === "gm" ? "g" : m[2].toLowerCase();
+  const u2 = m[4].toLowerCase() === "gm" ? "g" : m[4].toLowerCase();
+  return `${m[1]}${u1}/${m[3] || ""}${u2}`;
+}
+
+export function extractStrengthHint(
+  name: string,
+  strength: string | null,
+  rawText?: string | null
+): string | null {
+  // Always prefer full slash / "per" concentration from raw_text or strength first
+  // so an AI fallback splitting "125mg/50ml" into strength="125mg" never loses "/50ml".
+  for (const src of [rawText || "", strength || "", name]) {
+    const conc = src.match(CONC_PATTERN);
+    if (conc) return normalizeConcMatch(conc);
   }
-  const m = name.match(/\b(\d+(?:\.\d+)?\s*(?:mg|mcg|g|ml|iu|%))\b/i);
-  if (m) return m[1].toLowerCase().replace(/\s+/g, "");
-  const bareNum = name.match(/\b(\d{2,4})\b/);
+  if (strength && strength.trim()) {
+    return strength
+      .toLowerCase()
+      .replace(/\s*\bper\b\s*/g, "/")
+      .replace(/\s+/g, "")
+      .replace(/\bgm\b/g, "g");
+  }
+  // Match standard single strengths (e.g. "500mcg", "2.5mg", "0.3%")
+  const m = name.match(/\b(\d+(?:\.\d+)?\s*(?:mg|mcg|gm|g|ml|iu|%))\b/i);
+  if (m) return m[1].toLowerCase().replace(/\s+/g, "").replace(/\bgm\b/g, "g");
+  const bareNum = name.match(/\b(\d+(?:\.\d+)?)\b/);
   return bareNum ? bareNum[1] : null;
+}
+
+function toMgRatio(num: number, numUnit: string, den: number, denUnit: string): { ratio: number; family: string } | null {
+  if (!Number.isFinite(num) || !Number.isFinite(den) || den <= 0) return null;
+  const u1 = numUnit.toLowerCase();
+  const u2 = denUnit.toLowerCase();
+  let scaledNum = num;
+  let fam1 = u1;
+  if (u1 === "g" || u1 === "gm") { scaledNum = num * 1000; fam1 = "mg"; }
+  else if (u1 === "mcg") { scaledNum = num / 1000; fam1 = "mg"; }
+  else if (u1 === "mg") { fam1 = "mg"; }
+
+  let scaledDen = den;
+  let fam2 = u2;
+  if (u2 === "l") { scaledDen = den * 1000; fam2 = "ml"; }
+  else if (u2 === "gm" || u2 === "g") { fam2 = "g"; }
+  else if (u2 === "ml") { fam2 = "ml"; }
+
+  return { ratio: scaledNum / scaledDen, family: `${fam1}/${fam2}` };
+}
+
+/**
+ * Strictly checks whether a candidate salt_key or brand name_norm contains the
+ * exact numeric strength & unit (or equivalent concentration, e.g. 650mg/5ml == 130mg/ml).
+ * Fails CLOSED on unparseable or contradictory strengths/units/concentrations so:
+ * - "33" NEVER matches "333mg"
+ * - "2.5mg" NEVER matches "25mg"
+ * - "500mcg" NEVER matches "500mg"
+ * - "650mg/5ml" (130mg/ml) NEVER matches "50mg/ml"
+ */
+export function matchesStrengthHint(candidateText: string, strengthHint: string | null): boolean {
+  if (!strengthHint) return true;
+  const normHint = strengthHint.toLowerCase().replace(/\s+/g, "").replace(/\bgm\b/g, "g");
+  const normCand = candidateText.toLowerCase().replace(/\bgm\b/g, "g");
+
+  // 1) Concentration hint (contains "/")
+  if (normHint.includes("/")) {
+    const hConc = normHint.match(/^(\d+(?:\.\d+)?)(mg|mcg|g|iu)\/(\d+(?:\.\d+)?)?(ml|l|g)$/);
+    if (!hConc) return false; // Fail closed on unparseable concentration
+    const hintRate = toMgRatio(Number(hConc[1]), hConc[2], hConc[3] ? Number(hConc[3]) : 1, hConc[4]);
+    if (!hintRate) return false;
+
+    const candMatches = Array.from(
+      normCand.matchAll(/(\d+(?:\.\d+)?)\s*(mg|mcg|g|iu)\s*\/\s*(\d+(?:\.\d+)?)?\s*(ml|l|g)(?![a-z0-9])/g)
+    );
+    if (candMatches.length === 0) return false;
+    return candMatches.some((cm) => {
+      const candRate = toMgRatio(Number(cm[1]), cm[2], cm[3] ? Number(cm[3]) : 1, cm[4]);
+      return (
+        candRate !== null &&
+        candRate.family === hintRate.family &&
+        Math.abs(candRate.ratio - hintRate.ratio) <= Math.max(1e-6, hintRate.ratio * 1e-4)
+      );
+    });
+  }
+
+  // 2) Single strength (number + optional unit)
+  const parsed = normHint.match(/^(\d+(?:\.\d+)?)(mg|mcg|g|ml|iu|%)?$/i);
+  if (!parsed) return false; // Fail closed on unparseable strength
+  const num = parsed[1];
+  const unit = parsed[2]?.toLowerCase() || null;
+  const escapedNum = num.replace(".", "\\.");
+  if (unit) {
+    const escapedUnit = unit.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const reWithUnit = new RegExp(`(^|[^0-9.])${escapedNum}\\s*${escapedUnit}(?![a-z0-9/])`, "i");
+    return reWithUnit.test(normCand);
+  }
+  const reNumOnly = new RegExp(`(^|[^0-9.])${escapedNum}(?![0-9.])`, "i");
+  return reNumOnly.test(normCand);
 }
 
 function toPrescribedBrand(b: BrandHitRow): PrescribedBrandInfo {
@@ -168,7 +261,7 @@ export async function decideInputLine(params: {
     };
   }
 
-  const strengthHint = extractStrengthHint(rawName, line.strength);
+  const strengthHint = extractStrengthHint(rawName, line.strength, line.raw_text);
   const queryText =
     strengthHint && !rawName.toLowerCase().includes(strengthHint)
       ? `${rawName} ${strengthHint}`
@@ -199,7 +292,9 @@ export async function decideInputLine(params: {
     ORDER BY n_brands::int DESC
     LIMIT 6
   `) as Array<{ salt_key: string; n: number }>;
-  const genericRows = genericMatches.filter(matchesWrittenForm);
+  const genericRows = genericMatches.filter(
+    (r) => matchesWrittenForm(r) && matchesStrengthHint(r.salt_key, strengthHint)
+  );
 
   if (genericRows.length === 1 && strengthHint) {
     if (forceConfirmBySymptom) {
@@ -315,7 +410,12 @@ export async function decideInputLine(params: {
     ORDER BY length(name_norm) ASC
     LIMIT 20
   `) as BrandHitRow[];
-  const exactPrefixRows = exactPrefixMatches.filter(matchesWrittenForm);
+  const exactPrefixRows = exactPrefixMatches.filter(
+    (r) =>
+      matchesWrittenForm(r) &&
+      (matchesStrengthHint(r.salt_key, strengthHint) ||
+        matchesStrengthHint(r.name_norm, strengthHint))
+  );
 
   if (exactPrefixRows.length > 0) {
     // Group by distinct salt_key
@@ -465,20 +565,18 @@ export async function decideInputLine(params: {
 
     let candidateRows = Array.from(bySalt.values());
 
-    // If user specified a strength (e.g. "Ecoret 40") AND some candidates match that exact
-    // numeric strength, narrow to those; if NO candidate matches (e.g. "Pantocid 50"), keep all
-    // variants so the user explicitly clarifies the real strength after symptom check.
+    // If user specified a strength/concentration, enforce exact unit & concentration match.
+    // Never seal wrong-strength/wrong-unit candidates into a symptom ticket that could mint a hold.
     if (strengthHint) {
-      const digits = strengthHint.replace(/[^0-9.]/g, "");
-      if (digits) {
-        const strengthRe = new RegExp(`(^|[^0-9.])${digits.replace(".", "\\.")}(?![0-9.])`);
-        const exactStrengthMatches = candidateRows.filter((r) =>
-          strengthRe.test(r.salt_key) || strengthRe.test(r.name_norm)
-        );
-        if (exactStrengthMatches.length > 0) {
-          candidateRows = exactStrengthMatches;
-        }
+      const exactStrengthMatches = candidateRows.filter(
+        (r) =>
+          matchesStrengthHint(r.salt_key, strengthHint) ||
+          matchesStrengthHint(r.name_norm, strengthHint)
+      );
+      if (exactStrengthMatches.length === 0) {
+        return unmatchedLine(line.line_no, queryText, false);
       }
+      candidateRows = exactStrengthMatches;
     }
 
     const candidates = await Promise.all(
@@ -553,16 +651,13 @@ export async function decideInputLine(params: {
       .slice(0, 6);
 
     if (strengthHint) {
-      const digits = strengthHint.replace(/[^0-9.]/g, "");
-      if (digits) {
-        const strengthRe = new RegExp(`(^|[^0-9.])${digits.replace(".", "\\.")}(?![0-9.])`);
-        const exactStrengthMatches = chosenSalts.filter((r) =>
-          strengthRe.test(r.salt_key)
-        );
-        if (exactStrengthMatches.length > 0) {
-          chosenSalts = exactStrengthMatches;
-        }
+      const exactStrengthMatches = chosenSalts.filter((r) =>
+        matchesStrengthHint(r.salt_key, strengthHint)
+      );
+      if (exactStrengthMatches.length === 0) {
+        return unmatchedLine(line.line_no, queryText, false);
       }
+      chosenSalts = exactStrengthMatches;
     }
 
     const candidates = await Promise.all(

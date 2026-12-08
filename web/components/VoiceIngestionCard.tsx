@@ -6,7 +6,6 @@ import type { LineResult, SchemeCard } from "@/lib/levels";
 import { savePlanSession } from "@/lib/plan-session";
 import type { ESanjeevaniCard } from "@/lib/rules";
 import LineDecisionCard from "./LineDecisionCard";
-import PrescriptionPickup from "./PrescriptionPickup";
 import RequestProgressChecklist from "./RequestProgressChecklist";
 import { useLang } from "@/lib/useLang";
 
@@ -883,8 +882,6 @@ export default function VoiceIngestionCard() {
               onSpeak={speakHindi}
             />
           ))}
-
-          <PrescriptionPickup key={session.read_id} lines={session.lines} lang={lang} />
 
           {/* Gate: Require all pending medicine choices before proceeding to /plan */}
           {session.lines.length > 0 &&

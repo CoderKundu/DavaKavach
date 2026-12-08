@@ -68,9 +68,9 @@
       <li>Patient should show one pickup token for all four medicines. At Pine, mark the pickup <strong>collected</strong>.</li>
     </ol>
     <ol id="cache" start="3" data-scenario hidden>
-      <li>At Pine, send A and B only. In Patient, stop the search and choose <strong>Review current prescription</strong>. Start the same search again while keeping the sample data.</li>
-      <li>C and D should be crossed out at Pine. Tick C, enter one pack, and send availability. Stop and repeat the search. C should appear normally and D should remain crossed out.</li>
-      <li>At Pine, submit with all four unchecked. Stop and repeat once more. Market should receive all four medicines. Pine should have no pending request.</li>
+      <li>At Pine, mark A and B <strong>In Stock</strong> (1 pack each) and C and D <strong>Out of Stock</strong>, then send availability. In Patient, stop the search and choose <strong>Review current prescription</strong>. Start the same search again while keeping the sample data.</li>
+      <li>C and D should be crossed out at Pine. Mark C <strong>In Stock</strong> (1 pack) and A, B, D as appropriate, then send availability. Stop and repeat the search. C should appear normally and D should remain crossed out.</li>
+      <li>At Pine, mark all four <strong>Out of Stock</strong> and send availability. Stop and repeat once more. Market should receive all four medicines. Pine should have no pending request.</li>
     </ol>
     <ol id="retry" start="3" data-scenario hidden>
       <li>Leave the counters unanswered. Use <strong>End response window now</strong> at each of the three rounds. Watch the radius in the live request below.</li>

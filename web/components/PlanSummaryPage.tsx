@@ -210,12 +210,45 @@ function buildCarryChecklist(
     }
   }
 
-  // Add any extra DB-triggered government schemes (e.g., PM-JAY, JSSK, RBSK, NTEP)
+  // Add any extra DB-triggered government schemes (e.g., NTEP, NACP, NPPA, PM-JAY)
+  // Scope medicines strictly to the specific line(s) that triggered each scheme!
+  const NTEP_SALTS = [
+    "isoniazid", "rifampicin", "pyrazinamide", "ethambutol", "rifapentine",
+    "bedaquiline", "delamanid", "pretomanid", "cycloserine", "ethionamide",
+  ];
+  const NACP_SALTS = [
+    "tenofovir", "lamivudine", "dolutegravir", "efavirenz", "zidovudine",
+    "nevirapine", "abacavir", "atazanavir", "lopinavir", "ritonavir",
+    "darunavir", "raltegravir",
+  ];
   for (const sc of schemes) {
     const key = sc.scheme.toLowerCase();
     if (key.includes("nhm") || key.includes("pmbjp") || key.includes("jan aushadhi")) {
       continue; // Already covered explicitly above with detailed steps
     }
+    let triggeredMeds: string[] = [];
+    if (key === "ntep") {
+      triggeredMeds = matched
+        .filter((l) => {
+          const sk = (l.medicine?.salt_key || "").toLowerCase();
+          return NTEP_SALTS.some((s) => sk.includes(s));
+        })
+        .map(lineLabel);
+    } else if (key === "nacp") {
+      triggeredMeds = matched
+        .filter((l) => {
+          const sk = (l.medicine?.salt_key || "").toLowerCase();
+          return NACP_SALTS.some((s) => sk.includes(s));
+        })
+        .map(lineLabel);
+    } else if (key === "nppa") {
+      triggeredMeds = matched
+        .filter((l) => Boolean(l.levels?.nppa))
+        .map(lineLabel);
+    } else {
+      triggeredMeds = matched.map(lineLabel);
+    }
+    if (triggeredMeds.length === 0) continue;
     items.push({
       id: `scheme-${sc.scheme}`,
       icon: "🏛️",
@@ -225,7 +258,7 @@ function buildCarryChecklist(
       detail_hi: sc.message_hi,
       scheme_en: sc.scheme.toUpperCase(),
       scheme_hi: sc.scheme.toUpperCase(),
-      medicines: matched.map(lineLabel),
+      medicines: triggeredMeds,
     });
   }
 

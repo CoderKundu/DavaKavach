@@ -1,0 +1,70 @@
+{
+  "bottle of 100 mdi nasal spray": {
+    "status": "ok",
+    "dimension": "dose",
+    "unit": "spray",
+    "container_count": 1,
+    "quantity_per_container": 100,
+    "total_quantity": 100,
+    "verbatim_evidence": "100 mdi",
+    "source_model": "gemini-3.5-flash-lite",
+    "normalized_at": "2026-12-08"
+  },
+  "120 mdi": {
+    "status": "ok",
+    "dimension": "dose",
+    "unit": "spray",
+    "container_count": 1,
+    "quantity_per_container": 120,
+    "total_quantity": 120,
+    "verbatim_evidence": "120 mdi",
+    "source_model": "gemini-3.5-flash-lite",
+    "normalized_at": "2026-12-08"
+  },
+  "120 metered doses": {
+    "status": "ok",
+    "dimension": "dose",
+    "unit": "spray",
+    "container_count": 1,
+    "quantity_per_container": 120,
+    "total_quantity": 120,
+    "verbatim_evidence": "120 metered doses",
+    "source_model": "gemini-3.5-flash-lite",
+    "normalized_at": "2026-12-08"
+  },
+  "120 mcg per actuation": {
+    "status": "unknown",
+    "dimension": null,
+    "unit": null,
+    "container_count": null,
+    "quantity_per_container": null,
+    "total_quantity": null,
+    "verbatim_evidence": null,
+    "reason": "ai_abstained",
+    "source_model": "gemini-3.5-flash-lite",
+    "normalized_at": "2026-12-08"
+  },
+  "box of 1 inhaler": {
+    "status": "unknown",
+    "dimension": null,
+    "unit": null,
+    "container_count": null,
+    "quantity_per_container": null,
+    "total_quantity": null,
+    "verbatim_evidence": null,
+    "reason": "ai_abstained",
+    "source_model": "gemini-3.5-flash-lite",
+    "normalized_at": "2026-12-08"
+  },
+  "20 mg per ml, bottle of 30 ml": {
+    "status": "ok",
+    "dimension": "volume_ml",
+    "unit": "ml",
+    "container_count": 1,
+    "quantity_per_container": 30,
+    "total_quantity": 30,
+    "verbatim_evidence": "bottle of 30 ml",
+    "source_model": "gemini-3.5-flash-lite",
+    "normalized_at": "2026-12-08"
+  }
+}

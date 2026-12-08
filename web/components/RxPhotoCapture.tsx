@@ -5,7 +5,6 @@ import { useEffect, useRef, useState } from "react";
 import type { LineResult, SchemeCard } from "@/lib/levels";
 import { savePlanSession } from "@/lib/plan-session";
 import LineDecisionCard from "./LineDecisionCard";
-import PrescriptionPickup from "./PrescriptionPickup";
 import RequestProgressChecklist from "./RequestProgressChecklist";
 import { useLang } from "@/lib/useLang";
 
@@ -831,8 +830,6 @@ export default function RxPhotoCapture() {
                   onSpeak={speakText}
                 />
               ))}
-
-              <PrescriptionPickup key={result.read_id} lines={result.lines} lang={lang} />
 
               {/* Gate: Require all pending medicine choices before proceeding to /plan */}
               {result.lines.length > 0 &&

@@ -436,7 +436,9 @@ export async function doubleReadPrescription(
 ): Promise<DoubleReadOutcome> {
   const provider: "gemini" | "openai" =
     process.env.AI_PROVIDER?.toLowerCase() === "openai" ? "openai" : "gemini";
-  const timeoutMs = Number(process.env.READ_TIMEOUT_MS || 25_000);
+  const timeoutMs = Number(process.env.READ_TIMEOUT_MS || 22_000);
+  const totalBudgetMs = Number(process.env.READ_TOTAL_BUDGET_MS || 45_000);
+  const overallDeadline = Date.now() + totalBudgetMs;
   const t0 = performance.now();
 
   let base64 = imageBuf.toString("base64");
@@ -444,13 +446,17 @@ export async function doubleReadPrescription(
   try {
     const runOneWithRetry = async (temp: number) => {
       if (provider === "openai") {
+        const rem1 = Math.min(timeoutMs, overallDeadline - Date.now());
+        if (rem1 < 3_000) throw new Error("OCR total deadline budget exceeded");
         try {
-          return await callOpenAIRead(base64, mimeType, temp, timeoutMs);
+          return await callOpenAIRead(base64, mimeType, temp, rem1);
         } catch (err) {
           const msg = String(err || "");
           if (msg.includes("(429)") || msg.includes("(503)")) {
             await new Promise((r) => setTimeout(r, 1500));
-            return await callOpenAIRead(base64, mimeType, temp, timeoutMs);
+            const rem2 = Math.min(timeoutMs, overallDeadline - Date.now());
+            if (rem2 < 3_000) throw err;
+            return await callOpenAIRead(base64, mimeType, temp, rem2);
           }
           throw err;
         }
@@ -465,8 +471,13 @@ export async function doubleReadPrescription(
 
       let lastErr: unknown;
       for (const m of modelChain) {
+        const remainingMs = overallDeadline - Date.now();
+        if (remainingMs < 3_000) {
+          throw lastErr || new Error("OCR total deadline budget exceeded");
+        }
+        const attemptTimeout = Math.min(timeoutMs, remainingMs);
         try {
-          return await callGeminiRead(base64, mimeType, temp, timeoutMs, m);
+          return await callGeminiRead(base64, mimeType, temp, attemptTimeout, m);
         } catch (err) {
           lastErr = err;
           const msg = String(err || "");
@@ -524,15 +535,33 @@ export async function doubleReadPrescription(
   }
 }
 
-function normCompare(s: string | null | undefined): string {
+function normName(s: string | null | undefined): string {
   return (s || "")
     .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "")
+    .replace(/[^a-z0-9.]+/g, "")
     .trim();
 }
 
+function normStrength(s: string | null | undefined): string {
+  return (s || "")
+    .toLowerCase()
+    .replace(/\bgm\b/g, "g")
+    .replace(/\bgram\b/g, "g")
+    .replace(/\bgrams\b/g, "g")
+    .replace(/[^a-z0-9./%+]+/g, "")
+    .replace(/(\d)\.0+(?=[a-z/%+]|$)/g, "$1")
+    .trim();
+}
+
+function normForm(s: string | null | undefined): string {
+  const f = (s || "").toLowerCase().trim();
+  if (!f || f === "unknown" || f === "other") return "";
+  return f;
+}
+
 /**
- * Checks whether Read 1 and Read 2 agree on a specific line's medicine_name and strength.
+ * Checks whether Read 1 and Read 2 agree on a specific line's medicine_name,
+ * exact numeric strength (preserving decimals like 2.5 vs 25), and dosage form.
  */
 export function doReadsAgreeOnLine(
   line1: RxLine,
@@ -544,14 +573,19 @@ export function doReadsAgreeOnLine(
   const line2 = active2[idx];
   if (!line2) return false;
 
-  const n1 = normCompare(line1.medicine_name);
-  const n2 = normCompare(line2.medicine_name);
+  const n1 = normName(line1.medicine_name);
+  const n2 = normName(line2.medicine_name);
   if (!n1 || n1 !== n2) return false;
 
-  const s1 = normCompare(line1.strength);
-  const s2 = normCompare(line2.strength);
-  // If both specify strength, they must agree; if one omits it, treat as disagreement to be safe
+  const s1 = normStrength(line1.strength);
+  const s2 = normStrength(line2.strength);
+  // If both specify strength, they must agree exactly (2.5mg != 25mg); if one omits it, disagree
   if (s1 !== s2) return false;
+
+  // Dosage form must not contradict (e.g. drops vs tablet, injection vs tablet)
+  const f1 = normForm(line1.form);
+  const f2 = normForm(line2.form);
+  if (f1 && f2 && f1 !== f2) return false;
 
   return true;
 }

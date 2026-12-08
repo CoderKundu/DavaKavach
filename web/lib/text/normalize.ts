@@ -195,10 +195,36 @@ function detectForm(segment: string): string {
   return "unknown";
 }
 
-function extractStrength(segment: string): string | null {
-  const withUnit = segment.match(/\b(\d+(?:\.\d+)?\s*(?:mg|mcg|g|ml|iu|%))\b/i);
-  if (withUnit) return withUnit[1].toLowerCase().replace(/\s+/g, "");
-  return null;
+const CONCENTRATION_RE =
+  /\b(\d+(?:\.\d+)?)\s*(mg|mcg|gm|g|iu)\s*(?:\/|\bper\b)\s*(\d+(?:\.\d+)?)?\s*(ml|l|gm|g)\b/i;
+
+const SINGLE_STRENGTH_RE =
+  /\b(\d+(?:\.\d+)?)\s*(mg|mcg|gm|g|ml|iu|%)\b/i;
+
+function extractStrengthWithSpan(segment: string): {
+  strength: string | null;
+  matchedText: string | null;
+} {
+  const conc = segment.match(CONCENTRATION_RE);
+  if (conc) {
+    const num1 = conc[1];
+    const u1 = conc[2].toLowerCase() === "gm" ? "g" : conc[2].toLowerCase();
+    const num2 = conc[3] || "";
+    const u2 = conc[4].toLowerCase() === "gm" ? "g" : conc[4].toLowerCase();
+    return {
+      strength: `${num1}${u1}/${num2}${u2}`,
+      matchedText: conc[0],
+    };
+  }
+  const withUnit = segment.match(SINGLE_STRENGTH_RE);
+  if (withUnit) {
+    const u = withUnit[2].toLowerCase() === "gm" ? "g" : withUnit[2].toLowerCase();
+    return {
+      strength: `${withUnit[1]}${u}`,
+      matchedText: withUnit[0],
+    };
+  }
+  return { strength: null, matchedText: null };
 }
 
 export function detectTextLanguage(
@@ -247,10 +273,16 @@ export function parseBilingualTextToLines(rawText: string): {
     if (lines.length >= 5) break;
 
     const form = detectForm(seg);
-    const strength = extractStrength(seg);
+    const { strength, matchedText } = extractStrengthWithSpan(seg);
+
+    // Remove the exact matched strength/concentration span BEFORE stripping punctuation
+    // so denominators like "/50ml" or "per 10 ml" never leak into medicine_name.
+    const segWithoutStrength = matchedText
+      ? seg.replace(matchedText, " ")
+      : seg;
 
     // Strip punctuation and filler words while keeping brand letters/numbers (e.g. "Pan D", "Pan 40", "Paracetamol 500")
-    const tokens = seg
+    const tokens = segWithoutStrength
       .replace(/[^a-zA-Z0-9.+ -]+/g, " ")
       .replace(/-/g, " ")
       .split(/\s+/)
@@ -277,13 +309,7 @@ export function parseBilingualTextToLines(rawText: string): {
     const cleanedName = kept.join(" ").trim();
     if (!cleanedName || cleanedName.length < 2) continue;
 
-    // Remove strength suffix from medicine_name only if it was separately captured with unit
-    const medName = strength
-      ? cleanedName
-          .replace(new RegExp(`\\b${strength.replace(/([a-z]+)/i, "\\s*$1")}\\b`, "i"), "")
-          .replace(/\s+/g, " ")
-          .trim() || cleanedName
-      : cleanedName;
+    const medName = cleanedName;
 
     lines.push({
       line_no: lines.length + 1,

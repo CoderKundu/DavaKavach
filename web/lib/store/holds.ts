@@ -36,7 +36,8 @@ export async function recordStock(client: PoolClient, placeId: string, key: stri
     [placeId, key, inStock],
   );
   await client.query(
-    "INSERT INTO stock_answer_log (place_id, salt_key, in_stock) VALUES ($1, $2, $3)",
+    `INSERT INTO stock_answer_log (place_id, salt_key, in_stock, simulated)
+     SELECT $1, $2, $3, COALESCE(is_demo, false) FROM places WHERE id = $1`,
     [placeId, key, inStock],
   );
   if (!inStock) {

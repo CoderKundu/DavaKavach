@@ -244,6 +244,38 @@ export async function buildMatchedLine(params: {
       : null;
 
   const schemes: SchemeCard[] = [];
+  const saltLower = saltKey.toLowerCase();
+  const NTEP_SALTS = [
+    "isoniazid", "rifampicin", "pyrazinamide", "ethambutol", "rifapentine",
+    "bedaquiline", "delamanid", "pretomanid", "cycloserine", "ethionamide",
+  ];
+  const NACP_SALTS = [
+    "tenofovir", "lamivudine", "dolutegravir", "efavirenz", "zidovudine",
+    "nevirapine", "abacavir", "atazanavir", "lopinavir", "ritonavir",
+    "darunavir", "raltegravir",
+  ];
+  if (NTEP_SALTS.some((s) => saltLower.includes(s))) {
+    schemes.push({
+      scheme: "NTEP",
+      message_en:
+        "TB medicines are free under the National TB Elimination Programme at government TB / DOTS centres. Ni-kshay Poshan Yojana gives nutrition support by bank transfer.",
+      message_hi:
+        "टीबी की दवाएँ सरकारी टीबी/DOTS केंद्र पर मुफ़्त (राष्ट्रीय टीबी उन्मूलन कार्यक्रम)। निक्षय पोषण योजना से पोषण के पैसे बैंक खाते में।",
+      carry_en: "Ni-kshay ID (from the TB centre), Aadhaar, bank account details.",
+      carry_hi: "निक्षय ID, आधार, बैंक खाता।",
+    });
+  }
+  if (NACP_SALTS.some((s) => saltLower.includes(s))) {
+    schemes.push({
+      scheme: "NACP",
+      message_en:
+        "HIV (ART) medicines are free at government ART centres under the National AIDS Control Programme.",
+      message_hi:
+        "HIV (ART) की दवाएँ सरकारी ART केंद्र पर मुफ़्त (राष्ट्रीय एड्स नियंत्रण कार्यक्रम)।",
+      carry_en: "ART card / PID number.",
+      carry_hi: "ART कार्ड / PID नंबर।",
+    });
+  }
   if (nppa) {
     schemes.push({
       scheme: "NPPA",

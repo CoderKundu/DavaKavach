@@ -62,13 +62,7 @@ export const LUCKNOW_FALLBACK_ORIGIN: GeoOrigin = {
 function expandFacilityLevels(levels: string[]): string[] {
   const out = new Set<string>();
   for (const lv of levels) {
-    const up = lv.toUpperCase();
-    out.add(up);
-    // In UP `places`, Sub-District Hospitals (SDH) are grouped under CHC/DH
-    if (up === "SDH") {
-      out.add("CHC");
-      out.add("DH");
-    }
+    out.add(lv.toUpperCase());
   }
   return Array.from(out);
 }
@@ -143,6 +137,96 @@ export async function resolveOrigin(params: {
   };
 }
 
+const EXACT_LOCATION_SOURCES = [
+  "google_places",
+  "store_pin",
+  "team_pin",
+  "osm",
+  "health_directory",
+] as const;
+
+const DIRECT_COORD_SOURCES = new Set([
+  "health_directory",
+  "store_pin",
+  "team_pin",
+  "osm",
+]);
+
+function isExactLocationSource(source: string | null | undefined): boolean {
+  return Boolean(
+    source &&
+      (EXACT_LOCATION_SOURCES as readonly string[]).includes(source)
+  );
+}
+
+/**
+ * Mirrors davakavach-db/sql/006_locations.sql (`place_directions` view) in JS
+ * so PostGIS queries never need to self-join `places` through the view.
+ */
+function buildDirectionsUrl(row: {
+  type: "ja_kendra" | "govt";
+  name: string;
+  address: string | null;
+  district: string | null;
+  pincode: string | null;
+  location_source: string | null;
+  google_place_id: string | null;
+  lat: number | null;
+  lon: number | null;
+}): string {
+  if (row.google_place_id) {
+    const cleanName = row.name
+      .replace(/&/g, "and")
+      .replace(/#/g, "")
+      .replace(/ /g, "+");
+    return `https://www.google.com/maps/search/?api=1&query=${cleanName}&query_place_id=${row.google_place_id}`;
+  }
+  if (
+    row.location_source &&
+    DIRECT_COORD_SOURCES.has(row.location_source) &&
+    row.lat != null &&
+    row.lon != null &&
+    Number.isFinite(row.lat) &&
+    Number.isFinite(row.lon)
+  ) {
+    return `https://www.google.com/maps/search/?api=1&query=${row.lat.toFixed(6)}%2C${row.lon.toFixed(6)}`;
+  }
+  const cleanAddr = (row.address || "")
+    .replace(/^\s*(dhq|chc|phc)\s*,?\s*/i, "")
+    .trim();
+  const parts = [
+    row.type === "ja_kendra" ? "Jan Aushadhi Kendra" : row.name || "",
+    cleanAddr,
+    `${row.district || ""}, Uttar Pradesh ${row.pincode || ""}`.trim(),
+  ].filter(Boolean);
+  const q = parts
+    .join(", ")
+    .replace(/(,\s*)+/g, ", ")
+    .replace(/^[\s,]+|[\s,]+$/g, "")
+    .replace(/\s+/g, " ")
+    .replace(/&/g, "and")
+    .replace(/#/g, "")
+    .replace(/ /g, "+");
+  return `https://www.google.com/maps/search/?api=1&query=${q}`;
+}
+
+interface RawKendraDbRow {
+  id: string;
+  code: string | null;
+  name: string;
+  address: string | null;
+  district: string | null;
+  pincode: string | null;
+  phone: string | null;
+  accepts_holds: boolean;
+  is_demo: boolean;
+  location_source: string | null;
+  google_place_id: string | null;
+  lat: number | null;
+  lon: number | null;
+  dist_m: number;
+}
+
 interface RawKendraRow {
   id: string;
   code: string | null;
@@ -158,6 +242,20 @@ interface RawKendraRow {
   dist_m: number;
 }
 
+interface RawGovtDbRow {
+  id: string;
+  name: string;
+  facility_level: string;
+  address: string | null;
+  district: string | null;
+  pincode: string | null;
+  location_source: string | null;
+  google_place_id: string | null;
+  lat: number | null;
+  lon: number | null;
+  dist_m: number;
+}
+
 interface RawGovtRow {
   id: string;
   name: string;
@@ -165,8 +263,60 @@ interface RawGovtRow {
   address: string | null;
   district: string | null;
   pincode: string | null;
+  exact_location: boolean;
   directions_url: string;
   dist_m: number;
+}
+
+function hydrateKendraRows(rows: RawKendraDbRow[]): RawKendraRow[] {
+  return rows.map((r) => ({
+    id: r.id,
+    code: r.code,
+    name: r.name,
+    address: r.address,
+    district: r.district,
+    pincode: r.pincode,
+    phone: r.phone,
+    accepts_holds: r.accepts_holds,
+    is_demo: r.is_demo,
+    exact_location: isExactLocationSource(r.location_source),
+    directions_url: buildDirectionsUrl({
+      type: "ja_kendra",
+      name: r.name,
+      address: r.address,
+      district: r.district,
+      pincode: r.pincode,
+      location_source: r.location_source,
+      google_place_id: r.google_place_id,
+      lat: r.lat != null ? Number(r.lat) : null,
+      lon: r.lon != null ? Number(r.lon) : null,
+    }),
+    dist_m: r.dist_m,
+  }));
+}
+
+function hydrateGovtRows(rows: RawGovtDbRow[]): RawGovtRow[] {
+  return rows.map((r) => ({
+    id: r.id,
+    name: r.name,
+    facility_level: r.facility_level,
+    address: r.address,
+    district: r.district,
+    pincode: r.pincode,
+    exact_location: isExactLocationSource(r.location_source),
+    directions_url: buildDirectionsUrl({
+      type: "govt",
+      name: r.name,
+      address: r.address,
+      district: r.district,
+      pincode: r.pincode,
+      location_source: r.location_source,
+      google_place_id: r.google_place_id,
+      lat: r.lat != null ? Number(r.lat) : null,
+      lon: r.lon != null ? Number(r.lon) : null,
+    }),
+    dist_m: r.dist_m,
+  }));
 }
 
 async function queryKendras(params: {
@@ -182,62 +332,66 @@ async function queryKendras(params: {
 
   if (params.exactOnly) {
     if (exclude.length > 0) {
-      return (await sql`
+      const rows = (await sql`
         SELECT p.id::text AS id, p.code, p.name, p.address, p.district, p.pincode, p.phone,
-               p.accepts_holds, p.is_demo, pd.exact_location, pd.directions_url,
+               p.accepts_holds, p.is_demo, p.location_source, p.google_place_id,
+               ST_Y(p.location::geometry) AS lat, ST_X(p.location::geometry) AS lon,
                ST_Distance(p.location, ST_SetSRID(ST_MakePoint(${params.lon}, ${params.lat}), 4326)::geography) AS dist_m
         FROM places p
-        JOIN place_directions pd ON pd.id = p.id
         WHERE p.type = 'ja_kendra'
-          AND pd.exact_location = true
+          AND p.location_source IN ('google_places','store_pin','team_pin','osm','health_directory')
           AND p.id <> ALL(${exclude}::bigint[])
           AND ST_DWithin(p.location, ST_SetSRID(ST_MakePoint(${params.lon}, ${params.lat}), 4326)::geography, ${params.radiusM})
         ORDER BY p.location <-> ST_SetSRID(ST_MakePoint(${params.lon}, ${params.lat}), 4326)::geography
         LIMIT ${params.limit}
-      `) as RawKendraRow[];
+      `) as RawKendraDbRow[];
+      return hydrateKendraRows(rows);
     }
-    return (await sql`
+    const rows = (await sql`
       SELECT p.id::text AS id, p.code, p.name, p.address, p.district, p.pincode, p.phone,
-             p.accepts_holds, p.is_demo, pd.exact_location, pd.directions_url,
+             p.accepts_holds, p.is_demo, p.location_source, p.google_place_id,
+             ST_Y(p.location::geometry) AS lat, ST_X(p.location::geometry) AS lon,
              ST_Distance(p.location, ST_SetSRID(ST_MakePoint(${params.lon}, ${params.lat}), 4326)::geography) AS dist_m
       FROM places p
-      JOIN place_directions pd ON pd.id = p.id
       WHERE p.type = 'ja_kendra'
-        AND pd.exact_location = true
+        AND p.location_source IN ('google_places','store_pin','team_pin','osm','health_directory')
         AND ST_DWithin(p.location, ST_SetSRID(ST_MakePoint(${params.lon}, ${params.lat}), 4326)::geography, ${params.radiusM})
       ORDER BY p.location <-> ST_SetSRID(ST_MakePoint(${params.lon}, ${params.lat}), 4326)::geography
       LIMIT ${params.limit}
-    `) as RawKendraRow[];
+    `) as RawKendraDbRow[];
+    return hydrateKendraRows(rows);
   }
 
   if (exclude.length > 0) {
-    return (await sql`
+    const rows = (await sql`
       SELECT p.id::text AS id, p.code, p.name, p.address, p.district, p.pincode, p.phone,
-             p.accepts_holds, p.is_demo, pd.exact_location, pd.directions_url,
+             p.accepts_holds, p.is_demo, p.location_source, p.google_place_id,
+             ST_Y(p.location::geometry) AS lat, ST_X(p.location::geometry) AS lon,
              ST_Distance(p.location, ST_SetSRID(ST_MakePoint(${params.lon}, ${params.lat}), 4326)::geography) AS dist_m
       FROM places p
-      JOIN place_directions pd ON pd.id = p.id
       WHERE p.type = 'ja_kendra'
         AND p.id <> ALL(${exclude}::bigint[])
         AND ST_DWithin(p.location, ST_SetSRID(ST_MakePoint(${params.lon}, ${params.lat}), 4326)::geography, ${params.radiusM})
-      ORDER BY pd.exact_location DESC,
+      ORDER BY (p.location_source IN ('google_places','store_pin','team_pin','osm','health_directory')) DESC,
                p.location <-> ST_SetSRID(ST_MakePoint(${params.lon}, ${params.lat}), 4326)::geography
       LIMIT ${params.limit}
-    `) as RawKendraRow[];
+    `) as RawKendraDbRow[];
+    return hydrateKendraRows(rows);
   }
 
-  return (await sql`
+  const rows = (await sql`
     SELECT p.id::text AS id, p.code, p.name, p.address, p.district, p.pincode, p.phone,
-           p.accepts_holds, p.is_demo, pd.exact_location, pd.directions_url,
+           p.accepts_holds, p.is_demo, p.location_source, p.google_place_id,
+           ST_Y(p.location::geometry) AS lat, ST_X(p.location::geometry) AS lon,
            ST_Distance(p.location, ST_SetSRID(ST_MakePoint(${params.lon}, ${params.lat}), 4326)::geography) AS dist_m
     FROM places p
-    JOIN place_directions pd ON pd.id = p.id
     WHERE p.type = 'ja_kendra'
       AND ST_DWithin(p.location, ST_SetSRID(ST_MakePoint(${params.lon}, ${params.lat}), 4326)::geography, ${params.radiusM})
-    ORDER BY pd.exact_location DESC,
+    ORDER BY (p.location_source IN ('google_places','store_pin','team_pin','osm','health_directory')) DESC,
              p.location <-> ST_SetSRID(ST_MakePoint(${params.lon}, ${params.lat}), 4326)::geography
     LIMIT ${params.limit}
-  `) as RawKendraRow[];
+  `) as RawKendraDbRow[];
+  return hydrateKendraRows(rows);
 }
 
 async function queryGovtFacilities(params: {
@@ -256,46 +410,48 @@ async function queryGovtFacilities(params: {
   if (majorLevels.length > 0) {
     const majorRows = (await sql`
       SELECT p.id::text AS id, p.name, p.facility_level, p.address, p.district, p.pincode,
-             pd.directions_url,
+             p.location_source, p.google_place_id,
+             ST_Y(p.location::geometry) AS lat, ST_X(p.location::geometry) AS lon,
              ST_Distance(p.location, ST_SetSRID(ST_MakePoint(${params.lon}, ${params.lat}), 4326)::geography) AS dist_m
       FROM places p
-      JOIN place_directions pd ON pd.id = p.id
       WHERE p.type = 'govt'
         AND p.facility_level = ANY(${majorLevels}::text[])
         AND ST_DWithin(p.location, ST_SetSRID(ST_MakePoint(${params.lon}, ${params.lat}), 4326)::geography, ${params.radiusM})
       ORDER BY p.location <-> ST_SetSRID(ST_MakePoint(${params.lon}, ${params.lat}), 4326)::geography
       LIMIT ${params.limit}
-    `) as RawGovtRow[];
-    if (majorRows.length > 0) return majorRows;
+    `) as RawGovtDbRow[];
+    if (majorRows.length > 0) return hydrateGovtRows(majorRows);
   }
 
   if (params.levels.length > 0) {
-    return (await sql`
+    const rows = (await sql`
       SELECT p.id::text AS id, p.name, p.facility_level, p.address, p.district, p.pincode,
-             pd.directions_url,
+             p.location_source, p.google_place_id,
+             ST_Y(p.location::geometry) AS lat, ST_X(p.location::geometry) AS lon,
              ST_Distance(p.location, ST_SetSRID(ST_MakePoint(${params.lon}, ${params.lat}), 4326)::geography) AS dist_m
       FROM places p
-      JOIN place_directions pd ON pd.id = p.id
       WHERE p.type = 'govt'
         AND p.facility_level = ANY(${params.levels}::text[])
         AND ST_DWithin(p.location, ST_SetSRID(ST_MakePoint(${params.lon}, ${params.lat}), 4326)::geography, ${params.radiusM})
       ORDER BY p.location <-> ST_SetSRID(ST_MakePoint(${params.lon}, ${params.lat}), 4326)::geography
       LIMIT ${params.limit}
-    `) as RawGovtRow[];
+    `) as RawGovtDbRow[];
+    return hydrateGovtRows(rows);
   }
 
-  return (await sql`
+  const rows = (await sql`
     SELECT p.id::text AS id, p.name, p.facility_level, p.address, p.district, p.pincode,
-           pd.directions_url,
+           p.location_source, p.google_place_id,
+           ST_Y(p.location::geometry) AS lat, ST_X(p.location::geometry) AS lon,
            ST_Distance(p.location, ST_SetSRID(ST_MakePoint(${params.lon}, ${params.lat}), 4326)::geography) AS dist_m
     FROM places p
-    JOIN place_directions pd ON pd.id = p.id
     WHERE p.type = 'govt'
       AND p.facility_level IN ('DH', 'CHC', 'PHC')
       AND ST_DWithin(p.location, ST_SetSRID(ST_MakePoint(${params.lon}, ${params.lat}), 4326)::geography, ${params.radiusM})
     ORDER BY p.location <-> ST_SetSRID(ST_MakePoint(${params.lon}, ${params.lat}), 4326)::geography
     LIMIT ${params.limit}
-  `) as RawGovtRow[];
+  `) as RawGovtDbRow[];
+  return hydrateGovtRows(rows);
 }
 
 /**
@@ -354,7 +510,8 @@ export async function findNearbyPlaces(params: {
       if (exact.length > 0) {
         saltExactLevels.set(r.salt_key, new Set(exact));
         exact.forEach((lv) => allRelevantLevels.add(lv));
-      } else if (hint.length > 0) {
+      }
+      if (hint.length > 0) {
         saltHintLevels.set(r.salt_key, new Set(hint));
         hint.forEach((lv) => allRelevantLevels.add(lv));
       }
@@ -506,7 +663,7 @@ export async function findNearbyPlaces(params: {
       name: r.name,
       facility_level: r.facility_level,
       distance_km: Math.round((Number(r.dist_m) / 1000) * 100) / 100,
-      distance_approx,
+      distance_approx: distance_approx || !r.exact_location,
       address: r.address,
       district: r.district,
       pincode: r.pincode,
