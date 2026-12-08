@@ -8,7 +8,7 @@ This captures what **Team Nirvana** officially submitted on `https://www.inmobi.
 - **Team Name:** Team Nirvana
 - **Team Lead:** Vidit Mathur — Amity University Uttar Pradesh, Lucknow
 - **Members:** Prasoon Kundu, Pranjal Verma
-- **Use Case:** **#8 — Affordable Medicine Discovery** (*Health & Family Welfare Department, Govt of UP*)
+- **Use Case:** **Affordable Medicine Discovery** (*Health & Family Welfare Department, Govt of UP*)
 - **Venue:** IIIT Lucknow · **8–9 December 2026**
 
 ---

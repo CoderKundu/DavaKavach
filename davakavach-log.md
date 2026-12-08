@@ -8,7 +8,7 @@ A running log of everything we do and decide. Newest entries at the bottom of ea
 
 ## Context (as of 5 Dec 2026)
 
-- **Event:** AI Kaushal Hackathon 2026 (InMobi × Govt of UP × IIIT Lucknow), use case #8 Affordable Medicine Discovery.
+- **Event:** AI Kaushal Hackathon 2026 (InMobi × Govt of UP × IIIT Lucknow), Use Case: Affordable Medicine Discovery.
 - **On-site round:** IIIT Lucknow, 8–9 Dec, 24 hours (assumed 11 AM to 11 AM).
 - **Team:** 3 people (Backend + data, AI + rules, Frontend + demo).
 - **Rule:** all app code is written on site. 3–7 Dec is prep only: data, prompt, rule tables, sketches, scripts.
@@ -407,7 +407,7 @@ A running log of everything we do and decide. Newest entries at the bottom of ea
 - 📥 Holds, stock answers and location confirmations already key on `places`, so they work for Kendras and govt facilities unchanged. Missing: a registration/login table (to build on site).
 
 ## 6 Dec 2026, 7:45 PM IST — Course correction applied (DB thread)
-- 🟢 Track = Use Case #8 (fixed in the log header; README notes it).
+- 🟢 Track = Use Case: Affordable Medicine Discovery (fixed in the log header; README notes it).
 - 🟢 Location DB closed, no more geocoding. Maps rule noted in README: no Google coordinates on Leaflet tiles; cards + "Open in Google Maps" links; Leaflet only for /shortage.
 - 🔧 004_learning.sql: promote_prices()/expire_prices() removed; the promotion/expiry rule is documented for TypeScript lib/. Allowlist gained nppaindia.nic.in. No Postgres functions remain in our SQL.
 - 🔧 001_schema.sql: places.operator_token, store_uid, operator_pin_hash (demo Kendra only, no registration tables); places.accepts_holds (generated, Jan Aushadhi Kendras only → govt Level 1 never gets holds); hold_requests.user_hash for the 1–2 active holds cap.

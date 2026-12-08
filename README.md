@@ -1,6 +1,6 @@
 # DavaKavach (दवा-कवच)
 
-AI Kaushal Hackathon 2026 (InMobi × Govt of UP × IIIT Lucknow), Use Case #8: Affordable Medicine Discovery.
+AI Kaushal Hackathon 2026 (InMobi × Govt of UP × IIIT Lucknow), Use Case: Affordable Medicine Discovery.
 
 Prescription photo → salt match → free govt medicine / Jan Aushadhi generic / cheaper identical brand → nearby store → hold token → scheme card.
 

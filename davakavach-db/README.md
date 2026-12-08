@@ -177,7 +177,7 @@ Schedule: H 6,641 keys / 134,426 brands; H1 1,014 / 35,532; X 16 / 53.
 - Govt precision: real coordinates 22,508; village level 1,644 (moved median 22 km from the district centre, middle half 14–32 km); PIN area 102; district centre 71.
 
 ### Course correction (6 Dec night, Kundu)
-- Track is **Use Case #8** (Affordable Medicine Discovery).
+- Track is **Use Case: Affordable Medicine Discovery**.
 - Location DB is CLOSED (no more geocoding). Maps rule: Google Places/Geocoding coordinates are NOT drawn on Leaflet/OSM tiles; patient results are distance-sorted cards + "Open in Google Maps" (`query_place_id`) links (`place_directions` view). Leaflet only for the `/shortage` district map. Production geo source: Mappls / ABDM HFR.
 - No business logic in Postgres functions: `promote_prices()` / `expire_prices()` removed from 004; rules move to TypeScript `lib/`.
 - `places`: `operator_token` (secret `/store/t/<token>` URL), `store_uid`, `operator_pin_hash` (4-digit PIN, hashed in TS) for the seeded demo Kendra only; no signup/registration tables. `accepts_holds` (generated) = Jan Aushadhi Kendras only: Level 1 govt facilities are read-only guidance, never holds. `hold_requests.user_hash` for the 1–2 active holds cap.
