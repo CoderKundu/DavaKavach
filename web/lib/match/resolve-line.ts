@@ -1,0 +1,752 @@
+import { getSql } from "../db";
+import {
+  buildMatchedLine,
+  LineResult,
+  PrescribedBrandInfo,
+  SchemeCard,
+} from "../levels";
+import {
+  formatSaltKeyDisplay,
+  mapGroupToIcons,
+  SYMPTOM_PROMPT,
+} from "../rules";
+import { openTicket, sealTicket } from "../ticket";
+
+export interface RawSpokenLine {
+  line_no: number;
+  raw_text: string;
+  medicine_name: string | null;
+  strength: string | null;
+  form: string;
+  confidence: number;
+}
+
+interface BrandHitRow {
+  id: number;
+  name: string;
+  name_norm: string;
+  manufacturer: string | null;
+  mrp: string | null;
+  pack_size: string | null;
+  mrp_per_unit: string | null;
+  salt_key: string;
+  banned_fdc: boolean;
+  sim?: number;
+}
+
+function normQuery(s: string): string {
+  return s
+    .toLowerCase()
+    .replace(/[^a-z0-9.+ ]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function extractStrengthHint(name: string, strength: string | null): string | null {
+  if (strength && strength.trim()) {
+    return strength.toLowerCase().replace(/\s+/g, "");
+  }
+  const m = name.match(/\b(\d+(?:\.\d+)?\s*(?:mg|mcg|g|ml|iu|%))\b/i);
+  if (m) return m[1].toLowerCase().replace(/\s+/g, "");
+  const bareNum = name.match(/\b(\d{2,4})\b/);
+  return bareNum ? bareNum[1] : null;
+}
+
+function toPrescribedBrand(b: BrandHitRow): PrescribedBrandInfo {
+  return {
+    brand_id: b.id,
+    name: b.name,
+    manufacturer: b.manufacturer,
+    mrp: b.mrp ? Number(b.mrp) : null,
+    pack: b.pack_size,
+    per_unit: b.mrp_per_unit ? Number(b.mrp_per_unit) : null,
+    price_source: "dataset_2024",
+    price_as_of: "2024",
+  };
+}
+
+async function getIconsForSaltKey(saltKey: string): Promise<string[]> {
+  const sql = getSql();
+  const jaGroups = (await sql`
+    SELECT DISTINCT group_name FROM ja_products WHERE salt_key = ${saltKey} AND group_name IS NOT NULL LIMIT 3
+  `) as Array<{ group_name: string }>;
+
+  const set = new Set<string>();
+  for (const r of jaGroups) {
+    for (const ic of mapGroupToIcons(r.group_name, saltKey)) set.add(ic);
+  }
+  if (set.size === 0) {
+    for (const ic of mapGroupToIcons(null, saltKey)) set.add(ic);
+  }
+  return Array.from(set);
+}
+
+/**
+ * Deterministic Neon matcher for one spoken or typed medicine line.
+ * Every ambiguity or fuzzy phonetic hit is sealed in an AES-256-GCM ticket so
+ * no wrong medicine is ever silently switched.
+ */
+export async function decideInputLine(params: {
+  readId: string;
+  line: RawSpokenLine;
+  source: "voice" | "typed" | "photo";
+  forceConfirmBySymptom?: boolean;
+}): Promise<{
+  line: LineResult;
+  schemes: SchemeCard[];
+  esanjeevaniTriggers: string[];
+  lockReasonSummary: string[];
+}> {
+  const sql = getSql();
+  const { readId, line, source, forceConfirmBySymptom } = params;
+  const rawName = (line.medicine_name || "").trim();
+
+  if (!rawName) {
+    return {
+      line: {
+        line_no: line.line_no,
+        status: "not_found",
+        read_as: line.raw_text || null,
+        medicine: null,
+        flags: { locked: false, lock_reasons: [], rx_schedule: null, banned_fdc: false },
+        switch_allowed: false,
+        display: {
+          badge: "gray",
+          text_en: "Could not hear a medicine name — edit or speak again",
+          text_hi: "दवा का नाम साफ़ नहीं सुनाई दिया — नाम बदलें या दोबारा बोलें",
+        },
+        levels: null,
+        ticket: null,
+        symptom_check: null,
+        choices: null,
+        voice_hi: "दवा का नाम साफ़ नहीं सुनाई दिया। कृपया दोबारा बोलें या नाम लिखें।",
+      },
+      schemes: [],
+      esanjeevaniTriggers: ["unsure"],
+      lockReasonSummary: ["unclear medicine name"],
+    };
+  }
+
+  const strengthHint = extractStrengthHint(rawName, line.strength);
+  const queryText =
+    strengthHint && !rawName.toLowerCase().includes(strengthHint)
+      ? `${rawName} ${strengthHint}`
+      : rawName;
+  const qNorm = normQuery(queryText);
+  const baseNorm = normQuery(rawName);
+
+  // 1) Check generic salt match first (e.g. "Paracetamol", "Metformin 500mg", "Paracetamol 500")
+  const baseHasStrength =
+    strengthHint !== null && baseNorm.endsWith(strengthHint);
+  const genericPrefix = strengthHint
+    ? baseHasStrength
+      ? `${baseNorm}%`
+      : `${baseNorm} ${strengthHint}%`
+    : `${baseNorm} %`;
+  const genericRows = (await sql`
+    SELECT salt_key, n_brands::int AS n
+    FROM medicine_options
+    WHERE salt_key LIKE ${genericPrefix}
+      AND salt_key NOT LIKE '%+%'
+    ORDER BY n_brands::int DESC
+    LIMIT 6
+  `) as Array<{ salt_key: string; n: number }>;
+
+  if (genericRows.length === 1 && strengthHint) {
+    if (forceConfirmBySymptom) {
+      const acceptIcons = await getIconsForSaltKey(genericRows[0].salt_key);
+      const ticket = sealTicket({
+        read_id: readId,
+        line_no: line.line_no,
+        kind: "symptom",
+        salt_key: genericRows[0].salt_key,
+        brand_id: null,
+        brand_name: queryText,
+        accept_icons: acceptIcons,
+      });
+      return {
+        line: {
+          line_no: line.line_no,
+          status: "confirm_by_symptom",
+          read_as: null,
+          medicine: null,
+          flags: { locked: false, lock_reasons: [], rx_schedule: null, banned_fdc: false },
+          switch_allowed: false,
+          display: {
+            badge: "amber",
+            text_en: "Handwriting unclear — pick what this medicine is for",
+            text_hi: "लिखावट साफ़ नहीं है — चुनें कि यह दवा किस लिए है",
+          },
+          levels: null,
+          ticket,
+          symptom_check: {
+            prompt_en: SYMPTOM_PROMPT.en,
+            prompt_hi: SYMPTOM_PROMPT.hi,
+          },
+          choices: null,
+          voice_hi: SYMPTOM_PROMPT.hi,
+        },
+        schemes: [],
+        esanjeevaniTriggers: [],
+        lockReasonSummary: [],
+      };
+    }
+
+    return await buildMatchedLine({
+      lineNo: line.line_no,
+      readAs: queryText,
+      saltKey: genericRows[0].salt_key,
+    });
+  }
+
+  if (genericRows.length > 1) {
+    // Missing strength or form (e.g. "Paracetamol" -> 500mg vs 650mg) -> AMBIGUOUS picker!
+    const options = genericRows.slice(0, 6).map((r) => ({
+      salt_key: r.salt_key,
+      brand_id: null,
+      brand_name: queryText,
+    }));
+    const ticket = sealTicket({
+      read_id: readId,
+      line_no: line.line_no,
+      kind: "ambiguous",
+      options,
+    });
+    return {
+      line: {
+        line_no: line.line_no,
+        status: "ambiguous",
+        read_as: queryText,
+        medicine: null,
+        flags: { locked: false, lock_reasons: [], rx_schedule: null, banned_fdc: false },
+        switch_allowed: false,
+        display: {
+          badge: "amber",
+          text_en: "Select exact strength / form",
+          text_hi: "सही ताकत (mg) या रूप चुनें",
+        },
+        levels: null,
+        ticket,
+        symptom_check: null,
+        choices: options.map((o, idx) => {
+          const d = formatSaltKeyDisplay(o.salt_key);
+          return {
+            index: idx,
+            display_en: d.display_en,
+            display_hi: d.display_hi,
+            example_brand: null,
+          };
+        }),
+        voice_hi: `${rawName} की कौन सी ताकत लिखी है? नीचे से चुनें।`,
+      },
+      schemes: [],
+      esanjeevaniTriggers: [],
+      lockReasonSummary: [],
+    };
+  }
+
+  // 2) Exact or prefix brand lookup in brands
+  const exactPrefixRows = (await sql`
+    SELECT id, name, name_norm, manufacturer, mrp, pack_size, mrp_per_unit, salt_key, banned_fdc
+    FROM brands
+    WHERE salt_key IS NOT NULL
+      AND (name_norm = ${qNorm} OR name_norm LIKE ${qNorm + " %"})
+    ORDER BY length(name_norm) ASC
+    LIMIT 20
+  `) as BrandHitRow[];
+
+  if (exactPrefixRows.length > 0) {
+    // Group by distinct salt_key
+    const bySalt = new Map<string, BrandHitRow>();
+    for (const r of exactPrefixRows) {
+      if (!bySalt.has(r.salt_key)) bySalt.set(r.salt_key, r);
+    }
+
+    if (bySalt.size === 1) {
+      const winner = Array.from(bySalt.values())[0];
+      // If voice/photo confidence is low OR photo double-read disagreed, gate through 12-icon symptom check (candidate hidden!)
+      if (
+        forceConfirmBySymptom ||
+        ((source === "voice" || source === "photo") && line.confidence < 0.78)
+      ) {
+        const acceptIcons = await getIconsForSaltKey(winner.salt_key);
+        const ticket = sealTicket({
+          read_id: readId,
+          line_no: line.line_no,
+          kind: "symptom",
+          salt_key: winner.salt_key,
+          brand_id: winner.id,
+          brand_name: winner.name,
+          accept_icons: acceptIcons,
+        });
+        return {
+          line: {
+            line_no: line.line_no,
+            status: "confirm_by_symptom",
+            read_as: null, // NEVER reveal candidate name before symptom pick!
+            medicine: null,
+            flags: { locked: false, lock_reasons: [], rx_schedule: null, banned_fdc: false },
+            switch_allowed: false,
+            display: {
+              badge: "amber",
+              text_en:
+                source === "photo"
+                  ? "Handwriting unclear — pick what this medicine is for"
+                  : "Confirm what this medicine is for",
+              text_hi:
+                source === "photo"
+                  ? "लिखावट साफ़ नहीं है — चुनें कि यह दवा किस लिए है"
+                  : "पुष्टि करें कि यह दवा किस लिए है",
+            },
+            levels: null,
+            ticket,
+            symptom_check: {
+              prompt_en: SYMPTOM_PROMPT.en,
+              prompt_hi: SYMPTOM_PROMPT.hi,
+            },
+            choices: null,
+            voice_hi: SYMPTOM_PROMPT.hi,
+          },
+          schemes: [],
+          esanjeevaniTriggers: [],
+          lockReasonSummary: [],
+        };
+      }
+
+      return await buildMatchedLine({
+        lineNo: line.line_no,
+        readAs: winner.name,
+        saltKey: winner.salt_key,
+        prescribedBrand: toPrescribedBrand(winner),
+        bannedFdc: winner.banned_fdc,
+      });
+    }
+
+    // Multiple distinct salt_keys share this brand prefix (e.g. "Pantocid" -> 20, 40, D, DSR, L...)
+    const choicesArr = Array.from(bySalt.values()).slice(0, 6);
+    const ticket = sealTicket({
+      read_id: readId,
+      line_no: line.line_no,
+      kind: "ambiguous",
+      options: choicesArr.map((b) => ({
+        salt_key: b.salt_key,
+        brand_id: b.id,
+        brand_name: b.name,
+      })),
+    });
+
+    return {
+      line: {
+        line_no: line.line_no,
+        status: "ambiguous",
+        read_as: queryText,
+        medicine: null,
+        flags: { locked: false, lock_reasons: [], rx_schedule: null, banned_fdc: false },
+        switch_allowed: false,
+        display: {
+          badge: "amber",
+          text_en: `Multiple variants for "${queryText}" — choose one`,
+          text_hi: `"${queryText}" की कई दवाएँ हैं — सही वाली चुनें`,
+        },
+        levels: null,
+        ticket,
+        symptom_check: null,
+        choices: choicesArr.map((b, idx) => {
+          const d = formatSaltKeyDisplay(b.salt_key);
+          return {
+            index: idx,
+            display_en: d.display_en,
+            display_hi: d.display_hi,
+            example_brand: b.name,
+          };
+        }),
+        voice_hi: `${queryText} की कई दवाएँ मिली हैं। नीचे से सही दवा चुनें या नाम बदलें।`,
+      },
+      schemes: [],
+      esanjeevaniTriggers: [],
+      lockReasonSummary: [],
+    };
+  }
+
+  // 3) Fuzzy pg_trgm search -> ALWAYS gated by 12-icon symptom check (candidate name hidden!)
+  // Uses word_similarity so "Ecoret 40" matches "ecorest 40 tablet" despite the form suffix.
+  // If multiple distinct strengths/variants match (e.g. misspelled + no strength like "Pentosid"
+  // or "Thironorm", or invalid strength like "Pantocid 50"), seal ALL close candidates so
+  // passing the symptom check transitions to a strength/variant clarification picker.
+  const fuzzyRows = (await sql`
+    SELECT id, name, name_norm, manufacturer, mrp, pack_size, mrp_per_unit, salt_key, banned_fdc,
+           GREATEST(similarity(name_norm, ${qNorm}), word_similarity(${qNorm}, name_norm)) AS sim
+    FROM brands
+    WHERE salt_key IS NOT NULL
+      AND (name_norm % ${qNorm} OR ${qNorm} <% name_norm)
+    ORDER BY sim DESC, length(name_norm) ASC
+    LIMIT 25
+  `) as BrandHitRow[];
+
+  const best = fuzzyRows[0];
+  if (best && Number(best.sim || 0) >= 0.5) {
+    const topSim = Number(best.sim || 0);
+    const minSim = Math.max(0.5, topSim - 0.14);
+
+    // Group close hits by distinct salt_key (up to 6)
+    const bySalt = new Map<string, BrandHitRow>();
+    for (const r of fuzzyRows) {
+      if (Number(r.sim || 0) < minSim) continue;
+      if (!bySalt.has(r.salt_key)) bySalt.set(r.salt_key, r);
+      if (bySalt.size >= 6) break;
+    }
+
+    let candidateRows = Array.from(bySalt.values());
+
+    // If user specified a strength (e.g. "Ecoret 40") AND some candidates match that exact
+    // numeric strength, narrow to those; if NO candidate matches (e.g. "Pantocid 50"), keep all
+    // variants so the user explicitly clarifies the real strength after symptom check.
+    if (strengthHint) {
+      const digits = strengthHint.replace(/[^0-9.]/g, "");
+      if (digits) {
+        const strengthRe = new RegExp(`(^|[^0-9.])${digits.replace(".", "\\.")}(?![0-9.])`);
+        const exactStrengthMatches = candidateRows.filter((r) =>
+          strengthRe.test(r.salt_key) || strengthRe.test(r.name_norm)
+        );
+        if (exactStrengthMatches.length > 0) {
+          candidateRows = exactStrengthMatches;
+        }
+      }
+    }
+
+    const candidates = await Promise.all(
+      candidateRows.map(async (r) => ({
+        salt_key: r.salt_key,
+        brand_id: r.id,
+        brand_name: r.name,
+        accept_icons: await getIconsForSaltKey(r.salt_key),
+      }))
+    );
+
+    const first = candidates[0];
+    const ticket = sealTicket({
+      read_id: readId,
+      line_no: line.line_no,
+      kind: "symptom",
+      query_label: queryText,
+      salt_key: first.salt_key,
+      brand_id: first.brand_id,
+      brand_name: first.brand_name,
+      accept_icons: first.accept_icons,
+      candidates,
+    });
+
+    return {
+      line: {
+        line_no: line.line_no,
+        status: "confirm_by_symptom",
+        read_as: null, // NEVER reveal candidate name before symptom pick!
+        medicine: null,
+        flags: { locked: false, lock_reasons: [], rx_schedule: null, banned_fdc: false },
+        switch_allowed: false,
+        display: {
+          badge: "amber",
+          text_en: "Could not match exact spelling — pick what it is for",
+          text_hi: "नाम ठीक से मेल नहीं खाया — चुनें कि यह दवा किस लिए है",
+        },
+        levels: null,
+        ticket,
+        symptom_check: {
+          prompt_en: SYMPTOM_PROMPT.en,
+          prompt_hi: SYMPTOM_PROMPT.hi,
+        },
+        choices: null,
+        voice_hi: SYMPTOM_PROMPT.hi,
+      },
+      schemes: [],
+      esanjeevaniTriggers: [],
+      lockReasonSummary: [],
+    };
+  }
+
+  // 3b) Fuzzy pg_trgm fallback on generic salt_key in medicine_options
+  // Catches misspelled generics whose brands don't contain the salt word (e.g. "Pantoprazol", "Levothyroxin")
+  const fuzzySaltRows = (await sql`
+    SELECT salt_key, n_brands::int AS n,
+           GREATEST(similarity(salt_key, ${qNorm}), word_similarity(${qNorm}, salt_key)) AS sim
+    FROM medicine_options
+    WHERE salt_key NOT LIKE '%+%'
+      AND (salt_key % ${qNorm} OR ${qNorm} <% salt_key)
+    ORDER BY sim DESC, n_brands::int DESC
+    LIMIT 10
+  `) as Array<{ salt_key: string; n: number; sim: number }>;
+
+  const bestSalt = fuzzySaltRows[0];
+  if (bestSalt && Number(bestSalt.sim || 0) >= 0.48) {
+    const topSim = Number(bestSalt.sim || 0);
+    const minSim = Math.max(0.48, topSim - 0.14);
+    let chosenSalts = fuzzySaltRows
+      .filter((r) => Number(r.sim || 0) >= minSim)
+      .slice(0, 6);
+
+    if (strengthHint) {
+      const digits = strengthHint.replace(/[^0-9.]/g, "");
+      if (digits) {
+        const strengthRe = new RegExp(`(^|[^0-9.])${digits.replace(".", "\\.")}(?![0-9.])`);
+        const exactStrengthMatches = chosenSalts.filter((r) =>
+          strengthRe.test(r.salt_key)
+        );
+        if (exactStrengthMatches.length > 0) {
+          chosenSalts = exactStrengthMatches;
+        }
+      }
+    }
+
+    const candidates = await Promise.all(
+      chosenSalts.map(async (r) => ({
+        salt_key: r.salt_key,
+        brand_id: null,
+        brand_name: null,
+        accept_icons: await getIconsForSaltKey(r.salt_key),
+      }))
+    );
+
+    const first = candidates[0];
+    const ticket = sealTicket({
+      read_id: readId,
+      line_no: line.line_no,
+      kind: "symptom",
+      query_label: queryText,
+      salt_key: first.salt_key,
+      brand_id: null,
+      brand_name: null,
+      accept_icons: first.accept_icons,
+      candidates,
+    });
+
+    return {
+      line: {
+        line_no: line.line_no,
+        status: "confirm_by_symptom",
+        read_as: null,
+        medicine: null,
+        flags: { locked: false, lock_reasons: [], rx_schedule: null, banned_fdc: false },
+        switch_allowed: false,
+        display: {
+          badge: "amber",
+          text_en: "Could not match exact spelling — pick what it is for",
+          text_hi: "नाम ठीक से मेल नहीं खाया — चुनें कि यह दवा किस लिए है",
+        },
+        levels: null,
+        ticket,
+        symptom_check: {
+          prompt_en: SYMPTOM_PROMPT.en,
+          prompt_hi: SYMPTOM_PROMPT.hi,
+        },
+        choices: null,
+        voice_hi: SYMPTOM_PROMPT.hi,
+      },
+      schemes: [],
+      esanjeevaniTriggers: [],
+      lockReasonSummary: [],
+    };
+  }
+
+  // 4) Not found -> safe fallback + inline edit + e-Sanjeevani
+  return {
+    line: {
+      line_no: line.line_no,
+      status: "not_found",
+      read_as: queryText,
+      medicine: null,
+      flags: { locked: false, lock_reasons: [], rx_schedule: null, banned_fdc: false },
+      switch_allowed: false,
+      display: {
+        badge: "gray",
+        text_en: `"${queryText}" not found — edit name or consult doctor`,
+        text_hi: `"${queryText}" नहीं मिली — नाम सुधारें या डॉक्टर से पूछें`,
+      },
+      levels: null,
+      ticket: null,
+      symptom_check: null,
+      choices: null,
+      voice_hi: `${queryText} डेटाबेस में नहीं मिली। कृपया नाम सुधारें या दोबारा बोलें।`,
+    },
+    schemes: [],
+    esanjeevaniTriggers: ["unsure"],
+    lockReasonSummary: [`${queryText} not found`],
+  };
+}
+
+export async function resolveSealedTicket(params: {
+  ticket: string;
+  pick: { icon?: string; choice_index?: number; unsure?: boolean };
+}): Promise<
+  | {
+      ok: true;
+      line: LineResult;
+      schemes: SchemeCard[];
+      esanjeevaniTriggers: string[];
+      lockReasonSummary: string[];
+    }
+  | { ok: false; status: 400 | 410; code: "bad_request" | "ticket_expired" }
+> {
+  const opened = openTicket(params.ticket);
+  if (!opened.ok) {
+    return opened.reason === "expired"
+      ? { ok: false, status: 410, code: "ticket_expired" }
+      : { ok: false, status: 400, code: "bad_request" };
+  }
+
+  const p = opened.payload;
+  const sql = getSql();
+
+  const makeUnsure = () => ({
+    ok: true as const,
+    line: {
+      line_no: p.line_no,
+      status: "unsure" as const,
+      read_as: null,
+      medicine: null,
+      flags: { locked: false, lock_reasons: [], rx_schedule: null, banned_fdc: false },
+      switch_allowed: false,
+      display: {
+        badge: "amber" as const,
+        text_en: "Not sure — do not switch. Edit name or consult e-Sanjeevani.",
+        text_hi: "पक्का नहीं — दवा न बदलें। नाम सुधारें या ई-संजीवनी डॉक्टर से पूछें।",
+      },
+      levels: null,
+      ticket: null,
+      symptom_check: null,
+      choices: null,
+      voice_hi:
+        "यह दवा पक्की नहीं हो सकी। कृपया इसे न बदलें और डॉक्टर से पूछें।",
+    },
+    schemes: [] as SchemeCard[],
+    esanjeevaniTriggers: ["unsure"],
+    lockReasonSummary: ["uncertain medicine match"],
+  });
+
+  if (params.pick.unsure || params.pick.icon === "dont_know") {
+    return makeUnsure();
+  }
+
+  let chosenSaltKey: string | undefined;
+  let chosenBrandId: number | null | undefined;
+  let chosenBrandName: string | null | undefined;
+
+  if (p.kind === "symptom") {
+    const icon = params.pick.icon;
+    if (!icon) return makeUnsure();
+
+    // Multi-candidate fuzzy ticket: filter by chosen symptom icon.
+    // 0 -> unsure; 1 -> matched; 2+ -> transition to ambiguous strength/variant picker!
+    if (p.candidates && p.candidates.length > 0) {
+      const matching = p.candidates.filter((c) => c.accept_icons.includes(icon));
+      if (matching.length === 0) {
+        return makeUnsure();
+      }
+      if (matching.length === 1) {
+        chosenSaltKey = matching[0].salt_key;
+        chosenBrandId = matching[0].brand_id;
+        chosenBrandName = matching[0].brand_name;
+      } else {
+        const nextTicket = sealTicket({
+          read_id: p.read_id,
+          line_no: p.line_no,
+          kind: "ambiguous",
+          options: matching.map((m) => ({
+            salt_key: m.salt_key,
+            brand_id: m.brand_id ?? null,
+            brand_name: m.brand_name ?? null,
+          })),
+        });
+        const label = p.query_label || "this medicine";
+        return {
+          ok: true,
+          line: {
+            line_no: p.line_no,
+            status: "ambiguous",
+            read_as: p.query_label || null,
+            medicine: null,
+            flags: {
+              locked: false,
+              lock_reasons: [],
+              rx_schedule: null,
+              banned_fdc: false,
+            },
+            switch_allowed: false,
+            display: {
+              badge: "amber",
+              text_en: "Symptom matched — now select exact strength / variant",
+              text_hi: "लक्षण मेल खाया — अब सही ताकत (mg) या दवा चुनें",
+            },
+            levels: null,
+            ticket: nextTicket,
+            symptom_check: null,
+            choices: matching.map((m, idx) => {
+              const d = formatSaltKeyDisplay(m.salt_key);
+              return {
+                index: idx,
+                display_en: d.display_en,
+                display_hi: d.display_hi,
+                example_brand: m.brand_name ?? null,
+              };
+            }),
+            voice_hi: `${label} के लिए कई ताकतें मिली हैं। कृपया नीचे से सही ताकत चुनें।`,
+          },
+          schemes: [],
+          esanjeevaniTriggers: [],
+          lockReasonSummary: [],
+        };
+      }
+    } else {
+      if (!p.salt_key || !p.accept_icons || !p.accept_icons.includes(icon)) {
+        return makeUnsure();
+      }
+      chosenSaltKey = p.salt_key;
+      chosenBrandId = p.brand_id;
+      chosenBrandName = p.brand_name;
+    }
+  } else if (p.kind === "ambiguous") {
+    const idx = params.pick.choice_index;
+    if (
+      typeof idx !== "number" ||
+      !p.options ||
+      idx < 0 ||
+      idx >= p.options.length
+    ) {
+      return { ok: false, status: 400, code: "bad_request" };
+    }
+    const opt = p.options[idx];
+    chosenSaltKey = opt.salt_key;
+    chosenBrandId = opt.brand_id;
+    chosenBrandName = opt.brand_name;
+  }
+
+  if (!chosenSaltKey) {
+    return makeUnsure();
+  }
+
+  let prescribedBrand: PrescribedBrandInfo | null = null;
+  let bannedFdc = false;
+
+  if (chosenBrandId) {
+    const bRows = (await sql`
+      SELECT id, name, name_norm, manufacturer, mrp, pack_size, mrp_per_unit, salt_key, banned_fdc
+      FROM brands
+      WHERE id = ${chosenBrandId}
+      LIMIT 1
+    `) as BrandHitRow[];
+    if (bRows[0]) {
+      prescribedBrand = toPrescribedBrand(bRows[0]);
+      bannedFdc = bRows[0].banned_fdc;
+      chosenBrandName = bRows[0].name;
+    }
+  }
+
+  const resolved = await buildMatchedLine({
+    lineNo: p.line_no,
+    readAs: chosenBrandName || formatSaltKeyDisplay(chosenSaltKey).display_en,
+    saltKey: chosenSaltKey,
+    prescribedBrand,
+    bannedFdc,
+  });
+
+  return { ok: true, ...resolved };
+}

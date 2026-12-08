@@ -1,0 +1,7 @@
+{
+  "regions": ["sin1"],
+  "functions": {
+    "app/api/read/route.ts": { "maxDuration": 60 },
+    "app/api/voice/stt/route.ts": { "maxDuration": 30 }
+  }
+}

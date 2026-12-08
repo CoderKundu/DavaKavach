@@ -12,6 +12,7 @@ __pycache__/
 node_modules/
 .next/
 .vercel/
+*.tsbuildinfo
 
 # big data and raw sources (kept on the shared drive, not in git)
 davakavach-db/sources/
