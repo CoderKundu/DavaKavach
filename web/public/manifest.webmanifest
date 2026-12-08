@@ -1,0 +1,17 @@
+{
+  "name": "दवा-कवच · DavaKavach",
+  "short_name": "दवा-कवच",
+  "description": "मुफ़्त और सस्ती दवा खोजें · Find free and affordable medicines",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f5f7fb",
+  "theme_color": "#0b3d91",
+  "lang": "hi",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
