@@ -102,6 +102,23 @@ function sampleDirectory() {
       directions_url: `https://www.google.com/maps/search/?api=1&query=26.8%2C${store.longitude}` })) };
 }
 
+async function latestSearch() {
+  const { rows: [search] } = await db.query(`
+    SELECT r.status, s.wave, cardinality(s.active_recovery_codes) > 0 AS replacing,
+           jsonb_array_length(r.items) AS requested, pickup.reserved, pickup.collected,
+           ARRAY(SELECT p.name FROM hold_request_targets t JOIN places p ON p.id = t.place_id
+             WHERE t.request_id = r.id AND t.status = 'pinged' AND t.offer_expires_at > now()
+               AND r.status = 'waiting' ORDER BY p.id) AS waiting_on
+    FROM hold_requests r JOIN prescription_searches s ON s.request_id = r.id
+    CROSS JOIN LATERAL (SELECT
+      count(*) FILTER (WHERE h.status = 'active' AND h.expires_at > now())::int AS reserved,
+      count(*) FILTER (WHERE h.status = 'collected')::int AS collected
+      FROM prescription_hold_lines l JOIN holds h ON h.token = l.token
+      WHERE l.request_id = r.id AND l.released_at IS NULL) pickup
+    ORDER BY r.created_at DESC, r.id LIMIT 1`);
+  return search ?? null;
+}
+
 async function post(origin, path, data, headers = {}) {
   const response = await fetch(new URL(path, origin), { method: "POST", redirect: "error",
     headers: { "Content-Type": "application/json", ...headers }, body: JSON.stringify(data), signal: AbortSignal.timeout(10_000) });
@@ -131,11 +148,22 @@ async function run() {
   await app.prepare();
   const handle = app.getRequestHandler();
   const page = await readFile(new URL("./pharmacy-simulator.html", import.meta.url), "utf8");
+  const samplePhoto = await readFile(new URL("../../davakavach-ai/images/rx01.jpg", import.meta.url));
   dashboardUrl = await listen(async (req, res) => {
     const { pathname } = new URL(req.url, `http://${req.headers.host}`);
-    if (req.method === "GET" && pathname === "/") {
-      const actors = [{ name: "Patient", url: "/voice" }, ...stores.map(({ name, distance, url }) => ({ name, distance, url }))];
+    if (req.method === "GET" && pathname === "/simulation") {
+      const actors = [{ name: "Patient", url: "/" }, ...stores.map(({ name, distance, url }) => ({ name, distance, url }))];
       return send(res, 200, page.replace("__SIMULATION_ACTORS__", JSON.stringify(actors)), "text/html; charset=utf-8");
+    }
+    if (req.method === "GET" && pathname === "/simulation/status") return send(res, 200, await latestSearch());
+    if (req.method === "GET" && pathname === "/simulation/sample-prescription.jpg") return send(res, 200, samplePhoto, "image/jpeg");
+    if (req.method === "POST" && pathname === "/api/read") {
+      req.resume();
+      const sample = samplePrescription();
+      return send(res, 200, { ...sample, strip: null,
+        image_check: { verdict: "ok", image_kind: "prescription", reason: "Simulation fixture",
+          message_en: "Sample prescription loaded.", message_hi: "नमूना पर्चा तैयार है।" },
+        meta: { ...sample.meta, double_read: "agreed" }, timing_ms: { ai_ms: 0, db_ms: 0, total_ms: 0 } });
     }
     if (req.method === "POST" && pathname === "/api/text/ingest") {
       req.resume();
@@ -185,7 +213,7 @@ async function run() {
       await sleep(3000, undefined, { signal: control.signal }).catch(() => undefined);
     }
   })();
-  console.log(`Pharmacy simulation is ready at ${dashboardUrl}`);
+  console.log(`Pharmacy simulation is ready at ${dashboardUrl}/simulation`);
   console.log(`Sample PIN code ${samplePin} · press Ctrl+C to stop and discard the sample data`);
 }
 

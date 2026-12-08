@@ -13,14 +13,19 @@
   header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px; margin-bottom: 18px; }
   header p { margin: 3px 0 0; }
   .actions, nav { display: flex; flex-wrap: wrap; gap: 8px; }
-  button, .open-view { font: inherit; font-size: 0.875rem; padding: 8px 12px; border: 1px solid #84a89d; border-radius: 8px; background: white; color: #13362d; cursor: pointer; }
+  button, select, .open-view { font: inherit; font-size: 0.875rem; padding: 8px 12px; border: 1px solid #84a89d; border-radius: 8px; background: white; color: #13362d; cursor: pointer; }
   button:focus-visible, a:focus-visible { outline: 3px solid #99600a; outline-offset: 2px; }
   button[aria-pressed="true"] { background: #096659; border-color: #096659; color: white; }
   button:disabled { opacity: .55; cursor: default; }
   .guide { border: 1px solid #b7d2c9; background: white; border-radius: 12px; margin-bottom: 16px; padding: 14px 16px; }
   summary { cursor: pointer; font-weight: 700; }
+  .guide label { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 10px 0; font-weight: 600; }
+  .guide ol > li::marker { font-weight: 700; color: #096659; }
   ol { margin: 8px 0 0; padding-left: 25px; }
   li { margin: 5px 0; }
+  .request-summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; padding: 12px 16px; background: #dceee7; border-radius: 12px; }
+  .request-summary h2, .request-summary p { margin: 0; }
+  #waiting-on { flex-basis: 100%; font-size: .875rem; }
   nav { margin: 12px 0; }
   #status { margin: 8px 0; color: #4b554e; min-height: 1.5em; font-size: .875rem; }
   .frame-title { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
@@ -31,25 +36,52 @@
 </style>
 <main>
   <header>
-    <div><h1>DavaKavach pharmacy simulator</h1><p>Practice with a sample prescription and four simulated pharmacies.</p></div>
+    <div><h1>DavaKavach test walkthrough</h1><p>Follow a prescription from the patient’s phone to the pharmacy counter.</p></div>
     <div class="actions">
       <button type="button" id="advance">End response window now</button>
       <button type="button" id="reset">Reset sample</button>
     </div>
   </header>
   <details class="guide" open>
-    <summary>Try a search</summary>
+    <summary>Choose what to test</summary>
+    <label for="scenario">Scenario
+      <select id="scenario">
+        <option value="whole">Full walkthrough · Split, replace and collect</option>
+        <option value="single">One pharmacy fills everything</option>
+        <option value="cache">Out of stock, restocked and skipped</option>
+        <option value="retry">No replies and manual retry</option>
+      </select>
+    </label>
+    <p>Start with <strong>Reset sample</strong> when switching scenarios. Use the buttons below to switch between the patient and the four counters.</p>
     <ol>
-      <li>In <strong>Patient</strong>, select <strong>EN</strong>, type <strong>demo</strong> in the medicine text box, and click <strong>Go</strong>. Open <strong>View savings plan</strong> and scroll to <strong>Pharmacy pickup</strong>. You should see five lines, four selected and one awaiting review.</li>
-      <li>Enter PIN code <strong>226001</strong> and click <strong>Ask nearby pharmacies</strong>. Open <strong>Pine</strong> and <strong>Market</strong> to see the same request.</li>
-      <li>To test one pickup, select all four medicines at Pine, enter <strong>1</strong> pack for each, and click <strong>Send availability</strong>. The patient should receive a single pickup token.</li>
-      <li>To test a split, start again after <strong>Reset sample</strong>. Send A and B from Pine and A from Market. <strong>Lake</strong> should see only C and D. Send C from Lake and D from <strong>Hill</strong>. Check the patient’s pickup locations after each reply.</li>
-      <li>After the split, choose <strong>Can’t fulfil hold</strong> at Lake and release C. Hill should receive a new request for C because it was previously asked only about D. The other reservations stay in place.</li>
-      <li>To test stock history, start a fresh sample and send only A and B from Pine. Stop the search from Patient, select <strong>Review current prescription</strong>, and start another search without resetting the sample. C and D should be crossed out at Pine. Tick C, enter its current pack count, and submit to record it as back in stock.</li>
-      <li>To test skipping a pharmacy, submit Pine’s availability with all four medicines unchecked. Stop the search, then start another with the same four medicines without resetting the sample. Market gets the request, and Pine is skipped.</li>
-      <li>To test a silent pharmacy, leave a request unanswered and click <strong>End response window now</strong>. The app will process the timeout. You can also let the normal one-minute window run.</li>
+      <li>From <strong>Patient</strong>, select <strong>EN</strong> and open <strong>Speak or Type Medicine</strong>. Type <strong>demo</strong> and press <strong>Go</strong>. To try the photo path, <a href="/simulation/sample-prescription.jpg" download="sample-prescription.jpg">download the sample photo</a> and upload it from <strong>Take Photo of Prescription</strong>. Both paths load the same sample medicine list.</li>
+      <li>Open <strong>View savings plan</strong> and find <strong>Pharmacy pickup</strong>. Review the five lines, four selected and one awaiting review. Enter PIN code <strong>226001</strong> and click <strong>Ask nearby pharmacies</strong>.</li>
+    </ol>
+    <ol id="whole" start="3" data-scenario>
+      <li><strong>Pine</strong> and <strong>Market</strong> both receive A, B, C, and D. At Pine, tick A and B, enter <strong>1 pack each</strong>, and send availability. Leave Market unanswered and click <strong>End response window now</strong>.</li>
+      <li><strong>Lake</strong> receives C and D. Send C only. <strong>Hill</strong> then receives D only. Send D. In Patient, check that there are three pickups and all four medicines are reserved.</li>
+      <li>At Lake, choose <strong>Can’t fulfil hold</strong> and release C. Hill should get a new request for C. Send it from Hill and check that Pine and Hill kept their original pickup tokens.</li>
+      <li>Mark the pickups at Pine and Hill <strong>collected</strong>. The live request below should show <strong>4 of 4 collected</strong>, and Patient should show both pickups as collected.</li>
+    </ol>
+    <ol id="single" start="3" data-scenario hidden>
+      <li>At Pine, tick all four medicines, enter <strong>1 pack each</strong>, and send availability. Check that Market’s request closes.</li>
+      <li>Patient should show one pickup token for all four medicines. At Pine, mark the pickup <strong>collected</strong>.</li>
+    </ol>
+    <ol id="cache" start="3" data-scenario hidden>
+      <li>At Pine, send A and B only. In Patient, stop the search and choose <strong>Review current prescription</strong>. Start the same search again while keeping the sample data.</li>
+      <li>C and D should be crossed out at Pine. Tick C, enter one pack, and send availability. Stop and repeat the search. C should appear normally and D should remain crossed out.</li>
+      <li>At Pine, submit with all four unchecked. Stop and repeat once more. Market should receive all four medicines. Pine should have no pending request.</li>
+    </ol>
+    <ol id="retry" start="3" data-scenario hidden>
+      <li>Leave the counters unanswered. Use <strong>End response window now</strong> at each of the three rounds. Watch the radius in the live request below.</li>
+      <li>Patient should show four missing medicines. Select <strong>Search again for missing medicines</strong>. Pine and Market should receive the retry because neither reported the medicines out of stock.</li>
     </ol>
   </details>
+  <section class="request-summary" aria-label="Live request">
+    <h2>Live request</h2><p id="request-phase">Waiting for a patient request</p>
+    <p id="pickup-counts" hidden></p>
+    <p id="waiting-on" hidden></p>
+  </section>
   <nav aria-label="Switch between patient and pharmacy views" id="actors"></nav>
   <p role="status" id="status"></p>
   <div class="frame-title"><h2 id="active-view"></h2><a class="open-view" id="open-view" target="_blank" rel="noopener">Open in new tab</a></div>
@@ -62,6 +94,9 @@
   const status = document.querySelector('#status');
   const openView = document.querySelector('#open-view');
   const heading = document.querySelector('#active-view');
+  const phase = document.querySelector('#request-phase');
+  const pickupCounts = document.querySelector('#pickup-counts');
+  const waitingOn = document.querySelector('#waiting-on');
   const controls = ['advance', 'reset'].map(id => document.getElementById(id));
   let active = 0;
 
@@ -97,17 +132,41 @@
       if (!response.ok) throw new Error();
       if (action === 'reset') {
         localStorage.removeItem('davakavach.pickup-history');
+        sessionStorage.removeItem('dk_plan_payload');
         for (const actor of actors) {
           actor.frame?.remove();
           actor.frame = null;
         }
         show(0);
       } else show(active);
+      await refreshSummary();
       status.textContent = message;
     } catch {
       status.textContent = 'The action could not be completed. Try again.';
     } finally { controls.forEach(button => button.disabled = false); }
   }
+
+  async function refreshSummary() {
+    try {
+      const response = await fetch('/simulation/status', { cache: 'no-store' });
+      if (!response.ok) return;
+      const request = await response.json();
+      const radius = [2, 5, 10][request?.wave - 1];
+      phase.textContent = !request ? 'Waiting for a patient request'
+        : request.status === 'waiting' ? `${request.replacing ? 'Finding a replacement' : 'Searching'} within ${radius} km`
+        : request.status === 'cancelled' ? 'Search stopped'
+        : request.collected === request.requested ? 'Pickup complete'
+        : request.reserved + request.collected === request.requested ? 'All medicines accounted for' : 'Search finished';
+      pickupCounts.hidden = !request;
+      pickupCounts.textContent = request ? `${request.reserved} reserved · ${request.collected} of ${request.requested} collected` : '';
+      waitingOn.hidden = !request?.waiting_on.length;
+      waitingOn.textContent = request?.waiting_on.length ? `Waiting for ${request.waiting_on.join(', ')}` : '';
+    } catch { /* Allow the next poll to refresh the summary. */ }
+  }
+
+  document.querySelector('#scenario').addEventListener('change', (event) => {
+    for (const steps of document.querySelectorAll('[data-scenario]')) steps.hidden = steps.id !== event.target.value;
+  });
 
   controls[0].addEventListener('click', () => control('advance', 'Response window ended. The connected views update automatically.'));
   controls[1].addEventListener('click', () => {
@@ -116,5 +175,7 @@
     }
   });
   show(0);
+  void refreshSummary();
+  window.setInterval(refreshSummary, 1500);
 </script>
 </html>

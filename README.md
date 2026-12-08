@@ -35,7 +35,7 @@ If every medicine in a pharmacy's request has a fresh out-of-stock report, the s
 
 ### Try the architecture locally
 
-From `web/`, run `npm ci` and then `npm run sim:search`. Open [the local simulator](http://127.0.0.1:3230). The dashboard has a patient view, four signed-in pharmacy counters, and controls to end the current offer window or start over. It runs the real hold, counter and wave-advancement APIs against a disposable in-memory PostGIS database. The text field loads a sample prescription instead of calling the medicine-matching service. Phone notifications are disabled for the simulation. Press Ctrl+C to stop the simulator and discard the sample data.
+From `web/`, run `npm ci` and then `npm run sim:search`. Open [the local simulator](http://127.0.0.1:3230/simulation). The dashboard has a full walkthrough from the patient home to collection, separate scenarios for stock history and retries, four signed-in pharmacy counters, and a live request summary. It runs the real hold, counter, and wave-advancement APIs against a disposable in-memory PostGIS database. Photo and text inputs load a sample prescription. Live OCR, transcription, and phone notifications are disabled in the simulation. Press Ctrl+C to stop the simulator and discard the sample data.
 
 For a store-only smoke test, insert a waiting request and target the demo store in the demo database. Use a medicine already checked against the eligibility rules. Confirm that the request appears, **Hold all items** yields a pickup token, and **Mark collected** records pickup. With two test stores, submit both acceptances concurrently and verify that exactly one hold exists for the request.
 
