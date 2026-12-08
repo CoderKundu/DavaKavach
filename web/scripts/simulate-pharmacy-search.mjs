@@ -56,7 +56,7 @@ async function listen(handler, listenPort = 0) {
 
 async function seed() {
   for (const migration of ["001_schema", "003_views", "004_learning", "009_store_auth", "010_store_followup",
-    "011_store_offer_queue", "012_prescription_search", "013_gap_only_prescription_search"]) {
+    "011_store_offer_queue", "012_prescription_search", "013_gap_only_prescription_search", "014_prescription_release_recovery"]) {
     const file = new URL(`../../davakavach-db/sql/${migration}.sql`, import.meta.url);
     await db.exec(await readFile(file, "utf8"));
   }

@@ -170,8 +170,8 @@ test("expanding prescription search and pickup", async (t) => {
       const released = (await state(search)).holds.find((hold) => hold.token === pickup.token);
       assert.deepEqual(released.codes, [a]);
       assert.deepEqual(released.released_codes, [b]);
-      await action(search, "retry");
-      assert.deepEqual((await pending(near, search)).items.map((item) => item.drug_code), [b]);
+      assert.deepEqual((await pending(middle, search)).items.map((item) => item.drug_code), [b]);
+      assert.equal(await pending(near, search), undefined);
       assert.equal(await pending(backup, search), undefined);
       const cancelled = await action(search, "stop");
       assert.equal(cancelled.status, "cancelled");
@@ -179,6 +179,89 @@ test("expanding prescription search and pickup", async (t) => {
       for (const hold of cancelled.holds) checked(await call(`store/holds/${hold.token}/collect`, {
         cookie: stores.find((store) => store.id === hold.place_id).cookie, input: {},
       }));
+    });
+
+    await t.test("the worker automatically replaces a 5 km release at 10 km and keeps the other hold", async () => {
+      const search = await start([0, 1, 2]);
+      checked(await offer(near, search, [a, b]));
+      checked(await offer(backup, search, []));
+      checked(await offer(middle, search, [c]));
+      const original = await state(search);
+      const retained = original.holds.find((hold) => hold.place_id === near.id);
+      const released = original.holds.find((hold) => hold.place_id === middle.id);
+      const release = () => call(`store/holds/${released.token}/unfulfilled`, { cookie: middle.cookie, input: { drug_codes: [c] } });
+      checked(await release());
+      checked(await call("internal/prescription-search", { admin: true, input: {} }));
+      const request = await pending(far, search);
+      assert.deepEqual(request.items.map((item) => item.drug_code), [c]);
+      const recovering = await state(search);
+      assert.equal(recovering.radius_km, 10);
+      assert.deepEqual(recovering.active_recovery_codes, [c]);
+      assert.deepEqual(recovering.holds.find((hold) => hold.token === retained.token), retained);
+      for (const store of [near, backup, middle]) assert.equal(await pending(store, search), undefined);
+      checked(await release());
+      assert.equal((await pending(far, search)).offer_id, request.offer_id);
+
+      checked(await offer(far, search, [c], request));
+      const recovered = await state(search);
+      assert.equal(recovered.status, "held");
+      assert.deepEqual(recovered.active_recovery_codes, []);
+      assert.deepEqual(recovered.holds.find((hold) => hold.token === retained.token), retained);
+      const replacement = recovered.holds.find((hold) => hold.place_id === far.id);
+      assert.deepEqual(replacement.codes, [c]);
+      checked(await call(`store/holds/${retained.token}/collect`, { cookie: near.cookie, input: {} }));
+      checked(await call(`store/holds/${replacement.token}/collect`, { cookie: far.cookie, input: {} }));
+    });
+
+    await t.test("recovery leaves an ongoing offer usable, then asks that pharmacy only for the newly released line", async () => {
+      const search = await start([0, 1, 2]);
+      checked(await offer(near, search, [a]));
+      checked(await offer(backup, search, []));
+      const [hold] = (await state(search)).holds;
+      const original = await pending(middle, search);
+      assert.deepEqual(new Set(original.items.map((item) => item.drug_code)), new Set([b, c]));
+      checked(await call(`store/holds/${hold.token}/unfulfilled`, { cookie: near.cookie, input: { drug_codes: [a] } }));
+      assert.deepEqual((await state(search)).queued_recovery_codes, [a]);
+      assert.equal((await pending(middle, search)).offer_id, original.offer_id);
+      checked(await offer(middle, search, [b, c], original));
+
+      const recovering = await state(search);
+      assert.deepEqual(recovering.active_recovery_codes, [a]);
+      assert.equal(recovering.radius_km, 5);
+      const replacement = await pending(middle, search);
+      assert.notEqual(replacement.offer_id, original.offer_id);
+      assert.deepEqual(replacement.items.map((item) => item.drug_code), [a]);
+      checked(await offer(middle, search, [a], replacement));
+      const settled = await state(search);
+      const pickup = settled.holds.find((entry) => entry.place_id === middle.id);
+      assert.equal(pickup.token, recovering.holds.find((entry) => entry.place_id === middle.id).token);
+      assert.deepEqual(new Set(pickup.codes), new Set([a, b, c]));
+      checked(await call(`store/holds/${pickup.token}/collect`, { cookie: middle.cookie, input: {} }));
+    });
+
+    await t.test("recovery uses an unchecked nearby store and leaves a fresh manual retry after exhaustion", async () => {
+      const search = await start([0]);
+      const cancelledOffer = await pending(backup, search);
+      checked(await offer(near, search, [a]));
+      const [hold] = (await state(search)).holds;
+      const release = () => call(`store/holds/${hold.token}/unfulfilled`, { cookie: near.cookie, input: {} });
+      checked(await release());
+      assert.equal((await state(search)).radius_km, 2);
+      const newOffer = await pending(backup, search);
+      assert.notEqual(newOffer.offer_id, cancelledOffer.offer_id);
+      checked(await offer(backup, search, [], newOffer));
+      checked(await offer(middle, search, []));
+      checked(await offer(far, search, []));
+      const exhausted = await state(search);
+      assert.notEqual(exhausted.status, "waiting");
+      assert.deepEqual(exhausted.active_recovery_codes, []);
+      checked(await release());
+      assert.equal((await state(search)).status, exhausted.status);
+      const manual = await action(search, "retry");
+      assert.equal(manual.radius_km, 2);
+      assert.ok(await pending(backup, search));
+      assert.equal(await pending(near, search), undefined);
+      await action(search, "stop");
     });
 
     await t.test("worker expires silence and combines wider offers without waiting for one store", async () => {

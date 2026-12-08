@@ -8,7 +8,8 @@ type SearchItem = { drug_code: number; generic_name: string; unit_size: string |
 type Pickup = { token: string; name: string; address: string | null; metres: number | null; is_demo: boolean;
   status: "active" | "collected" | "expired" | "unfulfilled"; expires_at: string; codes: number[]; released_codes: number[] };
 type Search = { id: string; status: string; radius_km: number; deadline_at: string; items: SearchItem[];
-  holds: Pickup[]; can_retry: boolean; approximate_location: boolean };
+  holds: Pickup[]; can_retry: boolean; approximate_location: boolean;
+  queued_recovery_codes: number[]; active_recovery_codes: number[] };
 type SearchLocation = { lat: number; lon: number } | { pincode: string };
 type Action = "stop" | "retry";
 
@@ -173,6 +174,9 @@ export default function PrescriptionPickup({ lines = [], lang = "en" }: { lines?
   const open = search?.status === "waiting";
   const missing = search?.items.filter((item) => !filled.has(item.drug_code)) ?? [];
   const hasReleased = Boolean(search?.holds.some((hold) => hold.released_codes.length || hold.status === "expired"));
+  const activeRecovery = (search?.active_recovery_codes ?? []).filter((code) => !filled.has(code));
+  const queuedRecovery = search?.queued_recovery_codes ?? [];
+  const missingAfterRelease = missing.some((item) => search?.holds.some((hold) => hold.released_codes.includes(item.drug_code)));
   const clock = (value: string) => new Date(value).toLocaleTimeString(lang === "hi" ? "hi-IN" : "en-IN", {
     hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata",
   });
@@ -253,10 +257,16 @@ export default function PrescriptionPickup({ lines = [], lang = "en" }: { lines?
     {search && <>
       <div role="status" className="space-y-1 text-sm">
         <p className="font-semibold">{tr(`${filled.size} of ${search.items.length} medicines reserved or collected`, `${search.items.length} में से ${filled.size} दवाएँ रखी गईं या मिल गईं`)}</p>
-        {open && <p>{tr(`Checking pharmacies within ${search.radius_km} km${search.approximate_location ? " of your PIN code area" : ""}${filled.size ? " for the remaining medicines" : ""}.`,
+        {open && activeRecovery.length > 0 && <p>{tr(`Looking within ${search.radius_km} km for a replacement hold for ${itemNames(activeRecovery)}.`,
+          `${search.radius_km} किमी के भीतर ${itemNames(activeRecovery)} के लिए नया होल्ड खोज रहे हैं।`)}</p>}
+        {open && activeRecovery.length === 0 && <p>{tr(`Checking pharmacies within ${search.radius_km} km${search.approximate_location ? " of your PIN code area" : ""}${filled.size ? " for the remaining medicines" : ""}.`,
           filled.size ? `बाकी दवाओं के लिए ${search.radius_km} किमी के अंदर फ़ार्मेसी खोज रहे हैं।` : `${search.radius_km} किमी के अंदर फ़ार्मेसी खोज रहे हैं।`)}</p>}
+        {queuedRecovery.length > 0 && <p>{tr(`We’ll look for a replacement hold for ${itemNames(queuedRecovery)} after the current search.`,
+          `मौजूदा खोज के बाद ${itemNames(queuedRecovery)} के लिए नया होल्ड खोजेंगे।`)}</p>}
         {search.status === "cancelled" && <p>{tr("Search stopped. Your existing holds are still available.", "खोज रुक गई। पहले से रखी गई दवाएँ उपलब्ध हैं।")}</p>}
-        {search.status === "not_in_stock" && <p>{tr("The pharmacies we contacted couldn’t fill your request.", "जिन फ़ार्मेसी से पूछा गया, वे दवाएँ नहीं दे सकीं।")}</p>}
+        {search.status === "not_in_stock" && !missingAfterRelease && <p>{tr("The pharmacies we contacted couldn’t fill your request.", "जिन फ़ार्मेसी से पूछा गया, वे दवाएँ नहीं दे सकीं।")}</p>}
+        {!open && search.status !== "cancelled" && missingAfterRelease && <p>{tr("We couldn’t confirm a replacement hold for the released medicines within 10 km.",
+          "हटाई गई दवाओं के लिए 10 किमी के भीतर नया होल्ड नहीं मिला।")}</p>}
         {(["held", "no_answer"].includes(search.status) && missing.length > 0 && !hasReleased) &&
           <p>{tr("We couldn’t confirm a hold for the remaining medicines within 10 km.", "बाकी दवाओं के लिए 10 किमी के भीतर होल्ड की पुष्टि नहीं हुई।")}</p>}
       </div>

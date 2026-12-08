@@ -216,7 +216,7 @@ export async function releaseHold(placeId: string, token: string, codes?: number
   if (!tokenPattern.test(token)) throw new ApiError(404, "not_found");
   return transaction(async (client) => {
     const { rows: [hold] } = await client.query(
-      `SELECT h.request_id, h.prescription_search
+      `SELECT h.request_id, h.prescription_search, r.status AS request_status
        FROM holds h JOIN hold_requests r ON r.id = h.request_id
        WHERE h.token = $1 AND h.place_id = $2 FOR UPDATE OF r`, [token, placeId],
     );
@@ -234,8 +234,14 @@ export async function releaseHold(placeId: string, token: string, codes?: number
         SET released_at = clock_timestamp(), released_by_store = true
         WHERE token = $1 AND released_at IS NULL AND ($2::int[] IS NULL OR drug_code = ANY($2)) RETURNING drug_code`,
         [token, codes ?? null]);
+      const releasedCodes = released.rows.map((line) => line.drug_code);
+      if (releasedCodes.length && hold.request_status !== "cancelled") {
+        await client.query(`UPDATE prescription_searches SET
+          queued_recovery_codes = ARRAY(SELECT DISTINCT code FROM unnest(queued_recovery_codes || $2::int[]) AS c(code)),
+          advance_at = clock_timestamp() WHERE request_id = $1`, [hold.request_id, releasedCodes]);
+      }
       const remaining = await client.query("SELECT 1 FROM prescription_hold_lines WHERE token = $1 AND released_at IS NULL LIMIT 1", [token]);
-      if (remaining.rowCount) return { token, status: "active", released_codes: released.rows.map((line) => line.drug_code) };
+      if (remaining.rowCount) return { token, status: "active", released_codes: releasedCodes };
       await client.query("UPDATE holds SET status = 'unfulfilled' WHERE token = $1", [token]);
       return { token, status: "unfulfilled" };
     }

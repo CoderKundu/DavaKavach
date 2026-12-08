@@ -22,7 +22,7 @@ The Next.js app in `web/` includes patient ingestion, prescription pickup search
 ## Run the store counter
 
 1. Copy `.env.example` to `web/.env.local`. Run app commands from `web/`, beginning with `npm ci`. Set `DATABASE_URL` to your demo database and generate a private session key with `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`. Set that value as `STORE_SESSION_KEY`.
-2. On the demo database, apply migrations `008` through `013` from `davakavach-db/sql` after the reference schema and learning tables are loaded. Run `SELECT store_uid, operator_token FROM places WHERE code = 'DEMO-LKO-01';` privately to obtain the store entry link.
+2. On the demo database, apply migrations `008` through `014` from `davakavach-db/sql` after the reference schema and learning tables are loaded. Run `SELECT store_uid, operator_token FROM places WHERE code = 'DEMO-LKO-01';` privately to obtain the store entry link.
 3. Run `npm run dev` and open `http://localhost:3000/store/t/<operator_token>`. Enter `LKO-01` and set a first-time PIN. On the counter phone, tap **Test sound** to check its media volume, then tap **Start shift**. Keep the counter open in the foreground. It checks for requests every three seconds and repeats the chime while requests are pending.
 
 ### Run prescription pickup searches
@@ -39,7 +39,7 @@ For a store-only smoke test, insert a waiting request and target the demo store 
 
 ### Run the store integration tests
 
-Create a disposable local PostgreSQL database named `davakavach_store_test` with PostGIS. Apply `001_schema.sql`, `003_views.sql`, `004_learning.sql`, and migrations `009` through `013` from `davakavach-db/sql`. Start the app with `DATABASE_URL` pointing to that database, separate test keys for `STORE_SESSION_KEY`, `USER_HASH_SALT`, `TICKET_KEY` and `ADMIN_SECRET`, and `DEMO_MODE=1`. Set `STORE_TEST_DATABASE_URL` and `STORE_TEST_ORIGIN` (default `http://127.0.0.1:3218`) for the test commands. Set `USER_HASH_SALT`, `TICKET_KEY`, and `ADMIN_SECRET` to the same test values used by the app. Run `npm run test:store` and `npm run test:search` one after the other. The suites create and remove synthetic stores and requests.
+Create a disposable local PostgreSQL database named `davakavach_store_test` with PostGIS. Apply `001_schema.sql`, `003_views.sql`, `004_learning.sql`, and migrations `009` through `014` from `davakavach-db/sql`. Start the app with `DATABASE_URL` pointing to that database, separate test keys for `STORE_SESSION_KEY`, `USER_HASH_SALT`, `TICKET_KEY` and `ADMIN_SECRET`, and `DEMO_MODE=1`. Set `STORE_TEST_DATABASE_URL` and `STORE_TEST_ORIGIN` (default `http://127.0.0.1:3218`) for the test commands. Set `USER_HASH_SALT`, `TICKET_KEY`, and `ADMIN_SECRET` to the same test values used by the app. Run `npm run test:store` and `npm run test:search` one after the other. The suites create and remove synthetic stores and requests.
 
 For a manual preview, run `npm run store:preview -- --links-only` to print both local store links. Open the second store in a separate browser profile or private session so its login cookie does not replace the first. Set a first-time PIN for each, then start both shifts. Run `npm run store:preview` to send a request. If `DK-LOCAL` does not reply within 20 seconds, `DK-BACKUP` gets its own 20-second offer.
 
@@ -51,7 +51,7 @@ On the phone, open the counter through a **trusted HTTPS** address. On Android, 
 
 ### Patient integration after a store cannot fulfil a hold
 
-A store can release individual medicines from a prescription hold. The patient sees the released lines, can retry those items, and keeps the other reservations. A retry excludes stores that released an affected medicine. Store alerts carry fulfillment details and leave the patient’s identity, location, and prescription image private. The `prescription_search_metrics` view summarizes confirmed holds, time to first hold, offers sent and collection across split plans for a pilot.
+A store release automatically starts a replacement search for the affected lines, leaving other holds in place. If a search is still running, it finishes before the replacement search starts. The replacement search skips pharmacies where a reply or response timeout already covered that specific medicine. A pharmacy that released the medicine stays excluded. When there are no unchecked options within 2 or 5 km, the search moves straight to 10 km. The patient can stop the search or start a fresh manual retry later. Store alerts use fulfilment details and leave the patient’s identity, location, and prescription image private. The `prescription_search_metrics` view summarizes confirmed holds, time to first hold, offers sent, and collection across split plans.
 
 ## Not in git
 
