@@ -85,10 +85,36 @@ def nums(s):
     return {float(x) for x in re.findall(r"\d+(?:\.\d+)?", s or "")}
 
 
+def load_high_risk(db=DB):
+    with (db / "data" / "high_risk_salts.csv").open(encoding="utf-8", newline="") as f:
+        return {
+            row["salt"]: (row["category"], set(re.findall(r'"([^"]+)"', row["lock_forms"] or "")) or None,
+                          row["sr_only"] == "t")
+            for row in csv.DictReader(f)
+        }
+
+
+def lock_reasons(salt_key, high_risk):
+    salts_part, _, tail = salt_key.partition(" | ")
+    form = re.sub(r" (sr|gr|dt|md)$", "", tail).strip()
+    why = []
+    for part in salts_part.split(" + "):
+        salt = re.sub(r"\s+[\d.]+\S*$", "", part).strip()
+        rule = high_risk.get(salt)
+        if rule:
+            category, forms, sr_only = rule
+            if (forms is None or form in forms) and (not sr_only or tail.endswith(" sr")):
+                why.append(f"high_risk:{salt}:{category}")
+    return why
+
+
 class DBIndex:
-    def __init__(self, db=DB):
+    def __init__(self, db=DB, *, brands_path=None):
         self.full, self.base, self.brand = {}, {}, {}
-        with open(db / "data" / "brands.csv", encoding="utf-8") as f:
+        brands_path = Path(brands_path) if brands_path else db / "data" / "brands.csv"
+        if not brands_path.is_file():
+            raise FileNotFoundError(f"Brand catalog not found at {brands_path}. Restore the data bundle or set DK_DB.")
+        with brands_path.open(encoding="utf-8", newline="") as f:
             for r in csv.DictReader(f):
                 if r["salt_key_status"] != "ok" or not r["salt_key"]:
                     continue
@@ -101,11 +127,7 @@ class DBIndex:
         with open(db / "data" / "all_salts.csv", encoding="utf-8") as f:
             for r in csv.DictReader(f):
                 self.salts.add(r["salt"])
-        self.high_risk = {}
-        with open(db / "data" / "high_risk_salts.csv", encoding="utf-8") as f:
-            for r in csv.DictReader(f):
-                forms = set(re.findall(r'"([^"]+)"', r["lock_forms"] or "")) or None
-                self.high_risk[r["salt"]] = (r["category"], forms, r["sr_only"] == "t")
+        self.high_risk = load_high_risk(db)
         self.schedule = {}
         with open(db / "data" / "rx_schedule.csv", encoding="utf-8") as f:
             for r in csv.DictReader(f):
@@ -124,7 +146,8 @@ class DBIndex:
         # (paracetamol alone = fever_pain, not the GI/respiratory classes of its combos)
         for salt in set(single) | set(combo):
             self.salt_icons.setdefault(salt, set()).update(single.get(salt) or combo.get(salt))
-        self.ped = list(csv.DictReader(open(db / "rules" / "pediatric_rules.csv", encoding="utf-8")))
+        with (db / "rules" / "pediatric_rules.csv").open(encoding="utf-8", newline="") as f:
+            self.ped = list(csv.DictReader(f))
         self.banned_brand = set()
         with open(db / "rules" / "banned_fdc_brand_hits.csv", encoding="utf-8") as f:
             for r in csv.DictReader(f):
@@ -170,18 +193,7 @@ class DBIndex:
 
     def locked(self, salt_key):
         """Returns list of reasons this salt_key must never be switched."""
-        salts_part, _, tail = salt_key.partition(" | ")
-        form = tail.replace(" sr", "").strip()
-        sr = tail.endswith(" sr")
-        why = []
-        for part in salts_part.split(" + "):
-            salt = re.sub(r"\s+[\d.]+\S*$", "", part).strip()
-            hr = self.high_risk.get(salt)
-            if hr:
-                cat, forms, sr_only = hr
-                if (forms is None or form in forms) and (not sr_only or sr):
-                    why.append(f"high_risk:{salt}:{cat}")
-        return why
+        return lock_reasons(salt_key, self.high_risk)
 
     def icons_of(self, salt_key):
         """Therapeutic-class icons of every salt in the key (union). Empty set = class unknown."""

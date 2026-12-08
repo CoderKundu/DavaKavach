@@ -116,7 +116,7 @@ def pct(a, b):
     return f"{(100 * a / b):.0f}% ({a}/{b})" if b else "n/a"
 
 
-def main():
+def main(argv=None, *, index=None, results_dir=ROOT / "results"):
     ap = argparse.ArgumentParser()
     ap.add_argument("--provider", required=True, choices=["gemini", "openai"])
     ap.add_argument("--model")
@@ -126,7 +126,7 @@ def main():
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--gt", default=str(ROOT / "ground_truth" / "ground_truth.csv"))
     ap.add_argument("--rescore", help="results dir: re-run code decisions on saved raw reads, no API calls")
-    a = ap.parse_args()
+    a = ap.parse_args(argv)
     if a.env_file:
         load_env(a.env_file)
     model = a.model or DEFAULT_MODEL[a.provider]()
@@ -134,10 +134,15 @@ def main():
     files = [f for f in gt if (ROOT / "images" / f).exists()]
     if a.only:
         files = [f for f in files if f in a.only.split(",")]
-    out = ROOT / "results" / (f"{Path(a.rescore).name}_rescored_{time.strftime('%H%M')}" if a.rescore else f"{a.provider}_{model}_{time.strftime('%Y%m%d-%H%M')}")
+    if not files:
+        ap.error("no benchmark images matched the input selection")
+    try:
+        idx = index if index is not None else DBIndex()
+    except FileNotFoundError as exc:
+        ap.error(str(exc))
+    out = results_dir / (f"{Path(a.rescore).name}_rescored_{time.strftime('%H%M')}" if a.rescore else f"{a.provider}_{model}_{time.strftime('%Y%m%d-%H%M')}")
     (out / "raw").mkdir(parents=True, exist_ok=True)
     print(f"{len(files)} images, {a.provider}/{model}, double-read={'off' if a.no_double else 'on'} -> {out}")
-    idx = DBIndex()
 
     def one(f):
         if a.rescore:
@@ -221,7 +226,9 @@ def main():
     (out / "score.md").write_text("\n".join(md), encoding="utf-8")
     print("\n".join(md[:20]))
     print(f"\nFull report: {out / 'score.md'}")
+    return len(img_scores), len(errors), sum(r["dangerous"] for r in real)
 
 
 if __name__ == "__main__":
-    main()
+    _, errors, dangerous = main()
+    raise SystemExit(1 if errors or dangerous else 0)

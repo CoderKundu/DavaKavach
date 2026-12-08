@@ -19,6 +19,8 @@ test("expanding prescription search and pickup", async (t) => {
   const medicine = [];
   const stores = [];
   const searches = [];
+  const formFixtureCode = randomInt(2_000_000_000, 2_100_000_000);
+  const formFixtureName = `formfixture${randomBytes(8).toString("hex")}`;
   const newPatient = () => randomBytes(32).toString("hex");
 
   async function call(path, { input, cookie, patient, admin } = {}) {
@@ -87,6 +89,11 @@ test("expanding prescription search and pickup", async (t) => {
         VALUES ($1, $2, 10, '10 tablets', 'ok', $3, ARRAY[$2])`, [code, `${tag}-${index}`, key]);
       medicine.push({ code, key, ticket: sealTicket({ kind: "hold", line_no: index + 1, read_id: tag, salt_key: key, drug_code: code }) });
     }
+    await db.query(`INSERT INTO ja_products (drug_code, generic_name, mrp, unit_size, parse_status, salt_key, salts, form)
+      VALUES ($1, $2, 10, '10 capsules', 'ok', $3, ARRAY[$2], 'capsule'),
+             ($4, $5, 10, '10 tablets', 'ok', $6, ARRAY[$5], 'tablet')`,
+      [formFixtureCode, formFixtureName, `${formFixtureName} 10mg | capsule`,
+        formFixtureCode + 1, `${formFixtureName}x`, `${formFixtureName}x 10mg | tablet`]);
     await db.query("REFRESH MATERIALIZED VIEW medicine_options");
     for (const lon of [80.909, 80.916, 80.937, 80.97]) await register(lon);
     const [near, backup, middle, far] = stores;
@@ -94,6 +101,18 @@ test("expanding prescription search and pickup", async (t) => {
 
     t.beforeEach(async () => {
       await db.query("DELETE FROM stock_answers WHERE place_id = ANY($1::bigint[])", [stores.map((store) => store.id)]);
+    });
+
+    await t.test("medicine search respects the explicitly requested dosage form", async () => {
+      const q = `${formFixtureName} 10 mg`;
+      const correct = checked(await call("search", { input: { q, form: "capsule" } })).line;
+      assert.equal(correct.status, "matched");
+      assert.equal(correct.medicine.salt_key, `${formFixtureName} 10mg | capsule`);
+      const wrong = checked(await call("search", { input: { q, form: "tablet" } })).line;
+      assert.equal(wrong.status, "not_found");
+      assert.match(wrong.display.text_en, /written form/);
+      assert.equal(wrong.switch_allowed, false);
+      assert.equal(wrong.hold_ticket, undefined);
     });
 
     await t.test("a pharmacy is skipped only when every requested medicine is cached out of stock", async () => {
@@ -391,7 +410,8 @@ test("expanding prescription search and pickup", async (t) => {
       await db.query("DELETE FROM stock_answer_log WHERE place_id = ANY($1::bigint[])", [places]);
       await db.query("DELETE FROM shortage_counts WHERE district = $1", [tag]);
       await db.query("DELETE FROM places WHERE id = ANY($1::bigint[])", [places]);
-      await db.query("DELETE FROM ja_products WHERE drug_code = ANY($1::int[])", [medicine.map(({ code }) => code)]);
+      await db.query("DELETE FROM ja_products WHERE drug_code = ANY($1::int[])",
+        [[...medicine.map(({ code }) => code), formFixtureCode, formFixtureCode + 1]]);
       await db.query("REFRESH MATERIALIZED VIEW medicine_options");
     } finally { await db.end(); }
   }

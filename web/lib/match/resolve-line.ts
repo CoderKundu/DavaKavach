@@ -34,6 +34,18 @@ interface BrandHitRow {
   sim?: number;
 }
 
+const catalogFormsByInput: Record<string, readonly string[]> = {
+  tablet: ["tablet"],
+  capsule: ["capsule"],
+  syrup: ["oral liquid"],
+  suspension: ["oral liquid"],
+  injection: ["injection"],
+  drops: ["oral drops", "eye drops", "ear drops", "eye/ear drops", "nasal drops"],
+  cream_ointment_gel: ["cream", "ointment", "eye ointment", "gel", "oral gel", "lotion"],
+  inhaler: ["inhaler", "respules"],
+  sachet_powder: ["granules", "powder", "dusting powder"],
+};
+
 function normQuery(s: string): string {
   return s
     .toLowerCase()
@@ -79,6 +91,35 @@ async function getIconsForSaltKey(saltKey: string): Promise<string[]> {
     for (const ic of mapGroupToIcons(null, saltKey)) set.add(ic);
   }
   return Array.from(set);
+}
+
+function unmatchedLine(lineNo: number, queryText: string, formConflict = false) {
+  return {
+    line: {
+      line_no: lineNo,
+      status: "not_found" as const,
+      read_as: queryText,
+      medicine: null,
+      flags: { locked: false, lock_reasons: [], rx_schedule: null, banned_fdc: false },
+      switch_allowed: false,
+      display: {
+        badge: "gray" as const,
+        text_en: formConflict ? "No catalog match for the written form. Check the prescription."
+          : `"${queryText}" not found — edit name or consult doctor`,
+        text_hi: formConflict ? "लिखे हुए दवा के रूप का मिलान नहीं मिला। पर्ची जाँचें।"
+          : `"${queryText}" नहीं मिली — नाम सुधारें या डॉक्टर से पूछें`,
+      },
+      levels: null,
+      ticket: null,
+      symptom_check: null,
+      choices: null,
+      voice_hi: formConflict ? "लिखे हुए दवा के रूप का मिलान नहीं मिला। पर्ची जाँचें।"
+        : `${queryText} डेटाबेस में नहीं मिली। कृपया नाम सुधारें या दोबारा बोलें।`,
+    },
+    schemes: [],
+    esanjeevaniTriggers: ["unsure"],
+    lockReasonSummary: [formConflict ? `${queryText} does not match the written form` : `${queryText} not found`],
+  };
 }
 
 /**
@@ -134,23 +175,31 @@ export async function decideInputLine(params: {
       : rawName;
   const qNorm = normQuery(queryText);
   const baseNorm = normQuery(rawName);
+  const inputForm = line.form.trim().toLowerCase();
+  const writtenForms = Object.hasOwn(catalogFormsByInput, inputForm) ? catalogFormsByInput[inputForm] : undefined;
+  const matchesWrittenForm = ({ salt_key }: { salt_key: string }) =>
+    !writtenForms || writtenForms.includes((salt_key.split(" | ")[1] ?? "").replace(/ (sr|gr|dt|md)$/, ""));
 
   // 1) Check generic salt match first (e.g. "Paracetamol", "Metformin 500mg", "Paracetamol 500")
+  const genericName = baseNorm.replace(/(\d)\s+(mg|mcg|g|ml|iu)\b/g, "$1$2");
   const baseHasStrength =
-    strengthHint !== null && baseNorm.endsWith(strengthHint);
+    strengthHint !== null && genericName.endsWith(strengthHint);
   const genericPrefix = strengthHint
     ? baseHasStrength
-      ? `${baseNorm}%`
-      : `${baseNorm} ${strengthHint}%`
-    : `${baseNorm} %`;
-  const genericRows = (await sql`
+      ? genericName
+      : `${genericName} ${strengthHint}`
+    : `${genericName} `;
+  // The exact generic lookup ends at the strength boundary, including any concentration denominator.
+  const genericSearch = strengthHint && /[^\d.]/.test(strengthHint) ? `${genericPrefix} | ` : genericPrefix;
+  const genericMatches = (await sql`
     SELECT salt_key, n_brands::int AS n
     FROM medicine_options
-    WHERE salt_key LIKE ${genericPrefix}
+    WHERE starts_with(salt_key, ${genericSearch})
       AND salt_key NOT LIKE '%+%'
     ORDER BY n_brands::int DESC
     LIMIT 6
   `) as Array<{ salt_key: string; n: number }>;
+  const genericRows = genericMatches.filter(matchesWrittenForm);
 
   if (genericRows.length === 1 && strengthHint) {
     if (forceConfirmBySymptom) {
@@ -248,7 +297,7 @@ export async function decideInputLine(params: {
 
   // 2) Exact or prefix brand lookup in brands
   // Also match unit-attached suffixes seen across Neon `brands` (mg, mcg, gm, g, ml, iu, miu)
-  const exactPrefixRows = (await sql`
+  const exactPrefixMatches = (await sql`
     SELECT id, name, name_norm, manufacturer, mrp, pack_size, mrp_per_unit, salt_key, banned_fdc
     FROM brands
     WHERE salt_key IS NOT NULL
@@ -266,6 +315,7 @@ export async function decideInputLine(params: {
     ORDER BY length(name_norm) ASC
     LIMIT 20
   `) as BrandHitRow[];
+  const exactPrefixRows = exactPrefixMatches.filter(matchesWrittenForm);
 
   if (exactPrefixRows.length > 0) {
     // Group by distinct salt_key
@@ -381,6 +431,10 @@ export async function decideInputLine(params: {
     };
   }
 
+  if ((genericMatches.length && !genericRows.length) || exactPrefixMatches.length) {
+    return unmatchedLine(line.line_no, queryText, true);
+  }
+
   // 3) Fuzzy pg_trgm search -> ALWAYS gated by 12-icon symptom check (candidate name hidden!)
   // Uses word_similarity so "Ecoret 40" matches "ecorest 40 tablet" despite the form suffix.
   // If multiple distinct strengths/variants match (e.g. misspelled + no strength like "Pentosid"
@@ -394,7 +448,7 @@ export async function decideInputLine(params: {
       AND (name_norm % ${qNorm} OR ${qNorm} <% name_norm)
     ORDER BY sim DESC, length(name_norm) ASC
     LIMIT 25
-  `) as BrandHitRow[];
+  ` as BrandHitRow[]).filter(matchesWrittenForm);
 
   const best = fuzzyRows[0];
   if (best && Number(best.sim || 0) >= 0.5) {
@@ -488,7 +542,7 @@ export async function decideInputLine(params: {
       AND (salt_key % ${qNorm} OR ${qNorm} <% salt_key)
     ORDER BY sim DESC, n_brands::int DESC
     LIMIT 10
-  `) as Array<{ salt_key: string; n: number; sim: number }>;
+  ` as Array<{ salt_key: string; n: number; sim: number }>).filter(matchesWrittenForm);
 
   const bestSalt = fuzzySaltRows[0];
   if (bestSalt && Number(bestSalt.sim || 0) >= 0.48) {
@@ -561,30 +615,7 @@ export async function decideInputLine(params: {
     };
   }
 
-  // 4) Not found -> safe fallback + inline edit + e-Sanjeevani
-  return {
-    line: {
-      line_no: line.line_no,
-      status: "not_found",
-      read_as: queryText,
-      medicine: null,
-      flags: { locked: false, lock_reasons: [], rx_schedule: null, banned_fdc: false },
-      switch_allowed: false,
-      display: {
-        badge: "gray",
-        text_en: `"${queryText}" not found — edit name or consult doctor`,
-        text_hi: `"${queryText}" नहीं मिली — नाम सुधारें या डॉक्टर से पूछें`,
-      },
-      levels: null,
-      ticket: null,
-      symptom_check: null,
-      choices: null,
-      voice_hi: `${queryText} डेटाबेस में नहीं मिली। कृपया नाम सुधारें या दोबारा बोलें।`,
-    },
-    schemes: [],
-    esanjeevaniTriggers: ["unsure"],
-    lockReasonSummary: [`${queryText} not found`],
-  };
+  return unmatchedLine(line.line_no, queryText);
 }
 
 export async function resolveSealedTicket(params: {

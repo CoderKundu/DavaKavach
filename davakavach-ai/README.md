@@ -16,8 +16,8 @@ photo ──► model (prompt + strict JSON schema) ──► matcher.py (DB loo
 | `harness/providers.py` | `read_image(path, "gemini"|"openai")`. Stdlib only. Keys from env only. `GEMINI_MODEL` (default `gemini-3.8-flash`), `OPENAI_MODEL` (default `gpt-5.4`), `OPENAI_IMAGE_DETAIL` (default `original`, the OpenAI cookbook setting for handwriting). |
 | `harness/matcher.py` | Code decides. Name → candidates in `brands.csv` (exact, then base name + strength, then generic salt, then fuzzy) → one salt_key or ask. Locks from `high_risk_salts.csv` (respects `lock_forms`/`sr_only`), Schedule from `rx_schedule.csv`, banned from `rules/banned_fdc_brand_hits.csv`. MRP regex check. Hindi voice lines from templates (never model text). |
 | `harness/run_bench.py` | Runs all images, both reads, scores, writes `results/<provider>_<model>_<time>/score.md`. |
-| `harness/gen_testset.py` | Rebuilds the synthetic test set + `ground_truth/ground_truth.csv`. |
-| `harness/selftest_symptom.py` | Symptom-gate checks (Ecoret→Ecorest, Thyronrom, Glimy, Placida, Dolo): must print ALL PASS. |
+| `harness/gen_testset.py` | Rebuilds the synthetic test set and ground truth. Requires NumPy, Pillow with RAQM support, and the platform's Arial/Courier New or DejaVu fonts. |
+| `harness/selftest_symptom.py` | Symptom-gate checks using a synthetic catalog. Prints ALL PASS on success. |
 | `harness/selftest_mock.py` | Dry run with a fake model that returns the ground truth (checks the plumbing; must show 0 dangerous). |
 | `ground_truth/` | `ground_truth.csv` (filled), template + how-to for adding real photos. |
 | `images/` | Test photos. |
@@ -42,7 +42,8 @@ A verified read is still only *trusted* after 2 sites or the store agree (6 Dec 
 python3 run_bench.py --provider gemini --env-file "C:/Users/<you>/Downloads/dk_ai/.env"
 # OpenAI, when the organisers' credits arrive. Same images, same scorer:
 python3 run_bench.py --provider openai --env-file ".../dk_ai/.env"      # OPENAI_API_KEY, optional OPENAI_MODEL
-python3 selftest_mock.py                                                # plumbing check, no key needed
+python3 selftest_mock.py                                                # offline plumbing check with synthetic data
+python3 selftest_symptom.py                                             # offline symptom-gate checks
 ```
 `.env` lines: `GEMINI_API_KEY=...`, `OPENAI_API_KEY=...`, `OPENAI_MODEL=...`. Never put keys in project files.
 Set `DK_DB=/path/to/davakavach-db` if the DB folder isn't next to this one. Brands index takes ~3 s to load.

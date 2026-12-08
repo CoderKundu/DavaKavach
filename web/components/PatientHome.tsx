@@ -46,6 +46,7 @@ export default function PatientHome() {
     null
   );
   const [cancelling, setCancelling] = useState(false);
+  const [cancelError, setCancelError] = useState<string | null>(null);
 
   // Manual token lookup ("मेरा टोकन / My Token")
   const [showTokenLookup, setShowTokenLookup] = useState(false);
@@ -132,8 +133,9 @@ export default function PatientHome() {
     const devId = getDeviceId();
     if (!devId) return;
     setCancelling(true);
+    setCancelError(null);
     try {
-      await fetch(
+      const response = await fetch(
         `/api/holds/requests/${encodeURIComponent(activeHold.request_id)}/cancel`,
         {
           method: "POST",
@@ -141,8 +143,16 @@ export default function PatientHome() {
           body: JSON.stringify({ device_id: devId }),
         }
       );
+      if (!response.ok) {
+        const data = await response.json().catch(() => null);
+        throw new Error(data?.error?.[`message_${lang}`]);
+      }
       window.localStorage.removeItem(ACTIVE_HOLD_STORAGE_KEY);
       setActiveHold(null);
+    } catch (error) {
+      setCancelError((error instanceof Error && error.message) || (lang === "hi"
+        ? "होल्ड रद्द नहीं हुआ। फिर से कोशिश करें।"
+        : "Could not cancel the hold. Please try again."));
     } finally {
       setCancelling(false);
     }
@@ -152,17 +162,26 @@ export default function PatientHome() {
     e.preventDefault();
     const cleaned = tokenQuery.trim().toUpperCase();
     if (!cleaned) return;
-    setLookupLoading(true);
     setLookupError(null);
     setLookedUpHold(null);
+    const devId = getDeviceId();
+    if (!devId) {
+      setLookupError(lang === "hi" ? "जिस ब्राउज़र पर होल्ड बनाया था, उसी पर टोकन खोजें।"
+        : "Open the browser where you originally reserved the medicines.");
+      return;
+    }
+    setLookupLoading(true);
     try {
-      const res = await fetch(`/api/holds/${encodeURIComponent(cleaned)}`);
+      const res = await fetch(`/api/holds/${encodeURIComponent(cleaned)}`, {
+        cache: "no-store",
+        headers: { "x-device-id": devId },
+      });
       const data = await res.json();
       if (!res.ok) {
         setLookupError(
           lang === "hi"
-            ? data.message_hi || "यह टोकन नहीं मिला।"
-            : data.message_en || "Token not found."
+            ? data.error?.message_hi || "यह टोकन नहीं मिला।"
+            : data.error?.message_en || "Token not found."
         );
         return;
       }
@@ -370,6 +389,8 @@ export default function PatientHome() {
             )}
           </section>
         )}
+
+        {activeHold && cancelError && <p role="alert" className="text-sm text-rose-900">{cancelError}</p>}
 
         {/* Simple, Human Headline */}
         <section className="space-y-2 pt-1">

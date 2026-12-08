@@ -7,10 +7,10 @@ safety rules (Pan vs Pan-D, Thyronorm 50, glimepiride lock, rejects) with exact 
 
 python3 -I gen_testset.py  -> ../images/*.jpg and ../ground_truth/ground_truth.csv
 """
-import csv, math, random, re
+import csv, math, os, random, re
 from pathlib import Path
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, features
 
 H = Path(__file__).resolve().parent
 OUT = H.parent / "images"
@@ -27,8 +27,10 @@ HAND = {  # name -> (latin font, devanagari font, messiness 0..1)
     "cedarville": ("cedarville-cursive-latin-400-normal.woff", "kalam-devanagari-400-normal.woff", 0.75),
     "aurore": ("la-belle-aurore-latin-400-normal.woff", "kalam-devanagari-400-normal.woff", 0.9),
 }
-PRINT_LAT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
-PRINT_LAT_B = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+PRINT_LAT = "arial.ttf" if os.name == "nt" else "DejaVuSans.ttf"
+PRINT_LAT_B = "arialbd.ttf" if os.name == "nt" else "DejaVuSans-Bold.ttf"
+MONO_LAT = "cour.ttf" if os.name == "nt" else "DejaVuSansMono.ttf"
+MONO_LAT_B = "courbd.ttf" if os.name == "nt" else "DejaVuSansMono-Bold.ttf"
 PRINT_DEV = str(F / "noto-sans-devanagari-devanagari-400-normal.woff")
 PRINT_DEV_B = str(F / "noto-sans-devanagari-devanagari-700-normal.woff")
 
@@ -284,7 +286,7 @@ def make_strip(s, rng):
 def make_bill(rng):
     page = Image.new("RGBA", (800, 1400), (246, 246, 240, 255))
     d = ImageDraw.Draw(page)
-    f, fb = font("/usr/share/fonts/truetype/liberation/LiberationMono-Regular.ttf", 28), font("/usr/share/fonts/truetype/liberation/LiberationMono-Bold.ttf", 34)
+    f, fb = font(MONO_LAT, 28), font(MONO_LAT_B, 34)
     y = 40
     for t, ff in [("SHREE GANESH KIRANA STORE", fb), ("Example Market, Lucknow (fictional)", f), ("GSTIN: XXXXXXXXXXXXXXX", f), ("-" * 40, f),
                   ("Item            Qty    Amount", f), ("-" * 40, f), ("Aashirvaad Atta 5kg  1   285.00", f), ("Toor Dal 1kg         1   168.00", f),
@@ -295,26 +297,33 @@ def make_bill(rng):
 
 
 def main():
-    OUT.mkdir(exist_ok=True)
+    if not features.check_feature("raqm"):
+        raise SystemExit("Generate the test images with a Pillow build that supports RAQM for Hindi text shaping.")
+    for path in (PRINT_LAT, PRINT_LAT_B, MONO_LAT, MONO_LAT_B, PRINT_DEV, PRINT_DEV_B):
+        try:
+            font(path, 24)
+        except OSError as error:
+            raise SystemExit(f"Required font {path} could not be loaded: {error}") from error
     rows = []
     hdr = ["image_file", "image_kind", "expected_verdict", "line_no", "name_as_written", "salt_if_known", "strength", "form",
            "dose_pattern", "duration", "readable", "strip_mrp", "strip_expiry", "strip_batch", "expected_salt_key", "expect_locked", "crossed_out", "source", "notes"]
     import sys
     sys.path.insert(0, str(H))
-    from matcher import DBIndex
-    idx = DBIndex()
+    from matcher import load_high_risk, lock_reasons
+    high_risk = load_high_risk()
+    OUT.mkdir(exist_ok=True)
     for i, item in enumerate(RX):
         rng = random.Random(100 + i)
         make_rx(item, rng).save(OUT / item[0], quality=rng.randint(70, 85))
         kind = "printed_prescription" if item[1] == "PRINTED" else "handwritten_prescription"
         for n, ln in enumerate(item[3], 1):
-            lock = "yes" if ln[8] and idx.locked(ln[8]) else "no"
+            lock = "yes" if ln[8] and lock_reasons(ln[8], high_risk) else "no"
             rows.append([item[0], kind, "ok", n, ln[1], ln[2], ln[3], ln[4], ln[5], ln[6], ln[7], "", "", "", ln[8], lock,
                          "yes" if ln[10] else "no", f"synthetic:{item[1]}", ln[9]])
     for i, s in enumerate(STRIPS):
         rng = random.Random(300 + i)
         make_strip(s, rng).save(OUT / s[0], quality=80)
-        lock = "yes" if idx.locked(s[8]) else "no"
+        lock = "yes" if lock_reasons(s[8], high_risk) else "no"
         kind = "medicine_box_or_bottle" if "Bottle" in s[5] else "medicine_strip"
         rows.append([s[0], kind, "ok", 1, s[1], "", "", "tablet" if "Capsule" not in s[5] else "capsule", "", "", "partly" if s[9] else "yes",
                      f"{s[4]:.2f}", s[6].replace("EXP. ", ""), s[7].replace("B.No. ", ""), s[8], lock, "no", "synthetic:strip", s[10]])

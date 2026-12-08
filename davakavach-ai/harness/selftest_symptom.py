@@ -1,9 +1,8 @@
 """Symptom-icon gate checks (no API). python3 selftest_symptom.py -> prints PASS/FAIL per case."""
-import os, sys
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import matcher as M
+from selftest_fixtures import fixture_index
 
-idx = M.DBIndex()
+idx = fixture_index()
 
 
 def L(n, name, st, form, rs="clear", c=0.95):
@@ -17,7 +16,7 @@ CASES = [
     (L(2, "Thyronrom", "50", "tablet"), "thyroid", "matched", False),       # passes but stays LOCKED
     (L(2, "Thyronrom", "50", "tablet"), "fever_pain", "unsure", False),
     (L(3, "Glimy", "2", "tablet", "unsure"), "diabetes", "matched", False),  # locked sulfonylurea
-    (L(4, "Placida", None, "tablet", "unsure"), "mind_sleep", "matched", True),
+    (L(4, "MindTest", None, "tablet", "unsure"), "mind_sleep", "matched", True),
     (L(5, "Dolo", "650", "tablet", "unsure", 0.6), "acidity_gas", "unsure", False),  # class from single-salt products only
     (L(6, "Dolo", "650", "tablet", "unsure", 0.6), "dont_know", "unsure", False),
 ]
@@ -35,3 +34,4 @@ d = M.decide_line(idx, L(1, "Pan-D", None, "capsule"))
 ok &= d["status"] == "matched"
 print("PASS" if d["status"] == "matched" else "FAIL", "Pan-D exact clear -> matched without grid")
 print("ALL PASS" if ok else "SOME FAILED")
+raise SystemExit(0 if ok else 1)
