@@ -1,0 +1,234 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "properties": {
+  "image_check": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "verdict": {
+     "type": "string",
+     "enum": [
+      "ok",
+      "blurry",
+      "cropped_or_dark",
+      "selfie_or_person",
+      "not_medical"
+     ]
+    },
+    "image_kind": {
+     "type": "string",
+     "enum": [
+      "handwritten_prescription",
+      "printed_prescription",
+      "medicine_strip",
+      "medicine_box_or_bottle",
+      "person",
+      "other"
+     ]
+    },
+    "reason": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "verdict",
+    "image_kind",
+    "reason"
+   ]
+  },
+  "lines": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "line_no": {
+      "type": "integer"
+     },
+     "raw_text": {
+      "type": "string"
+     },
+     "medicine_name": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "strength": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "form": {
+      "type": "string",
+      "enum": [
+       "tablet",
+       "capsule",
+       "syrup",
+       "suspension",
+       "injection",
+       "drops",
+       "cream_ointment_gel",
+       "inhaler",
+       "sachet_powder",
+       "other",
+       "unknown"
+      ]
+     },
+     "dose_pattern": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "duration": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "written_composition": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "read_status": {
+      "type": "string",
+      "enum": [
+       "clear",
+       "unsure",
+       "unreadable"
+      ]
+     },
+     "alternate_reading": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "crossed_out": {
+      "type": "boolean"
+     },
+     "likely_use": {
+      "type": "string",
+      "enum": [
+       "fever_pain",
+       "acidity_gas",
+       "cough_cold_allergy",
+       "infection",
+       "diabetes",
+       "bp_heart",
+       "thyroid",
+       "vitamins_supplements",
+       "skin",
+       "other",
+       "unknown"
+      ]
+     },
+     "confidence": {
+      "type": "number"
+     },
+     "given_in_clinic": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "line_no",
+     "raw_text",
+     "medicine_name",
+     "strength",
+     "form",
+     "dose_pattern",
+     "duration",
+     "written_composition",
+     "read_status",
+     "alternate_reading",
+     "crossed_out",
+     "likely_use",
+     "confidence",
+     "given_in_clinic"
+    ]
+   }
+  },
+  "strip": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "brand_text": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "composition_text": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "pack_text": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "expiry_text": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "batch_text": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "mrp_text": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "mrp_value": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "mrp_fully_visible": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "brand_text",
+    "composition_text",
+    "pack_text",
+    "expiry_text",
+    "batch_text",
+    "mrp_text",
+    "mrp_value",
+    "mrp_fully_visible"
+   ]
+  },
+  "overall_confidence": {
+   "type": "number"
+  },
+  "patient_age_text": {
+   "type": [
+    "string",
+    "null"
+   ]
+  }
+ },
+ "required": [
+  "image_check",
+  "lines",
+  "strip",
+  "overall_confidence",
+  "patient_age_text"
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "read1": {
+  "image_check": {
+   "verdict": "ok",
+   "image_kind": "medicine_strip",
+   "reason": "Clear image of a medicine strip."
+  },
+  "lines": [
+   {
+    "line_no": 1,
+    "raw_text": "Glimy 2",
+    "medicine_name": "Glimy",
+    "strength": "2",
+    "form": "tablet",
+    "dose_pattern": null,
+    "duration": null,
+    "written_composition": "Glimepiride IP 2 mg",
+    "read_status": "clear",
+    "alternate_reading": null,
+    "crossed_out": false,
+    "likely_use": "diabetes",
+    "confidence": 1.0
+   }
+  ],
+  "strip": {
+   "brand_text": "Glimy 2",
+   "composition_text": "Each uncoated tablet contains: Glimepiride IP 2 mg",
+   "pack_text": "10 Tablets",
+   "expiry_text": "EXP. 07/2027",
+   "batch_text": "B.No. GLM2219",
+   "mrp_text": "MRP ₹98.77 / 10 Tablets",
+   "mrp_value": 98.77,
+   "mrp_fully_visible": true
+  },
+  "overall_confidence": 1.0
+ },
+ "meta1": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "latency_s": 1.74,
+  "tokens_in": 2374,
+  "tokens_out": 349,
+  "cost_usd": 0.000377
+ },
+ "read2": {
+  "image_check": {
+   "verdict": "ok",
+   "image_kind": "medicine_strip",
+   "reason": "Clear image of a medicine strip."
+  },
+  "lines": [
+   {
+    "line_no": 1,
+    "raw_text": "Glimy 2",
+    "medicine_name": "Glimy",
+    "strength": "2",
+    "form": "tablet",
+    "dose_pattern": null,
+    "duration": null,
+    "written_composition": "Glimepiride IP 2 mg",
+    "read_status": "clear",
+    "alternate_reading": null,
+    "crossed_out": false,
+    "likely_use": "diabetes",
+    "confidence": 1.0
+   }
+  ],
+  "strip": {
+   "brand_text": "Glimy 2",
+   "composition_text": "Each uncoated tablet contains: Glimepiride IP 2 mg",
+   "pack_text": "10 Tablets",
+   "expiry_text": "EXP. 07/2027",
+   "batch_text": "B.No. GLM2219",
+   "mrp_text": "MRP ₹98.77 / 10 Tablets",
+   "mrp_value": 98.77,
+   "mrp_fully_visible": true
+  },
+  "overall_confidence": 1.0
+ },
+ "meta2": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "latency_s": 2.23,
+  "tokens_in": 2374,
+  "tokens_out": 349,
+  "cost_usd": 0.000377
+ },
+ "error": null
+}

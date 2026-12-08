@@ -1,0 +1,1044 @@
+list,entry,base,matched,n_brands
+schedule_H,Abacavir,abacavir,abacavir,11
+schedule_H,Abciximab,abciximab,abciximab,2
+schedule_H,Acamprosate Calcium,acamprosate calcium,,0
+schedule_H,Acebutolol Hydrochloride,acebutolol,,0
+schedule_H,Acitretin,acitretin,acitretin,26
+schedule_H,Aclarubicin,aclarubicin,,0
+schedule_H,Actilyse,actilyse,,0
+schedule_H,Acyclovir,acyclovir,acyclovir,324
+schedule_H,Adenosine,adenosine,adenosine,13
+schedule_H,Adrenocorticotrophic Hormone,adrenocorticotrophic hormone,,0
+schedule_H,Albendazole,albendazole,albendazole,1295
+schedule_H,Alclometasone,alclometasone,,0
+schedule_H,Alclometasone Dipropionate,alclometasone,,0
+schedule_H,Alendronate Sodium,alendronate,alendronate,1
+schedule_H,Allopurinol,allopurinol,allopurinol,159
+schedule_H,Alphachymotrypsin,alphachymotrypsin,,0
+schedule_H,Alprostadil,alprostadil,alprostadil,5
+schedule_H,Amantadine Hydrochloride,amantadine,amantadine,13
+schedule_H,Amifostine,amifostine,amifostine,8
+schedule_H,Amikacin Sulphate,amikacin,amikacin,1795
+schedule_H,Amiloride Hydrochloride,amiloride,amiloride,17
+schedule_H,Amineptine,amineptine,amineptine,1
+schedule_H,Aminoglutethimide,aminoglutethimide,,0
+schedule_H,Aminosalicylic Acid,aminosalicylic acid,,0
+schedule_H,Amiodarone Hydrochloride,amiodarone,amiodarone,35
+schedule_H,Amitriptyline,amitriptyline,amitriptyline,606
+schedule_H,Amlodipine Besylate,amlodipine,amlodipine|s amlodipine,2647
+schedule_H,Amoscanate,amoscanate,,0
+schedule_H,Amoxapine,amoxapine,amoxapine,22
+schedule_H,Amrinone Lactate,amrinone,amrinone,2
+schedule_H,Analgin,analgin,,0
+schedule_H,Metamizole,metamizole,metamizole,5
+schedule_H,Dipyrone,dipyrone,,0
+schedule_H,Apraclonidine,apraclonidine,,0
+schedule_H,Aprotinin,aprotinin,aprotinin,6
+schedule_H,Arteether,arteether,alpha beta arteether|arteether,564
+schedule_H,Artemether,artemether,artemether,378
+schedule_H,Artesunate,artesunate,artesunate,500
+schedule_H,Articaine Hydrochloride,articaine,,0
+schedule_H,Atenolol,atenolol,atenolol,781
+schedule_H,Atorvastatin,atorvastatin,atorvastatin,2342
+schedule_H,Atracurium Besylate,atracurium,atracurium,28
+schedule_H,Auranofin,auranofin,,0
+schedule_H,Azathioprine,azathioprine,azathioprine,54
+schedule_H,Aztreonam,aztreonam,aztreonam,64
+schedule_H,Bacampicillin,bacampicillin,bacampicillin,1
+schedule_H,Baclofen,baclofen,baclofen,172
+schedule_H,Balsalazide,balsalazide,balsalazide,2
+schedule_H,Bambuterol,bambuterol,bambuterol,24
+schedule_H,Barbituric Acid,barbituric acid,,0
+schedule_H,Basiliximab,basiliximab,basiliximab,1
+schedule_H,Beclomethasone,beclometasone,beclometasone,787
+schedule_H,Benazepril Hydrochloride,benazepril,benazepril,5
+schedule_H,Benidipine Hydrochloride,benidipine,benidipine,137
+schedule_H,Benserazide Hydrochloride,benserazide,benserazide,1
+schedule_H,Betahistine Dihydrochloride,betahistine,betahistine,1008
+schedule_H,Betamethasone,betamethasone,betamethasone|betamethasone dipropionate|betamethasone sodium phosphate|betamethasone valerate,346
+schedule_H,Bethanidine Sulphate,bethanidine,,0
+schedule_H,Bezafibrate,bezafibrate,bezafibrate,1
+schedule_H,Bicalutamide,bicalutamide,bicalutamide,29
+schedule_H,Biclotymol,biclotymol,,0
+schedule_H,Bifonazole,bifonazole,bifonazole,13
+schedule_H,Bimatoprost,bimatoprost,bimatoprost,43
+schedule_H,Biperiden Hydrochloride,biperiden,,0
+schedule_H,Biphenyl Acetic Acid,biphenyl acetic acid,,0
+schedule_H,Felbinac,felbinac,felbinac,1
+schedule_H,Bitoscanate,bitoscanate,,0
+schedule_H,Bleomycin,bleomycin,bleomycin,19
+schedule_H,Brimonidine Tartrate,brimonidine,brimonidine,101
+schedule_H,Bromhexine Hydrochloride,bromhexine,bromhexine|bromhexine expectorant,936
+schedule_H,Bromocriptine Mesylate,bromocriptine,bromocriptine,31
+schedule_H,Budesonide,budesonide,budesonide|budesonide respirator,245
+schedule_H,Bulaquine,bulaquine,,0
+schedule_H,Bupivacaine Hydrochloride,bupivacaine,bupivacaine,27
+schedule_H,Bupropion,bupropion,bupropion,35
+schedule_H,Buspirone,buspirone,buspirone,20
+schedule_H,Butenafine Hydrochloride,butenafine,butenafine,4
+schedule_H,Butorphanol Tartrate,butorphanol,butorphanol,4
+schedule_H,Cabergoline,cabergoline,cabergoline,36
+schedule_H,Calcium Dobesilate,calcium dobesilate,calcium dobesilate,87
+schedule_H,Candesartan,candesartan,candesartan,20
+schedule_H,Capecitabine,capecitabine,capecitabine,59
+schedule_H,Captopril,captopril,captopril,7
+schedule_H,Carbidopa,carbidopa,carbidopa,29
+schedule_H,Carbocisteine,carbocisteine,carbocisteine,15
+schedule_H,Carboplatin,carboplatin,carboplatin,67
+schedule_H,Carboquone,carboquone,,0
+schedule_H,Carisoprodol,carisoprodol,carisoprodol,5
+schedule_H,Carteolol Hydrochloride,carteolol,,0
+schedule_H,Carvedilol,carvedilol,carvedilol,198
+schedule_H,Cefadroxil,cefadroxil,cefadroxil,569
+schedule_H,Cefazolin Sodium,cefazolin,cefazolin,27
+schedule_H,Cefotaxime Sodium,cefotaxime,cefotaxime,328
+schedule_H,Cefuroxime,cefuroxime,cefuroxime,3241
+schedule_H,Celecoxib,celecoxib,celecoxib,44
+schedule_H,Centbutindole,centbutindole,,0
+schedule_H,Centchroman,centchroman,centchroman,10
+schedule_H,Ormeloxifene,ormeloxifene,,0
+schedule_H,Centpropazine,centpropazine,,0
+schedule_H,Cetirizine Hydrochloride,cetirizine,cetirizine|cetirizine dihydrochloride|cetirizine hydrochloride,1374
+schedule_H,Chenodeoxycholic Acid,chenodeoxycholic acid,,0
+schedule_H,Chlormezanone,chlormezanone,chlormezanone,1
+schedule_H,Chlorpromazine,chlorpromazine,chlorpromazine,124
+schedule_H,Chlorzoxazone,chlorzoxazone,chlorzoxazone,68
+schedule_H,Ciclopirox Olamine,ciclopirox,ciclopirox|ciclopirox olamine|ciclopirox olamine nail lacquer,43
+schedule_H,Cimetidine,cimetidine,cimetidine,8
+schedule_H,Cinnarizine,cinnarizine,cinnarizine,427
+schedule_H,Ciprofloxacin Hydrochloride,ciprofloxacin,ciprofloxacin,1786
+schedule_H,Cisplatin,cisplatin,cisplatin,45
+schedule_H,Citalopram Hydrobromide,citalopram,citalopram,65
+schedule_H,Clarithromycin,clarithromycin,clarithromycin,331
+schedule_H,Clavulanic Acid,clavulanic acid,clavulanic acid,8455
+schedule_H,Clidinium Bromide,clidinium,clidinium,129
+schedule_H,Clindamycin,clindamycin,clindamycin,872
+schedule_H,Clobazam,clobazam,clobazam,205
+schedule_H,Clobetasol Propionate,clobetasol,clobetasol,1118
+schedule_H,Clobetasone Butyrate,clobetasone,clobetasone,21
+schedule_H,Clofibrate,clofibrate,,0
+schedule_H,Clonazepam,clonazepam,clonazepam,1583
+schedule_H,Clonidine Hydrochloride,clonidine,clonidine,21
+schedule_H,Clopamide,clopamide,,0
+schedule_H,Clopidogrel Bisulphate,clopidogrel,clopidogrel,729
+schedule_H,Clostebol Acetate,clostebol,,0
+schedule_H,Clotrimazole,clotrimazole,clotrimazole|clotrimazole mouth,844
+schedule_H,Clozapine,clozapine,clozapine,168
+schedule_H,Colchicine,colchicine,colchicine,8
+schedule_H,Cotrimoxazole,cotrimoxazole,,0
+schedule_H,Cyclandelate,cyclandelate,cyclandelate,9
+schedule_H,Cyclosporin,cyclosporin,cyclosporin|cyclosporin capulses,2
+schedule_H,Ciclosporin,ciclosporin,ciclosporin,89
+schedule_H,Daclizumab,daclizumab,,0
+schedule_H,Danazol,danazol,danazol,45
+schedule_H,Dapsone,dapsone,dapsone,7
+schedule_H,Desloratadine,desloratadine,desloratadine,177
+schedule_H,Desmopressin,desmopressin,desmopressin,11
+schedule_H,Desogestrel,desogestrel,desogestrel,34
+schedule_H,Desonide,desonide,desonide,28
+schedule_H,Desoximetasone,desoximetasone,desoximetasone,4
+schedule_H,Dexamethasone,dexamethasone,dexamethasone,515
+schedule_H,Dexrazoxane,dexrazoxane,,0
+schedule_H,Dextranomer,dextranomer,,0
+schedule_H,Dextropropoxyphene,dextropropoxyphene,dextropropoxyphene,17
+schedule_H,Disodium Pamidronate,pamidronate,pamidronate,12
+schedule_H,Pamidronate,pamidronate,pamidronate,12
+schedule_H,Diazoxide,diazoxide,diazoxide,2
+schedule_H,Diclofenac Sodium,diclofenac,diclofenac potassium|diclofenac sodium,13
+schedule_H,Diclofenac Potassium,diclofenac,diclofenac potassium|diclofenac sodium,13
+schedule_H,Diclofenac Acid,diclofenac acid,,0
+schedule_H,Diclofenac,diclofenac,diclofenac potassium|diclofenac sodium,13
+schedule_H,Dicyclomine Hydrochloride,dicycloverine,dicycloverine,1042
+schedule_H,Didanosine,didanosine,didanosine,5
+schedule_H,Diflorasone Diacetate,diflorasone,diflorasone diacetate,1
+schedule_H,Digoxin,digoxin,digoxin,20
+schedule_H,Dilazep Hydrochloride,dilazep,,0
+schedule_H,Diltiazem,diltiazem,diltiazem,141
+schedule_H,Dinoprostone,dinoprostone,dinoprostone,6
+schedule_H,Dipivefrin Hydrochloride,dipivefrin,,0
+schedule_H,Disopyramide,disopyramide,disopyramide,1
+schedule_H,Docetaxel,docetaxel,docetaxel,119
+schedule_H,Domperidone,domperidone,domperidone,8695
+schedule_H,Donepezil Hydrochloride,donepezil,donepezil,130
+schedule_H,Dopamine Hydrochloride,dopamine,dopamine,21
+schedule_H,Dothiepin Hydrochloride,dothiepin,,0
+schedule_H,Dosulepin,dosulepin,dosulepin,156
+schedule_H,Doxapram Hydrochloride,doxapram,doxapram,1
+schedule_H,Doxazosin Mesylate,doxazosin,doxazosin,8
+schedule_H,Doxepin Hydrochloride,doxepin,doxepin,49
+schedule_H,Doxorubicin Hydrochloride,doxorubicin,doxorubicin,98
+schedule_H,Drotrecogin Alfa,drotrecogin alfa,,0
+schedule_H,Ebastine,ebastine,ebastine,113
+schedule_H,Econazole,econazole,econazole,3
+schedule_H,Efavirenz,efavirenz,efavirenz,25
+schedule_H,Enalapril Maleate,enalapril,enalapril,173
+schedule_H,Enfenamic Acid,enfenamic acid,,0
+schedule_H,Epinephrine,epinephrine,epinephrine,19
+schedule_H,Adrenaline,epinephrine,epinephrine,19
+schedule_H,Epirubicin,epirubicin,epirubicin,71
+schedule_H,Eptifibatide,eptifibatide,eptifibatide,23
+schedule_H,Esomeprazole,esomeprazole,esomeprazole|esomeprazole gastro resistance|esomeprazole magnessium,1300
+schedule_H,Estradiol Succinate,estradiol,estradiol|ethinyl estradiol,242
+schedule_H,Estramustine Phosphate,estramustine,estramustine,2
+schedule_H,Etanercept,etanercept,etanercept,5
+schedule_H,Ethacridine Lactate,ethacridine,ethacridine,2
+schedule_H,Ethamsylate,ethamsylate,ethamsylate,399
+schedule_H,Etamsylate,etamsylate,etamsylate,2
+schedule_H,Ethinyloestradiol,ethinyloestradiol,,0
+schedule_H,Ethinyl Estradiol,ethinyl estradiol,ethinyl estradiol,151
+schedule_H,Etidronate Disodium,etidronate,etidronate,3
+schedule_H,Etizolam,etizolam,etizolam,515
+schedule_H,Etodolac,etodolac,etodolac|s etodolac,240
+schedule_H,Etomidate,etomidate,etomidate,4
+schedule_H,Etoposide,etoposide,etoposide,34
+schedule_H,Exemestane,exemestane,exemestane,7
+schedule_H,Famciclovir,famciclovir,famciclovir,17
+schedule_H,Famotidine,famotidine,famotidine,92
+schedule_H,Fenbendazole,fenbendazole,,0
+schedule_H,Fenofibrate,fenofibrate,choline fenofibrate|fenofibrate,644
+schedule_H,Fexofenadine,fexofenadine,fexofenadine,1505
+schedule_H,Finasteride,finasteride,finasteride,211
+schedule_H,Flavoxate Hydrochloride,flavoxate,flavoxate,180
+schedule_H,Fludarabine,fludarabine,fludarabine,9
+schedule_H,Flufenamic Acid,flufenamic acid,,0
+schedule_H,Flunarizine Hydrochloride,flunarizine,flunarizine,469
+schedule_H,Fluocinolone Acetonide,fluocinolone,fluocinolone,99
+schedule_H,Fluocinonide,fluocinonide,fluocinonide,1
+schedule_H,Fluorouracil,fluorouracil,fluorouracil,24
+schedule_H,Fluoxetine Hydrochloride,fluoxetine,fluoxetine,462
+schedule_H,Flupenthixol,flupenthixol,flupenthixol,221
+schedule_H,Flupentixol,flupentixol,flupentixol,2
+schedule_H,Fluphenazine,fluphenazine,fluphenazine,12
+schedule_H,Flurazepam,flurazepam,flurazepam,6
+schedule_H,Flurbiprofen,flurbiprofen,flurbiprofen,68
+schedule_H,Flutamide,flutamide,flutamide,7
+schedule_H,Fluticasone Propionate,fluticasone,fluticasone|fluticasone furoate,351
+schedule_H,Fluvoxamine Maleate,fluvoxamine,fluvoxamine,114
+schedule_H,Formestane,formestane,,0
+schedule_H,Fosfestrol Sodium,fosfestrol,fosfestrol,2
+schedule_H,Fosinopril Sodium,fosinopril,fosinopril,4
+schedule_H,Fosphenytoin Sodium,fosphenytoin,fosphenytoin,10
+schedule_H,Fotemustine,fotemustine,,0
+schedule_H,Gabapentin,gabapentin,gabapentin,1357
+schedule_H,Galantamine Hydrobromide,galantamine,galantamine,3
+schedule_H,Gallamine,gallamine,,0
+schedule_H,Ganciclovir,ganciclovir,ganciclovir,21
+schedule_H,Ganirelix,ganirelix,,0
+schedule_H,Gatifloxacin,gatifloxacin,gatifloxacin,437
+schedule_H,Gemcitabine,gemcitabine,gemcitabine,102
+schedule_H,Gemfibrozil,gemfibrozil,gemfibrozil,7
+schedule_H,Gemtuzumab,gemtuzumab,,0
+schedule_H,Gliclazide,gliclazide,gliclazide,768
+schedule_H,Glimepiride,glimepiride,glimepiride,4393
+schedule_H,Glucagon,glucagon,glucagon,3
+schedule_H,Glycopyrrolate,glycopyrrolate,glycopyrrolate,48
+schedule_H,Glycopyrronium,glycopyrronium,glycopyrronium,1
+schedule_H,Glydiazinamide,glydiazinamide,,0
+schedule_H,Goserelin Acetate,goserelin,goserelin,3
+schedule_H,Granisetron,granisetron,granisetron,73
+schedule_H,Guanethidine,guanethidine,,0
+schedule_H,Gugulipid,gugulipid,,0
+schedule_H,Halobetasol Propionate,halobetasol,halobetasol|halobetasol fusidic acid 0 05,119
+schedule_H,Halometasone,halometasone,halometasone,4
+schedule_H,Haloperidol,haloperidol,haloperidol|haloperidol decanoate,266
+schedule_H,Heparin,heparin,heparin,88
+schedule_H,Hepatitis B Vaccine,hepatitis b vaccine,hepatitis b vaccine,33
+schedule_H,Hyaluronidase,hyaluronidase,hyaluronidase,7
+schedule_H,Hydrocortisone Butyrate,hydrocortisone,hydrocortisone|hydrocortisone acetate|hydrocortisone sodium succinate,238
+schedule_H,Hydrotalcite,hydrotalcite,hydrotalcite,3
+schedule_H,Hydroxyzine,hydroxyzine,hydroxyzine,431
+schedule_H,Ibuprofen,ibuprofen,ibuprofen,435
+schedule_H,Idebenone,idebenone,idebenone,7
+schedule_H,Imipramine,imipramine,imipramine,160
+schedule_H,Indapamide,indapamide,indapamide,61
+schedule_H,Indinavir Sulphate,indinavir,indinavir,2
+schedule_H,Indomethacin,indomethacin,indomethacin,58
+schedule_H,Indometacin,indometacin,,0
+schedule_H,Insulin Human,human insulin,human insulin,81
+schedule_H,Human Insulin,human insulin,human insulin,81
+schedule_H,Interferon,interferon,interferon alpha 2a|interferon alpha 2b|interferon beta 1a|pegylated interferon alpha 2a|pegylated interferon alpha 2b,32
+schedule_H,Iobitridol,iobitridol,,0
+schedule_H,Iohexol,iohexol,iohexol,6
+schedule_H,Iomeprol,iomeprol,,0
+schedule_H,Iopamidol,iopamidol,iopamidol,3
+schedule_H,Iopromide,iopromide,iopromide,4
+schedule_H,Irbesartan,irbesartan,irbesartan,35
+schedule_H,Irinotecan Hydrochloride,irinotecan,irinotecan,34
+schedule_H,Iron Sucrose,iron sucrose,iron sucrose,392
+schedule_H,Ferric Carboxymaltose,ferric carboxymaltose,ferric carboxymaltose,15
+schedule_H,Isepamicin,isepamicin,,0
+schedule_H,Isocarboxazid,isocarboxazid,,0
+schedule_H,Isoflurane,isoflurane,isoflurane,4
+schedule_H,Isosorbide Dinitrate,isosorbide dinitrate,isosorbide dinitrate,26
+schedule_H,Isosorbide Mononitrate,isosorbide mononitrate,isosorbide mononitrate,140
+schedule_H,Isotretinoin,isotretinoin,isotretinoin,404
+schedule_H,Isoxsuprine,isoxsuprine,isoxsuprine,249
+schedule_H,Itopride,itopride,itopride,410
+schedule_H,Ketoconazole,ketoconazole,ketoconazole|ketoconazole dusting,1102
+schedule_H,Ketoprofen,ketoprofen,ketoprofen,23
+schedule_H,Ketorolac Tromethamine,ketorolac,ketorolac,403
+schedule_H,L-Carnitine,l carnitine,l carnitine|l carnitine l tartrate,8
+schedule_H,Levocarnitine,levocarnitine,levocarnitine|levocarnitine injections m,3
+schedule_H,Labetalol Hydrochloride,labetalol,labetalol,83
+schedule_H,Lacidipine,lacidipine,lacidipine,4
+schedule_H,Lamivudine,lamivudine,lamivudine,98
+schedule_H,Lamotrigine,lamotrigine,lamotrigine,153
+schedule_H,Latanoprost,latanoprost,latanoprost,31
+schedule_H,Leflunomide,leflunomide,leflunomide,69
+schedule_H,Lercanidipine Hydrochloride,lercanidipine,lercanidipine,5
+schedule_H,Letrozole,letrozole,letrozole,166
+schedule_H,Leuprolide Acetate,leuprolide,leuprolide|leuprolide acetate injections,61
+schedule_H,Leuprorelin,leuprorelin,,0
+schedule_H,Levamisole,levamisole,levamisole,59
+schedule_H,Levarterenol,levarterenol,,0
+schedule_H,Norepinephrine,norepinephrine,norepinephrine,23
+schedule_H,Noradrenaline,norepinephrine,norepinephrine,23
+schedule_H,Levobunolol,levobunolol,levobunolol,2
+schedule_H,Levocetirizine,levocetirizine,levocetirizine,5916
+schedule_H,Levodopa,levodopa,levodopa,31
+schedule_H,Levovist,levovist,,0
+schedule_H,Lidoflazine,lidoflazine,,0
+schedule_H,Linezolid,linezolid,linezolid,614
+schedule_H,Lithium Carbonate,lithium carbonate,lithium carbonate,115
+schedule_H,Lofepramine,lofepramine,,0
+schedule_H,Loperamide,loperamide,loperamide,89
+schedule_H,Lorazepam,lorazepam,lorazepam,238
+schedule_H,Losartan Potassium,losartan,losartan,787
+schedule_H,Loteprednol,loteprednol,loteprednol etabonate,163
+schedule_H,Lovastatin,lovastatin,lovastatin,27
+schedule_H,Loxapine,loxapine,loxapine,29
+schedule_H,Mebendazole,mebendazole,mebendazole,35
+schedule_H,Mebeverine Hydrochloride,mebeverine,mebeverine,101
+schedule_H,Medroxyprogesterone Acetate,medroxyprogesterone,medroxyprogesterone,76
+schedule_H,Mefenamic Acid,mefenamic acid,mefenamic acid,2640
+schedule_H,Mefloquine Hydrochloride,mefloquine,mefloquine,23
+schedule_H,Megestrol Acetate,megestrol,megestrol,29
+schedule_H,Meglumine Iocarmate,meglumine iocarmate,,0
+schedule_H,Melagenina,melagenina,,0
+schedule_H,Melitracen Hydrochloride,melitracen,melitracen,121
+schedule_H,Meloxicam,meloxicam,meloxicam,30
+schedule_H,Mephenesin,mephenesin,mephenesin,1
+schedule_H,Mephentermine,mephentermine,mephentermine,6
+schedule_H,Mesterolone,mesterolone,mesterolone,5
+schedule_H,Metaxalone,metaxalone,metaxalone,2
+schedule_H,Methicillin Sodium,methicillin,,0
+schedule_H,Methocarbamol,methocarbamol,methocarbamol,14
+schedule_H,Methotrexate,methotrexate,methotrexate,183
+schedule_H,Methylprednisone,methylprednisone,,0
+schedule_H,Methylprednisolone,methylprednisolone,methylprednisolone,1237
+schedule_H,Metoclopramide,metoclopramide,metoclopramide,93
+schedule_H,Metoprolol Tartrate,metoprolol,metoprolol succinate|metoprolol tartrate|s metoprolol succinate|s metoprolol tartrate,1544
+schedule_H,Metrizamide,metrizamide,,0
+schedule_H,Metronidazole,metronidazole,metronidazole,815
+schedule_H,Mexiletine Hydrochloride,mexiletine,mexiletine,6
+schedule_H,Mianserin Hydrochloride,mianserin,mianserin,4
+schedule_H,Miconazole,miconazole,miconazole|miconazole nitrate,381
+schedule_H,Mifepristone,mifepristone,mifepristone,100
+schedule_H,Milrinone Lactate,milrinone,milrinone,8
+schedule_H,Miltefosine,miltefosine,miltefosine,1
+schedule_H,Minocycline,minocycline,minocycline,88
+schedule_H,Minoxidil,minoxidil,minoxidil,348
+schedule_H,Mirtazapine,mirtazapine,mirtazapine,198
+schedule_H,Misoprostol,misoprostol,misoprostol,95
+schedule_H,Mitoxantrone Hydrochloride,mitoxantrone,mitoxantrone,4
+schedule_H,Mizolastine,mizolastine,mizolastine,1
+schedule_H,Moclobemide,moclobemide,moclobemide,6
+schedule_H,Mometasone Furoate,mometasone,mometasone|mometasone aqueous,707
+schedule_H,Montelukast Sodium,montelukast,montelukast|montelukast orodispersible,4758
+schedule_H,Morphazinamide Hydrochloride,morphazinamide,,0
+schedule_H,Mosapride,mosapride,mosapride,62
+schedule_H,Mycophenolate Mofetil,mycophenolate mofetil,mycophenolate mofetil,84
+schedule_H,Nabumetone,nabumetone,,0
+schedule_H,Nadifloxacin,nadifloxacin,nadifloxacin,46
+schedule_H,Nadolol,nadolol,,0
+schedule_H,Nafarelin Acetate,nafarelin,,0
+schedule_H,Nalidixic Acid,nalidixic acid,nalidixic acid,29
+schedule_H,Naproxen,naproxen,,0
+schedule_H,Natamycin,natamycin,natamycin,27
+schedule_H,Nateglinide,nateglinide,nateglinide,13
+schedule_H,N-Butyl-2-Cyanoacrylate,n butyl cyanoacrylate,,0
+schedule_H,Nebivolol,nebivolol,nebivolol,242
+schedule_H,Nelfinavir,nelfinavir,nelfinavir,2
+schedule_H,Netilmicin Sulphate,netilmicin,netilmicin,59
+schedule_H,Nevirapine,nevirapine,nevirapine,11
+schedule_H,Nicergoline,nicergoline,nicergoline,5
+schedule_H,Nicorandil,nicorandil,nicorandil,122
+schedule_H,Nifedipine,nifedipine,nifedipine,103
+schedule_H,Nimesulide,nimesulide,nimesulide,3140
+schedule_H,Nimustine Hydrochloride,nimustine,,0
+schedule_H,Nitroglycerin,nitroglycerin,nitroglycerin,221
+schedule_H,Glyceryl Trinitrate,nitroglycerin,nitroglycerin,221
+schedule_H,Norethisterone,norethisterone,norethisterone|norethisterone enanthate,238
+schedule_H,Norfloxacin,norfloxacin,norfloxacin,505
+schedule_H,Octylonium Bromide,octylonium,,0
+schedule_H,Otilonium,otilonium,otilonium,5
+schedule_H,Ofloxacin,ofloxacin,ofloxacin,8581
+schedule_H,Olanzapine,olanzapine,olanzapine,812
+schedule_H,Omeprazole,omeprazole,omeprazole,2349
+schedule_H,Ornidazole,ornidazole,ornidazole,3250
+schedule_H,Orphenadrine,orphenadrine,,0
+schedule_H,Muromonab,muromonab,,0
+schedule_H,Oxazepam,oxazepam,oxazepam,15
+schedule_H,Oxazolidine,oxazolidine,,0
+schedule_H,Oxcarbazepine,oxcarbazepine,oxcarbazepine,260
+schedule_H,Oxethazaine Hydrochloride,oxethazaine,,0
+schedule_H,Oxetacaine,oxetacaine,oxetacaine,678
+schedule_H,Oxiconazole,oxiconazole,oxiconazole,14
+schedule_H,Oxolinic Acid,oxolinic acid,,0
+schedule_H,Oxprenolol Hydrochloride,oxprenolol,,0
+schedule_H,Oxybutynin Chloride,oxybutynin,oxybutynin|oxybutynin chloride,10
+schedule_H,Oxyfedrine,oxyfedrine,,0
+schedule_H,Oxymetazoline,oxymetazoline,oxymetazoline,45
+schedule_H,Oxyphenbutazone,oxyphenbutazone,oxyphenbutazone,4
+schedule_H,Ozothine,ozothine,,0
+schedule_H,Paclitaxel,paclitaxel,paclitaxel,136
+schedule_H,Pancuronium Bromide,pancuronium,pancuronium,3
+schedule_H,Pantoprazole,pantoprazole,pantoprazole|pantoprazole gastro resistance,5815
+schedule_H,Parecoxib,parecoxib,parecoxib,5
+schedule_H,Paroxetine Hydrochloride,paroxetine,paroxetine,413
+schedule_H,Penicillamine,penicillamine,penicillamine,7
+schedule_H,Pentoxifylline,pentoxifylline,pentoxifylline,11
+schedule_H,Peplomycin,peplomycin,,0
+schedule_H,Phenelzine Sulphate,phenelzine,,0
+schedule_H,Phenobarbital,phenobarbital,phenobarbital,43
+schedule_H,Phenobarbitone,phenobarbital,phenobarbital,43
+schedule_H,Phenylbutazone,phenylbutazone,,0
+schedule_H,Pimozide,pimozide,pimozide,25
+schedule_H,Pindolol,pindolol,pindolol,1
+schedule_H,Pioglitazone Hydrochloride,pioglitazone,pioglitazone,309
+schedule_H,Piracetam,piracetam,piracetam,765
+schedule_H,Piroxicam,piroxicam,piroxicam|piroxicam bezyl alcohol,315
+schedule_H,Polidocanol,polidocanol,polidocanol,2
+schedule_H,Polyestradiol Phosphate,polyestradiol,,0
+schedule_H,Poractant Alfa,poractant alfa,,0
+schedule_H,Praziquantel,praziquantel,praziquantel,4
+schedule_H,Prednicarbate,prednicarbate,,0
+schedule_H,Prednimustine,prednimustine,,0
+schedule_H,Prednisolone Stearoylglycolate,prednisolone,prednisolone|prednisolone acetate|prednisolone sodium phosphate,275
+schedule_H,Prenoxdiazine Hydrochloride,prenoxdiazine,prenoxdiazine,1
+schedule_H,Promazine Hydrochloride,promazine,,0
+schedule_H,Promegestone,promegestone,,0
+schedule_H,Propafenone Hydrochloride,propafenone,propafenone,1
+schedule_H,Propofol,propofol,propofol,29
+schedule_H,Propranolol Hydrochloride,propranolol,propranolol,713
+schedule_H,Protriptyline Hydrochloride,protriptyline,,0
+schedule_H,Pyrvinium,pyrvinium,,0
+schedule_H,Quetiapine Fumarate,quetiapine,quetiapine,366
+schedule_H,Quinapril,quinapril,quinapril,7
+schedule_H,Quinidine Sulphate,quinidine,quinidine,1
+schedule_H,Rabeprazole,rabeprazole,rabeprazole,7212
+schedule_H,Racecadotril,racecadotril,racecadotril,135
+schedule_H,Raloxifene Hydrochloride,raloxifene,raloxifene,14
+schedule_H,Ramipril,ramipril,ramipril,650
+schedule_H,Ranitidine,ranitidine,ranitidine,395
+schedule_H,Reboxetine,reboxetine,reboxetine,6
+schedule_H,Repaglinide,repaglinide,repaglinide,144
+schedule_H,Reproterol Hydrochloride,reproterol,,0
+schedule_H,Rilmenidine,rilmenidine,,0
+schedule_H,Riluzole,riluzole,riluzole,1
+schedule_H,Risperidone,risperidone,risperidone,506
+schedule_H,Ritodrine Hydrochloride,ritodrine,ritodrine,36
+schedule_H,Ritonavir,ritonavir,ritonavir,29
+schedule_H,Rituximab,rituximab,rituximab,39
+schedule_H,Rivastigmine,rivastigmine,rivastigmine,43
+schedule_H,Rocuronium Bromide,rocuronium,rocuronium,11
+schedule_H,Ropinirole,ropinirole,ropinirole,42
+schedule_H,Rosiglitazone Maleate,rosiglitazone,rosiglitazone,23
+schedule_H,Rosoxacin,rosoxacin,,0
+schedule_H,S-Neominophagen,s neominophagen,,0
+schedule_H,Salbutamol Sulphate,salbutamol,salbutamol,223
+schedule_H,Salbutamol,salbutamol,salbutamol,223
+schedule_H,Sulfasalazine,sulfasalazine,sulfasalazine,35
+schedule_H,Salmon Calcitonin,salmon calcitonin,,0
+schedule_H,Calcitonin,calcitonin,calcitonin,28
+schedule_H,Saquinavir,saquinavir,saquinavir,1
+schedule_H,Satranidazole,satranidazole,satranidazole,6
+schedule_H,Secnidazole,secnidazole,secnidazole,46
+schedule_H,Septopal,septopal,,0
+schedule_H,Serratiopeptidase,serratiopeptidase,serratiopeptidase,814
+schedule_H,Sertraline Hydrochloride,sertraline,sertraline,393
+schedule_H,Sibutramine Hydrochloride,sibutramine,,0
+schedule_H,Sildenafil Citrate,sildenafil,sildenafil|sildenafil disintegrating,417
+schedule_H,Simvastatin,simvastatin,simvastatin,75
+schedule_H,Sirolimus,sirolimus,sirolimus,16
+schedule_H,Sisomicin Sulphate,sisomicin,sisomicin,11
+schedule_H,Iothalamate,iothalamate,,0
+schedule_H,Sodium Cromoglycate,cromoglycate,sodium cromoglycate,16
+schedule_H,Cromoglicic Acid,cromoglicic acid,,0
+schedule_H,Sodium Hyaluronate,hyaluronate,sodium hyaluronate,128
+schedule_H,Hyaluronic Acid,hyaluronic acid,hyaluronic acid,31
+schedule_H,Sodium Picosulphate,picosulfate,paraffin milk of magnesia sodium picosulfate|sodium picosulfate,158
+schedule_H,Sodium Valproate,valproate,magnesium valproate|sodium valproate,401
+schedule_H,Valproic Acid,valproic acid,valproic acid,267
+schedule_H,Divalproex,divalproex,divalproex,493
+schedule_H,Magnesium Valproate,magnesium valproate,magnesium valproate,17
+schedule_H,Somatostatin,somatostatin,somatostatin,10
+schedule_H,Somatotropin,somatotropin,somatotropin,1
+schedule_H,Somatropin,somatropin,somatropin,6
+schedule_H,Sotalol,sotalol,sotalol,5
+schedule_H,Spectinomycin Hydrochloride,spectinomycin,,0
+schedule_H,Spironolactone,spironolactone,spironolactone,143
+schedule_H,Stanozolol,stanozolol,stanozolol,10
+schedule_H,Stavudine,stavudine,stavudine,36
+schedule_H,Sucralfate,sucralfate,sucralfate,798
+schedule_H,Sulphadoxine,sulfadoxine,sulfadoxine,42
+schedule_H,Sulphamethoxine,sulfamethoxine,,0
+schedule_H,Sulphamethoxypyridazine,sulfamethoxypyridazine,,0
+schedule_H,Sulphaphenazole,sulfaphenazole,,0
+schedule_H,Sulpiride,sulpiride,sulpiride,3
+schedule_H,Sulprostone,sulprostone,,0
+schedule_H,Sumatriptan,sumatriptan,sumatriptan,18
+schedule_H,Tacrine Hydrochloride,tacrine,,0
+schedule_H,Tamsulosin Hydrochloride,tamsulosin,tamsulosin,428
+schedule_H,Tegaserod Maleate,tegaserod,tegaserod,8
+schedule_H,Teicoplanin,teicoplanin,teicoplanin,121
+schedule_H,Telmisartan,telmisartan,telmisartan,4085
+schedule_H,Temozolomide,temozolomide,temozolomide,112
+schedule_H,Terazosin,terazosin,terazosin,26
+schedule_H,Terbutaline Sulphate,terbutaline,terbutaline,389
+schedule_H,Terfenadine,terfenadine,terfenadine,8
+schedule_H,Terizidone,terizidone,terizidone,1
+schedule_H,Terlipressin,terlipressin,terlipressin,52
+schedule_H,Tertatolol Hydrochloride,tertatolol,,0
+schedule_H,Testosterone Undecanoate,testosterone,testosterone|testosterone enanthate|testosterone phenylpropionate,52
+schedule_H,Testosterone,testosterone,testosterone|testosterone enanthate|testosterone phenylpropionate,52
+schedule_H,Thalidomide,thalidomide,thalidomide,34
+schedule_H,Thiocolchicoside,thiocolchicoside,thiocolchicoside,1842
+schedule_H,Thiopropazate,thiopropazate,,0
+schedule_H,Thymogene,thymogene,,0
+schedule_H,Thymosin Alpha 1,thymosin alpha,thymosin alpha,1
+schedule_H,Tiaprofenic Acid,tiaprofenic acid,,0
+schedule_H,Tibolone,tibolone,tibolone,3
+schedule_H,Timolol Maleate,timolol,timolol,209
+schedule_H,Tinidazole,tinidazole,tinidazole,989
+schedule_H,Tizanidine,tizanidine,tizanidine,167
+schedule_H,Tobramycin,tobramycin,tobramycin,318
+schedule_H,Tolfenamic Acid,tolfenamic acid,tolfenamic acid,1
+schedule_H,Topiramate,topiramate,topiramate,136
+schedule_H,Topotecan Hydrochloride,topotecan,topotecan,4
+schedule_H,Tranexamic Acid,tranexamic acid,tranexamic acid,849
+schedule_H,Tranylcypromine,tranylcypromine,tranylcypromine,2
+schedule_H,Trapidil,trapidil,,0
+schedule_H,Trazodone,trazodone,trazodone,37
+schedule_H,Tretinoin,tretinoin,tretinoin,140
+schedule_H,Triamcinolone Acetonide,triamcinolone,triamcinolone|triamcinolone acetonide mouth ulcer|triamcinolone hexacetonide,244
+schedule_H,Trifluoperazine,trifluoperazine,trifluoperazine,204
+schedule_H,Trifluperidol Hydrochloride,trifluperidol,,0
+schedule_H,Triflusal,triflusal,,0
+schedule_H,Trimetazidine Dihydrochloride,trimetazidine,trimetazidine,83
+schedule_H,Trimipramine,trimipramine,trimipramine,1
+schedule_H,Tripotassium Dicitrate Bismuthate,tripotassium dicitrate bismuthate,,0
+schedule_H,Bismuth Subcitrate,bismuth subcitrate,colloidal bismuth subcitrate,4
+schedule_H,Tromantadine Hydrochloride,tromantadine,,0
+schedule_H,Urokinase,urokinase,urokinase,20
+schedule_H,Valsartan,valsartan,valsartan,70
+schedule_H,Vasopressin,vasopressin,vasopressin,9
+schedule_H,Vecuronium Bromide,vecuronium,vecuronium,39
+schedule_H,Venlafaxine Hydrochloride,venlafaxine,venlafaxine,117
+schedule_H,Verapamil Hydrochloride,verapamil,verapamil,20
+schedule_H,Verteporfin,verteporfin,verteporfin,1
+schedule_H,Vinblastine Sulphate,vinblastine,vinblastine,4
+schedule_H,Vincristine Sulphate,vincristine,vincristine,17
+schedule_H,Vindesine Sulphate,vindesine,,0
+schedule_H,Vinorelbine Tartrate,vinorelbine,vinorelbine,13
+schedule_H,Xipamide,xipamide,xipamide,1
+schedule_H,Zidovudine,zidovudine,zidovudine,38
+schedule_H,Ziprasidone Hydrochloride,ziprasidone,ziprasidone,16
+schedule_H,Zoledronic Acid,zoledronic acid,zoledronic acid,50
+schedule_H,Zopiclone,zopiclone,zopiclone,9
+schedule_H,Zuclopenthixol,zuclopenthixol,zuclopenthixol,3
+schedule_H,amoxicillin,amoxicillin,amoxicillin,8336
+schedule_H,ampicillin,ampicillin,ampicillin,530
+schedule_H,cloxacillin,cloxacillin,cloxacillin|di cloxacillin,682
+schedule_H,dicloxacillin,dicloxacillin,dicloxacillin,516
+schedule_H,flucloxacillin,flucloxacillin,flucloxacillin,7
+schedule_H,piperacillin,piperacillin,piperacillin,917
+schedule_H,ticarcillin,ticarcillin,ticarcillin,15
+schedule_H,carbenicillin,carbenicillin,carbenicillin,2
+schedule_H,sultamicillin,sultamicillin,sultamicillin tosilate,75
+schedule_H,penicillin,penicillin,benzathine penicillin g|penicillin|penicillin g|penicillin v|procaine penicillin g,41
+schedule_H,benzathine penicillin,benzathine penicillin,benzathine penicillin g,6
+schedule_H,procaine penicillin,procaine penicillin,procaine penicillin g,1
+schedule_H,penicillin v,penicillin v,penicillin v,1
+schedule_H,penicillin g,penicillin g,benzathine penicillin g|penicillin g|procaine penicillin g,39
+schedule_H,sulbactam,sulbactam,sulbactam,3813
+schedule_H,tazobactam,tazobactam,tazobactam,3
+schedule_H,avibactam,avibactam,avibactam|avibactam m concentrate,2
+schedule_H,cefalexin,cefalexin,cefalexin,575
+schedule_H,cefaclor,cefaclor,cefaclor,70
+schedule_H,cefprozil,cefprozil,cefprozil,16
+schedule_H,cefadroxil,cefadroxil,cefadroxil,569
+schedule_H,cefuroxime,cefuroxime,cefuroxime,3241
+schedule_H,cefazolin,cefazolin,cefazolin,27
+schedule_H,cefoxitin,cefoxitin,,0
+schedule_H,cefoperazone,cefoperazone,cefoperazone,1329
+schedule_H,ceftaroline,ceftaroline,,0
+schedule_H,azithromycin,azithromycin,azithromycin,5411
+schedule_H,erythromycin,erythromycin,erythromycin stearate,2
+schedule_H,roxithromycin,roxithromycin,roxithromycin,584
+schedule_H,clarithromycin,clarithromycin,clarithromycin,331
+schedule_H,spiramycin,spiramycin,spiramycin,8
+schedule_H,lincomycin,lincomycin,lincomycin,56
+schedule_H,clindamycin,clindamycin,clindamycin,872
+schedule_H,doxycycline,doxycycline,doxycycline,391
+schedule_H,minocycline,minocycline,minocycline,88
+schedule_H,tetracycline,tetracycline,tetracycline,53
+schedule_H,oxytetracycline,oxytetracycline,oxytetracycline,19
+schedule_H,demeclocycline,demeclocycline,demeclocycline,2
+schedule_H,lymecycline,lymecycline,lymecycline,11
+schedule_H,tigecycline,tigecycline,tigecycline,80
+schedule_H,gentamicin,gentamicin,gentamicin,355
+schedule_H,amikacin,amikacin,amikacin,1795
+schedule_H,tobramycin,tobramycin,tobramycin,318
+schedule_H,netilmicin,netilmicin,netilmicin,59
+schedule_H,kanamycin,kanamycin,kanamycin,9
+schedule_H,streptomycin,streptomycin,streptomycin,4
+schedule_H,neomycin,neomycin,neomycin,478
+schedule_H,framycetin,framycetin,framycetin,4
+schedule_H,sisomicin,sisomicin,sisomicin,11
+schedule_H,ciprofloxacin,ciprofloxacin,ciprofloxacin,1786
+schedule_H,ofloxacin,ofloxacin,ofloxacin,8581
+schedule_H,norfloxacin,norfloxacin,norfloxacin,505
+schedule_H,pefloxacin,pefloxacin,pefloxacin,12
+schedule_H,lomefloxacin,lomefloxacin,lomefloxacin,15
+schedule_H,nadifloxacin,nadifloxacin,nadifloxacin,46
+schedule_H,gatifloxacin,gatifloxacin,gatifloxacin,437
+schedule_H,besifloxacin,besifloxacin,besifloxacin,3
+schedule_H,levonadifloxacin,levonadifloxacin,levonadifloxacin,2
+schedule_H,chloramphenicol,chloramphenicol,chloramphenicol,331
+schedule_H,vancomycin,vancomycin,vancomycin,138
+schedule_H,teicoplanin,teicoplanin,teicoplanin,121
+schedule_H,daptomycin,daptomycin,daptomycin,8
+schedule_H,colistin,colistin,colistin,88
+schedule_H,polymyxin b,polymyxin b,polymyxin b|polymyxin b sulfates,62
+schedule_H,bacitracin,bacitracin,bacitracin|bacitracin zinc,17
+schedule_H,gramicidin,gramicidin,gramicidin,1
+schedule_H,mupirocin,mupirocin,mupirocin,246
+schedule_H,fusidic acid,fusidic acid,fusidic acid|halobetasol fusidic acid 0 05,294
+schedule_H,rifaximin,rifaximin,rifaximin,325
+schedule_H,fosfomycin,fosfomycin,fosfomycin,45
+schedule_H,nitrofurantoin,nitrofurantoin,nitrofurantoin,138
+schedule_H,trimethoprim,trimethoprim,trimethoprim,148
+schedule_H,linezolid,linezolid,linezolid,614
+schedule_H,aztreonam,aztreonam,aztreonam,64
+schedule_H,natamycin,natamycin,natamycin,27
+schedule_H,nystatin,nystatin,nystatin,1
+schedule_H,amphotericin b,amphotericin b,amphotericin b|liposomal amphotericin b,43
+schedule_H,griseofulvin,griseofulvin,griseofulvin,76
+schedule_H,mitomycin,mitomycin,mitomycin,16
+schedule_H,bleomycin,bleomycin,bleomycin,19
+schedule_H,dactinomycin,dactinomycin,dactinomycin,6
+schedule_H,doxorubicin,doxorubicin,doxorubicin,98
+schedule_H,hydrocortisone,hydrocortisone,hydrocortisone|hydrocortisone acetate|hydrocortisone sodium succinate,238
+schedule_H,prednisolone,prednisolone,prednisolone|prednisolone acetate|prednisolone sodium phosphate,275
+schedule_H,prednisone,prednisone,,0
+schedule_H,methylprednisolone,methylprednisolone,methylprednisolone,1237
+schedule_H,dexamethasone,dexamethasone,dexamethasone,515
+schedule_H,betamethasone,betamethasone,betamethasone|betamethasone dipropionate|betamethasone sodium phosphate|betamethasone valerate,346
+schedule_H,deflazacort,deflazacort,deflazacort,2097
+schedule_H,triamcinolone,triamcinolone,triamcinolone|triamcinolone acetonide mouth ulcer|triamcinolone hexacetonide,244
+schedule_H,budesonide,budesonide,budesonide|budesonide respirator,245
+schedule_H,beclometasone,beclometasone,beclometasone,787
+schedule_H,fluticasone,fluticasone,fluticasone|fluticasone furoate,351
+schedule_H,mometasone,mometasone,mometasone|mometasone aqueous,707
+schedule_H,ciclesonide,ciclesonide,ciclesonide,21
+schedule_H,clobetasol,clobetasol,clobetasol,1118
+schedule_H,clobetasone,clobetasone,clobetasone,21
+schedule_H,halobetasol,halobetasol,halobetasol|halobetasol fusidic acid 0 05,119
+schedule_H,fluocinolone,fluocinolone,fluocinolone,99
+schedule_H,fluocinonide,fluocinonide,fluocinonide,1
+schedule_H,desonide,desonide,desonide,28
+schedule_H,desoximetasone,desoximetasone,desoximetasone,4
+schedule_H,diflorasone,diflorasone,diflorasone diacetate,1
+schedule_H,alclometasone,alclometasone,,0
+schedule_H,halometasone,halometasone,halometasone,4
+schedule_H,prednicarbate,prednicarbate,,0
+schedule_H,loteprednol,loteprednol,loteprednol etabonate,163
+schedule_H,difluprednate,difluprednate,difluprednate,31
+schedule_H,fluorometholone,fluorometholone,fluorometholone,110
+schedule_H,fludrocortisone,fludrocortisone,fludrocortisone,2
+schedule_H,flunisolide,flunisolide,,0
+schedule_H,testosterone,testosterone,testosterone|testosterone enanthate|testosterone phenylpropionate,52
+schedule_H,nandrolone,nandrolone,nandrolone decanoate,1472
+schedule_H,stanozolol,stanozolol,stanozolol,10
+schedule_H,oxandrolone,oxandrolone,,0
+schedule_H,mesterolone,mesterolone,mesterolone,5
+schedule_H,estradiol,estradiol,estradiol|ethinyl estradiol,242
+schedule_H,ethinyl estradiol,ethinyl estradiol,ethinyl estradiol,151
+schedule_H,ethinylestradiol,ethinylestradiol,ethinylestradiol,4
+schedule_H,conjugated estrogens,conjugated estrogens,conjugated estrogens,9
+schedule_H,estriol,estriol,estriol,5
+schedule_H,progesterone,progesterone,natural micronised progesterone|progesterone,1337
+schedule_H,dydrogesterone,dydrogesterone,dydrogesterone,24
+schedule_H,hydroxyprogesterone,hydroxyprogesterone,hydroxyprogesterone,253
+schedule_H,medroxyprogesterone,medroxyprogesterone,medroxyprogesterone,76
+schedule_H,norethisterone,norethisterone,norethisterone|norethisterone enanthate,238
+schedule_H,levonorgestrel,levonorgestrel,levonorgestrel,65
+schedule_H,desogestrel,desogestrel,desogestrel,34
+schedule_H,drospirenone,drospirenone,drospirenone,27
+schedule_H,dienogest,dienogest,dienogest,48
+schedule_H,gestodene,gestodene,gestodene,2
+schedule_H,cyproterone,cyproterone,cyproterone,33
+schedule_H,tibolone,tibolone,tibolone,3
+schedule_H,allylestrenol,allylestrenol,allylestrenol,64
+schedule_H,megestrol,megestrol,megestrol,29
+schedule_H,lynestrenol,lynestrenol,lynestrenol,2
+schedule_H,norgestrel,norgestrel,norgestrel,3
+schedule_H,chlorpromazine,chlorpromazine,chlorpromazine,124
+schedule_H,promethazine,promethazine,promethazine,160
+schedule_H,prochlorperazine,prochlorperazine,prochlorperazine,93
+schedule_H,trifluoperazine,trifluoperazine,trifluoperazine,204
+schedule_H,fluphenazine,fluphenazine,fluphenazine,12
+schedule_H,thioridazine,thioridazine,thioridazine,76
+schedule_H,perphenazine,perphenazine,,0
+schedule_H,promazine,promazine,,0
+schedule_H,trimeprazine,trimeprazine,,0
+schedule_H,ergotamine,ergotamine,ergotamine,12
+schedule_H,dihydroergotamine,dihydroergotamine,,0
+schedule_H,methylergometrine,methylergometrine,methylergometrine,77
+schedule_H,ergometrine,ergometrine,,0
+schedule_H,reserpine,reserpine,reserpine,1
+schedule_H,sulfamethoxazole,sulfamethoxazole,sulfamethoxazole,151
+schedule_H,sulfadiazine,sulfadiazine,silver sulfadiazine|sulfadiazine,44
+schedule_H,silver sulfadiazine,silver sulfadiazine,silver sulfadiazine,35
+schedule_H,sulfacetamide,sulfacetamide,sulfacetamide|sulfacetamide dusting,39
+schedule_H,sulfasalazine,sulfasalazine,sulfasalazine,35
+schedule_H,sulfamethopyrazine,sulfamethopyrazine,sulfamethopyrazine,3
+schedule_H,sulfadoxine,sulfadoxine,sulfadoxine,42
+schedule_H,clioquinol,clioquinol,clioquinol,43
+schedule_H,chlorquinaldol,chlorquinaldol,,0
+schedule_H,diiodohydroxyquinoline,diiodohydroxyquinoline,,0
+schedule_H,iodochlorhydroxyquinoline,iodochlorhydroxyquinoline,,0
+schedule_H,vasopressin,vasopressin,vasopressin,9
+schedule_H,desmopressin,desmopressin,desmopressin,11
+schedule_H,somatropin,somatropin,somatropin,6
+schedule_H,terlipressin,terlipressin,terlipressin,52
+schedule_H,morphine,morphine,,0
+schedule_H,fentanyl,fentanyl,fentanyl,15
+schedule_H,pethidine,pethidine,pethidine,2
+schedule_H,oxycodone,oxycodone,,0
+schedule_H,methadone,methadone,,0
+schedule_H,tapentadol,tapentadol,tapentadol,163
+schedule_H,insulin,insulin,biphasic insulin lispro|biphasic isophane insulin|human insulin|insulin|insulin aspart|insulin aspart protamine|insulin degludec|insulin detemir|insulin glargine|insulin glulisine|insulin isophane|insulin isophane nph|insulin lispro|insulin lispro protamine,230
+schedule_H1,Alprazolam,alprazolam,alprazolam,957
+schedule_H1,Balofloxacin,balofloxacin,balofloxacin,7
+schedule_H1,Buprenorphine,buprenorphine,buprenorphine,34
+schedule_H1,Capreomycin,capreomycin,capreomycin,7
+schedule_H1,Cefdinir,cefdinir,cefdinir,65
+schedule_H1,Cefditoren,cefditoren,cefditoren,5
+schedule_H1,Cefepime,cefepime,cefepime|cefepime inection,321
+schedule_H1,Cefetamet,cefetamet,cefetamet,6
+schedule_H1,Cefixime,cefixime,cefixime,8797
+schedule_H1,Cefoperazone,cefoperazone,cefoperazone,1329
+schedule_H1,Cefotaxime,cefotaxime,cefotaxime,328
+schedule_H1,Cefpirome,cefpirome,cefpirome,40
+schedule_H1,Cefpodoxime,cefpodoxime,cefpodoxime,6002
+schedule_H1,Ceftazidime,ceftazidime,ceftazidime|ceftazidime m,693
+schedule_H1,Ceftibuten,ceftibuten,ceftibuten,1
+schedule_H1,Ceftizoxime,ceftizoxime,ceftizoxime,18
+schedule_H1,Ceftriaxone,ceftriaxone,ceftriaxone,6139
+schedule_H1,Chlordiazepoxide,chlordiazepoxide,chlordiazepoxide,541
+schedule_H1,Clofazimine,clofazimine,clofazimine,11
+schedule_H1,Codeine,codeine,codeine,193
+schedule_H1,Cycloserine,cycloserine,cycloserine,10
+schedule_H1,Diazepam,diazepam,diazepam,175
+schedule_H1,Diphenoxylate,diphenoxylate,diphenoxylate,5
+schedule_H1,Doripenem,doripenem,doripenem,35
+schedule_H1,Ertapenem,ertapenem,ertapenem,21
+schedule_H1,Ethambutol,ethambutol,ethambutol,127
+schedule_H1,Ethionamide,ethionamide,ethionamide,14
+schedule_H1,Faropenem,faropenem,faropenem,154
+schedule_H1,Gemifloxacin,gemifloxacin,gemifloxacin,28
+schedule_H1,Imipenem,imipenem,imipenem,175
+schedule_H1,Isoniazid,isoniazid,isoniazid,305
+schedule_H1,Levofloxacin,levofloxacin,levofloxacin,2270
+schedule_H1,Meropenem,meropenem,meropenem,1139
+schedule_H1,Midazolam,midazolam,midazolam,41
+schedule_H1,Moxifloxacin,moxifloxacin,moxifloxacin,955
+schedule_H1,Nitrazepam,nitrazepam,nitrazepam,103
+schedule_H1,Pentazocine,pentazocine,pentazocine,23
+schedule_H1,Prulifloxacin,prulifloxacin,prulifloxacin,11
+schedule_H1,Pyrazinamide,pyrazinamide,pyrazinamide,136
+schedule_H1,Rifabutin,rifabutin,rifabutin,1
+schedule_H1,Rifampicin,rifampicin,rifampicin,271
+schedule_H1,Sodium Para-aminosalicylate,para aminosalicylate,,0
+schedule_H1,Sparfloxacin,sparfloxacin,sparfloxacin,259
+schedule_H1,Thiacetazone,thiacetazone,,0
+schedule_H1,Tramadol,tramadol,tramadol,1324
+schedule_H1,Zolpidem,zolpidem,zolpidem,208
+schedule_H1,Oxytocin,oxytocin,oxytocin,22
+schedule_H1,Tapentadol,tapentadol,tapentadol,163
+schedule_H1,Oseltamivir,oseltamivir,oseltamivir,22
+schedule_H1,Zanamivir,zanamivir,,0
+schedule_H1,Pregabalin,pregabalin,pregabalin,2391
+schedule_H1,hydroxychloroquine,hydroxychloroquine,hydroxychloroquine,102
+schedule_X,Amobarbital,amobarbital,,0
+schedule_X,Amphetamine,amphetamine,,0
+schedule_X,Barbital,barbital,,0
+schedule_X,Cyclobarbital,cyclobarbital,,0
+schedule_X,Dexamphetamine,dexamphetamine,,0
+schedule_X,Ethchlorvynol,ethchlorvynol,,0
+schedule_X,Glutethimide,glutethimide,,0
+schedule_X,Ketamine,ketamine,ketamine,30
+schedule_X,Meprobamate,meprobamate,,0
+schedule_X,Methamphetamine,methamphetamine,,0
+schedule_X,Methylphenidate,methylphenidate,methylphenidate,27
+schedule_X,Methylphenobarbital,methylphenobarbital,,0
+schedule_X,Pentobarbital,pentobarbital,,0
+schedule_X,Phencyclidine,phencyclidine,,0
+schedule_X,Phenmetrazine,phenmetrazine,,0
+schedule_X,Secobarbital,secobarbital,,0
+high_risk,levothyroxine,levothyroxine,levo levothyroxine sodium|levothyroxine,326
+high_risk,liothyronine,liothyronine,,0
+high_risk,warfarin,warfarin,warfarin,21
+high_risk,acenocoumarol,acenocoumarol,acenocoumarol|nicoumalone acenocoumarol,49
+high_risk,nicoumalone,nicoumalone,nicoumalone|nicoumalone acenocoumarol,4
+high_risk,phenindione,phenindione,phenindione,1
+high_risk,dabigatran,dabigatran,dabigatran etexilate,74
+high_risk,rivaroxaban,rivaroxaban,rivaroxaban,149
+high_risk,apixaban,apixaban,apixaban,25
+high_risk,edoxaban,edoxaban,,0
+high_risk,heparin,heparin,heparin,88
+high_risk,enoxaparin,enoxaparin,enoxaparin,200
+high_risk,dalteparin,dalteparin,dalteparin,10
+high_risk,fondaparinux,fondaparinux,fondaparinux,11
+high_risk,digoxin,digoxin,digoxin,20
+high_risk,digitoxin,digitoxin,,0
+high_risk,flecainide,flecainide,flecainide,2
+high_risk,quinidine,quinidine,quinidine,1
+high_risk,disopyramide,disopyramide,disopyramide,1
+high_risk,procainamide,procainamide,,0
+high_risk,aprindine,aprindine,,0
+high_risk,amiodarone,amiodarone,amiodarone,35
+high_risk,propafenone,propafenone,propafenone,1
+high_risk,mexiletine,mexiletine,mexiletine,6
+high_risk,sotalol,sotalol,sotalol,5
+high_risk,clonidine,clonidine,clonidine,21
+high_risk,guanethidine,guanethidine,,0
+high_risk,isoprenaline,isoprenaline,isoprenaline,3
+high_risk,isoproterenol,isoproterenol,,0
+high_risk,phenytoin,phenytoin,,0
+high_risk,fosphenytoin,fosphenytoin,fosphenytoin,10
+high_risk,carbamazepine,carbamazepine,carbamazepine,173
+high_risk,phenobarbital,phenobarbital,phenobarbital,43
+high_risk,phenobarbitone,phenobarbital,phenobarbital,43
+high_risk,primidone,primidone,primidone,23
+high_risk,valproate,valproate,magnesium valproate|sodium valproate,401
+high_risk,valproic,valproic,valproic acid,267
+high_risk,divalproex,divalproex,divalproex,493
+high_risk,ethosuximide,ethosuximide,,0
+high_risk,clonazepam,clonazepam,clonazepam,1583
+high_risk,zonisamide,zonisamide,zonisamide,15
+high_risk,lamotrigine,lamotrigine,lamotrigine,153
+high_risk,oxcarbazepine,oxcarbazepine,oxcarbazepine,260
+high_risk,eslicarbazepine,eslicarbazepine,eslicarbazepine,9
+high_risk,topiramate,topiramate,topiramate,136
+high_risk,clobazam,clobazam,clobazam,205
+high_risk,perampanel,perampanel,perampanel,30
+high_risk,rufinamide,rufinamide,,0
+high_risk,levetiracetam,levetiracetam,levetiracetam,555
+high_risk,brivaracetam,brivaracetam,brivaracetam,126
+high_risk,lacosamide,lacosamide,lacosamide,87
+high_risk,vigabatrin,vigabatrin,vigabatrin,3
+high_risk,tiagabine,tiagabine,tiagabine,1
+high_risk,lithium,lithium,lithium carbonate,115
+high_risk,theophylline,theophylline,theophylline,129
+high_risk,aminophylline,aminophylline,aminophylline,5
+high_risk,theophyllinate,theophyllinate,choline theophyllinate,20
+high_risk,diprophylline,diprophylline,,0
+high_risk,dyphylline,dyphylline,,0
+high_risk,proxyphylline,proxyphylline,,0
+high_risk,tacrolimus,tacrolimus,tacrolimus,352
+high_risk,ciclosporin,ciclosporin,ciclosporin,89
+high_risk,cyclosporine,cyclosporine,cyclosporine,1
+high_risk,cyclosporin,cyclosporin,cyclosporin|cyclosporin capulses,2
+high_risk,sirolimus,sirolimus,sirolimus,16
+high_risk,everolimus,everolimus,everolimus,38
+high_risk,mycophenolate,mycophenolate,mycophenolate|mycophenolate mofetil,140
+high_risk,mycophenolic,mycophenolic,,0
+high_risk,azathioprine,azathioprine,azathioprine,54
+high_risk,methotrexate,methotrexate,methotrexate,183
+high_risk,mercaptopurine,mercaptopurine,mercaptopurine,7
+high_risk,colchicine,colchicine,colchicine,8
+high_risk,chloramphenicol,chloramphenicol,chloramphenicol,331
+high_risk,vancomycin,vancomycin,vancomycin,138
+high_risk,teicoplanin,teicoplanin,teicoplanin,121
+high_risk,voriconazole,voriconazole,voriconazole,78
+high_risk,amphotericin,amphotericin,amphotericin b|liposomal amphotericin b,43
+high_risk,busulfan,busulfan,busulfan,7
+high_risk,levodopa,levodopa,levodopa,31
+high_risk,glimepiride,glimepiride,glimepiride,4393
+high_risk,gliclazide,gliclazide,gliclazide,768
+high_risk,glibenclamide,glibenclamide,glibenclamide,164
+high_risk,glyburide,glyburide,,0
+high_risk,glipizide,glipizide,glipizide,90
+high_risk,tolbutamide,tolbutamide,tolbutamide,2
+high_risk,chlorpropamide,chlorpropamide,,0
+high_risk,glybuzole,glybuzole,,0
+high_risk,alprazolam,alprazolam,alprazolam,957
+high_risk,clonazepam,clonazepam,clonazepam,1583
+high_risk,etizolam,etizolam,etizolam,515
+high_risk,lorazepam,lorazepam,lorazepam,238
+high_risk,diazepam,diazepam,diazepam,175
+high_risk,chlordiazepoxide,chlordiazepoxide,chlordiazepoxide,541
+high_risk,clobazam,clobazam,clobazam,205
+high_risk,nitrazepam,nitrazepam,nitrazepam,103
+high_risk,midazolam,midazolam,midazolam,41
+high_risk,temazepam,temazepam,,0
+high_risk,oxazepam,oxazepam,oxazepam,15
+high_risk,clorazepate,clorazepate,,0
+high_risk,bromazepam,bromazepam,,0
+high_risk,flurazepam,flurazepam,flurazepam,6
+high_risk,triazolam,triazolam,,0
+high_risk,lormetazepam,lormetazepam,,0
+high_risk,flunitrazepam,flunitrazepam,,0
+high_risk,insulin,insulin,biphasic insulin lispro|biphasic isophane insulin|human insulin|insulin|insulin aspart|insulin aspart protamine|insulin degludec|insulin detemir|insulin glargine|insulin glulisine|insulin isophane|insulin isophane nph|insulin lispro|insulin lispro protamine,230
+high_risk,fentanyl,fentanyl,fentanyl,15
+high_risk,buprenorphine,buprenorphine,buprenorphine,34
+high_risk,methadone,methadone,,0
+high_risk,morphine,morphine,,0
+high_risk,oxycodone,oxycodone,,0
+high_risk,hydromorphone,hydromorphone,,0
+high_risk,tramadol,tramadol,tramadol,1324
+high_risk,tapentadol,tapentadol,tapentadol,163
+high_risk,clozapine,clozapine,clozapine,168
+high_risk,mesalazine,mesalazine,mesalazine,85
+high_risk,diltiazem,diltiazem,diltiazem,141
+high_risk,nifedipine,nifedipine,nifedipine,103
+high_risk,metolazone,metolazone,metolazone,23
+high_risk,pimozide,pimozide,pimozide,25
+high_risk,isotretinoin,isotretinoin,isotretinoin,404
+high_risk,acitretin,acitretin,acitretin,26
+high_risk,bosentan,bosentan,bosentan,10
+high_risk,ambrisentan,ambrisentan,ambrisentan,12
+high_risk,thalidomide,thalidomide,thalidomide,34
+high_risk,lenalidomide,lenalidomide,lenalidomide,56
+high_risk,rivastigmine,rivastigmine,rivastigmine,43
+high_risk,methylphenidate,methylphenidate,methylphenidate,27
+high_risk,gentamicin,gentamicin,gentamicin,355
+high_risk,amikacin,amikacin,amikacin,1795
+high_risk,tobramycin,tobramycin,tobramycin,318
+high_risk,streptomycin,streptomycin,streptomycin,4
+high_risk,netilmicin,netilmicin,netilmicin,59
+high_risk,kanamycin,kanamycin,kanamycin,9
+high_risk,colistin,colistin,colistin,88
+high_risk,beclometasone,beclometasone,beclometasone,787
+high_risk,tiotropium,tiotropium,tiotropium|tiotropium bromide actuation,48
+high_risk,budesonide,budesonide,budesonide|budesonide respirator,245
+high_risk,formoterol,formoterol,formoterol,269
+high_risk,arformoterol,arformoterol,arformoterol,2
+high_risk,salmeterol,salmeterol,salmeterol,82
+high_risk,fluticasone,fluticasone,fluticasone|fluticasone furoate,351
+high_risk,vilanterol,vilanterol,vilanterol,3
+high_risk,umeclidinium,umeclidinium,umeclidinium,1
+high_risk,indacaterol,indacaterol,indacaterol,13
+high_risk,glycopyrronium,glycopyrronium,glycopyrronium,1
+high_risk,ipratropium,ipratropium,ipratropium|ipratropium bromide respirator,67
+high_risk,salbutamol,salbutamol,salbutamol,223
+high_risk,levosalbutamol,levosalbutamol,levosalbutamol,1079
+high_risk,tretinoin,tretinoin,tretinoin,140
+high_risk,temozolomide,temozolomide,temozolomide,112
+high_risk,imatinib,imatinib,imatinib,69
+high_risk,capecitabine,capecitabine,capecitabine,59
+high_risk,cyclophosphamide,cyclophosphamide,cyclophosphamide,52
+high_risk,gefitinib,gefitinib,gefitinib,52
+high_risk,dasatinib,dasatinib,dasatinib,46
+high_risk,erlotinib,erlotinib,erlotinib,40
+high_risk,sunitinib,sunitinib,sunitinib,36
+high_risk,tofacitinib,tofacitinib,tofacitinib,36
+high_risk,etoposide,etoposide,etoposide,34
+high_risk,hydroxyurea,hydroxyurea,hydroxyurea,28
+high_risk,lenvatinib,lenvatinib,lenvatinib,25
+high_risk,pomalidomide,pomalidomide,pomalidomide,20
+high_risk,axitinib,axitinib,axitinib,14
+high_risk,melphalan,melphalan,melphalan,13
+high_risk,lapatinib,lapatinib,lapatinib,12
+high_risk,ibrutinib,ibrutinib,ibrutinib,12
+high_risk,cabozantinib,cabozantinib,cabozantinib,11
+high_risk,baricitinib,baricitinib,baricitinib,11
+high_risk,sorafenib,sorafenib,sorafenib,8
+high_risk,chlorambucil,chlorambucil,chlorambucil,7
+high_risk,bosutinib,bosutinib,bosutinib,5
+high_risk,procarbazine,procarbazine,procarbazine,5
+high_risk,ruxolitinib,ruxolitinib,ruxolitinib,5
+high_risk,abemaciclib,abemaciclib,abemaciclib,4
+high_risk,lomustine,lomustine,lomustine,4
+high_risk,olaparib,olaparib,olaparib,4
+high_risk,rucaparib,rucaparib,rucaparib,4
+high_risk,topotecan,topotecan,topotecan,4
+high_risk,dacomitinib,dacomitinib,dacomitinib,3
+high_risk,tegafur,tegafur,tegafur,3
+high_risk,crizotinib,crizotinib,crizotinib,3
+high_risk,palbociclib,palbociclib,palbociclib,3
+high_risk,nilotinib,nilotinib,nilotinib,2
+high_risk,lorlatinib,lorlatinib,lorlatinib,2
+high_risk,regorafenib,regorafenib,regorafenib,2
+high_risk,osimertinib,osimertinib,osimertinib,2
+high_risk,capmatinib,capmatinib,capmatinib,2
+high_risk,ceritinib,ceritinib,ceritinib,1
+high_risk,thioguanine,thioguanine,thioguanine,1
+high_risk,acalabrutinib,acalabrutinib,acalabrutinib,1
+high_risk,tipiracil,tipiracil,tipiracil,1
+high_risk,trametinib,trametinib,trametinib,1
+high_risk,trifluridine,trifluridine,trifluridine,1
+high_risk,altretamine,altretamine,altretamine,1
+high_risk,alpelisib,alpelisib,alpelisib,1
+high_risk,ribociclib,ribociclib,ribociclib,1
+high_risk,darbepoetin alfa,darbepoetin alfa,darbepoetin alfa,59
+high_risk,urofollitropin,urofollitropin,urofollitropin,48
+high_risk,bevacizumab,bevacizumab,bevacizumab,40
+high_risk,rituximab,rituximab,rituximab,39
+high_risk,filgrastim,filgrastim,filgrastim,33
+high_risk,trastuzumab,trastuzumab,ado trastuzumab emtansine|trastuzumab,32
+high_risk,human normal immunoglobulin,human normal immunoglobulin,human normal immunoglobulin|human normal immunoglobulin use,30
+high_risk,teriparatide,teriparatide,teriparatide,22
+high_risk,adalimumab,adalimumab,adalimumab,15
+high_risk,anti rh d immunoglobulin,anti rh d immunoglobulin,anti rh d immunoglobulin,14
+high_risk,pegylated interferon alpha 2b,pegylated interferon alpha 2b,pegylated interferon alpha 2b,13
+high_risk,pegfilgrastim,pegfilgrastim,pegfilgrastim,13
+high_risk,interferon alpha 2b,interferon alpha 2b,interferon alpha 2b|pegylated interferon alpha 2b,24
+high_risk,denosumab,denosumab,denosumab|denosumab in pre filled syringe,11
+high_risk,human hepatitis b immunoglobulin,human hepatitis b immunoglobulin,human hepatitis b immunoglobulin,7
+high_risk,somatropin,somatropin,somatropin,6
+high_risk,etanercept,etanercept,etanercept,5
+high_risk,dulaglutide,dulaglutide,dulaglutide,4
+high_risk,equine rabies immunoglobulin,equine rabies immunoglobulin,equine rabies immunoglobulin,4
+high_risk,interferon beta 1a,interferon beta 1a,interferon beta 1a,4
+high_risk,omalizumab,omalizumab,omalizumab,4
+high_risk,semaglutide,semaglutide,semaglutide,3
+high_risk,antithymocyte immunoglobulins,antithymocyte immunoglobulins,antithymocyte immunoglobulins,3
+high_risk,human rabies immunoglobulin,human rabies immunoglobulin,human rabies immunoglobulin,3
+high_risk,cetuximab,cetuximab,cetuximab,3
+high_risk,onabotulinumtoxina,onabotulinumtoxina,onabotulinumtoxina,3
+high_risk,panitumumab,panitumumab,panitumumab,3
+high_risk,nivolumab,nivolumab,nivolumab,2
+high_risk,infliximab,infliximab,infliximab,2
+high_risk,ofatumumab,ofatumumab,ofatumumab,2
+high_risk,abciximab,abciximab,abciximab,2
+high_risk,durvalumab,durvalumab,durvalumab,2
+high_risk,atezolizumab,atezolizumab,atezolizumab,2
+high_risk,daratumumab,daratumumab,daratumumab,2
+high_risk,nimotuzumab,nimotuzumab,nimotuzumab,2
+high_risk,itolizumab,itolizumab,itolizumab,2
+high_risk,ramucirumab,ramucirumab,ramucirumab,2
+high_risk,ranibizumab,ranibizumab,ranibizumab,2
+high_risk,mepolizumab,mepolizumab,mepolizumab,2
+high_risk,methoxy polyethylene glycol epoetin beta,methoxy polyethylene glycol epoetin beta,methoxy polyethylene glycol epoetin beta,2
+high_risk,tetanus immunoglobulin,tetanus immunoglobulin,tetanus immunoglobulin,2
+high_risk,interferon alpha 2a,interferon alpha 2a,interferon alpha 2a|pegylated interferon alpha 2a,4
+high_risk,liraglutide,liraglutide,liraglutide,2
+high_risk,casirivimab,casirivimab,casirivimab,1
+high_risk,basiliximab,basiliximab,basiliximab,1
+high_risk,anti d immunoglobulin,anti d immunoglobulin,anti d immunoglobulin|anti rh d immunoglobulin,15
+high_risk,abatacept,abatacept,abatacept,1
+high_risk,natalizumab,natalizumab,natalizumab,1
+high_risk,pembrolizumab,pembrolizumab,pembrolizumab,1
+high_risk,pertuzumab,pertuzumab,pertuzumab,1
+high_risk,inotuzumab ozogamacin,inotuzumab ozogamacin,inotuzumab ozogamacin,1
+high_risk,imdevimab,imdevimab,imdevimab,1
+high_risk,golimumab,golimumab,golimumab,1
+high_risk,exenatide,exenatide,exenatide,1
+high_risk,erenumab,erenumab,erenumab,1
+high_risk,secukinumab,secukinumab,secukinumab,1
+high_risk,aflibercept,aflibercept,aflibercept,1
+high_risk,clostridium botulinum type a toxin haemagglutinin complex,clostridium botulinum type a toxin haemagglutinin complex,clostridium botulinum type a toxin haemagglutinin complex,1

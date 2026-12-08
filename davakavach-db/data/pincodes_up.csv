@@ -1,0 +1,1654 @@
+pincode,district,state,lat,lon,n_offices,n_offices_with_coords,source
+201001,Ghaziabad,Uttar Pradesh,28.66139,77.43233,5,5,post_offices
+201002,Ghaziabad,Uttar Pradesh,28.67426,77.45065,12,12,post_offices
+201003,Ghaziabad,Uttar Pradesh,28.72297,77.40493,7,7,post_offices
+201004,Ghaziabad,Uttar Pradesh,28.69206,77.45033,1,1,post_offices
+201005,Ghaziabad,Uttar Pradesh,28.68468,77.36324,2,2,post_offices
+201006,Ghaziabad,Uttar Pradesh,28.68902,77.32742,2,2,post_offices
+201007,Ghaziabad,Uttar Pradesh,28.66811,77.42847,1,1,post_offices
+201008,Gautam Buddha Nagar,Uttar Pradesh,28.53552,77.39103,4,3,post_offices
+201009,Ghaziabad,Uttar Pradesh,28.65641,77.4347,10,10,post_offices
+201010,Ghaziabad,Uttar Pradesh,28.65511,77.34133,4,4,post_offices
+201011,Ghaziabad,Uttar Pradesh,28.66492,77.33029,1,1,post_offices
+201012,Ghaziabad,Uttar Pradesh,28.65328,77.35669,1,1,post_offices
+201013,Ghaziabad,Uttar Pradesh,28.68378,77.48542,1,1,post_offices
+201014,Ghaziabad,Uttar Pradesh,28.66811,77.42847,1,1,post_offices
+201015,Ghaziabad,Uttar Pradesh,28.68401,77.52181,10,9,post_offices
+201016,Ghaziabad,Uttar Pradesh,28.62941,77.43291,1,1,post_offices
+201017,Ghaziabad,Uttar Pradesh,28.66811,77.42847,1,1,post_offices
+201018,Ghaziabad,Uttar Pradesh,28.65196,77.43663,1,1,post_offices
+201019,Ghaziabad,Uttar Pradesh,28.66811,77.42847,1,1,post_offices
+201020,Ghaziabad,Uttar Pradesh,28.68453,77.44592,1,1,post_offices
+201021,Ghaziabad,Uttar Pradesh,28.63408,77.34536,1,1,post_offices
+201102,Ghaziabad,Uttar Pradesh,28.74936,77.31741,7,7,post_offices
+201103,Ghaziabad,Uttar Pradesh,28.79153,77.25112,2,2,post_offices
+201201,Ghaziabad,Uttar Pradesh,28.86209,77.64502,7,5,post_offices
+201204,Ghaziabad,Uttar Pradesh,28.83617,77.56656,14,14,post_offices
+201206,Ghaziabad,Uttar Pradesh,28.76873,77.46872,22,20,post_offices
+201301,Gautam Buddha Nagar,Uttar Pradesh,28.5821195,77.3266991,3,1,google_postal_code
+201302,Gautam Buddha Nagar,Uttar Pradesh,28.5787,77.3134,1,1,post_offices
+201303,Gautam Buddha Nagar,Uttar Pradesh,28.5613345,77.3496708,4,0,google_postal_code
+201304,Gautam Buddha Nagar,Uttar Pradesh,28.5231,77.38556,4,3,post_offices
+201305,Gautam Buddha Nagar,Uttar Pradesh,28.5552538,77.40708,2,0,google_postal_code
+201306,Gautam Buddha Nagar,Uttar Pradesh,28.53128,77.44706,3,2,post_offices
+201307,Gautam Buddha Nagar,Uttar Pradesh,28.5931651,77.35254189999999,3,1,google_postal_code
+201309,Gautam Buddha Nagar,Uttar Pradesh,28.6197948,77.3611549,3,2,google_postal_code
+201310,Gautam Buddha Nagar,Uttar Pradesh,28.4772675,77.55621,4,0,google_postal_code
+201311,Gautam Buddha Nagar,Uttar Pradesh,28.5561,77.3591,4,2,post_offices
+201312,Gautam Buddha Nagar,Uttar Pradesh,28.46655,77.42557,3,2,post_offices
+201313,Gautam Buddha Nagar,Uttar Pradesh,28.5398946,77.335314,1,1,google_postal_code
+201314,Gautam Buddha Nagar,Uttar Pradesh,28.53552,77.56848,9,9,post_offices
+201315,Gautam Buddha Nagar,Uttar Pradesh,28.4455953,77.5125205,1,0,google_postal_code
+201316,Gautam Buddha Nagar,Uttar Pradesh,28.5886109,77.39560039999999,1,0,google_postal_code
+201317,Gautam Buddha Nagar,Uttar Pradesh,28.5289193,77.36086,1,0,google_postal_code
+201318,Gautam Buddha Nagar,Uttar Pradesh,28.66811,77.42847,1,1,post_offices
+202001,Aligarh,Uttar Pradesh,27.88833,78.07283,28,25,post_offices
+202002,Aligarh,Uttar Pradesh,27.9135,78.07819,28,28,post_offices
+202121,Aligarh,Uttar Pradesh,27.80567,78.27111,11,10,post_offices
+202122,Aligarh,Uttar Pradesh,27.99039,78.06127,7,7,post_offices
+202123,Aligarh,Uttar Pradesh,27.82994,77.85531,12,7,post_offices
+202124,Aligarh,Uttar Pradesh,27.70805,77.93674,15,15,post_offices
+202125,Aligarh,Uttar Pradesh,27.94913,78.19471,11,8,post_offices
+202126,Aligarh,Uttar Pradesh,27.98835,78.1012,9,7,post_offices
+202127,Aligarh,Uttar Pradesh,28.00932,78.13649,10,9,post_offices
+202128,Aligarh,Uttar Pradesh,27.86684,78.25189,5,5,post_offices
+202129,Aligarh,Uttar Pradesh,27.85752,78.31167,11,11,post_offices
+202130,Aligarh,Uttar Pradesh,27.92606,78.39906,8,7,post_offices
+202131,Aligarh,Uttar Pradesh,27.98343,78.39986,10,9,post_offices
+202132,Aligarh,Uttar Pradesh,28.07976,77.84927,8,8,post_offices
+202133,Aligarh,Uttar Pradesh,27.95168,78.46809,23,22,post_offices
+202134,Aligarh,Uttar Pradesh,27.87189,78.46383,9,7,post_offices
+202135,Aligarh,Uttar Pradesh,27.94256,77.80668,9,6,post_offices
+202136,Aligarh,Uttar Pradesh,28.03892,77.98529,8,8,post_offices
+202137,Aligarh,Uttar Pradesh,28.02333,77.65648,10,9,post_offices
+202138,Aligarh,Uttar Pradesh,27.93606,77.85312,12,8,post_offices
+202139,Hathras,Uttar Pradesh,27.58638,78.14789,5,3,post_offices
+202140,Aligarh,Uttar Pradesh,27.9089,77.95209,14,9,post_offices
+202141,Aligarh,Uttar Pradesh,27.9734,77.7696,13,11,post_offices
+202142,Aligarh,Uttar Pradesh,28.03032,77.91889,8,8,post_offices
+202143,Aligarh,Uttar Pradesh,28.07483,77.93924,6,5,post_offices
+202145,Aligarh,Uttar Pradesh,27.64004,77.8696,11,10,post_offices
+202146,Aligarh,Uttar Pradesh,27.90011,78.07283,1,1,post_offices
+202150,Aligarh,Uttar Pradesh,27.77442,78.09602,11,8,post_offices
+202155,Aligarh,Uttar Pradesh,28.11972,77.76076,8,4,post_offices
+202165,Aligarh,Uttar Pradesh,28.0233,77.59776,9,9,post_offices
+202170,Aligarh,Uttar Pradesh,27.72442,78.22483,5,5,post_offices
+202280,Aligarh,Uttar Pradesh,28.03054,78.2858,11,9,post_offices
+202281,Aligarh,Uttar Pradesh,28.09121,78.32732,8,6,post_offices
+202282,Aligarh,Uttar Pradesh,28.06885,78.26328,8,5,post_offices
+203001,Bulandshahr,Uttar Pradesh,28.40697,77.861,33,31,post_offices
+203002,Bulandshahr,Uttar Pradesh,28.36422,77.83311,5,5,post_offices
+203129,Bulandshahr,Uttar Pradesh,28.19921,77.96182,11,11,post_offices
+203131,Bulandshahr,Uttar Pradesh,28.2514,77.89026,28,28,post_offices
+203132,Bulandshahr,Uttar Pradesh,28.20791,77.79681,7,7,post_offices
+203135,Gautam Buddha Nagar,Uttar Pradesh,28.17386,77.57863,7,7,post_offices
+203141,Gautam Buddha Nagar,Uttar Pradesh,28.16449,77.72231,13,13,post_offices
+203150,Bulandshahr,Uttar Pradesh,28.38823,78.01241,11,11,post_offices
+203155,Gautam Buddha Nagar,Uttar Pradesh,28.14083,77.63365,8,8,post_offices
+203201,Gautam Buddha Nagar,Uttar Pradesh,28.34548,77.59918,5,5,post_offices
+203202,Gautam Buddha Nagar,Uttar Pradesh,28.39196,77.65982,9,9,post_offices
+203203,Gautam Buddha Nagar,Uttar Pradesh,28.30454,77.70539,12,12,post_offices
+203205,Bulandshahr,Uttar Pradesh,28.47384,77.72753,12,12,post_offices
+203206,Bulandshahr,Uttar Pradesh,28.44024,77.74676,2,2,post_offices
+203207,Gautam Buddha Nagar,Uttar Pradesh,28.58246,77.54761,10,9,post_offices
+203209,Gautam Buddha Nagar,Uttar Pradesh,28.2434,77.57927,5,5,post_offices
+203389,Bulandshahr,Uttar Pradesh,28.17771,78.37552,5,5,post_offices
+203390,Bulandshahr,Uttar Pradesh,28.32033,78.23035,12,12,post_offices
+203391,Bulandshahr,Uttar Pradesh,28.35243,78.12437,6,6,post_offices
+203392,Bulandshahr,Uttar Pradesh,28.22462,78.17235,16,16,post_offices
+203393,Bulandshahr,Uttar Pradesh,28.20902,78.29746,17,17,post_offices
+203394,Bulandshahr,Uttar Pradesh,28.41484,78.08263,19,18,post_offices
+203395,Bulandshahr,Uttar Pradesh,28.30657,77.97218,7,7,post_offices
+203396,Bulandshahr,Uttar Pradesh,28.16922,78.06191,8,8,post_offices
+203397,Bulandshahr,Uttar Pradesh,28.10814,78.13574,8,8,post_offices
+203398,Bulandshahr,Uttar Pradesh,28.46756,78.18789,15,15,post_offices
+203399,Bulandshahr,Uttar Pradesh,28.13191,78.39642,4,4,post_offices
+203401,Bulandshahr,Uttar Pradesh,28.50418,77.88405,3,3,post_offices
+203402,Bulandshahr,Uttar Pradesh,28.67303,77.97958,10,9,post_offices
+203403,Bulandshahr,Uttar Pradesh,28.58739,78.12366,11,11,post_offices
+203405,Bulandshahr,Uttar Pradesh,28.51871,78.07446,10,10,post_offices
+203407,Bulandshahr,Uttar Pradesh,28.55212,77.9587,7,6,post_offices
+203408,Bulandshahr,Uttar Pradesh,28.53426,77.79385,21,21,post_offices
+203409,Bulandshahr,Uttar Pradesh,28.42695,77.9252,6,6,post_offices
+203411,Bulandshahr,Uttar Pradesh,28.61651,77.87886,12,12,post_offices
+203412,Bulandshahr,Uttar Pradesh,28.61684,78.03051,8,8,post_offices
+204101,Hathras,Uttar Pradesh,27.58303,78.05306,29,24,post_offices
+204102,Hathras,Uttar Pradesh,27.63534,78.1651,9,7,post_offices
+204211,Hathras,Uttar Pradesh,27.69337,78.28463,14,12,post_offices
+204212,Hathras,Uttar Pradesh,27.60694,78.25102,15,10,post_offices
+204213,Hathras,Uttar Pradesh,27.56783,77.93881,9,9,post_offices
+204214,Hathras,Uttar Pradesh,27.60862,78.39275,9,6,post_offices
+204215,Hathras,Uttar Pradesh,27.68641,78.37209,17,13,post_offices
+204216,Hathras,Uttar Pradesh,27.70509,78.08231,12,8,post_offices
+205001,Mainpuri,Uttar Pradesh,27.2356401,79.0419053,30,9,google_postal_code
+205119,Mainpuri,Uttar Pradesh,27.54862,78.56895,7,5,post_offices
+205121,Mainpuri,Uttar Pradesh,27.2176264,78.8156113,11,9,google_postal_code
+205247,Mainpuri,Uttar Pradesh,27.1498164,79.1322744,10,4,google_postal_code
+205261,Mainpuri,Uttar Pradesh,27.0819502,78.8609122,11,4,google_postal_code
+205262,Mainpuri,Uttar Pradesh,27.2497554,79.2225576,18,5,google_postal_code
+205263,Mainpuri,Uttar Pradesh,27.3140846,78.8609122,10,6,google_postal_code
+205264,Mainpuri,Uttar Pradesh,27.0426807,78.95145099999999,13,9,google_postal_code
+205265,Mainpuri,Uttar Pradesh,27.18949,78.35582,12,2,post_offices
+205267,Mainpuri,Uttar Pradesh,27.45443,78.45673,11,10,post_offices
+205268,Mainpuri,Uttar Pradesh,27.0533404,79.08710049999999,9,4,google_postal_code
+205301,Mainpuri,Uttar Pradesh,27.1977631,79.30148450000002,13,6,google_postal_code
+205303,Mainpuri,Uttar Pradesh,27.0208196,79.2676668,10,9,google_postal_code
+205304,Mainpuri,Uttar Pradesh,27.46554,78.54546,12,5,post_offices
+206001,Etawah,Uttar Pradesh,26.77485,79.01937,10,10,post_offices
+206002,Etawah,Uttar Pradesh,26.80459,78.97867,6,6,post_offices
+206003,Etawah,Uttar Pradesh,26.75148,79.03595,5,5,post_offices
+206120,Etawah,Uttar Pradesh,26.65946,79.28305,9,9,post_offices
+206121,Auraiya,Uttar Pradesh,26.56012,79.31151,19,19,post_offices
+206122,Auraiya,Uttar Pradesh,26.47127,79.5147,20,20,post_offices
+206123,Etawah,Uttar Pradesh,26.92622,79.20259,15,15,post_offices
+206124,Etawah,Uttar Pradesh,26.6841,79.18872,10,10,post_offices
+206125,Etawah,Uttar Pradesh,26.54638,79.11246,17,17,post_offices
+206126,Etawah,Uttar Pradesh,26.72587,79.11435,10,10,post_offices
+206127,Etawah,Uttar Pradesh,26.65613,79.11534,12,12,post_offices
+206128,Etawah,Uttar Pradesh,26.60065,79.22973,7,7,post_offices
+206129,Auraiya,Uttar Pradesh,26.5119,79.38377,15,15,post_offices
+206130,Etawah,Uttar Pradesh,26.9386,78.96127,5,5,post_offices
+206131,Etawah,Uttar Pradesh,26.73898,78.90656,12,12,post_offices
+206241,Auraiya,Uttar Pradesh,26.69693,79.40345,13,13,post_offices
+206242,Etawah,Uttar Pradesh,26.77339,79.254,26,26,post_offices
+206243,Auraiya,Uttar Pradesh,26.80304,79.54496,15,15,post_offices
+206244,Auraiya,Uttar Pradesh,26.63184,79.55835,17,17,post_offices
+206245,Etawah,Uttar Pradesh,26.88221,78.88312,21,21,post_offices
+206246,Auraiya,Uttar Pradesh,26.60352,79.63327,8,8,post_offices
+206247,Auraiya,Uttar Pradesh,26.60426,79.46562,8,8,post_offices
+206248,Auraiya,Uttar Pradesh,26.73956,79.60908,9,9,post_offices
+206249,Auraiya,Uttar Pradesh,26.77665,79.45755,9,9,post_offices
+206250,Auraiya,Uttar Pradesh,26.70186,79.50413,5,5,post_offices
+206251,Auraiya,Uttar Pradesh,26.83855,79.6465,4,4,post_offices
+206252,Auraiya,Uttar Pradesh,26.8758,79.41306,8,8,post_offices
+206253,Etawah,Uttar Pradesh,26.88434,79.05839,13,13,post_offices
+206255,Auraiya,Uttar Pradesh,26.7768,79.6983,5,5,post_offices
+207001,Etah,Uttar Pradesh,27.55722,78.65787,4,4,post_offices
+207002,Etah,Uttar Pradesh,27.57,78.67,26,25,post_offices
+207003,Etah,Uttar Pradesh,27.52,78.82,23,23,post_offices
+207120,Etah,Uttar Pradesh,27.625,78.545,8,8,post_offices
+207121,Etah,Uttar Pradesh,27.43,78.75,11,11,post_offices
+207122,Etah,Uttar Pradesh,27.57,78.48,9,9,post_offices
+207123,Kasganj,Uttar Pradesh,27.795,78.685,16,16,post_offices
+207124,Kasganj,Uttar Pradesh,27.87,78.58,12,12,post_offices
+207125,Etah,Uttar Pradesh,27.675,78.66,10,10,post_offices
+207241,Kasganj,Uttar Pradesh,27.7,78.765,10,10,post_offices
+207242,Kasganj,Uttar Pradesh,27.73,78.91954,14,14,post_offices
+207243,Kasganj,Uttar Pradesh,27.71,79.05,17,15,post_offices
+207244,Etah,Uttar Pradesh,27.57,79.15,11,11,post_offices
+207245,Kasganj,Uttar Pradesh,27.77,78.815,8,8,post_offices
+207246,Kasganj,Uttar Pradesh,27.635,78.86,14,14,post_offices
+207247,Etah,Uttar Pradesh,27.465,79.15,18,18,post_offices
+207248,Etah,Uttar Pradesh,27.525,78.935,11,10,post_offices
+207249,Etah,Uttar Pradesh,27.505,79.02,15,14,post_offices
+207250,Etah,Uttar Pradesh,27.365,79.26,4,4,post_offices
+207301,Etah,Uttar Pradesh,27.44,78.44,14,14,post_offices
+207302,Etah,Uttar Pradesh,27.47308,78.3,23,23,post_offices
+207401,Etah,Uttar Pradesh,27.76,78.53,13,13,post_offices
+207402,Kasganj,Uttar Pradesh,27.885,78.825,4,4,post_offices
+207403,Kasganj,Uttar Pradesh,27.905,78.71,12,12,post_offices
+208001,Kanpur Nagar,Uttar Pradesh,26.46569,80.34489,20,19,post_offices
+208002,Kanpur Nagar,Uttar Pradesh,26.48425,80.31829,10,10,post_offices
+208003,Kanpur Nagar,Uttar Pradesh,26.46004,80.33047,2,2,post_offices
+208004,Kanpur Nagar,Uttar Pradesh,26.45142,80.35819,6,6,post_offices
+208005,Kanpur Nagar,Uttar Pradesh,26.47628,80.31108,4,4,post_offices
+208006,Kanpur Nagar,Uttar Pradesh,26.46113,80.32639,2,2,post_offices
+208007,Kanpur Nagar,Uttar Pradesh,26.41467,80.39019,5,5,post_offices
+208008,Kanpur Nagar,Uttar Pradesh,26.41379,80.39747,2,2,post_offices
+208009,Kanpur Nagar,Uttar Pradesh,26.46569,80.27121,2,2,post_offices
+208010,Kanpur Nagar,Uttar Pradesh,26.42928,80.403,2,2,post_offices
+208011,Kanpur Nagar,Uttar Pradesh,26.422,80.32719,4,3,post_offices
+208012,Kanpur Nagar,Uttar Pradesh,26.46839,80.31258,7,7,post_offices
+208013,Kanpur Nagar,Uttar Pradesh,26.47356,80.35069,3,3,post_offices
+208014,Kanpur Nagar,Uttar Pradesh,26.43956,80.31392,2,2,post_offices
+208015,Kanpur Nagar,Uttar Pradesh,26.41269,80.37178,1,1,post_offices
+208016,Kanpur Nagar,Uttar Pradesh,26.51192,80.23642,1,1,post_offices
+208017,Kanpur Nagar,Uttar Pradesh,26.47667,80.26402,6,6,post_offices
+208019,Kanpur Nagar,Uttar Pradesh,26.47638,80.30632,2,2,post_offices
+208020,Kanpur Nagar,Uttar Pradesh,26.47181,80.28745,2,2,post_offices
+208021,Kanpur Nagar,Uttar Pradesh,26.39973,80.31465,7,6,post_offices
+208022,Kanpur Nagar,Uttar Pradesh,26.45828,80.31689,2,2,post_offices
+208023,Kanpur Nagar,Uttar Pradesh,26.4394,80.33708,2,2,post_offices
+208024,Kanpur Nagar,Uttar Pradesh,26.49588,80.27639,2,2,post_offices
+208025,Kanpur Nagar,Uttar Pradesh,26.477,80.29168,2,2,post_offices
+208026,Kanpur Nagar,Uttar Pradesh,26.47356,80.35069,1,1,post_offices
+208027,Kanpur Nagar,Uttar Pradesh,26.42955,80.31131,2,2,post_offices
+209101,Kanpur Dehat,Uttar Pradesh,26.38191,79.9529,15,14,post_offices
+209111,Kanpur Dehat,Uttar Pradesh,26.23062,79.83695,8,8,post_offices
+209112,Kanpur Dehat,Uttar Pradesh,26.1937,79.78987,10,10,post_offices
+209115,Kanpur Dehat,Uttar Pradesh,26.30617,79.71011,19,19,post_offices
+209121,Kanpur Dehat,Uttar Pradesh,26.3224,80.08289,21,21,post_offices
+209125,Kanpur Dehat,Uttar Pradesh,26.37419,79.63753,13,13,post_offices
+209202,Kanpur Nagar,Uttar Pradesh,26.83934,79.99826,25,25,post_offices
+209203,Kanpur Nagar,Uttar Pradesh,26.61687,80.19991,8,7,post_offices
+209204,Kanpur Dehat,Uttar Pradesh,26.6037,80.03983,14,14,post_offices
+209205,Kanpur Nagar,Uttar Pradesh,26.66736,80.13916,6,6,post_offices
+209206,Kanpur Nagar,Uttar Pradesh,26.13851,80.16599,35,35,post_offices
+209208,Kanpur Dehat,Uttar Pradesh,26.16878,79.96798,9,9,post_offices
+209209,Kanpur Nagar,Uttar Pradesh,26.20998,80.27567,9,9,post_offices
+209210,Kanpur Nagar,Uttar Pradesh,26.74151,80.0985,7,6,post_offices
+209214,Kanpur Nagar,Uttar Pradesh,26.32127,80.27395,18,18,post_offices
+209217,Kanpur Nagar,Uttar Pradesh,26.55605,80.22329,9,9,post_offices
+209301,Kanpur Dehat,Uttar Pradesh,26.43442,79.8076,11,10,post_offices
+209302,Kanpur Dehat,Uttar Pradesh,26.56568,79.74893,12,12,post_offices
+209303,Kanpur Dehat,Uttar Pradesh,26.48559,79.9097,15,14,post_offices
+209304,Kanpur Nagar,Uttar Pradesh,26.42597,80.16887,8,8,post_offices
+209305,Kanpur Nagar,Uttar Pradesh,26.4522572,80.1819268,6,4,google_postal_code
+209306,Kanpur Dehat,Uttar Pradesh,26.71191,79.79932,17,17,post_offices
+209307,Kanpur Dehat,Uttar Pradesh,26.49826,80.10137,14,13,post_offices
+209308,Kanpur Nagar,Uttar Pradesh,26.2404,80.19604,9,8,post_offices
+209310,Kanpur Dehat,Uttar Pradesh,26.49562,79.6942,9,9,post_offices
+209311,Kanpur Dehat,Uttar Pradesh,26.34802,80.01273,6,6,post_offices
+209312,Kanpur Dehat,Uttar Pradesh,26.29813,79.84296,10,10,post_offices
+209401,Kanpur Nagar,Uttar Pradesh,26.2441,80.42987,17,17,post_offices
+209402,Kanpur Nagar,Uttar Pradesh,26.28422,80.48861,19,18,post_offices
+209501,Farrukhabad,Uttar Pradesh,27.36969,79.63153,9,1,post_offices
+209502,Farrukhabad,Uttar Pradesh,27.55126,79.3437,22,21,post_offices
+209503,Farrukhabad,Uttar Pradesh,27.36969,79.63153,4,1,post_offices
+209504,Farrukhabad,Uttar Pradesh,27.55126,79.3437,5,5,post_offices
+209505,Farrukhabad,Uttar Pradesh,27.61228,79.27635,7,6,post_offices
+209601,Farrukhabad,Uttar Pradesh,27.36964,79.63137,15,14,post_offices
+209602,Farrukhabad,Uttar Pradesh,27.3327692,79.54910439999999,7,6,google_postal_code
+209621,Farrukhabad,Uttar Pradesh,27.54035,79.59756,6,6,post_offices
+209622,Farrukhabad,Uttar Pradesh,27.5666841,79.5715822,7,5,google_postal_code
+209625,Farrukhabad,Uttar Pradesh,27.3895,79.57734,19,16,post_offices
+209651,Farrukhabad,Uttar Pradesh,27.3135011,79.4478858,8,6,google_postal_code
+209652,Farrukhabad,Uttar Pradesh,27.36969,79.63153,13,1,post_offices
+209720,Kannauj,Uttar Pradesh,27.12359,79.43788,10,9,post_offices
+209721,Kannauj,Uttar Pradesh,27.14999,79.4999,17,16,post_offices
+209722,Kannauj,Uttar Pradesh,27.11663,79.72867,8,8,post_offices
+209723,Kannauj,Uttar Pradesh,26.95191,79.64511,10,9,post_offices
+209724,Farrukhabad,Uttar Pradesh,27.26362,79.63037,10,10,post_offices
+209725,Kannauj,Uttar Pradesh,27.05617,79.91797,4,3,post_offices
+209726,Kannauj,Uttar Pradesh,27.02858,79.92589,1,1,post_offices
+209727,Kannauj,Uttar Pradesh,27.02858,79.92592,17,1,post_offices
+209728,Kannauj,Uttar Pradesh,27.03183,79.48919,17,1,post_offices
+209729,Kannauj,Uttar Pradesh,27.05144,79.91414,5,1,post_offices
+209731,Kannauj,Uttar Pradesh,27.04544,79.64606,8,1,post_offices
+209732,Kannauj,Uttar Pradesh,26.96189,79.79114,7,1,post_offices
+209733,Kannauj,Uttar Pradesh,27.08842,79.81934,10,10,post_offices
+209734,Kannauj,Uttar Pradesh,26.9215,79.89975,7,1,post_offices
+209735,Kannauj,Uttar Pradesh,27.12458,79.0,3,1,post_offices
+209736,Kannauj,Uttar Pradesh,26.96176,79.79125,8,7,post_offices
+209738,Kannauj,Uttar Pradesh,27.32686,79.61381,8,5,post_offices
+209739,Farrukhabad,Uttar Pradesh,27.2307101,79.582819,9,8,google_postal_code
+209743,Farrukhabad,Uttar Pradesh,27.11663,79.72867,8,7,post_offices
+209745,Farrukhabad,Uttar Pradesh,27.46133,79.47469,5,1,post_offices
+209747,Kannauj,Uttar Pradesh,26.99711,79.0,7,1,post_offices
+209749,Farrukhabad,Uttar Pradesh,27.32082,79.62214,3,3,post_offices
+209801,Unnao,Uttar Pradesh,26.57864,80.47138,32,29,post_offices
+209821,Unnao,Uttar Pradesh,26.44965,80.90516,21,20,post_offices
+209825,Unnao,Uttar Pradesh,26.48666,80.70015,24,21,post_offices
+209827,Unnao,Uttar Pradesh,26.39915,80.68753,7,6,post_offices
+209831,Unnao,Uttar Pradesh,26.64237,80.62152,13,11,post_offices
+209841,Unnao,Uttar Pradesh,26.7585,80.60208,4,3,post_offices
+209859,Unnao,Uttar Pradesh,26.59047,80.76522,13,13,post_offices
+209860,Unnao,Uttar Pradesh,26.44322,80.54464,17,17,post_offices
+209861,Unnao,Uttar Pradesh,26.49666,80.3974,4,4,post_offices
+209862,Unnao,Uttar Pradesh,26.51558,80.43108,7,7,post_offices
+209863,Unnao,Uttar Pradesh,26.21741,80.65693,16,12,post_offices
+209864,Unnao,Uttar Pradesh,26.20431,80.72137,4,4,post_offices
+209865,Unnao,Uttar Pradesh,26.352,80.65578,11,11,post_offices
+209866,Unnao,Uttar Pradesh,26.28568,80.82207,11,10,post_offices
+209867,Unnao,Uttar Pradesh,26.36786,80.71269,12,8,post_offices
+209868,Unnao,Uttar Pradesh,26.89879,80.21589,16,15,post_offices
+209869,Unnao,Uttar Pradesh,26.96284,80.18134,7,6,post_offices
+209870,Unnao,Uttar Pradesh,26.78785,80.49177,22,21,post_offices
+209871,Unnao,Uttar Pradesh,26.76956,80.31288,25,25,post_offices
+209881,Unnao,Uttar Pradesh,26.83254,80.60519,6,4,post_offices
+210001,Banda,Uttar Pradesh,25.47915,80.34449,46,44,post_offices
+210120,Banda,Uttar Pradesh,25.37741,80.4769,12,10,post_offices
+210121,Banda,Uttar Pradesh,25.58019,80.65551,25,24,post_offices
+210122,Banda,Uttar Pradesh,25.3501886,80.7879407,1,0,google_postal_code
+210123,Banda,Uttar Pradesh,25.71371,80.488,8,8,post_offices
+210125,Banda,Uttar Pradesh,25.54947,80.94304,23,22,post_offices
+210126,Banda,Uttar Pradesh,25.8074,80.40337,24,24,post_offices
+210128,Banda,Uttar Pradesh,25.63391,80.52506,10,10,post_offices
+210129,Banda,Uttar Pradesh,25.1511,80.47006,19,17,post_offices
+210201,Banda,Uttar Pradesh,25.31479,80.58154,12,12,post_offices
+210202,Banda,Uttar Pradesh,25.21891,80.65456,15,15,post_offices
+210203,Banda,Uttar Pradesh,25.39934,80.69414,16,16,post_offices
+210204,Chitrakoot,Uttar Pradesh,25.18439,80.83698,5,5,post_offices
+210205,Chitrakoot,Uttar Pradesh,25.21816,81.00644,20,20,post_offices
+210206,Chitrakoot,Uttar Pradesh,25.34725,80.94311,16,16,post_offices
+210207,Chitrakoot,Uttar Pradesh,25.4645,81.08885,11,10,post_offices
+210208,Chitrakoot,Uttar Pradesh,25.0774,81.1202,12,7,post_offices
+210209,Chitrakoot,Uttar Pradesh,25.27696,81.29937,17,15,post_offices
+210301,Hamirpur,Uttar Pradesh,25.91994,80.15183,9,8,post_offices
+210341,Hamirpur,Uttar Pradesh,25.77774,80.10928,7,5,post_offices
+210421,Mahoba,Uttar Pradesh,25.48605,79.75108,10,9,post_offices
+210422,Hamirpur,Uttar Pradesh,25.7846722,79.582819,8,0,google_postal_code
+210423,Mahoba,Uttar Pradesh,25.18845,79.48393,10,9,post_offices
+210424,Mahoba,Uttar Pradesh,25.41862,79.9387,15,13,post_offices
+210425,Mahoba,Uttar Pradesh,25.57051,79.8801,5,3,post_offices
+210426,Mahoba,Uttar Pradesh,25.31728,79.633,6,6,post_offices
+210427,Mahoba,Uttar Pradesh,25.31361,79.8774,9,9,post_offices
+210428,Hamirpur,Uttar Pradesh,25.64464,79.45925,6,6,post_offices
+210429,Mahoba,Uttar Pradesh,25.38024,79.44287,21,19,post_offices
+210430,Hamirpur,Uttar Pradesh,25.71493,79.50445,10,9,post_offices
+210431,Hamirpur,Uttar Pradesh,25.62721,79.56512,17,10,post_offices
+210432,Hamirpur,Uttar Pradesh,25.81215,79.7332,10,9,post_offices
+210433,Mahoba,Uttar Pradesh,25.22216,79.83745,9,9,post_offices
+210501,Hamirpur,Uttar Pradesh,25.80216,79.94896,10,10,post_offices
+210502,Hamirpur,Uttar Pradesh,25.82573,80.18432,10,10,post_offices
+210504,Mahoba,Uttar Pradesh,25.53813,80.10374,11,10,post_offices
+210505,Hamirpur,Uttar Pradesh,26.00556,80.00441,11,10,post_offices
+210506,Hamirpur,Uttar Pradesh,25.66278,79.8224,10,10,post_offices
+210507,Hamirpur,Uttar Pradesh,25.67733,80.17707,23,23,post_offices
+211001,Prayagraj,Uttar Pradesh,25.4452,81.8282,6,5,post_offices
+211002,Prayagraj,Uttar Pradesh,25.46471,81.84825,11,10,post_offices
+211003,Prayagraj,Uttar Pradesh,25.44135,81.83864,12,10,post_offices
+211004,Prayagraj,Uttar Pradesh,25.49497,81.86128,2,2,post_offices
+211005,Prayagraj,Uttar Pradesh,25.43208,81.87425,1,1,post_offices
+211006,Prayagraj,Uttar Pradesh,25.447,81.8721,4,3,post_offices
+211007,Prayagraj,Uttar Pradesh,25.43479,81.83778,2,2,post_offices
+211008,Prayagraj,Uttar Pradesh,25.39475,81.86048,7,7,post_offices
+211010,Prayagraj,Uttar Pradesh,25.4358,81.84631,4,4,post_offices
+211011,Prayagraj,Uttar Pradesh,25.44861,81.78237,4,4,post_offices
+211012,Prayagraj,Uttar Pradesh,25.44802,81.78324,11,10,post_offices
+211013,Prayagraj,Uttar Pradesh,25.53769,81.87161,8,8,post_offices
+211014,Prayagraj,Uttar Pradesh,25.47508,81.81778,1,1,post_offices
+211015,Prayagraj,Uttar Pradesh,25.4358,81.8463,1,1,post_offices
+211016,Prayagraj,Uttar Pradesh,25.4412,81.82099,3,3,post_offices
+211017,Prayagraj,Uttar Pradesh,25.4525,81.82128,1,1,post_offices
+211018,Prayagraj,Uttar Pradesh,25.4591,81.842,1,1,post_offices
+211019,Prayagraj,Uttar Pradesh,25.4289,81.91168,5,5,post_offices
+211020,Prayagraj,Uttar Pradesh,25.42222,81.88964,4,4,post_offices
+211021,Prayagraj,Uttar Pradesh,25.53507,81.85315,1,1,post_offices
+211022,Prayagraj,Uttar Pradesh,25.42862,81.80937,1,1,post_offices
+211023,Prayagraj,Uttar Pradesh,25.4534,81.8272,1,1,post_offices
+212104,Prayagraj,Uttar Pradesh,25.44449,81.83689,15,10,post_offices
+212105,Prayagraj,Uttar Pradesh,25.37458,81.85258,1,1,post_offices
+212106,Prayagraj,Uttar Pradesh,25.44449,81.82747,18,16,post_offices
+212107,Prayagraj,Uttar Pradesh,25.3027,81.8117,21,18,post_offices
+212108,Prayagraj,Uttar Pradesh,25.26529,81.71445,6,4,post_offices
+212109,Prayagraj,Uttar Pradesh,25.45318,81.82747,7,6,post_offices
+212111,Prayagraj,Uttar Pradesh,25.3027,81.8117,6,6,post_offices
+212201,Kaushambi,Uttar Pradesh,25.45318,81.73884,11,9,post_offices
+212202,Kaushambi,Uttar Pradesh,25.4427,81.65351,11,7,post_offices
+212203,Kaushambi,Uttar Pradesh,25.5030231,81.57061089999999,8,0,google_postal_code
+212204,Kaushambi,Uttar Pradesh,25.45318,81.82747,5,4,post_offices
+212205,Kaushambi,Uttar Pradesh,25.36925,81.81959,6,4,post_offices
+212206,Kaushambi,Uttar Pradesh,25.45318,81.81747,5,4,post_offices
+212207,Kaushambi,Uttar Pradesh,25.3027,81.8117,14,13,post_offices
+212208,Prayagraj,Uttar Pradesh,25.55092,81.73084,8,8,post_offices
+212212,Prayagraj,Uttar Pradesh,25.4743,81.6708,1,1,post_offices
+212213,Kaushambi,Uttar Pradesh,25.45318,81.82747,6,6,post_offices
+212214,Kaushambi,Uttar Pradesh,25.44449,81.83689,10,8,post_offices
+212216,Kaushambi,Uttar Pradesh,25.37778,81.50903,18,11,post_offices
+212217,Kaushambi,Uttar Pradesh,25.4358,81.84631,21,19,post_offices
+212218,Kaushambi,Uttar Pradesh,25.45318,81.82747,7,3,post_offices
+212301,Prayagraj,Uttar Pradesh,25.43205,81.83685,18,18,post_offices
+212302,Prayagraj,Uttar Pradesh,25.4358,81.84631,12,10,post_offices
+212303,Prayagraj,Uttar Pradesh,25.3027,81.82747,17,17,post_offices
+212305,Prayagraj,Uttar Pradesh,25.2585,82.06353,13,12,post_offices
+212306,Prayagraj,Uttar Pradesh,25.26864,82.03478,25,25,post_offices
+212307,Prayagraj,Uttar Pradesh,25.45318,81.82747,9,9,post_offices
+212308,Prayagraj,Uttar Pradesh,25.1417,81.9846,1,1,post_offices
+212401,Prayagraj,Uttar Pradesh,25.54115,82.30975,13,8,post_offices
+212402,Prayagraj,Uttar Pradesh,25.55104,82.08837,15,14,post_offices
+212404,Prayagraj,Uttar Pradesh,25.52136,82.04276,3,3,post_offices
+212405,Prayagraj,Uttar Pradesh,25.4358,81.84631,6,3,post_offices
+212502,Prayagraj,Uttar Pradesh,25.45318,81.83689,9,8,post_offices
+212503,Prayagraj,Uttar Pradesh,25.62707,81.80079,9,8,post_offices
+212507,Prayagraj,Uttar Pradesh,25.45318,81.82747,14,14,post_offices
+212601,Fatehpur,Uttar Pradesh,25.92819,80.80058,23,23,post_offices
+212620,Fatehpur,Uttar Pradesh,25.76569,80.8554,12,12,post_offices
+212621,Fatehpur,Uttar Pradesh,25.80003,80.74015,16,16,post_offices
+212622,Fatehpur,Uttar Pradesh,25.91731,80.81442,13,11,post_offices
+212631,Fatehpur,Uttar Pradesh,25.9396,80.38256,15,14,post_offices
+212635,Fatehpur,Uttar Pradesh,26.02135,80.54965,11,11,post_offices
+212641,Fatehpur,Uttar Pradesh,25.95395,80.5797,12,10,post_offices
+212645,Fatehpur,Uttar Pradesh,26.1473,80.79808,4,3,post_offices
+212650,Fatehpur,Uttar Pradesh,25.94903,81.05478,8,6,post_offices
+212651,Fatehpur,Uttar Pradesh,25.92569,80.81442,7,5,post_offices
+212652,Fatehpur,Uttar Pradesh,25.92695,81.15182,14,10,post_offices
+212653,Fatehpur,Uttar Pradesh,25.83705,81.20325,8,7,post_offices
+212654,Fatehpur,Uttar Pradesh,25.99744,80.98575,3,2,post_offices
+212655,Fatehpur,Uttar Pradesh,25.7561,81.09861,23,21,post_offices
+212656,Fatehpur,Uttar Pradesh,25.60075,81.1161,11,7,post_offices
+212657,Fatehpur,Uttar Pradesh,25.91731,80.52439,18,9,post_offices
+212658,Fatehpur,Uttar Pradesh,26.04295,80.39925,13,8,post_offices
+212659,Fatehpur,Uttar Pradesh,26.10515,80.35644,4,4,post_offices
+212661,Fatehpur,Uttar Pradesh,25.86059,80.67728,7,6,post_offices
+212663,Fatehpur,Uttar Pradesh,25.88339,80.6599,10,10,post_offices
+212664,Fatehpur,Uttar Pradesh,26.0266,80.72971,13,13,post_offices
+212665,Fatehpur,Uttar Pradesh,26.1473,80.59359,11,11,post_offices
+221001,Varanasi,Uttar Pradesh,25.31879,83.01058,24,21,post_offices
+221002,Varanasi,Uttar Pradesh,25.32719,82.9885,11,11,post_offices
+221003,Varanasi,Uttar Pradesh,25.35476,82.9515,6,6,post_offices
+221004,Varanasi,Uttar Pradesh,25.23269,82.77021,2,2,post_offices
+221005,Varanasi,Uttar Pradesh,25.29932,83.01296,9,8,post_offices
+221006,Varanasi,Uttar Pradesh,25.44,82.84,3,3,post_offices
+221007,Varanasi,Uttar Pradesh,25.38344,83.01285,10,10,post_offices
+221008,Varanasi,Uttar Pradesh,25.281,83.03395,3,3,post_offices
+221009,Chandauli,Uttar Pradesh,25.2925905,83.062984,1,1,google_postal_code
+221010,Varanasi,Uttar Pradesh,25.30949,82.9939,11,10,post_offices
+221011,Varanasi,Uttar Pradesh,25.281,82.979,8,8,post_offices
+221012,Varanasi,Uttar Pradesh,25.281,83.119,1,1,post_offices
+221101,Varanasi,Uttar Pradesh,25.49391,83.01285,24,24,post_offices
+221103,Varanasi,Uttar Pradesh,25.30228,82.96978,1,1,post_offices
+221104,Varanasi,Uttar Pradesh,25.49391,83.01285,21,20,post_offices
+221105,Varanasi,Uttar Pradesh,25.37,82.91,6,6,post_offices
+221106,Varanasi,Uttar Pradesh,25.3,82.95,5,5,post_offices
+221107,Varanasi,Uttar Pradesh,25.30723,82.93671,3,3,post_offices
+221108,Varanasi,Uttar Pradesh,25.30675,82.96154,2,2,post_offices
+221109,Varanasi,Uttar Pradesh,25.2116,82.81983,1,1,post_offices
+221110,Chandauli,Uttar Pradesh,25.27646,83.03345,1,1,post_offices
+221112,Varanasi,Uttar Pradesh,25.49391,83.01285,7,7,post_offices
+221115,Chandauli,Uttar Pradesh,25.49391,83.119,8,8,post_offices
+221116,Varanasi,Uttar Pradesh,25.49391,83.01285,5,5,post_offices
+221201,Varanasi,Uttar Pradesh,25.45,82.73,10,10,post_offices
+221202,Varanasi,Uttar Pradesh,25.45862,82.88358,10,9,post_offices
+221204,Varanasi,Uttar Pradesh,25.42,82.81,10,10,post_offices
+221206,Varanasi,Uttar Pradesh,25.48648,82.82804,10,9,post_offices
+221207,Varanasi,Uttar Pradesh,25.53318,82.73741,6,6,post_offices
+221208,Varanasi,Uttar Pradesh,25.53,82.93,9,8,post_offices
+221301,Bhadohi,Uttar Pradesh,25.39,82.56,6,6,post_offices
+221302,Varanasi,Uttar Pradesh,25.45,82.87,5,5,post_offices
+221303,Bhadohi,Uttar Pradesh,25.27,82.42,9,9,post_offices
+221304,Bhadohi,Uttar Pradesh,25.36,82.47,11,11,post_offices
+221305,Varanasi,Uttar Pradesh,25.18,82.83,5,4,post_offices
+221306,Bhadohi,Uttar Pradesh,25.25,82.5138,4,4,post_offices
+221307,Varanasi,Uttar Pradesh,25.28602,82.76188,5,5,post_offices
+221308,Bhadohi,Uttar Pradesh,25.33479,82.32179,6,6,post_offices
+221309,Bhadohi,Uttar Pradesh,25.30732,82.26803,9,9,post_offices
+221310,Bhadohi,Uttar Pradesh,25.30317,82.36,7,7,post_offices
+221311,Varanasi,Uttar Pradesh,25.26,82.84,6,6,post_offices
+221313,Varanasi,Uttar Pradesh,25.26301,82.84,4,4,post_offices
+221314,Bhadohi,Uttar Pradesh,25.26136,82.61404,7,7,post_offices
+221401,Bhadohi,Uttar Pradesh,25.375,82.55,8,8,post_offices
+221402,Bhadohi,Uttar Pradesh,25.36933,82.64024,10,10,post_offices
+221403,Varanasi,Uttar Pradesh,25.35,82.75,11,11,post_offices
+221404,Bhadohi,Uttar Pradesh,25.46,82.41789,17,17,post_offices
+221405,Varanasi,Uttar Pradesh,25.35,82.82,8,8,post_offices
+221406,Bhadohi,Uttar Pradesh,25.4272,82.48587,6,6,post_offices
+221407,Varanasi,Uttar Pradesh,25.31566,83.01146,1,1,post_offices
+221409,Bhadohi,Uttar Pradesh,25.40992,82.60148,3,3,post_offices
+221502,Prayagraj,Uttar Pradesh,25.4358,81.82747,15,9,post_offices
+221503,Prayagraj,Uttar Pradesh,25.45318,81.82747,16,15,post_offices
+221505,Prayagraj,Uttar Pradesh,25.45318,81.82747,12,10,post_offices
+221507,Prayagraj,Uttar Pradesh,25.4721,81.88025,10,10,post_offices
+221508,Prayagraj,Uttar Pradesh,25.49551,81.93302,12,11,post_offices
+221601,Mau,Uttar Pradesh,26.2,83.72,7,7,post_offices
+221602,Mau,Uttar Pradesh,26.11,83.71,8,7,post_offices
+221603,Mau,Uttar Pradesh,26.12,83.14,13,12,post_offices
+221701,Ballia,Uttar Pradesh,25.84,83.935,14,14,post_offices
+221705,Mau,Uttar Pradesh,25.96,83.69,13,13,post_offices
+221706,Mau,Uttar Pradesh,25.93,83.73,13,13,post_offices
+221709,Ballia,Uttar Pradesh,25.85,83.95,7,6,post_offices
+221711,Ballia,Uttar Pradesh,25.97,83.86,23,23,post_offices
+221712,Ballia,Uttar Pradesh,25.86,83.85,26,24,post_offices
+221713,Ballia,Uttar Pradesh,25.75,84.02,7,7,post_offices
+221715,Ballia,Uttar Pradesh,26.1,83.84,19,17,post_offices
+221716,Ballia,Uttar Pradesh,26.045,83.745,18,18,post_offices
+221717,Ballia,Uttar Pradesh,26.06,83.98,14,9,post_offices
+221718,Ballia,Uttar Pradesh,26.0383387,83.7942551,11,11,google_postal_code
+222001,Jaunpur,Uttar Pradesh,25.7533,82.6893,5,4,post_offices
+222002,Jaunpur,Uttar Pradesh,25.73589,82.687,17,7,post_offices
+222003,Jaunpur,Uttar Pradesh,25.8216574,82.6807458,18,0,google_postal_code
+222105,Jaunpur,Uttar Pradesh,25.6893,82.6453,7,1,post_offices
+222109,Jaunpur,Uttar Pradesh,25.8161749,82.57268049999999,11,0,google_postal_code
+222125,Jaunpur,Uttar Pradesh,25.76141,82.43481,13,2,post_offices
+222126,Jaunpur,Uttar Pradesh,25.66,82.69,5,1,post_offices
+222127,Jaunpur,Uttar Pradesh,25.6470324,82.48610529999999,7,0,google_postal_code
+222128,Jaunpur,Uttar Pradesh,25.5156396,82.6807458,9,0,google_postal_code
+222129,Jaunpur,Uttar Pradesh,25.5785413,83.0039075,11,1,google_postal_code
+222131,Jaunpur,Uttar Pradesh,25.7422699,82.50775929999999,5,1,google_postal_code
+222132,Jaunpur,Uttar Pradesh,25.7477951,82.6159271,6,0,google_postal_code
+222133,Jaunpur,Uttar Pradesh,25.7564504,82.7886395,9,1,google_postal_code
+222135,Jaunpur,Uttar Pradesh,25.71367,82.50894,5,1,post_offices
+222136,Jaunpur,Uttar Pradesh,25.4687,82.5482,21,3,post_offices
+222137,Jaunpur,Uttar Pradesh,25.5348466,82.5943072,8,0,google_postal_code
+222138,Jaunpur,Uttar Pradesh,25.63908,82.65661,3,2,post_offices
+222139,Jaunpur,Uttar Pradesh,25.82789,82.61628,16,2,post_offices
+222141,Jaunpur,Uttar Pradesh,25.8106032,82.4644445,7,2,google_postal_code
+222142,Jaunpur,Uttar Pradesh,25.6921624,82.9178838,15,3,google_postal_code
+222143,Jaunpur,Uttar Pradesh,25.96865,82.26145,12,2,post_offices
+222144,Jaunpur,Uttar Pradesh,25.762436,82.4427769,6,0,google_postal_code
+222145,Jaunpur,Uttar Pradesh,25.84439,82.38608,11,1,post_offices
+222146,Jaunpur,Uttar Pradesh,25.6060684,82.8425216,7,3,google_postal_code
+222148,Jaunpur,Uttar Pradesh,25.6737902,83.025396,5,3,google_postal_code
+222149,Jaunpur,Uttar Pradesh,26.33,82.58,7,1,post_offices
+222161,Jaunpur,Uttar Pradesh,25.5953483,82.6267345,22,0,google_postal_code
+222162,Jaunpur,Uttar Pradesh,25.61235,82.57799,16,2,post_offices
+222165,Jaunpur,Uttar Pradesh,25.51,82.57,12,4,post_offices
+222170,Jaunpur,Uttar Pradesh,25.70503,82.82114,8,1,post_offices
+222175,Jaunpur,Uttar Pradesh,25.8073,82.52,8,2,post_offices
+222180,Jaunpur,Uttar Pradesh,25.6847646,82.76707449999999,8,3,google_postal_code
+222181,Jaunpur,Uttar Pradesh,25.5971,82.9033,6,1,post_offices
+222201,Jaunpur,Uttar Pradesh,25.765653,82.2800546,13,2,google_postal_code
+222202,Jaunpur,Uttar Pradesh,25.41075,82.47232,12,2,post_offices
+222203,Jaunpur,Uttar Pradesh,25.4652845,82.6159271,16,2,google_postal_code
+222204,Jaunpur,Uttar Pradesh,25.87575,82.53256,6,2,post_offices
+222301,Sultanpur,Uttar Pradesh,26.04417,82.35061,4,4,post_offices
+222302,Sultanpur,Uttar Pradesh,26.14027,82.22709,27,26,post_offices
+222303,Sultanpur,Uttar Pradesh,26.1112,82.32823,11,8,post_offices
+223101,Jaunpur,Uttar Pradesh,26.1956,82.66305,7,2,post_offices
+223102,Jaunpur,Uttar Pradesh,26.305,82.495,9,4,post_offices
+223103,Jaunpur,Uttar Pradesh,25.66,82.36,11,1,post_offices
+223104,Jaunpur,Uttar Pradesh,25.69,82.574,14,3,post_offices
+223105,Jaunpur,Uttar Pradesh,25.6261,82.66,7,3,post_offices
+223221,Azamgarh,Uttar Pradesh,26.18,82.91,16,16,post_offices
+223222,Azamgarh,Uttar Pradesh,26.07,83.18,7,6,post_offices
+223223,Azamgarh,Uttar Pradesh,26.33764,82.94806,16,1,post_offices
+223224,Azamgarh,Uttar Pradesh,25.99,82.76,12,12,post_offices
+223225,Azamgarh,Uttar Pradesh,26.13,82.81,5,5,post_offices
+223226,Azamgarh,Uttar Pradesh,26.07,82.57,6,6,post_offices
+223227,Azamgarh,Uttar Pradesh,26.39,82.65,8,7,post_offices
+224001,Ayodhya,Uttar Pradesh,26.77322,82.13844,30,29,post_offices
+224116,Ayodhya,Uttar Pradesh,26.78662,81.78942,9,9,post_offices
+224117,Ayodhya,Uttar Pradesh,26.74,81.63227,6,6,post_offices
+224118,Ayodhya,Uttar Pradesh,26.68954,81.6733,17,17,post_offices
+224119,Ayodhya,Uttar Pradesh,26.8132,81.62033,7,7,post_offices
+224120,Ayodhya,Uttar Pradesh,26.74935,81.75077,10,10,post_offices
+224121,Ayodhya,Uttar Pradesh,26.67216,81.83583,15,14,post_offices
+224122,Ambedkar Nagar,Uttar Pradesh,26.42969,82.5382,19,17,post_offices
+224123,Ayodhya,Uttar Pradesh,26.79067,82.19855,10,9,post_offices
+224125,Ambedkar Nagar,Uttar Pradesh,26.23606,82.82771,9,6,post_offices
+224126,Ayodhya,Uttar Pradesh,26.77314,81.92244,9,8,post_offices
+224127,Ayodhya,Uttar Pradesh,26.72954,82.08818,10,8,post_offices
+224129,Ambedkar Nagar,Uttar Pradesh,26.45238,82.78055,15,15,post_offices
+224132,Ambedkar Nagar,Uttar Pradesh,26.43431,82.43017,12,10,post_offices
+224133,Ayodhya,Uttar Pradesh,26.71994,82.15007,2,2,post_offices
+224135,Ayodhya,Uttar Pradesh,26.72674,82.20555,6,6,post_offices
+224137,Ambedkar Nagar,Uttar Pradesh,26.36682,83.03802,11,6,post_offices
+224139,Ambedkar Nagar,Uttar Pradesh,26.34204,82.83415,13,12,post_offices
+224141,Ayodhya,Uttar Pradesh,26.56989,82.38203,15,14,post_offices
+224143,Ambedkar Nagar,Uttar Pradesh,26.49482,82.8075,16,13,post_offices
+224145,Ambedkar Nagar,Uttar Pradesh,26.60969,82.53752,8,5,post_offices
+224146,Ambedkar Nagar,Uttar Pradesh,26.35971,82.58234,8,7,post_offices
+224147,Ambedkar Nagar,Uttar Pradesh,26.42801,82.93083,20,16,post_offices
+224149,Ambedkar Nagar,Uttar Pradesh,26.30933,82.74618,23,20,post_offices
+224151,Ambedkar Nagar,Uttar Pradesh,26.46803,82.53311,10,10,post_offices
+224152,Ambedkar Nagar,Uttar Pradesh,26.47997,82.40755,12,12,post_offices
+224153,Ayodhya,Uttar Pradesh,26.59819,81.79237,12,11,post_offices
+224155,Ambedkar Nagar,Uttar Pradesh,26.42111,82.75557,8,5,post_offices
+224157,Ambedkar Nagar,Uttar Pradesh,26.54292,82.4062,7,5,post_offices
+224158,Ayodhya,Uttar Pradesh,26.65064,81.99394,12,12,post_offices
+224159,Ambedkar Nagar,Uttar Pradesh,26.28322,82.64841,12,10,post_offices
+224161,Ayodhya,Uttar Pradesh,26.64171,82.33569,16,14,post_offices
+224164,Ayodhya,Uttar Pradesh,26.59167,81.90846,14,14,post_offices
+224168,Ambedkar Nagar,Uttar Pradesh,26.39523,82.47934,16,9,post_offices
+224171,Ayodhya,Uttar Pradesh,26.72028,82.24142,6,5,post_offices
+224172,Firozabad,Uttar Pradesh,27.189825,78.509896,8,6,district_centre
+224176,Ambedkar Nagar,Uttar Pradesh,26.30309,83.09217,9,8,post_offices
+224181,Ambedkar Nagar,Uttar Pradesh,26.45731,82.81302,19,14,post_offices
+224182,Ayodhya,Uttar Pradesh,26.76663,81.97039,5,5,post_offices
+224183,Ambedkar Nagar,Uttar Pradesh,26.30034,82.80577,6,4,post_offices
+224186,Ambedkar Nagar,Uttar Pradesh,26.39173,82.6448,12,10,post_offices
+224188,Ayodhya,Uttar Pradesh,26.75252,81.98718,10,10,post_offices
+224189,Ayodhya,Uttar Pradesh,26.72327,81.91257,10,8,post_offices
+224190,Ambedkar Nagar,Uttar Pradesh,26.54916,82.65822,19,17,post_offices
+224195,Ayodhya,Uttar Pradesh,26.56796,82.29252,8,7,post_offices
+224201,Ayodhya,Uttar Pradesh,26.69838,82.13742,9,7,post_offices
+224202,Ayodhya,Uttar Pradesh,26.70051,82.17101,4,3,post_offices
+224203,Ayodhya,Uttar Pradesh,26.58497,82.20807,9,7,post_offices
+224204,Ayodhya,Uttar Pradesh,26.60092,82.1333,19,19,post_offices
+224205,Ayodhya,Uttar Pradesh,26.41194,82.25497,11,10,post_offices
+224206,Ayodhya,Uttar Pradesh,26.53465,82.14552,12,11,post_offices
+224207,Ayodhya,Uttar Pradesh,26.77325,82.14416,8,8,post_offices
+224208,Ayodhya,Uttar Pradesh,26.55826,82.0104,12,12,post_offices
+224209,Ayodhya,Uttar Pradesh,26.47584,82.12852,13,12,post_offices
+224210,Ambedkar Nagar,Uttar Pradesh,26.44563,82.6767,7,6,post_offices
+224225,Ayodhya,Uttar Pradesh,26.60109,81.92742,7,4,post_offices
+224227,Ambedkar Nagar,Uttar Pradesh,26.49523,82.59329,7,5,post_offices
+224228,Ayodhya,Uttar Pradesh,26.62943,81.94943,7,6,post_offices
+224229,Ayodhya,Uttar Pradesh,26.54678,81.8402,7,5,post_offices
+224230,Ambedkar Nagar,Uttar Pradesh,26.24461,82.9941,6,2,post_offices
+224231,Ambedkar Nagar,Uttar Pradesh,26.47453,82.3989,13,5,post_offices
+224232,Ambedkar Nagar,Uttar Pradesh,26.56728,82.61863,1,1,post_offices
+224234,Ayodhya,Uttar Pradesh,26.60175,82.30228,10,6,post_offices
+224235,Ambedkar Nagar,Uttar Pradesh,26.42831,82.6436,4,4,post_offices
+224238,Ambedkar Nagar,Uttar Pradesh,26.59751,82.58182,1,1,post_offices
+224284,Ayodhya,Uttar Pradesh,26.56007,82.01492,6,5,post_offices
+225001,Barabanki,Uttar Pradesh,26.92969,81.20033,10,9,post_offices
+225002,Barabanki,Uttar Pradesh,26.92719,81.19143,1,1,post_offices
+225003,Barabanki,Uttar Pradesh,26.93206,81.29997,8,8,post_offices
+225119,Barabanki,Uttar Pradesh,26.72188,81.32206,4,4,post_offices
+225120,Barabanki,Uttar Pradesh,26.76965,81.28244,4,4,post_offices
+225121,Barabanki,Uttar Pradesh,26.93161,81.20224,14,13,post_offices
+225122,Barabanki,Uttar Pradesh,26.83511,81.15091,8,7,post_offices
+225123,Barabanki,Uttar Pradesh,26.93161,81.20353,3,3,post_offices
+225124,Barabanki,Uttar Pradesh,26.61682,81.37965,19,18,post_offices
+225125,Barabanki,Uttar Pradesh,26.66175,81.49105,9,9,post_offices
+225126,Barabanki,Uttar Pradesh,26.61194,81.25352,20,19,post_offices
+225201,Barabanki,Uttar Pradesh,26.93251,81.3977,5,5,post_offices
+225202,Barabanki,Uttar Pradesh,27.12485,81.37036,6,5,post_offices
+225203,Barabanki,Uttar Pradesh,26.93162,81.20224,5,4,post_offices
+225204,Barabanki,Uttar Pradesh,26.96303,81.2479,10,10,post_offices
+225205,Barabanki,Uttar Pradesh,27.0529,81.38475,7,6,post_offices
+225206,Barabanki,Uttar Pradesh,26.98995,81.4151,11,10,post_offices
+225207,Barabanki,Uttar Pradesh,26.93251,81.3977,9,8,post_offices
+225208,Barabanki,Uttar Pradesh,26.93251,81.3977,6,5,post_offices
+225301,Barabanki,Uttar Pradesh,27.04395,81.1721,23,23,post_offices
+225302,Barabanki,Uttar Pradesh,27.0709,81.07116,16,16,post_offices
+225303,Barabanki,Uttar Pradesh,26.93251,81.3977,3,3,post_offices
+225304,Barabanki,Uttar Pradesh,27.23729,81.35794,8,8,post_offices
+225305,Barabanki,Uttar Pradesh,27.20087,81.20755,33,31,post_offices
+225306,Barabanki,Uttar Pradesh,27.18925,81.06075,15,15,post_offices
+225401,Barabanki,Uttar Pradesh,26.79092,81.58426,8,8,post_offices
+225403,Barabanki,Uttar Pradesh,26.87016,81.67654,7,7,post_offices
+225404,Barabanki,Uttar Pradesh,26.8813,81.53308,4,4,post_offices
+225405,Barabanki,Uttar Pradesh,26.85055,81.46065,11,10,post_offices
+225409,Barabanki,Uttar Pradesh,26.77415,81.52645,16,16,post_offices
+225412,Barabanki,Uttar Pradesh,26.91884,81.28329,14,14,post_offices
+225413,Barabanki,Uttar Pradesh,26.76065,81.41,8,8,post_offices
+225414,Barabanki,Uttar Pradesh,26.88332,81.26215,6,4,post_offices
+225415,Barabanki,Uttar Pradesh,26.97882,81.58969,16,16,post_offices
+225416,Barabanki,Uttar Pradesh,26.93251,81.3977,14,14,post_offices
+226001,Lucknow,Uttar Pradesh,26.84948,80.94563,11,11,post_offices
+226002,Lucknow,Uttar Pradesh,26.83317,80.951,19,18,post_offices
+226003,Lucknow,Uttar Pradesh,26.86838,80.90794,18,18,post_offices
+226004,Lucknow,Uttar Pradesh,26.83633,80.92118,10,10,post_offices
+226005,Lucknow,Uttar Pradesh,26.81588,80.91606,9,9,post_offices
+226006,Lucknow,Uttar Pradesh,26.87669,80.95912,4,4,post_offices
+226007,Lucknow,Uttar Pradesh,26.86596,80.95124,3,3,post_offices
+226008,Lucknow,Uttar Pradesh,26.78622,80.84608,9,9,post_offices
+226009,Lucknow,Uttar Pradesh,26.80744,80.91211,2,2,post_offices
+226010,Lucknow,Uttar Pradesh,26.86485,81.00303,7,6,post_offices
+226011,Lucknow,Uttar Pradesh,26.8169,80.89283,1,1,post_offices
+226012,Lucknow,Uttar Pradesh,26.82326,80.91814,2,2,post_offices
+226013,Lucknow,Uttar Pradesh,26.93071,80.9294,3,3,post_offices
+226014,Lucknow,Uttar Pradesh,26.7445,80.93886,1,1,post_offices
+226015,Lucknow,Uttar Pradesh,26.89514,80.98358,1,1,post_offices
+226016,Lucknow,Uttar Pradesh,26.87887,80.99225,10,10,post_offices
+226017,Lucknow,Uttar Pradesh,26.84786,80.88295,4,3,post_offices
+226018,Lucknow,Uttar Pradesh,26.84613,80.9258,10,10,post_offices
+226019,Lucknow,Uttar Pradesh,26.91975,81.06292,1,1,post_offices
+226020,Lucknow,Uttar Pradesh,26.8848,80.93492,7,7,post_offices
+226021,Lucknow,Uttar Pradesh,26.90626,80.94848,3,3,post_offices
+226022,Lucknow,Uttar Pradesh,26.89682,80.96458,2,2,post_offices
+226023,Lucknow,Uttar Pradesh,26.82087,80.91526,2,2,post_offices
+226024,Lucknow,Uttar Pradesh,26.90022,80.94667,3,3,post_offices
+226025,Lucknow,Uttar Pradesh,26.76428,80.92689,1,1,post_offices
+226026,Lucknow,Uttar Pradesh,26.90626,80.98264,6,5,post_offices
+226027,Lucknow,Uttar Pradesh,26.8447,80.94563,1,1,post_offices
+226028,Lucknow,Uttar Pradesh,26.88146,81.00265,8,8,post_offices
+226029,Lucknow,Uttar Pradesh,26.78137,80.95847,1,1,post_offices
+226030,Lucknow,Uttar Pradesh,26.79472,81.00782,1,1,post_offices
+226031,Lucknow,Uttar Pradesh,26.90626,80.94848,1,1,post_offices
+226101,Lucknow,Uttar Pradesh,26.86475,80.78102,11,10,post_offices
+226102,Lucknow,Uttar Pradesh,26.91682,80.70758,11,11,post_offices
+226103,Lucknow,Uttar Pradesh,26.98191,80.61465,9,8,post_offices
+226104,Lucknow,Uttar Pradesh,26.85822,80.94385,21,19,post_offices
+226201,Lucknow,Uttar Pradesh,26.9913,80.92041,10,10,post_offices
+226202,Lucknow,Uttar Pradesh,26.9913,80.92341,3,3,post_offices
+226203,Lucknow,Uttar Pradesh,27.08082,80.89659,17,17,post_offices
+226301,Lucknow,Uttar Pradesh,26.68952,80.98435,14,12,post_offices
+226302,Lucknow,Uttar Pradesh,26.56235,81.02992,5,3,post_offices
+226303,Lucknow,Uttar Pradesh,26.8447,80.94617,7,7,post_offices
+226401,Lucknow,Uttar Pradesh,26.68218,80.82319,11,11,post_offices
+226501,Lucknow,Uttar Pradesh,26.76768,81.10762,9,9,post_offices
+227304,Sultanpur,Uttar Pradesh,26.21483,82.07661,12,12,post_offices
+227405,Amethi,Uttar Pradesh,26.15405,81.81424,18,14,post_offices
+227406,Amethi,Uttar Pradesh,26.10886,81.9443,6,4,post_offices
+227407,Amethi,Uttar Pradesh,26.0986,81.81355,5,4,post_offices
+227408,Amethi,Uttar Pradesh,26.15156,81.7705,7,6,post_offices
+227409,Amethi,Uttar Pradesh,26.20735,81.68234,17,15,post_offices
+227411,Amethi,Uttar Pradesh,26.25711,81.7705,9,6,post_offices
+227412,Amethi,Uttar Pradesh,26.21456,81.82107,4,4,post_offices
+227413,Amethi,Uttar Pradesh,26.13039,81.89914,8,7,post_offices
+227801,Amethi,Uttar Pradesh,26.36898,81.66699,20,18,post_offices
+227805,Sultanpur,Uttar Pradesh,26.33008,81.85658,11,7,post_offices
+227806,Sultanpur,Uttar Pradesh,26.15405,81.81424,13,7,post_offices
+227807,Amethi,Uttar Pradesh,26.37434,81.7705,9,7,post_offices
+227808,Sultanpur,Uttar Pradesh,26.27528,82.00585,12,12,post_offices
+227809,Amethi,Uttar Pradesh,26.45948,81.62269,16,7,post_offices
+227811,Amethi,Uttar Pradesh,26.15405,81.81424,12,8,post_offices
+227812,Sultanpur,Uttar Pradesh,26.40986,81.91834,4,4,post_offices
+227813,Amethi,Uttar Pradesh,26.37468,81.80194,16,14,post_offices
+227814,Sultanpur,Uttar Pradesh,26.2977,82.07466,11,8,post_offices
+227815,Sultanpur,Uttar Pradesh,26.5121,81.78208,11,7,post_offices
+227816,Amethi,Uttar Pradesh,26.2687,82.06387,16,3,post_offices
+227817,Amethi,Uttar Pradesh,26.47967,81.56908,1,1,post_offices
+228001,Sultanpur,Uttar Pradesh,26.26462,82.07271,25,18,post_offices
+228118,Sultanpur,Uttar Pradesh,26.27689,82.0761,2,2,post_offices
+228119,Sultanpur,Uttar Pradesh,26.25052,82.11557,11,4,post_offices
+228120,Sultanpur,Uttar Pradesh,26.24465,82.23116,4,4,post_offices
+228121,Sultanpur,Uttar Pradesh,26.39817,82.04889,10,9,post_offices
+228125,Sultanpur,Uttar Pradesh,26.32759,82.10882,10,6,post_offices
+228131,Sultanpur,Uttar Pradesh,26.2722,82.47257,22,17,post_offices
+228132,Sultanpur,Uttar Pradesh,26.25551,82.07661,11,11,post_offices
+228133,Sultanpur,Uttar Pradesh,26.17938,82.39671,5,3,post_offices
+228141,Sultanpur,Uttar Pradesh,26.28493,82.24339,12,12,post_offices
+228142,Sultanpur,Uttar Pradesh,26.13607,82.56457,10,7,post_offices
+228145,Sultanpur,Uttar Pradesh,26.25015,82.22846,17,16,post_offices
+228151,Sultanpur,Uttar Pradesh,26.41283,82.12151,18,17,post_offices
+228155,Sultanpur,Uttar Pradesh,26.3451,81.97803,11,10,post_offices
+228159,Amethi,Uttar Pradesh,26.15,82.03663,16,13,post_offices
+228161,Sultanpur,Uttar Pradesh,26.0669259,82.42110249999999,19,1,google_postal_code
+228171,Sultanpur,Uttar Pradesh,26.19665,82.5591,10,4,post_offices
+228172,Sultanpur,Uttar Pradesh,25.705,82.444,6,4,post_offices
+229001,Rae Bareli,Uttar Pradesh,26.23089,81.24,20,10,post_offices
+229010,Rae Bareli,Uttar Pradesh,26.23253,81.27,5,4,post_offices
+229103,Rae Bareli,Uttar Pradesh,26.4714313,81.2849169,9,0,google_postal_code
+229120,Rae Bareli,Uttar Pradesh,26.23495,81.24101,1,1,post_offices
+229121,Rae Bareli,Uttar Pradesh,26.21,81.05,7,5,post_offices
+229122,Rae Bareli,Uttar Pradesh,26.2911397,81.0202533,9,1,google_postal_code
+229123,Rae Bareli,Uttar Pradesh,26.441,81.462,6,3,post_offices
+229124,Rae Bareli,Uttar Pradesh,26.05142,81.42,7,6,post_offices
+229125,Rae Bareli,Uttar Pradesh,26.13,81.1246,13,8,post_offices
+229126,Amethi,Uttar Pradesh,26.44,81.4,7,4,post_offices
+229127,Rae Bareli,Uttar Pradesh,25.97887,81.43728,11,2,post_offices
+229128,Rae Bareli,Uttar Pradesh,26.14311,81.3416,8,2,post_offices
+229129,Rae Bareli,Uttar Pradesh,26.0973473,81.49379929999999,6,0,google_postal_code
+229130,Rae Bareli,Uttar Pradesh,26.2314,81.126,5,3,post_offices
+229135,Amethi,Uttar Pradesh,26.385,81.39,5,4,post_offices
+229201,Rae Bareli,Uttar Pradesh,26.234,81.244,5,3,post_offices
+229202,Rae Bareli,Uttar Pradesh,26.1294588,80.68817179999999,8,0,google_postal_code
+229203,Rae Bareli,Uttar Pradesh,26.07689,81.02,8,3,post_offices
+229204,Rae Bareli,Uttar Pradesh,26.0319273,81.18577359999999,16,0,google_postal_code
+229205,Rae Bareli,Uttar Pradesh,26.28418,80.94431,6,2,post_offices
+229206,Rae Bareli,Uttar Pradesh,26.175,80.98,13,12,post_offices
+229207,Rae Bareli,Uttar Pradesh,26.07833,81.05069,9,1,post_offices
+229208,Rae Bareli,Uttar Pradesh,26.2084111,80.9152434,4,0,google_postal_code
+229209,Rae Bareli,Uttar Pradesh,26.19583,80.55575,2,1,post_offices
+229210,Rae Bareli,Uttar Pradesh,26.24271,81.24293,4,3,post_offices
+229211,Rae Bareli,Uttar Pradesh,26.2290164,80.8709872,6,0,google_postal_code
+229212,Rae Bareli,Uttar Pradesh,26.16103,80.81142,10,4,post_offices
+229215,Rae Bareli,Uttar Pradesh,26.109801,80.83777889999999,6,0,google_postal_code
+229216,Rae Bareli,Uttar Pradesh,26.08058,80.86,12,3,post_offices
+229301,Rae Bareli,Uttar Pradesh,26.448145,81.0975397,17,0,google_postal_code
+229302,Amethi,Uttar Pradesh,26.2327991,81.40591859999999,11,0,google_postal_code
+229303,Rae Bareli,Uttar Pradesh,26.345,81.125,14,4,post_offices
+229304,Amethi,Uttar Pradesh,26.285,81.49229,10,4,post_offices
+229305,Rae Bareli,Uttar Pradesh,26.21,81.58,10,5,post_offices
+229306,Rae Bareli,Uttar Pradesh,26.33445,81.2455,20,14,post_offices
+229307,Rae Bareli,Uttar Pradesh,26.1911499,81.49379929999999,9,0,google_postal_code
+229308,Rae Bareli,Uttar Pradesh,26.5389458,81.2408689,12,0,google_postal_code
+229309,Amethi,Uttar Pradesh,26.392,81.47739,26,10,post_offices
+229310,Rae Bareli,Uttar Pradesh,26.14564,81.34,9,4,post_offices
+229311,Rae Bareli,Uttar Pradesh,26.56064,81.14354,5,2,post_offices
+229316,Rae Bareli,Uttar Pradesh,26.2827336,81.26289609999999,6,0,google_postal_code
+229401,Rae Bareli,Uttar Pradesh,26.232,81.24,18,12,post_offices
+229402,Rae Bareli,Uttar Pradesh,26.12,81.24101,13,11,post_offices
+229404,Rae Bareli,Uttar Pradesh,26.23495,81.1331,15,4,post_offices
+229405,Rae Bareli,Uttar Pradesh,26.1655677,81.26289609999999,5,2,google_postal_code
+229406,Rae Bareli,Uttar Pradesh,25.893659,81.3234382,3,0,google_postal_code
+229408,Pratapgarh,Uttar Pradesh,25.8203374,81.3729372,7,3,google_postal_code
+229410,Pratapgarh,Uttar Pradesh,25.9753671,81.614468,4,2,google_postal_code
+229411,Prayagraj,Uttar Pradesh,25.51496,81.76787,7,6,post_offices
+229412,Prayagraj,Uttar Pradesh,25.4358,81.82747,9,7,post_offices
+229413,Prayagraj,Uttar Pradesh,25.65276,81.61995,7,7,post_offices
+229801,Amethi,Uttar Pradesh,26.454,81.336,7,5,post_offices
+229802,Amethi,Uttar Pradesh,26.5236106,81.3729372,10,0,google_postal_code
+230001,Pratapgarh,Uttar Pradesh,25.91366,81.99961,6,6,post_offices
+230002,Pratapgarh,Uttar Pradesh,25.8692036,81.91528439999999,5,3,google_postal_code
+230121,Pratapgarh,Uttar Pradesh,25.9941503,82.37773349999999,8,5,google_postal_code
+230124,Pratapgarh,Uttar Pradesh,25.9201997,82.31262939999999,11,10,google_postal_code
+230125,Pratapgarh,Uttar Pradesh,26.1161558,81.614468,12,10,google_postal_code
+230126,Pratapgarh,Uttar Pradesh,25.8933235,81.7185253,2,0,google_postal_code
+230127,Pratapgarh,Uttar Pradesh,25.8887894,82.05705789999999,7,5,google_postal_code
+230128,Pratapgarh,Uttar Pradesh,25.8284258,81.71305219999999,12,10,google_postal_code
+230129,Pratapgarh,Uttar Pradesh,25.7468284,81.7239979,11,9,google_postal_code
+230130,Pratapgarh,Uttar Pradesh,25.8958197,81.7622951,1,1,google_postal_code
+230131,Pratapgarh,Uttar Pradesh,25.8531016,81.9425701,9,7,google_postal_code
+230132,Pratapgarh,Uttar Pradesh,25.9173176,81.6254283,14,13,google_postal_code
+230133,Pratapgarh,Uttar Pradesh,25.8973,81.9453,5,5,post_offices
+230134,Pratapgarh,Uttar Pradesh,25.8650435,82.1604849,8,7,google_postal_code
+230135,Pratapgarh,Uttar Pradesh,25.949056,82.1931149,15,13,google_postal_code
+230136,Pratapgarh,Uttar Pradesh,25.9594578,81.7458845,6,5,google_postal_code
+230137,Pratapgarh,Uttar Pradesh,25.9421757,81.8552196,4,2,google_postal_code
+230138,Pratapgarh,Uttar Pradesh,26.0118829,82.269193,5,4,google_postal_code
+230139,Pratapgarh,Uttar Pradesh,26.047044,81.63638689999999,13,12,google_postal_code
+230141,Pratapgarh,Uttar Pradesh,25.8601069,81.4498717,13,12,google_postal_code
+230142,Pratapgarh,Uttar Pradesh,25.9319927,82.09518,7,6,google_postal_code
+230143,Pratapgarh,Uttar Pradesh,25.8554417,81.57061089999999,6,5,google_postal_code
+230144,Pratapgarh,Uttar Pradesh,25.9071,81.8613,7,5,post_offices
+230201,Pratapgarh,Uttar Pradesh,25.6799215,81.5815776,18,12,google_postal_code
+230202,Pratapgarh,Uttar Pradesh,25.7772877,81.4388858,8,7,google_postal_code
+230204,Pratapgarh,Uttar Pradesh,25.7218011,81.49379929999999,24,23,google_postal_code
+230301,Pratapgarh,Uttar Pradesh,25.7439692,82.09518,9,7,google_postal_code
+230302,Pratapgarh,Uttar Pradesh,25.8156768,82.11695499999999,6,5,google_postal_code
+230304,Pratapgarh,Uttar Pradesh,25.7985708,82.0189155,18,13,google_postal_code
+230306,Pratapgarh,Uttar Pradesh,25.6992991,82.1387233,5,4,google_postal_code
+230401,Pratapgarh,Uttar Pradesh,26.0458447,82.0298154,12,8,google_postal_code
+230402,Pratapgarh,Uttar Pradesh,25.7888727,81.84429340000001,14,12,google_postal_code
+230403,Pratapgarh,Uttar Pradesh,25.9753894,82.0298154,11,7,google_postal_code
+230404,Pratapgarh,Uttar Pradesh,25.7813942,81.9207423,3,2,google_postal_code
+230405,Pratapgarh,Uttar Pradesh,26.0048432,82.1387233,6,5,google_postal_code
+230501,Pratapgarh,Uttar Pradesh,26.0385548,81.89890799999999,7,6,google_postal_code
+230502,Pratapgarh,Uttar Pradesh,25.9816869,81.931657,12,10,google_postal_code
+230503,Pratapgarh,Uttar Pradesh,26.0101461,81.81150509999999,14,12,google_postal_code
+231001,Mirzapur,Uttar Pradesh,25.1425,82.5655,8,7,post_offices
+231205,Sonbhadra,Uttar Pradesh,24.53909,83.01265,13,12,post_offices
+231206,Sonbhadra,Uttar Pradesh,24.64305,83.09697,2,2,post_offices
+231207,Sonbhadra,Uttar Pradesh,24.44306,83.11166,4,4,post_offices
+231208,Sonbhadra,Uttar Pradesh,24.2092,83.23778,16,14,post_offices
+231209,Sonbhadra,Uttar Pradesh,24.3612,83.1236,1,1,post_offices
+231210,Mirzapur,Uttar Pradesh,24.73576,82.76692,22,19,post_offices
+231211,Mirzapur,Uttar Pradesh,24.95293,82.35886,27,20,post_offices
+231212,Sonbhadra,Uttar Pradesh,24.07969,83.21592,8,6,post_offices
+231213,Sonbhadra,Uttar Pradesh,24.66459,83.24117,15,15,post_offices
+231215,Sonbhadra,Uttar Pradesh,24.69841,82.94075,7,7,post_offices
+231216,Sonbhadra,Uttar Pradesh,24.69386,83.05509,25,20,post_offices
+231217,Sonbhadra,Uttar Pradesh,24.21428,83.03531,3,3,post_offices
+231218,Sonbhadra,Uttar Pradesh,24.14421,82.67283,2,2,post_offices
+231219,Sonbhadra,Uttar Pradesh,24.44828,82.98189,5,5,post_offices
+231220,Sonbhadra,Uttar Pradesh,24.15636,82.79515,1,1,post_offices
+231221,Sonbhadra,Uttar Pradesh,24.30206,82.93852,2,2,post_offices
+231222,Sonbhadra,Uttar Pradesh,24.6609295,83.0488115,4,3,district_centre
+231223,Sonbhadra,Uttar Pradesh,24.6609295,83.0488115,10,9,district_centre
+231224,Sonbhadra,Uttar Pradesh,24.1796987,82.7508963,1,1,google_postal_code
+231225,Sonbhadra,Uttar Pradesh,24.21048,82.80481,5,3,post_offices
+231226,Sonbhadra,Uttar Pradesh,24.2738,83.38366,13,12,post_offices
+231301,Mirzapur,Uttar Pradesh,25.03443,82.98922,5,4,post_offices
+231302,Mirzapur,Uttar Pradesh,25.10821,83.08241,14,11,post_offices
+231303,Mirzapur,Uttar Pradesh,25.16439,82.41564,10,9,post_offices
+231304,Mirzapur,Uttar Pradesh,25.10301,82.88266,33,31,post_offices
+231305,Mirzapur,Uttar Pradesh,25.177769,83.0039075,15,7,google_postal_code
+231306,Mirzapur,Uttar Pradesh,25.14799,82.85014,7,6,post_offices
+231307,Mirzapur,Uttar Pradesh,25.14706,82.53631,17,17,post_offices
+231309,Mirzapur,Uttar Pradesh,24.91405,82.5037,9,7,post_offices
+231311,Mirzapur,Uttar Pradesh,24.95553,82.88386,1,1,post_offices
+231312,Mirzapur,Uttar Pradesh,25.16718,82.55541,8,8,post_offices
+231313,Mirzapur,Uttar Pradesh,25.20403,82.30856,8,5,post_offices
+231314,Mirzapur,Uttar Pradesh,25.20224,82.67656,2,2,post_offices
+231501,Mirzapur,Uttar Pradesh,25.18398,82.66455,15,14,post_offices
+232101,Chandauli,Uttar Pradesh,25.281,83.119,15,15,post_offices
+232102,Chandauli,Uttar Pradesh,25.31877,83.119,11,11,post_offices
+232103,Chandauli,Uttar Pradesh,25.281,83.119,17,17,post_offices
+232104,Chandauli,Uttar Pradesh,25.281,83.2577,15,15,post_offices
+232105,Chandauli,Uttar Pradesh,25.281,83.01285,9,8,post_offices
+232106,Chandauli,Uttar Pradesh,25.388,83.377,21,19,post_offices
+232107,Chandauli,Uttar Pradesh,25.281,83.119,6,5,post_offices
+232108,Chandauli,Uttar Pradesh,25.31877,83.01285,14,11,post_offices
+232109,Chandauli,Uttar Pradesh,25.31877,83.01285,14,14,post_offices
+232110,Chandauli,Uttar Pradesh,25.281,83.377,20,20,post_offices
+232111,Chandauli,Uttar Pradesh,24.8921713,83.2077645,5,4,google_postal_code
+232118,Chandauli,Uttar Pradesh,25.281,83.119,14,13,post_offices
+232120,Chandauli,Uttar Pradesh,25.281,83.119,8,7,post_offices
+232325,Ghazipur,Uttar Pradesh,25.5765,83.57319,1,1,post_offices
+232326,Ghazipur,Uttar Pradesh,25.42193,83.67029,14,2,post_offices
+232327,Ghazipur,Uttar Pradesh,25.4949,83.80818,5,2,post_offices
+232328,Ghazipur,Uttar Pradesh,25.53561,83.71428,4,1,post_offices
+232329,Ghazipur,Uttar Pradesh,25.40108,83.55269,9,2,post_offices
+232330,Ghazipur,Uttar Pradesh,25.43019,83.70633,2,1,post_offices
+232331,Ghazipur,Uttar Pradesh,25.41603,83.55981,9,1,post_offices
+232332,Ghazipur,Uttar Pradesh,25.51981,83.60542,5,1,post_offices
+232333,Ghazipur,Uttar Pradesh,25.45672,83.73739,12,1,post_offices
+232336,Ghazipur,Uttar Pradesh,25.5195,83.65031,6,1,post_offices
+232339,Ghazipur,Uttar Pradesh,25.48244,83.76856,4,1,post_offices
+232340,Ghazipur,Uttar Pradesh,25.5765,83.57319,7,1,post_offices
+232341,Ghazipur,Uttar Pradesh,25.5370513,83.64548309999999,1,0,google_postal_code
+233001,Ghazipur,Uttar Pradesh,25.58308,83.58035,6,4,post_offices
+233002,Ghazipur,Uttar Pradesh,25.56758,83.56008,22,1,post_offices
+233221,Ghazipur,Uttar Pradesh,25.53531,83.22178,10,1,post_offices
+233222,Ghazipur,Uttar Pradesh,25.75908,83.69161,12,1,post_offices
+233223,Ghazipur,Uttar Pradesh,25.5765,83.57319,7,1,post_offices
+233224,Ghazipur,Uttar Pradesh,25.48919,83.46367,5,1,post_offices
+233225,Ghazipur,Uttar Pradesh,25.42058,83.66939,9,1,post_offices
+233226,Ghazipur,Uttar Pradesh,25.80478,83.55414,23,1,post_offices
+233227,Ghazipur,Uttar Pradesh,25.63061,83.75761,17,2,post_offices
+233228,Ghazipur,Uttar Pradesh,25.72783,83.93261,6,1,post_offices
+233229,Ghazipur,Uttar Pradesh,25.76269,83.69058,6,1,post_offices
+233230,Ghazipur,Uttar Pradesh,25.80914,83.64853,7,1,post_offices
+233231,Ghazipur,Uttar Pradesh,25.65389,83.55333,11,1,post_offices
+233232,Ghazipur,Uttar Pradesh,25.46267,83.47106,6,1,post_offices
+233233,Ghazipur,Uttar Pradesh,25.64897,83.88422,8,1,post_offices
+233234,Ghazipur,Uttar Pradesh,25.5670079,83.7942551,1,0,google_postal_code
+233300,Ghazipur,Uttar Pradesh,25.72258,83.54828,9,1,post_offices
+233301,Ghazipur,Uttar Pradesh,25.5765,83.57319,6,1,post_offices
+233302,Ghazipur,Uttar Pradesh,25.622,83.75578,14,1,post_offices
+233303,Ghazipur,Uttar Pradesh,25.6145,83.6095,6,1,post_offices
+233304,Ghazipur,Uttar Pradesh,25.5559,83.39749,16,2,post_offices
+233305,Ghazipur,Uttar Pradesh,25.65389,83.55333,11,1,post_offices
+233306,Ghazipur,Uttar Pradesh,25.54242,83.25867,9,1,post_offices
+233307,Ghazipur,Uttar Pradesh,25.3775,83.20544,7,1,post_offices
+233310,Ghazipur,Uttar Pradesh,25.62944,83.81658,6,1,post_offices
+233311,Ghazipur,Uttar Pradesh,25.55247,83.4015,9,1,post_offices
+241001,Hardoi,Uttar Pradesh,27.3885,80.128,42,40,post_offices
+241121,Hardoi,Uttar Pradesh,27.3275,80.2505,9,8,post_offices
+241122,Hardoi,Uttar Pradesh,27.35182,80.13485,10,10,post_offices
+241123,Hardoi,Uttar Pradesh,27.54723,79.78406,23,17,post_offices
+241124,Hardoi,Uttar Pradesh,27.6369,80.03134,20,19,post_offices
+241125,Hardoi,Uttar Pradesh,27.56917,80.04295,15,15,post_offices
+241126,Hardoi,Uttar Pradesh,27.15556,80.245,10,6,post_offices
+241127,Hardoi,Uttar Pradesh,27.39869,80.1285,1,1,post_offices
+241201,Hardoi,Uttar Pradesh,27.39524,80.13471,13,10,post_offices
+241202,Hardoi,Uttar Pradesh,27.16262,80.74225,11,9,post_offices
+241203,Hardoi,Uttar Pradesh,27.15084,80.57008,13,9,post_offices
+241204,Hardoi,Uttar Pradesh,27.12054,80.48669,15,13,post_offices
+241301,Hardoi,Uttar Pradesh,27.20669,80.041,13,13,post_offices
+241302,Hardoi,Uttar Pradesh,27.1615,80.1515,12,12,post_offices
+241303,Hardoi,Uttar Pradesh,27.04254,80.16098,17,16,post_offices
+241304,Hardoi,Uttar Pradesh,27.265,80.4408,19,16,post_offices
+241305,Hardoi,Uttar Pradesh,27.07279,80.2907,8,8,post_offices
+241401,Hardoi,Uttar Pradesh,27.39524,80.1285,9,9,post_offices
+241402,Hardoi,Uttar Pradesh,27.333,79.839,18,15,post_offices
+241403,Hardoi,Uttar Pradesh,27.25346,79.9495,10,10,post_offices
+241404,Hardoi,Uttar Pradesh,27.467,80.2501,11,11,post_offices
+241405,Hardoi,Uttar Pradesh,27.53358,80.13729,7,7,post_offices
+241406,Hardoi,Uttar Pradesh,27.62924,80.2192,13,12,post_offices
+241407,Hardoi,Uttar Pradesh,27.70938,80.22899,15,8,post_offices
+242001,Shahjahanpur,Uttar Pradesh,27.8837,79.9122,36,24,post_offices
+242021,Sambhal,Uttar Pradesh,28.2897843,78.42403279999999,2,0,google_postal_code
+242042,Shahjahanpur,Uttar Pradesh,27.8837,79.9122,14,14,post_offices
+242127,Shahjahanpur,Uttar Pradesh,27.8837,79.9122,24,24,post_offices
+242220,Shahjahanpur,Uttar Pradesh,27.8837,79.9122,6,6,post_offices
+242221,Shahjahanpur,Uttar Pradesh,27.8837,79.9122,33,32,post_offices
+242223,Shahjahanpur,Uttar Pradesh,27.8837,79.9122,22,22,post_offices
+242226,Shahjahanpur,Uttar Pradesh,27.8837,79.9122,5,5,post_offices
+242301,Shahjahanpur,Uttar Pradesh,27.8837,79.9122,22,22,post_offices
+242303,Shahjahanpur,Uttar Pradesh,27.8837,79.9122,15,14,post_offices
+242305,Shahjahanpur,Uttar Pradesh,27.8837,79.9122,13,13,post_offices
+242306,Shahjahanpur,Uttar Pradesh,27.8837,79.9122,16,16,post_offices
+242307,Shahjahanpur,Uttar Pradesh,27.8837,79.9122,19,9,post_offices
+242401,Shahjahanpur,Uttar Pradesh,27.8837,79.9122,21,20,post_offices
+242405,Shahjahanpur,Uttar Pradesh,27.8837,79.9122,13,13,post_offices
+242406,Shahjahanpur,Uttar Pradesh,27.8837,79.9122,14,13,post_offices
+242407,Shahjahanpur,Uttar Pradesh,27.8837,79.9122,21,21,post_offices
+243001,Bareilly,Uttar Pradesh,28.35527,79.4199,13,12,post_offices
+243002,Bareilly,Uttar Pradesh,28.38785,79.34708,4,2,post_offices
+243003,Bareilly,Uttar Pradesh,28.5488,79.43044,14,13,post_offices
+243004,Bareilly,Uttar Pradesh,28.29897,79.39929,10,1,post_offices
+243005,Bareilly,Uttar Pradesh,28.34473,79.4314,5,5,post_offices
+243006,Bareilly,Uttar Pradesh,28.37213,79.44336,2,2,post_offices
+243122,Bareilly,Uttar Pradesh,28.3848,79.44381,7,6,post_offices
+243123,Bareilly,Uttar Pradesh,28.5686,79.5635,11,11,post_offices
+243126,Bareilly,Uttar Pradesh,28.43935,79.51664,2,2,post_offices
+243201,Bareilly,Uttar Pradesh,28.778,79.495,23,19,post_offices
+243202,Bareilly,Uttar Pradesh,28.5475,79.4562,9,9,post_offices
+243203,Bareilly,Uttar Pradesh,28.5789,79.54879,9,7,post_offices
+243301,Bareilly,Uttar Pradesh,28.36462,79.2136,18,14,post_offices
+243302,Bareilly,Uttar Pradesh,28.5621,79.5634,17,15,post_offices
+243303,Bareilly,Uttar Pradesh,28.726,79.4586,15,5,post_offices
+243401,Bareilly,Uttar Pradesh,28.54055,79.43678,7,6,post_offices
+243402,Bareilly,Uttar Pradesh,28.65145,79.45675,10,8,post_offices
+243403,Bareilly,Uttar Pradesh,28.18694,79.25779,2,2,post_offices
+243407,Bareilly,Uttar Pradesh,28.5385,79.63,10,10,post_offices
+243501,Bareilly,Uttar Pradesh,28.31046,79.29175,8,8,post_offices
+243502,Bareilly,Uttar Pradesh,28.77464,79.65764,12,8,post_offices
+243503,Bareilly,Uttar Pradesh,28.82783,79.57988,23,20,post_offices
+243504,Bareilly,Uttar Pradesh,28.47798,79.42128,12,9,post_offices
+243505,Bareilly,Uttar Pradesh,28.725,79.337,17,15,post_offices
+243506,Bareilly,Uttar Pradesh,28.57638,79.37806,8,4,post_offices
+243601,Budaun,Uttar Pradesh,28.0231,79.13079,56,55,post_offices
+243630,Budaun,Uttar Pradesh,28.09448,79.40434,12,11,post_offices
+243631,Budaun,Uttar Pradesh,27.86205,79.31498,10,10,post_offices
+243632,Budaun,Uttar Pradesh,28.38691,78.92483,12,11,post_offices
+243633,Budaun,Uttar Pradesh,28.14886,78.92322,24,24,post_offices
+243634,Budaun,Uttar Pradesh,28.12994,79.24037,8,8,post_offices
+243635,Budaun,Uttar Pradesh,28.0144,79.40635,26,26,post_offices
+243636,Budaun,Uttar Pradesh,27.95822,78.92312,11,11,post_offices
+243637,Budaun,Uttar Pradesh,27.89104,79.21799,4,3,post_offices
+243638,Budaun,Uttar Pradesh,28.0692,78.74552,31,29,post_offices
+243639,Budaun,Uttar Pradesh,28.01046,78.99668,18,18,post_offices
+243641,Budaun,Uttar Pradesh,27.7904,79.26751,7,7,post_offices
+243720,Budaun,Uttar Pradesh,28.29344,78.94457,11,11,post_offices
+243722,Sambhal,Uttar Pradesh,28.18833,78.49792,17,14,post_offices
+243723,Budaun,Uttar Pradesh,28.29487,78.71721,17,15,post_offices
+243724,Budaun,Uttar Pradesh,28.25739,78.80465,13,12,post_offices
+243725,Budaun,Uttar Pradesh,28.25656,79.04332,13,12,post_offices
+243726,Budaun,Uttar Pradesh,28.17648,79.0758,11,11,post_offices
+243727,Sambhal,Uttar Pradesh,28.31346,78.38033,6,4,post_offices
+243751,Sambhal,Uttar Pradesh,28.30319,78.45241,15,13,post_offices
+244001,Moradabad,Uttar Pradesh,28.83817,78.77066,36,31,post_offices
+244102,Sambhal,Uttar Pradesh,28.8259,78.67669,16,12,post_offices
+244103,Moradabad,Uttar Pradesh,29.04397,78.75119,1,1,post_offices
+244104,Moradabad,Uttar Pradesh,28.8054,78.9331,11,11,post_offices
+244105,Moradabad,Uttar Pradesh,28.83,78.77,3,3,post_offices
+244221,Amroha,Uttar Pradesh,28.90401,78.47283,15,2,post_offices
+244222,Amroha,Uttar Pradesh,28.83531,78.47328,7,7,post_offices
+244223,Amroha,Uttar Pradesh,28.83817,78.37342,1,1,post_offices
+244225,Amroha,Uttar Pradesh,28.83817,78.37342,5,5,post_offices
+244231,Amroha,Uttar Pradesh,28.95358,78.25933,12,12,post_offices
+244235,Amroha,Uttar Pradesh,28.83817,78.37342,7,7,post_offices
+244236,Amroha,Uttar Pradesh,28.9,78.46,7,7,post_offices
+244241,Amroha,Uttar Pradesh,28.83817,78.37342,10,10,post_offices
+244242,Amroha,Uttar Pradesh,28.9,78.46,11,11,post_offices
+244245,Amroha,Uttar Pradesh,28.8915,78.46917,1,1,post_offices
+244251,Amroha,Uttar Pradesh,28.8381,78.3734,7,7,post_offices
+244255,Amroha,Uttar Pradesh,28.9,78.46,9,8,post_offices
+244301,Sambhal,Uttar Pradesh,29.0439,78.7511,15,15,post_offices
+244302,Sambhal,Uttar Pradesh,29.043,78.7511,23,23,post_offices
+244303,Sambhal,Uttar Pradesh,28.549,78.5651,8,8,post_offices
+244304,Sambhal,Uttar Pradesh,28.9044,78.4673,9,9,post_offices
+244401,Moradabad,Uttar Pradesh,29.0439,78.7511,9,9,post_offices
+244402,Moradabad,Uttar Pradesh,28.9503,78.83,10,10,post_offices
+244410,Sambhal,Uttar Pradesh,28.397,78.624,17,17,post_offices
+244411,Moradabad,Uttar Pradesh,28.83,78.77,24,24,post_offices
+244412,Sambhal,Uttar Pradesh,29.04,78.75,18,16,post_offices
+244413,Moradabad,Uttar Pradesh,28.6628,78.3534,6,5,post_offices
+244414,Sambhal,Uttar Pradesh,29.0439,78.7511,9,9,post_offices
+244415,Moradabad,Uttar Pradesh,28.62,78.77,5,4,post_offices
+244501,Moradabad,Uttar Pradesh,29.061,78.62683,18,18,post_offices
+244504,Moradabad,Uttar Pradesh,28.83,78.77,7,6,post_offices
+244601,Moradabad,Uttar Pradesh,29.1942,78.861,13,12,post_offices
+244602,Moradabad,Uttar Pradesh,29.2351,78.7551,6,6,post_offices
+244701,Rampur,Uttar Pradesh,28.61,79.16,19,19,post_offices
+244901,Rampur,Uttar Pradesh,28.805,79.016,38,38,post_offices
+244921,Rampur,Uttar Pradesh,28.6106,79.1696,19,19,post_offices
+244922,Rampur,Uttar Pradesh,28.61,79.16,9,9,post_offices
+244923,Rampur,Uttar Pradesh,28.6106,79.1696,7,5,post_offices
+244924,Rampur,Uttar Pradesh,28.61,79.16,15,13,post_offices
+244925,Rampur,Uttar Pradesh,28.9711,78.9399,10,10,post_offices
+244926,Rampur,Uttar Pradesh,28.75369,79.05269,1,1,post_offices
+244927,Rampur,Uttar Pradesh,28.61,79.16,11,11,post_offices
+244928,Rampur,Uttar Pradesh,28.61069,79.16969,1,1,post_offices
+245101,Hapur,Uttar Pradesh,28.72848,77.77239,31,27,post_offices
+245201,Hapur,Uttar Pradesh,28.72357,77.87817,14,12,post_offices
+245205,Hapur,Uttar Pradesh,28.81146,78.05093,20,17,post_offices
+245206,Meerut,Uttar Pradesh,28.83539,77.75069,14,14,post_offices
+245207,Hapur,Uttar Pradesh,28.75003,77.97311,11,9,post_offices
+245208,Hapur,Uttar Pradesh,28.66219,78.0648,6,4,post_offices
+245301,Hapur,Uttar Pradesh,28.63243,77.65361,6,6,post_offices
+245304,Hapur,Uttar Pradesh,28.71492,77.65458,19,17,post_offices
+246701,Bijnor,Uttar Pradesh,29.3734,78.13848,28,24,post_offices
+246721,Bijnor,Uttar Pradesh,29.51663,78.13481,12,9,post_offices
+246722,Bijnor,Uttar Pradesh,29.3824905,78.77028949999999,18,17,google_postal_code
+246723,Bijnor,Uttar Pradesh,29.62744,78.1094,3,3,post_offices
+246724,Bijnor,Uttar Pradesh,29.5043542,78.5887951,3,2,google_postal_code
+246725,Bijnor,Uttar Pradesh,29.14231,78.26909,21,18,post_offices
+246726,Bijnor,Uttar Pradesh,29.29122,78.28427,11,10,post_offices
+246727,Bijnor,Uttar Pradesh,29.0715106,78.4865602,9,8,google_postal_code
+246728,Bijnor,Uttar Pradesh,29.34188,78.22582,7,6,post_offices
+246729,Bijnor,Uttar Pradesh,29.17084,78.30278,7,6,post_offices
+246731,Bijnor,Uttar Pradesh,29.50378,78.21,13,11,post_offices
+246732,Bijnor,Uttar Pradesh,29.61319,78.20774,5,4,post_offices
+246733,Bijnor,Uttar Pradesh,29.3367031,78.37284559999999,22,19,google_postal_code
+246734,Bijnor,Uttar Pradesh,29.1179777,78.36146719999999,15,14,google_postal_code
+246735,Bijnor,Uttar Pradesh,29.1862115,78.4865602,6,5,google_postal_code
+246736,Bijnor,Uttar Pradesh,29.08714,78.1838,5,4,post_offices
+246737,Bijnor,Uttar Pradesh,29.37353,78.13481,1,1,post_offices
+246745,Bijnor,Uttar Pradesh,29.1252396,78.57744079999999,8,7,google_postal_code
+246746,Bijnor,Uttar Pradesh,29.2189478,78.60014819999999,9,7,google_postal_code
+246747,Bijnor,Uttar Pradesh,29.3669595,78.5887951,13,12,google_postal_code
+246749,Bijnor,Uttar Pradesh,29.6327,78.32448,6,5,post_offices
+246761,Bijnor,Uttar Pradesh,29.31327049999999,78.49792479999999,28,23,google_postal_code
+246762,Bijnor,Uttar Pradesh,29.4924884,78.4524591,19,11,google_postal_code
+246763,Bijnor,Uttar Pradesh,29.55652,78.34226,24,19,post_offices
+246764,Bijnor,Uttar Pradesh,29.38538,78.22381,11,10,post_offices
+247001,Saharanpur,Uttar Pradesh,29.96469,77.54834,48,47,post_offices
+247002,Saharanpur,Uttar Pradesh,29.97804,77.50389,1,1,post_offices
+247120,Saharanpur,Uttar Pradesh,30.08684,77.61781,9,9,post_offices
+247121,Saharanpur,Uttar Pradesh,30.18629,77.61978,12,12,post_offices
+247122,Saharanpur,Uttar Pradesh,30.3161,77.646,1,1,post_offices
+247129,Saharanpur,Uttar Pradesh,30.14352,77.72661,9,9,post_offices
+247231,Saharanpur,Uttar Pradesh,30.09246,77.4745,4,4,post_offices
+247232,Saharanpur,Uttar Pradesh,30.01315,77.40022,13,13,post_offices
+247340,Saharanpur,Uttar Pradesh,29.85027,77.35593,8,8,post_offices
+247341,Saharanpur,Uttar Pradesh,29.7295,77.2362,11,11,post_offices
+247342,Saharanpur,Uttar Pradesh,29.93169,77.28074,8,8,post_offices
+247343,Saharanpur,Uttar Pradesh,29.66953,77.32239,1,1,post_offices
+247451,Saharanpur,Uttar Pradesh,29.81831,77.49601,17,17,post_offices
+247452,Saharanpur,Uttar Pradesh,29.71292,77.4078,9,9,post_offices
+247453,Saharanpur,Uttar Pradesh,29.68635,77.49816,6,6,post_offices
+247551,Saharanpur,Uttar Pradesh,29.84366,77.63153,11,11,post_offices
+247554,Saharanpur,Uttar Pradesh,29.69475,77.67746,28,28,post_offices
+247662,Saharanpur,Uttar Pradesh,30.05979,77.8159,13,13,post_offices
+247669,Saharanpur,Uttar Pradesh,29.96429,77.67042,4,4,post_offices
+247771,Shamli,Uttar Pradesh,29.28978,77.28797,5,4,post_offices
+247772,Muzaffarnagar,Uttar Pradesh,29.60098,77.50894,12,12,post_offices
+247773,Shamli,Uttar Pradesh,29.5355,77.21495,7,6,post_offices
+247774,Shamli,Uttar Pradesh,29.38594,77.20642,8,7,post_offices
+247775,Shamli,Uttar Pradesh,29.32345,77.31435,17,15,post_offices
+247776,Shamli,Uttar Pradesh,29.45244,77.31441,29,27,post_offices
+247777,Shamli,Uttar Pradesh,29.55511,77.38928,9,8,post_offices
+247778,Shamli,Uttar Pradesh,29.62916,77.23462,10,9,post_offices
+250001,Meerut,Uttar Pradesh,29.00665,77.72,38,35,post_offices
+250002,Meerut,Uttar Pradesh,28.97374,77.69814,23,22,post_offices
+250003,Meerut,Uttar Pradesh,28.9893,77.724,2,2,post_offices
+250004,Meerut,Uttar Pradesh,28.945,77.785,10,10,post_offices
+250005,Meerut,Uttar Pradesh,28.97372,77.64111,1,1,post_offices
+250101,Baghpat,Uttar Pradesh,28.8438,77.3275,14,14,post_offices
+250103,Meerut,Uttar Pradesh,28.93016,77.64501,4,3,post_offices
+250104,Meerut,Uttar Pradesh,28.88,77.94053,12,11,post_offices
+250106,Meerut,Uttar Pradesh,28.8937,77.8934,5,5,post_offices
+250110,Meerut,Uttar Pradesh,29.07,77.71595,4,3,post_offices
+250205,Meerut,Uttar Pradesh,28.9004,77.60169,5,5,post_offices
+250221,Meerut,Uttar Pradesh,29.13364,77.70448,8,8,post_offices
+250222,Meerut,Uttar Pradesh,29.11,77.78535,3,3,post_offices
+250223,Meerut,Uttar Pradesh,29.19502,77.7063,6,6,post_offices
+250341,Meerut,Uttar Pradesh,29.08,77.62,10,10,post_offices
+250342,Meerut,Uttar Pradesh,29.18042,77.61052,18,18,post_offices
+250344,Meerut,Uttar Pradesh,29.13,77.52,10,10,post_offices
+250345,Baghpat,Uttar Pradesh,29.08732,77.38,14,14,post_offices
+250401,Meerut,Uttar Pradesh,29.11285,77.87787,22,22,post_offices
+250402,Meerut,Uttar Pradesh,29.08,77.92,3,3,post_offices
+250404,Meerut,Uttar Pradesh,29.15,77.99916,12,12,post_offices
+250406,Meerut,Uttar Pradesh,28.97,77.9551,15,14,post_offices
+250501,Meerut,Uttar Pradesh,28.96735,77.54,12,12,post_offices
+250502,Meerut,Uttar Pradesh,29.03125,77.52801,15,14,post_offices
+250601,Baghpat,Uttar Pradesh,28.98,77.29,9,9,post_offices
+250606,Baghpat,Uttar Pradesh,29.01675,77.40685,10,10,post_offices
+250609,Baghpat,Uttar Pradesh,28.94,77.23,5,5,post_offices
+250611,Baghpat,Uttar Pradesh,29.08294,77.25124,28,27,post_offices
+250615,Baghpat,Uttar Pradesh,28.91,77.36739,7,7,post_offices
+250617,Baghpat,Uttar Pradesh,29.2053,77.1705,13,13,post_offices
+250619,Baghpat,Uttar Pradesh,29.02956,77.22147,5,5,post_offices
+250620,Baghpat,Uttar Pradesh,29.14622,77.3231,3,3,post_offices
+250621,Baghpat,Uttar Pradesh,29.14381,77.27979,4,4,post_offices
+250622,Baghpat,Uttar Pradesh,29.18229,77.4098,14,14,post_offices
+250623,Baghpat,Uttar Pradesh,29.2039,77.2828,13,13,post_offices
+250625,Baghpat,Uttar Pradesh,29.227,77.3324,5,5,post_offices
+250626,Baghpat,Uttar Pradesh,28.92563,77.4539,6,6,post_offices
+251001,Muzaffarnagar,Uttar Pradesh,29.46883,77.70941,31,30,post_offices
+251002,Muzaffarnagar,Uttar Pradesh,29.47307,77.68916,5,5,post_offices
+251003,Muzaffarnagar,Uttar Pradesh,29.42816,77.6879,5,5,post_offices
+251201,Muzaffarnagar,Uttar Pradesh,29.26651,77.73333,25,24,post_offices
+251202,Muzaffarnagar,Uttar Pradesh,29.55297,77.67634,8,7,post_offices
+251203,Muzaffarnagar,Uttar Pradesh,29.35715,77.70774,11,11,post_offices
+251301,Muzaffarnagar,Uttar Pradesh,29.46517,77.49052,8,8,post_offices
+251305,Shamli,Uttar Pradesh,29.47891,77.41338,10,10,post_offices
+251306,Muzaffarnagar,Uttar Pradesh,29.46882,77.58558,8,8,post_offices
+251307,Muzaffarnagar,Uttar Pradesh,29.57344,77.77115,7,7,post_offices
+251308,Muzaffarnagar,Uttar Pradesh,29.47442,77.86796,12,12,post_offices
+251309,Muzaffarnagar,Uttar Pradesh,29.28425,77.46812,25,25,post_offices
+251310,Muzaffarnagar,Uttar Pradesh,29.58316,77.85326,5,5,post_offices
+251311,Muzaffarnagar,Uttar Pradesh,29.53108,77.57999,7,7,post_offices
+251314,Muzaffarnagar,Uttar Pradesh,29.34486,77.8531,15,14,post_offices
+251315,Muzaffarnagar,Uttar Pradesh,29.28594,77.94607,6,6,post_offices
+251316,Muzaffarnagar,Uttar Pradesh,29.43385,77.93632,9,8,post_offices
+251318,Muzaffarnagar,Uttar Pradesh,29.35887,77.56364,12,12,post_offices
+251319,Muzaffarnagar,Uttar Pradesh,29.41331,77.45539,8,8,post_offices
+251320,Muzaffarnagar,Uttar Pradesh,29.36454,77.84116,2,2,post_offices
+251327,Muzaffarnagar,Uttar Pradesh,29.64373,77.89185,5,5,post_offices
+261001,Sitapur,Uttar Pradesh,27.5325,80.8987,42,42,post_offices
+261121,Sitapur,Uttar Pradesh,27.76668,80.73332,23,23,post_offices
+261125,Sitapur,Uttar Pradesh,27.5667,80.6832,9,8,post_offices
+261131,Sitapur,Uttar Pradesh,27.52116,80.74069,11,11,post_offices
+261135,Sitapur,Uttar Pradesh,27.7842,80.90625,23,23,post_offices
+261136,Sitapur,Uttar Pradesh,27.57735,80.5806,15,15,post_offices
+261141,Sitapur,Uttar Pradesh,27.65378,80.47575,26,25,post_offices
+261145,Sitapur,Uttar Pradesh,27.59535,80.98765,11,11,post_offices
+261151,Sitapur,Uttar Pradesh,27.569,80.412,10,10,post_offices
+261201,Sitapur,Uttar Pradesh,27.49376,80.99676,27,27,post_offices
+261202,Sitapur,Uttar Pradesh,27.76836,80.73435,14,14,post_offices
+261203,Sitapur,Uttar Pradesh,27.30001,81.13332,15,15,post_offices
+261204,Sitapur,Uttar Pradesh,27.396289,81.3179364,17,16,google_postal_code
+261205,Sitapur,Uttar Pradesh,27.499,80.99443,24,23,post_offices
+261206,Sitapur,Uttar Pradesh,27.81824,80.60769,13,12,post_offices
+261207,Sitapur,Uttar Pradesh,27.711,80.90362,14,14,post_offices
+261208,Sitapur,Uttar Pradesh,27.4992,80.9944,14,14,post_offices
+261301,Sitapur,Uttar Pradesh,27.28082,80.92353,17,17,post_offices
+261302,Sitapur,Uttar Pradesh,27.2296,80.84759,17,17,post_offices
+261303,Sitapur,Uttar Pradesh,27.285,80.837,28,27,post_offices
+261401,Sitapur,Uttar Pradesh,27.4293,80.53,13,13,post_offices
+261402,Sitapur,Uttar Pradesh,27.4293,80.53,3,3,post_offices
+261403,Sitapur,Uttar Pradesh,27.32777,80.56273,20,19,post_offices
+261404,Sitapur,Uttar Pradesh,27.566,80.68329,6,6,post_offices
+261405,Sitapur,Uttar Pradesh,27.4029,80.6874,7,7,post_offices
+261501,Kheri,Uttar Pradesh,27.91,80.61,15,13,post_offices
+261502,Kheri,Uttar Pradesh,27.85,81.21,25,21,post_offices
+261505,Kheri,Uttar Pradesh,27.81,80.3,34,30,post_offices
+261506,Kheri,Uttar Pradesh,28.085,80.78727,16,16,post_offices
+262001,Pilibhit,Uttar Pradesh,28.6297,79.84095,34,31,post_offices
+262121,Pilibhit,Uttar Pradesh,28.63219,79.80298,11,11,post_offices
+262122,Pilibhit,Uttar Pradesh,28.49847,80.27106,30,26,post_offices
+262123,Pilibhit,Uttar Pradesh,27.8837,79.9122,8,7,post_offices
+262124,Pilibhit,Uttar Pradesh,28.51374,80.14881,5,5,post_offices
+262201,Pilibhit,Uttar Pradesh,28.25959,79.78077,32,25,post_offices
+262202,Pilibhit,Uttar Pradesh,28.62079,79.81286,9,8,post_offices
+262203,Pilibhit,Uttar Pradesh,28.45427,79.8063,20,16,post_offices
+262302,Pilibhit,Uttar Pradesh,28.63219,79.80298,4,1,post_offices
+262305,Pilibhit,Uttar Pradesh,28.74034,80.12105,3,2,post_offices
+262406,Bareilly,Uttar Pradesh,28.6217,79.54835,21,14,post_offices
+262701,Kheri,Uttar Pradesh,27.96,80.76,28,23,post_offices
+262702,Kheri,Uttar Pradesh,27.89492,80.80727,2,2,post_offices
+262721,Kheri,Uttar Pradesh,27.85,80.845,10,10,post_offices
+262722,Kheri,Uttar Pradesh,27.87,81.09,19,16,post_offices
+262723,Kheri,Uttar Pradesh,27.99,81.06,12,11,post_offices
+262724,Kheri,Uttar Pradesh,28.11,81.03,12,11,post_offices
+262725,Kheri,Uttar Pradesh,27.87,80.75,6,6,post_offices
+262726,Kheri,Uttar Pradesh,28.01,80.93,6,5,post_offices
+262727,Kheri,Uttar Pradesh,27.815,80.5,10,10,post_offices
+262728,Kheri,Uttar Pradesh,27.90984,80.93,10,9,post_offices
+262801,Kheri,Uttar Pradesh,28.21,80.445,7,6,post_offices
+262802,Kheri,Uttar Pradesh,28.05,80.43,37,33,post_offices
+262803,Kheri,Uttar Pradesh,28.22,80.33,4,3,post_offices
+262804,Kheri,Uttar Pradesh,27.955,80.185,28,22,post_offices
+262805,Kheri,Uttar Pradesh,27.93,80.51,10,10,post_offices
+262901,Kheri,Uttar Pradesh,28.22,80.6,9,7,post_offices
+262902,Kheri,Uttar Pradesh,28.43,80.61,18,17,post_offices
+262903,Kheri,Uttar Pradesh,28.22,80.86,12,11,post_offices
+262904,Pilibhit,Uttar Pradesh,28.59,80.38,10,9,post_offices
+262905,Kheri,Uttar Pradesh,28.33,80.92,7,5,post_offices
+262906,Kheri,Uttar Pradesh,28.41,80.94,12,11,post_offices
+262907,Kheri,Uttar Pradesh,28.19,80.975,11,10,post_offices
+262908,Kheri,Uttar Pradesh,28.56,80.71,17,17,post_offices
+271001,Gonda,Uttar Pradesh,27.12894,81.94331,3,3,post_offices
+271002,Gonda,Uttar Pradesh,27.14267,81.9903,7,7,post_offices
+271003,Gonda,Uttar Pradesh,27.13181,81.94333,20,19,post_offices
+271122,Gonda,Uttar Pradesh,27.26639,81.89848,14,14,post_offices
+271123,Gonda,Uttar Pradesh,27.03877,82.00172,14,13,post_offices
+271124,Gonda,Uttar Pradesh,26.96911,82.11758,12,11,post_offices
+271125,Gonda,Uttar Pradesh,27.11392,81.87223,8,8,post_offices
+271126,Gonda,Uttar Pradesh,27.13056,81.8072,7,7,post_offices
+271129,Gonda,Uttar Pradesh,26.95187,82.14688,5,3,post_offices
+271201,Balrampur,Uttar Pradesh,27.4324,82.18496,22,19,post_offices
+271202,Gonda,Uttar Pradesh,27.27178,82.03935,9,8,post_offices
+271203,Balrampur,Uttar Pradesh,27.60563,82.58867,7,6,post_offices
+271204,Gonda,Uttar Pradesh,27.36447,81.95449,10,10,post_offices
+271205,Balrampur,Uttar Pradesh,27.51427,82.29668,10,9,post_offices
+271206,Balrampur,Uttar Pradesh,27.57052,82.67266,27,27,post_offices
+271207,Balrampur,Uttar Pradesh,27.68224,82.20024,10,10,post_offices
+271208,Balrampur,Uttar Pradesh,27.52463,82.41297,15,15,post_offices
+271209,Gonda,Uttar Pradesh,27.35742,82.06881,5,5,post_offices
+271210,Balrampur,Uttar Pradesh,27.50942,82.53725,13,10,post_offices
+271215,Balrampur,Uttar Pradesh,27.50268,82.64614,19,19,post_offices
+271301,Gonda,Uttar Pradesh,27.09826,82.14184,11,11,post_offices
+271302,Gonda,Uttar Pradesh,27.05127,82.23252,23,17,post_offices
+271303,Gonda,Uttar Pradesh,26.85959,82.09654,11,9,post_offices
+271304,Gonda,Uttar Pradesh,26.87417,82.15017,1,1,post_offices
+271305,Gonda,Uttar Pradesh,26.98319,82.37095,12,9,post_offices
+271306,Balrampur,Uttar Pradesh,27.17102,82.2823,7,7,post_offices
+271307,Balrampur,Uttar Pradesh,27.10506,82.38559,13,8,post_offices
+271308,Gonda,Uttar Pradesh,27.068,82.23392,1,1,post_offices
+271309,Gonda,Uttar Pradesh,26.89597,82.04503,9,9,post_offices
+271310,Gonda,Uttar Pradesh,27.04697,82.11086,5,4,post_offices
+271311,Gonda,Uttar Pradesh,27.09091,81.62743,9,9,post_offices
+271312,Gonda,Uttar Pradesh,27.07797,82.49693,16,11,post_offices
+271313,Gonda,Uttar Pradesh,26.95887,82.48842,11,8,post_offices
+271319,Gonda,Uttar Pradesh,26.88577,82.20214,6,5,post_offices
+271401,Gonda,Uttar Pradesh,26.97702,81.89481,17,17,post_offices
+271402,Gonda,Uttar Pradesh,26.90507,81.865,10,10,post_offices
+271403,Gonda,Uttar Pradesh,26.87116,81.976,18,18,post_offices
+271502,Gonda,Uttar Pradesh,27.11669,81.72949,14,14,post_offices
+271503,Gonda,Uttar Pradesh,27.23149,81.77939,16,16,post_offices
+271504,Gonda,Uttar Pradesh,27.01646,81.78117,26,25,post_offices
+271601,Gonda,Uttar Pradesh,27.16619,82.08684,5,5,post_offices
+271602,Gonda,Uttar Pradesh,27.19678,82.15543,8,8,post_offices
+271603,Gonda,Uttar Pradesh,27.24102,82.16778,8,8,post_offices
+271604,Balrampur,Uttar Pradesh,27.27561,82.44859,23,23,post_offices
+271607,Balrampur,Uttar Pradesh,27.3665,82.29986,7,7,post_offices
+271609,Balrampur,Uttar Pradesh,27.28611,82.34004,7,6,post_offices
+271801,Bahraich,Uttar Pradesh,27.57433,81.59611,5,5,post_offices
+271802,Bahraich,Uttar Pradesh,27.5892,81.60197,17,12,post_offices
+271803,Shravasti,Uttar Pradesh,27.70396,81.71168,13,12,post_offices
+271804,Shravasti,Uttar Pradesh,27.65612,81.80678,11,9,post_offices
+271805,Shravasti,Uttar Pradesh,27.46715,82.00858,3,3,post_offices
+271806,Bahraich,Uttar Pradesh,27.46671,81.74862,6,6,post_offices
+271821,Bahraich,Uttar Pradesh,27.58331,81.59999,11,9,post_offices
+271824,Bahraich,Uttar Pradesh,27.5923,81.3963,6,5,post_offices
+271825,Bahraich,Uttar Pradesh,27.54993,81.45467,15,12,post_offices
+271830,Bahraich,Uttar Pradesh,27.85445,81.46909,16,15,post_offices
+271831,Shravasti,Uttar Pradesh,27.70397,82.03648,27,26,post_offices
+271835,Shravasti,Uttar Pradesh,27.54235,81.81897,11,11,post_offices
+271840,Shravasti,Uttar Pradesh,27.70397,81.93237,23,22,post_offices
+271841,Bahraich,Uttar Pradesh,27.86595,81.49675,9,6,post_offices
+271845,Shravasti,Uttar Pradesh,27.50368,81.94802,12,12,post_offices
+271851,Bahraich,Uttar Pradesh,27.814,81.31461,19,19,post_offices
+271855,Bahraich,Uttar Pradesh,27.464065,81.612433,33,31,district_centre
+271861,Balrampur,Uttar Pradesh,27.56355,82.16852,7,7,post_offices
+271865,Bahraich,Uttar Pradesh,27.85445,81.52151,32,31,post_offices
+271870,Bahraich,Uttar Pradesh,27.49931,81.68419,8,7,post_offices
+271871,Bahraich,Uttar Pradesh,27.4254,81.77415,13,12,post_offices
+271872,Bahraich,Uttar Pradesh,27.34828,81.66478,15,15,post_offices
+271875,Bahraich,Uttar Pradesh,27.77641,81.56238,14,13,post_offices
+271881,Bahraich,Uttar Pradesh,27.86594,81.49675,10,7,post_offices
+271882,Bahraich,Uttar Pradesh,27.79361,81.50374,11,10,post_offices
+271901,Bahraich,Uttar Pradesh,27.11878,81.54272,4,3,post_offices
+271902,Bahraich,Uttar Pradesh,27.39585,81.47279,23,23,post_offices
+271903,Bahraich,Uttar Pradesh,27.5442,81.6494,17,16,post_offices
+271904,Bahraich,Uttar Pradesh,27.15458,81.52672,8,6,post_offices
+272001,Basti,Uttar Pradesh,26.79406,82.72632,6,6,post_offices
+272002,Basti,Uttar Pradesh,26.91956,82.73589,37,36,post_offices
+272123,Basti,Uttar Pradesh,26.81751,82.22527,6,1,post_offices
+272124,Basti,Uttar Pradesh,26.81764,82.76332,11,11,post_offices
+272125,Sant Kabeer Nagar,Uttar Pradesh,26.89371,82.94431,21,20,post_offices
+272126,Sant Kabeer Nagar,Uttar Pradesh,26.90953,82.92491,12,12,post_offices
+272127,Basti,Uttar Pradesh,26.8029972,82.36688699999999,10,5,google_postal_code
+272128,Basti,Uttar Pradesh,26.72427,82.43892,8,8,post_offices
+272129,Basti,Uttar Pradesh,26.79927,82.31814,7,7,post_offices
+272130,Basti,Uttar Pradesh,26.79267,82.47022,12,12,post_offices
+272131,Basti,Uttar Pradesh,26.75406,82.58169,22,22,post_offices
+272148,Basti,Uttar Pradesh,26.97919,82.8579,12,12,post_offices
+272150,Basti,Uttar Pradesh,26.95977,82.8161,8,8,post_offices
+272151,Basti,Uttar Pradesh,27.02904,82.80363,15,14,post_offices
+272152,Siddharth Nagar,Uttar Pradesh,27.06981,82.96238,22,18,post_offices
+272153,Siddharth Nagar,Uttar Pradesh,27.17554,82.93003,38,30,post_offices
+272154,Sant Kabeer Nagar,Uttar Pradesh,27.08187,83.06554,14,14,post_offices
+272155,Basti,Uttar Pradesh,26.79269,82.47023,12,11,post_offices
+272161,Basti,Uttar Pradesh,26.9350511,82.5043128,4,0,google_postal_code
+272162,Sant Kabeer Nagar,Uttar Pradesh,26.5549844,83.01465259999999,17,16,google_postal_code
+272163,Basti,Uttar Pradesh,26.90829,82.57149,19,19,post_offices
+272164,Sant Kabeer Nagar,Uttar Pradesh,26.66738,83.00389,13,12,post_offices
+272165,Sant Kabeer Nagar,Uttar Pradesh,26.54146,83.00794,20,20,post_offices
+272171,Basti,Uttar Pradesh,26.65978,82.82207,5,5,post_offices
+272172,Sant Kabeer Nagar,Uttar Pradesh,26.63332,82.99072,6,6,post_offices
+272173,Sant Kabeer Nagar,Uttar Pradesh,26.75272,83.13401,5,5,post_offices
+272175,Sant Kabeer Nagar,Uttar Pradesh,26.78978,83.07599,29,29,post_offices
+272176,Sant Kabeer Nagar,Uttar Pradesh,27.08186,83.06553,13,8,post_offices
+272177,Basti,Uttar Pradesh,26.81751,82.18891,5,2,post_offices
+272178,Basti,Uttar Pradesh,26.86378,82.41442,23,23,post_offices
+272181,Basti,Uttar Pradesh,26.87173,82.513,9,9,post_offices
+272182,Basti,Uttar Pradesh,26.85121,82.72614,4,4,post_offices
+272189,Siddharth Nagar,Uttar Pradesh,27.19579,82.64816,20,20,post_offices
+272190,Basti,Uttar Pradesh,26.92944,82.71461,12,12,post_offices
+272191,Siddharth Nagar,Uttar Pradesh,27.17427,82.65321,8,8,post_offices
+272192,Siddharth Nagar,Uttar Pradesh,27.32954,82.69446,24,24,post_offices
+272193,Siddharth Nagar,Uttar Pradesh,27.2633,82.65039,10,5,post_offices
+272194,Basti,Uttar Pradesh,26.81754,82.76331,11,9,post_offices
+272195,Siddharth Nagar,Uttar Pradesh,27.131128,82.5943072,8,0,google_postal_code
+272199,Sant Kabeer Nagar,Uttar Pradesh,26.8976911,83.0683519,12,7,google_postal_code
+272201,Siddharth Nagar,Uttar Pradesh,27.27165,82.80211,9,9,post_offices
+272202,Siddharth Nagar,Uttar Pradesh,27.37888,83.10873,9,9,post_offices
+272203,Siddharth Nagar,Uttar Pradesh,27.30142,83.09476,3,3,post_offices
+272204,Siddharth Nagar,Uttar Pradesh,27.34572,83.12412,9,9,post_offices
+272205,Siddharth Nagar,Uttar Pradesh,27.3912,82.95969,13,13,post_offices
+272206,Siddharth Nagar,Uttar Pradesh,27.37412,83.15252,17,17,post_offices
+272207,Siddharth Nagar,Uttar Pradesh,27.27719,83.08489,12,12,post_offices
+272208,Siddharth Nagar,Uttar Pradesh,27.19102,83.12412,13,13,post_offices
+272270,Sant Kabeer Nagar,Uttar Pradesh,26.99899,83.04211,8,8,post_offices
+272271,Sant Kabeer Nagar,Uttar Pradesh,26.97441,83.19971,17,17,post_offices
+272301,Basti,Uttar Pradesh,26.63901,82.68317,19,19,post_offices
+272302,Basti,Uttar Pradesh,26.73069,82.68057,14,14,post_offices
+273001,Gorakhpur,Uttar Pradesh,26.75614,83.37318,16,16,post_offices
+273002,Gorakhpur,Uttar Pradesh,26.75944,83.50597,9,6,post_offices
+273003,Gorakhpur,Uttar Pradesh,26.79108,83.38669,1,1,post_offices
+273004,Gorakhpur,Uttar Pradesh,26.7875,83.38,2,1,post_offices
+273005,Gorakhpur,Uttar Pradesh,26.74435,83.35838,4,4,post_offices
+273006,Gorakhpur,Uttar Pradesh,26.772,83.38578,1,1,post_offices
+273007,Gorakhpur,Uttar Pradesh,26.83669,83.35253,11,8,post_offices
+273008,Gorakhpur,Uttar Pradesh,26.74871,83.39113,2,2,post_offices
+273009,Gorakhpur,Uttar Pradesh,26.75139,83.38158,1,1,post_offices
+273010,Gorakhpur,Uttar Pradesh,26.73129,83.43318,4,4,post_offices
+273012,Gorakhpur,Uttar Pradesh,26.76039,83.3805,3,3,post_offices
+273013,Gorakhpur,Uttar Pradesh,26.80859,83.39024,6,4,post_offices
+273014,Gorakhpur,Uttar Pradesh,26.76369,83.39728,5,5,post_offices
+273015,Gorakhpur,Uttar Pradesh,26.76746,83.33953,6,6,post_offices
+273016,Gorakhpur,Uttar Pradesh,26.72455,83.37672,11,8,post_offices
+273017,Gorakhpur,Uttar Pradesh,26.72769,83.38539,1,1,post_offices
+273151,Maharajganj,Uttar Pradesh,27.09374,83.73652,12,7,post_offices
+273152,Gorakhpur,Uttar Pradesh,26.82935,83.52936,8,8,post_offices
+273155,Maharajganj,Uttar Pradesh,27.1427,83.43165,17,12,post_offices
+273157,Maharajganj,Uttar Pradesh,27.19898,83.19672,10,9,post_offices
+273158,Gorakhpur,Uttar Pradesh,27.02949,83.2742,16,16,post_offices
+273161,Maharajganj,Uttar Pradesh,27.11519,83.17916,8,4,post_offices
+273162,Maharajganj,Uttar Pradesh,27.26089,83.39918,12,11,post_offices
+273163,Maharajganj,Uttar Pradesh,27.14969,83.75975,18,16,post_offices
+273164,Maharajganj,Uttar Pradesh,27.38038,83.42356,12,12,post_offices
+273165,Gorakhpur,Uttar Pradesh,26.94154,83.29801,24,23,post_offices
+273201,Gorakhpur,Uttar Pradesh,26.6508,83.58561,11,11,post_offices
+273202,Gorakhpur,Uttar Pradesh,26.68469,83.54634,13,13,post_offices
+273203,Gorakhpur,Uttar Pradesh,26.58328,83.58561,5,5,post_offices
+273207,Maharajganj,Uttar Pradesh,27.22937,83.65213,14,9,post_offices
+273209,Gorakhpur,Uttar Pradesh,26.75854,83.21314,23,19,post_offices
+273211,Gorakhpur,Uttar Pradesh,26.44537,83.47436,7,6,post_offices
+273212,Gorakhpur,Uttar Pradesh,26.6559,83.25194,29,26,post_offices
+273213,Gorakhpur,Uttar Pradesh,26.50383,83.20107,12,10,post_offices
+273301,Maharajganj,Uttar Pradesh,26.96827,83.5921,9,9,post_offices
+273302,Maharajganj,Uttar Pradesh,27.08283,83.6248,18,10,post_offices
+273303,Maharajganj,Uttar Pradesh,27.1446,83.56217,27,22,post_offices
+273304,Maharajganj,Uttar Pradesh,27.30917,83.72557,8,8,post_offices
+273305,Maharajganj,Uttar Pradesh,27.42756,83.69068,10,10,post_offices
+273306,Gorakhpur,Uttar Pradesh,26.89797,83.48858,12,7,post_offices
+273308,Maharajganj,Uttar Pradesh,27.4713,83.46569,5,5,post_offices
+273309,Maharajganj,Uttar Pradesh,27.30278,83.33171,9,6,post_offices
+273310,Maharajganj,Uttar Pradesh,26.99806,83.46622,8,8,post_offices
+273311,Maharajganj,Uttar Pradesh,27.38318,83.76174,7,4,post_offices
+273401,Gorakhpur,Uttar Pradesh,26.68764,83.37169,11,9,post_offices
+273402,Gorakhpur,Uttar Pradesh,26.29757,83.47302,21,12,post_offices
+273403,Gorakhpur,Uttar Pradesh,26.55726,83.34187,13,6,post_offices
+273404,Gorakhpur,Uttar Pradesh,26.70313,83.38295,11,10,post_offices
+273405,Gorakhpur,Uttar Pradesh,26.70295,83.51483,7,4,post_offices
+273406,Gorakhpur,Uttar Pradesh,26.63012,83.29608,9,9,post_offices
+273407,Gorakhpur,Uttar Pradesh,26.45225,83.25863,21,19,post_offices
+273408,Gorakhpur,Uttar Pradesh,26.40617,83.37619,13,9,post_offices
+273409,Gorakhpur,Uttar Pradesh,26.39747,83.30377,10,10,post_offices
+273411,Gorakhpur,Uttar Pradesh,26.44619,83.44435,13,10,post_offices
+273412,Gorakhpur,Uttar Pradesh,26.74332,83.27613,18,2,post_offices
+273413,Gorakhpur,Uttar Pradesh,26.53066,83.40363,25,18,post_offices
+274001,Deoria,Uttar Pradesh,26.21,83.26,6,5,post_offices
+274149,Kushi Nagar,Uttar Pradesh,26.73,83.29,15,14,post_offices
+274182,Deoria,Uttar Pradesh,26.35,83.77,7,7,post_offices
+274201,Deoria,Uttar Pradesh,26.73,83.29,12,10,post_offices
+274202,Deoria,Uttar Pradesh,26.633831,83.6986568,19,17,google_postal_code
+274203,Kushi Nagar,Uttar Pradesh,26.73,83.29,17,14,post_offices
+274204,Deoria,Uttar Pradesh,26.73,83.29,19,18,post_offices
+274205,Deoria,Uttar Pradesh,26.3969852,83.6561215,8,0,google_postal_code
+274206,Deoria,Uttar Pradesh,26.73,83.29,11,10,post_offices
+274207,Kushi Nagar,Uttar Pradesh,26.74,83.74,9,9,post_offices
+274208,Deoria,Uttar Pradesh,26.73,83.29,9,8,post_offices
+274301,Kushi Nagar,Uttar Pradesh,26.73,83.29,14,13,post_offices
+274302,Kushi Nagar,Uttar Pradesh,27.26,83.86,13,12,post_offices
+274303,Kushi Nagar,Uttar Pradesh,26.7,83.8,10,9,post_offices
+274304,Kushi Nagar,Uttar Pradesh,26.75328,83.9775,1,1,post_offices
+274305,Kushi Nagar,Uttar Pradesh,26.9,83.85,16,15,post_offices
+274306,Kushi Nagar,Uttar Pradesh,26.73,83.29,15,13,post_offices
+274307,Kushi Nagar,Uttar Pradesh,26.7446,83.886,10,9,post_offices
+274308,Kushi Nagar,Uttar Pradesh,26.7446,83.886,8,7,post_offices
+274309,Kushi Nagar,Uttar Pradesh,26.7446,83.886,8,7,post_offices
+274401,Kushi Nagar,Uttar Pradesh,26.73,83.29,22,21,post_offices
+274402,Kushi Nagar,Uttar Pradesh,26.73,83.29,15,14,post_offices
+274403,Kushi Nagar,Uttar Pradesh,26.724812,83.9003022,1,1,google_postal_code
+274404,Deoria,Uttar Pradesh,26.5,83.77,11,10,post_offices
+274405,Deoria,Uttar Pradesh,26.62,83.89,12,8,post_offices
+274406,Kushi Nagar,Uttar Pradesh,26.72,84.23,6,5,post_offices
+274407,Kushi Nagar,Uttar Pradesh,26.73,83.29,7,6,post_offices
+274408,Deoria,Uttar Pradesh,26.62,83.89,12,12,post_offices
+274409,Kushi Nagar,Uttar Pradesh,26.64,84.32,10,10,post_offices
+274501,Deoria,Uttar Pradesh,26.39,83.83,12,11,post_offices
+274502,Deoria,Uttar Pradesh,26.2,83.96,11,10,post_offices
+274505,Deoria,Uttar Pradesh,26.28,83.89,8,7,post_offices
+274506,Deoria,Uttar Pradesh,26.29,83.95,7,6,post_offices
+274508,Deoria,Uttar Pradesh,26.16,83.96,5,4,post_offices
+274509,Deoria,Uttar Pradesh,26.29,83.92,14,12,post_offices
+274601,Deoria,Uttar Pradesh,26.28,83.72,8,7,post_offices
+274602,Deoria,Uttar Pradesh,26.18,83.87,7,6,post_offices
+274603,Deoria,Uttar Pradesh,26.48,83.16,11,11,post_offices
+274604,Deoria,Uttar Pradesh,26.25,83.78,9,8,post_offices
+274701,Deoria,Uttar Pradesh,26.29,83.92,11,9,post_offices
+274702,Deoria,Uttar Pradesh,26.57,83.77,16,14,post_offices
+274703,Deoria,Uttar Pradesh,26.73,83.29,9,2,post_offices
+274704,Deoria,Uttar Pradesh,26.57,83.77,5,4,post_offices
+274705,Deoria,Uttar Pradesh,26.13,83.87,4,3,post_offices
+274801,Kushi Nagar,Uttar Pradesh,27.1489055,83.94266979999999,2,0,google_postal_code
+274802,Kushi Nagar,Uttar Pradesh,27.1105353,83.8685072,14,13,google_postal_code
+274806,Deoria,Uttar Pradesh,26.73,83.29,8,6,post_offices
+274807,Deoria,Uttar Pradesh,26.4871452,83.8366958,18,17,google_postal_code
+274808,Deoria,Uttar Pradesh,26.29,83.92,6,5,post_offices
+275101,Mau,Uttar Pradesh,25.94,83.55,5,5,post_offices
+275102,Mau,Uttar Pradesh,25.98,83.63,6,5,post_offices
+275103,Mau,Uttar Pradesh,25.94,83.55,6,6,post_offices
+275105,Mau,Uttar Pradesh,25.94,83.47,8,8,post_offices
+275201,Ghazipur,Uttar Pradesh,25.5765,83.57319,5,1,post_offices
+275202,Ghazipur,Uttar Pradesh,25.80189,83.4235,10,1,post_offices
+275203,Ghazipur,Uttar Pradesh,25.74175,83.37144,12,1,post_offices
+275204,Ghazipur,Uttar Pradesh,25.67322,83.30342,18,1,post_offices
+275205,Ghazipur,Uttar Pradesh,25.67506,83.3775,7,1,post_offices
+275301,Mau,Uttar Pradesh,25.84,83.85,12,10,post_offices
+275302,Mau,Uttar Pradesh,26.18,82.91,6,3,post_offices
+275303,Mau,Uttar Pradesh,26.26933,83.50844,7,1,post_offices
+275304,Mau,Uttar Pradesh,26.11,83.54,6,5,post_offices
+275305,Mau,Uttar Pradesh,25.86,83.52,11,10,post_offices
+275306,Mau,Uttar Pradesh,26.0242953,83.4750241,5,1,google_postal_code
+275307,Mau,Uttar Pradesh,26.0676591,83.6561215,9,8,google_postal_code
+276001,Azamgarh,Uttar Pradesh,26.05303,83.17739,3,3,post_offices
+276121,Azamgarh,Uttar Pradesh,26.20217,83.23006,12,1,post_offices
+276122,Azamgarh,Uttar Pradesh,26.2771924,83.3468784,13,1,google_postal_code
+276123,Azamgarh,Uttar Pradesh,25.7750995,83.1756188,11,7,google_postal_code
+276124,Azamgarh,Uttar Pradesh,26.15439,83.35969,9,1,post_offices
+276125,Azamgarh,Uttar Pradesh,26.1076035,83.2398943,10,9,google_postal_code
+276126,Azamgarh,Uttar Pradesh,25.81483,83.29202,8,1,post_offices
+276127,Azamgarh,Uttar Pradesh,26.2338145,83.2987576,6,0,google_postal_code
+276128,Azamgarh,Uttar Pradesh,25.9521614,83.1863358,17,12,google_postal_code
+276129,Mau,Uttar Pradesh,26.07,83.18,16,3,post_offices
+276131,Azamgarh,Uttar Pradesh,26.085,83.19,11,2,post_offices
+276135,Azamgarh,Uttar Pradesh,26.1505962,83.15417959999999,8,5,google_postal_code
+276136,Azamgarh,Uttar Pradesh,26.2086245,83.38962219999999,10,0,google_postal_code
+276137,Azamgarh,Uttar Pradesh,26.3263795,83.1434573,8,4,google_postal_code
+276138,Azamgarh,Uttar Pradesh,26.1351104,83.3254958,7,0,google_postal_code
+276139,Azamgarh,Uttar Pradesh,26.246671,83.1970511,9,0,google_postal_code
+276140,Azamgarh,Uttar Pradesh,26.1995388,83.320149,3,2,google_postal_code
+276141,Azamgarh,Uttar Pradesh,26.1935133,83.0683519,14,0,google_postal_code
+276142,Azamgarh,Uttar Pradesh,26.260902,83.0039075,14,4,google_postal_code
+276143,Azamgarh,Uttar Pradesh,25.95,83.23,4,4,post_offices
+276201,Azamgarh,Uttar Pradesh,25.7188279,82.98241209999999,10,6,google_postal_code
+276202,Azamgarh,Uttar Pradesh,25.8027806,83.01465259999999,19,7,google_postal_code
+276203,Azamgarh,Uttar Pradesh,25.7126901,83.1005505,9,3,google_postal_code
+276204,Azamgarh,Uttar Pradesh,25.8559933,83.1434573,15,8,google_postal_code
+276205,Azamgarh,Uttar Pradesh,25.9337725,83.0468775,6,4,google_postal_code
+276206,Azamgarh,Uttar Pradesh,26.09,83.0,11,9,post_offices
+276207,Azamgarh,Uttar Pradesh,25.982885,83.0898194,8,5,google_postal_code
+276208,Azamgarh,Uttar Pradesh,26.1229813,83.0683519,9,3,google_postal_code
+276288,Azamgarh,Uttar Pradesh,26.06,83.06,8,7,post_offices
+276301,Azamgarh,Uttar Pradesh,25.8414802,82.8425216,13,7,google_postal_code
+276302,Azamgarh,Uttar Pradesh,25.9296237,82.9609096,8,2,google_postal_code
+276303,Azamgarh,Uttar Pradesh,25.8804712,82.9178838,9,6,google_postal_code
+276304,Azamgarh,Uttar Pradesh,26.07,82.87,13,13,post_offices
+276305,Azamgarh,Uttar Pradesh,26.04,83.05,10,10,post_offices
+276306,Mau,Uttar Pradesh,26.1947362,83.6029116,10,8,google_postal_code
+276402,Mau,Uttar Pradesh,25.9262646,83.38962219999999,11,1,google_postal_code
+276403,Mau,Uttar Pradesh,25.9978572,83.41098339999999,21,0,google_postal_code
+276404,Azamgarh,Uttar Pradesh,26.08,83.29,5,1,post_offices
+276405,Mau,Uttar Pradesh,26.06308,83.37794,8,1,post_offices
+276406,Azamgarh,Uttar Pradesh,26.05133,83.17347,8,2,post_offices
+277001,Ballia,Uttar Pradesh,25.76389,84.14539,18,17,post_offices
+277121,Ballia,Uttar Pradesh,25.825,84.015,8,8,post_offices
+277123,Ballia,Uttar Pradesh,25.82,84.02,5,5,post_offices
+277124,Ballia,Uttar Pradesh,25.88,84.18442,8,8,post_offices
+277201,Ballia,Uttar Pradesh,25.755,84.44,6,6,post_offices
+277202,Ballia,Uttar Pradesh,25.87,84.21,7,7,post_offices
+277203,Ballia,Uttar Pradesh,25.8,84.20349,7,6,post_offices
+277204,Ballia,Uttar Pradesh,25.75,84.53,7,7,post_offices
+277205,Ballia,Uttar Pradesh,25.77442,84.41397,5,5,post_offices
+277207,Ballia,Uttar Pradesh,25.955,84.16161,8,8,post_offices
+277208,Ballia,Uttar Pradesh,25.76,84.47,12,11,post_offices
+277209,Ballia,Uttar Pradesh,25.74,84.38,13,13,post_offices
+277210,Ballia,Uttar Pradesh,25.83,84.26,4,3,post_offices
+277211,Ballia,Uttar Pradesh,25.83,84.31,9,9,post_offices
+277213,Ballia,Uttar Pradesh,25.925,84.17,4,4,post_offices
+277214,Ballia,Uttar Pradesh,25.762,84.56,5,4,post_offices
+277216,Ballia,Uttar Pradesh,25.73,84.48,6,5,post_offices
+277219,Ballia,Uttar Pradesh,25.9,84.25,5,5,post_offices
+277301,Ballia,Uttar Pradesh,25.83,84.12942,4,4,post_offices
+277302,Ballia,Uttar Pradesh,25.94,84.09214,7,6,post_offices
+277303,Ballia,Uttar Pradesh,26.045,84.05,16,16,post_offices
+277304,Ballia,Uttar Pradesh,25.88,84.11,7,7,post_offices
+277401,Ballia,Uttar Pradesh,25.76,84.23,9,9,post_offices
+277402,Ballia,Uttar Pradesh,25.75,84.285,8,8,post_offices
+277403,Ballia,Uttar Pradesh,25.77,84.35,6,6,post_offices
+277501,Ballia,Uttar Pradesh,25.62,83.97,7,7,post_offices
+277502,Ballia,Uttar Pradesh,25.705,84.02,4,4,post_offices
+277503,Ballia,Uttar Pradesh,25.77,84.07,4,3,post_offices
+277504,Ballia,Uttar Pradesh,25.66,84.0,3,3,post_offices
+277506,Ballia,Uttar Pradesh,25.758,84.11,3,3,post_offices
+281001,Mathura,Uttar Pradesh,27.48524,77.68508,18,18,post_offices
+281003,Mathura,Uttar Pradesh,27.51906,77.67331,3,3,post_offices
+281004,Mathura,Uttar Pradesh,27.47,77.69,5,5,post_offices
+281005,Mathura,Uttar Pradesh,27.47,77.69,6,6,post_offices
+281006,Mathura,Uttar Pradesh,27.47,77.69,4,3,post_offices
+281104,Hathras,Uttar Pradesh,27.49,78.01,4,4,post_offices
+281121,Mathura,Uttar Pradesh,27.47,77.69,9,9,post_offices
+281122,Mathura,Uttar Pradesh,27.47,77.69,11,11,post_offices
+281123,Mathura,Uttar Pradesh,27.47,77.69,7,7,post_offices
+281201,Mathura,Uttar Pradesh,27.47,77.69,12,10,post_offices
+281202,Mathura,Uttar Pradesh,27.47,77.69,8,8,post_offices
+281203,Mathura,Uttar Pradesh,27.47,77.69,3,2,post_offices
+281204,Mathura,Uttar Pradesh,27.47,77.69,17,17,post_offices
+281205,Mathura,Uttar Pradesh,27.47,77.69,14,12,post_offices
+281206,Mathura,Uttar Pradesh,27.47,77.69,4,4,post_offices
+281301,Mathura,Uttar Pradesh,27.47,77.69,12,12,post_offices
+281302,Hathras,Uttar Pradesh,27.49,78.01,7,5,post_offices
+281303,Mathura,Uttar Pradesh,27.43889,77.71972,1,1,post_offices
+281305,Mathura,Uttar Pradesh,27.47,77.69,5,5,post_offices
+281306,Hathras,Uttar Pradesh,27.6,78.05,10,9,post_offices
+281307,Hathras,Uttar Pradesh,27.49,78.01,10,10,post_offices
+281308,Mathura,Uttar Pradesh,27.47,77.69,10,6,post_offices
+281401,Mathura,Uttar Pradesh,27.47,77.69,8,8,post_offices
+281403,Mathura,Uttar Pradesh,27.47,77.69,17,16,post_offices
+281404,Mathura,Uttar Pradesh,27.47,77.69,7,6,post_offices
+281405,Mathura,Uttar Pradesh,27.47,77.69,4,4,post_offices
+281406,Mathura,Uttar Pradesh,27.47,77.69,8,5,post_offices
+281501,Mathura,Uttar Pradesh,27.47,77.69,4,4,post_offices
+281502,Mathura,Uttar Pradesh,27.47,77.69,14,14,post_offices
+281504,Mathura,Uttar Pradesh,27.47,77.69,4,4,post_offices
+282001,Agra,Uttar Pradesh,27.14764,78.00237,19,19,post_offices
+282002,Agra,Uttar Pradesh,27.19281,78.0,16,16,post_offices
+282003,Agra,Uttar Pradesh,27.18863,78.01192,12,12,post_offices
+282004,Agra,Uttar Pradesh,27.19872,78.01478,7,7,post_offices
+282005,Agra,Uttar Pradesh,27.21719,78.00953,6,6,post_offices
+282006,Agra,Uttar Pradesh,27.17977,78.05521,12,12,post_offices
+282007,Agra,Uttar Pradesh,27.20757,77.93705,13,13,post_offices
+282008,Agra,Uttar Pradesh,27.16015,77.98241,1,1,post_offices
+282009,Agra,Uttar Pradesh,27.11666,78.00492,12,12,post_offices
+282010,Agra,Uttar Pradesh,27.09031,78.0,6,6,post_offices
+283101,Agra,Uttar Pradesh,27.19167,77.73054,14,14,post_offices
+283102,Agra,Uttar Pradesh,27.07712,77.90647,13,13,post_offices
+283103,Firozabad,Uttar Pradesh,27.1890908,78.3273245,8,2,google_postal_code
+283104,Agra,Uttar Pradesh,26.86849,78.58962,15,15,post_offices
+283105,Agra,Uttar Pradesh,27.17276,77.8796,13,13,post_offices
+283110,Agra,Uttar Pradesh,27.0939,77.65433,21,18,post_offices
+283111,Agra,Uttar Pradesh,27.0352,78.24619,27,26,post_offices
+283112,Agra,Uttar Pradesh,26.95072,78.04382,10,10,post_offices
+283113,Agra,Uttar Pradesh,26.8667527,78.49792479999999,9,8,google_postal_code
+283114,Agra,Uttar Pradesh,27.0917345,78.02237435,15,14,district_centre
+283115,Agra,Uttar Pradesh,26.863,77.58487,12,12,post_offices
+283119,Agra,Uttar Pradesh,27.01695,77.82839,8,8,post_offices
+283121,Agra,Uttar Pradesh,26.95151,77.79851,5,4,post_offices
+283122,Agra,Uttar Pradesh,27.10255,77.78526,10,9,post_offices
+283123,Agra,Uttar Pradesh,26.88722,78.37357,12,12,post_offices
+283124,Agra,Uttar Pradesh,26.97718,77.94531,13,13,post_offices
+283125,Agra,Uttar Pradesh,27.02608,78.10512,18,17,post_offices
+283126,Agra,Uttar Pradesh,27.30513,78.0302,13,13,post_offices
+283130,Firozabad,Uttar Pradesh,27.3457876,78.6795836,8,0,google_postal_code
+283135,Firozabad,Uttar Pradesh,27.1421268,78.60014819999999,7,5,google_postal_code
+283136,Firozabad,Uttar Pradesh,27.2066203,78.6795836,10,7,google_postal_code
+283141,Firozabad,Uttar Pradesh,27.0135335,78.5887951,10,6,google_postal_code
+283142,Firozabad,Uttar Pradesh,26.9423705,78.713608,11,3,google_postal_code
+283145,Firozabad,Uttar Pradesh,27.1917141,78.49792479999999,9,4,google_postal_code
+283151,Firozabad,Uttar Pradesh,27.0710319,78.72494689999999,11,8,google_postal_code
+283152,Firozabad,Uttar Pradesh,27.43105,78.5887951,11,9,google_postal_code
+283201,Agra,Uttar Pradesh,27.33128,78.17283,17,17,post_offices
+283202,Agra,Uttar Pradesh,27.23331,78.16214,7,7,post_offices
+283203,Firozabad,Uttar Pradesh,27.0913834,78.4069732,32,13,google_postal_code
+283204,Firozabad,Uttar Pradesh,27.2190682,78.2703951,26,3,google_postal_code
+283205,Firozabad,Uttar Pradesh,27.12811,78.45758,1,1,post_offices
+283206,Firozabad,Uttar Pradesh,27.2806916,78.4524591,7,6,google_postal_code
+283207,Firozabad,Uttar Pradesh,27.2882284,78.54337009999999,6,3,google_postal_code
+284001,Jhansi,Uttar Pradesh,25.44213,78.57685,6,6,post_offices
+284002,Jhansi,Uttar Pradesh,25.4601,78.57807,10,4,post_offices
+284003,Jhansi,Uttar Pradesh,25.45578,78.55458,11,11,post_offices
+284120,Jhansi,Uttar Pradesh,25.44078,78.57656,6,1,post_offices
+284121,Jhansi,Uttar Pradesh,25.51256,78.71488,10,10,post_offices
+284122,Lalitpur,Uttar Pradesh,24.8615,78.42315,16,3,post_offices
+284123,Lalitpur,Uttar Pradesh,24.69231,78.42006,15,1,post_offices
+284124,Lalitpur,Uttar Pradesh,24.5425,78.201,11,1,post_offices
+284125,Lalitpur,Uttar Pradesh,24.69231,78.42006,1,1,post_offices
+284126,Lalitpur,Uttar Pradesh,25.03908,78.43231,18,1,post_offices
+284127,Jhansi,Uttar Pradesh,25.4265,78.59989,3,3,post_offices
+284128,Jhansi,Uttar Pradesh,25.4635,78.6185,3,3,post_offices
+284135,Jhansi,Uttar Pradesh,25.39208,78.55528,3,1,post_offices
+284136,Lalitpur,Uttar Pradesh,25.0344,78.2304,2,1,post_offices
+284201,Jhansi,Uttar Pradesh,25.37182,78.73319,3,3,post_offices
+284202,Jhansi,Uttar Pradesh,25.61698,79.17066,19,18,post_offices
+284203,Jhansi,Uttar Pradesh,25.51561,79.31839,9,9,post_offices
+284204,Jhansi,Uttar Pradesh,25.2398,79.1423,35,31,post_offices
+284205,Jhansi,Uttar Pradesh,25.25133,79.06173,19,18,post_offices
+284206,Jhansi,Uttar Pradesh,25.47383,79.1141,6,6,post_offices
+284301,Jhansi,Uttar Pradesh,25.52983,78.7674,10,10,post_offices
+284302,Jhansi,Uttar Pradesh,25.7372,79.14074,7,7,post_offices
+284303,Jhansi,Uttar Pradesh,25.77354,78.95604,27,26,post_offices
+284304,Jhansi,Uttar Pradesh,25.84217,78.90337,5,3,post_offices
+284305,Jhansi,Uttar Pradesh,25.3043,78.4454,1,1,post_offices
+284306,Jhansi,Uttar Pradesh,25.84696,79.0568,7,7,post_offices
+284401,Jhansi,Uttar Pradesh,25.2317809,78.4524591,8,0,google_postal_code
+284402,Lalitpur,Uttar Pradesh,24.69231,78.42006,9,1,post_offices
+284403,Lalitpur,Uttar Pradesh,24.4698,78.3373,36,8,post_offices
+284404,Lalitpur,Uttar Pradesh,24.2236,78.4808,13,1,post_offices
+284405,Lalitpur,Uttar Pradesh,24.58087,78.78089,18,2,post_offices
+284406,Lalitpur,Uttar Pradesh,24.4126,78.2501,11,1,post_offices
+284419,Jhansi,Uttar Pradesh,25.44355,78.46884,6,6,post_offices
+284501,Lalitpur,Uttar Pradesh,24.7965572,78.2703951,4,1,google_postal_code
+285001,Jalaun,Uttar Pradesh,26.02033,79.45164,28,24,post_offices
+285121,Jalaun,Uttar Pradesh,26.21154,79.16842,17,15,post_offices
+285122,Jalaun,Uttar Pradesh,25.87215,79.4317,7,6,post_offices
+285123,Jalaun,Uttar Pradesh,26.15788,79.33331,32,30,post_offices
+285124,Jalaun,Uttar Pradesh,26.40885,79.23551,8,8,post_offices
+285125,Jalaun,Uttar Pradesh,26.39868,79.44507,14,11,post_offices
+285126,Jalaun,Uttar Pradesh,26.27493,79.21762,8,8,post_offices
+285127,Jalaun,Uttar Pradesh,26.35688,79.13142,8,6,post_offices
+285128,Jalaun,Uttar Pradesh,26.25742,79.3832,7,7,post_offices
+285129,Jalaun,Uttar Pradesh,26.3267,79.3251,6,5,post_offices
+285130,Jalaun,Uttar Pradesh,26.30816,79.40445,10,10,post_offices
+285201,Jalaun,Uttar Pradesh,25.88521,79.19712,17,17,post_offices
+285202,Jalaun,Uttar Pradesh,26.05036,79.58854,16,12,post_offices
+285203,Jalaun,Uttar Pradesh,26.1211,79.2614,16,7,post_offices
+285204,Jalaun,Uttar Pradesh,26.1208,79.72316,9,7,post_offices
+285205,Jalaun,Uttar Pradesh,26.0293,79.14879,31,28,post_offices
+285206,Jalaun,Uttar Pradesh,26.12116,79.0351,5,5,post_offices
+285223,Jalaun,Uttar Pradesh,25.8615,79.2761,7,7,post_offices
+900056,Kushi Nagar,Uttar Pradesh,26.8298415,83.9239935,1,1,district_centre

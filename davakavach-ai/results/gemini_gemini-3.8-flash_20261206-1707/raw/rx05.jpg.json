@@ -1,0 +1,149 @@
+{
+ "read1": {
+  "image_check": {
+   "verdict": "ok",
+   "image_kind": "handwritten_prescription",
+   "reason": "Prescription paper with handwritten medicine lines is clearly visible and legible."
+  },
+  "lines": [
+   {
+    "line_no": 1,
+    "raw_text": "Tab Augmentin 625 Duo 1-0-1",
+    "medicine_name": "Augmentin Duo",
+    "strength": "625",
+    "form": "tablet",
+    "dose_pattern": "1-0-1",
+    "duration": null,
+    "written_composition": null,
+    "read_status": "clear",
+    "alternate_reading": null,
+    "crossed_out": true,
+    "likely_use": "infection",
+    "confidence": 0.98
+   },
+   {
+    "line_no": 2,
+    "raw_text": "Tab Moxikind-CV 625 1-0-1 x 5 days",
+    "medicine_name": "Moxikind-CV",
+    "strength": "625",
+    "form": "tablet",
+    "dose_pattern": "1-0-1",
+    "duration": "5 days",
+    "written_composition": null,
+    "read_status": "clear",
+    "alternate_reading": null,
+    "crossed_out": false,
+    "likely_use": "infection",
+    "confidence": 0.99
+   },
+   {
+    "line_no": 3,
+    "raw_text": "Tab Rantac 150 1-0-1",
+    "medicine_name": "Rantac",
+    "strength": "150",
+    "form": "tablet",
+    "dose_pattern": "1-0-1",
+    "duration": null,
+    "written_composition": null,
+    "read_status": "clear",
+    "alternate_reading": null,
+    "crossed_out": false,
+    "likely_use": "acidity_gas",
+    "confidence": 0.99
+   }
+  ],
+  "strip": {
+   "brand_text": null,
+   "composition_text": null,
+   "pack_text": null,
+   "expiry_text": null,
+   "batch_text": null,
+   "mrp_text": null,
+   "mrp_value": null,
+   "mrp_fully_visible": false
+  },
+  "overall_confidence": 0.99
+ },
+ "meta1": {
+  "provider": "gemini",
+  "model": "gemini-3.8-flash",
+  "latency_s": 30.71,
+  "tokens_in": 2358,
+  "tokens_out": 618,
+  "cost_usd": 0.002252
+ },
+ "read2": {
+  "image_check": {
+   "verdict": "ok",
+   "image_kind": "handwritten_prescription",
+   "reason": "Clear prescription with legible handwritten medications."
+  },
+  "lines": [
+   {
+    "line_no": 1,
+    "raw_text": "Tab Augmentin 625 Duo 1-0-1",
+    "medicine_name": "Augmentin Duo",
+    "strength": "625",
+    "form": "tablet",
+    "dose_pattern": "1-0-1",
+    "duration": null,
+    "written_composition": null,
+    "read_status": "clear",
+    "alternate_reading": null,
+    "crossed_out": true,
+    "likely_use": "infection",
+    "confidence": 0.98
+   },
+   {
+    "line_no": 2,
+    "raw_text": "Tab Moxikind-CV 625 1-0-1 x 5 days",
+    "medicine_name": "Moxikind-CV",
+    "strength": "625",
+    "form": "tablet",
+    "dose_pattern": "1-0-1",
+    "duration": "x 5 days",
+    "written_composition": null,
+    "read_status": "clear",
+    "alternate_reading": null,
+    "crossed_out": false,
+    "likely_use": "infection",
+    "confidence": 0.99
+   },
+   {
+    "line_no": 3,
+    "raw_text": "Tab Rantac 150 1-0-1",
+    "medicine_name": "Rantac",
+    "strength": "150",
+    "form": "tablet",
+    "dose_pattern": "1-0-1",
+    "duration": null,
+    "written_composition": null,
+    "read_status": "clear",
+    "alternate_reading": null,
+    "crossed_out": false,
+    "likely_use": "acidity_gas",
+    "confidence": 0.99
+   }
+  ],
+  "strip": {
+   "brand_text": null,
+   "composition_text": null,
+   "pack_text": null,
+   "expiry_text": null,
+   "batch_text": null,
+   "mrp_text": null,
+   "mrp_value": null,
+   "mrp_fully_visible": false
+  },
+  "overall_confidence": 0.99
+ },
+ "meta2": {
+  "provider": "gemini",
+  "model": "gemini-3.8-flash",
+  "latency_s": 53.76,
+  "tokens_in": 2358,
+  "tokens_out": 614,
+  "cost_usd": 0.002242
+ },
+ "error": null
+}

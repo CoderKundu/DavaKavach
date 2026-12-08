@@ -1,0 +1,202 @@
+full_name,base,decision,reason,other_forms,n_rows
+ammonium lactate,ammonium,keep_apart,KEEP_VARIANT list or base is not a drug on its own,,4
+betamethasone dipropionate,betamethasone,keep_apart,3 different salt forms on the market,betamethasone sodium phosphate | betamethasone valerate,1
+betamethasone sodium phosphate,betamethasone,keep_apart,3 different salt forms on the market,betamethasone dipropionate | betamethasone valerate,3
+betamethasone valerate,betamethasone,keep_apart,3 different salt forms on the market,betamethasone dipropionate | betamethasone sodium phosphate,4
+cetirizine dihydrochloride,cetirizine,keep_apart,2 different salt forms on the market,cetirizine hydrochloride,2
+cetirizine hydrochloride,cetirizine,keep_apart,2 different salt forms on the market,cetirizine dihydrochloride,1
+chloroquine phosphate,chloroquine,keep_apart,KEEP_VARIANT list or base is not a drug on its own,,1
+copper sulfate,copper,keep_apart,KEEP_VARIANT list or base is not a drug on its own,,3
+coral calcium,coral,keep_apart,KEEP_VARIANT list or base is not a drug on its own,,2
+di hydralazine hydrochloride,di hydralazine,keep_apart,KEEP_VARIANT list or base is not a drug on its own,,1
+dibasic sodium phosphate,dibasic,keep_apart,KEEP_VARIANT list or base is not a drug on its own,,1
+diclofenac potassium,diclofenac,keep_apart,KEEP_VARIANT list or base is not a drug on its own,diclofenac sodium,2
+diclofenac sodium,diclofenac,keep_apart,KEEP_VARIANT list or base is not a drug on its own,diclofenac potassium,11
+dimethyl fumarate,dimethyl,keep_apart,KEEP_VARIANT list or base is not a drug on its own,,10
+divalproex sodium,divalproex,keep_apart,KEEP_VARIANT list or base is not a drug on its own,,1
+erythromycin stearate,erythromycin,keep_apart,KEEP_VARIANT list or base is not a drug on its own,,2
+hydrocortisone acetate,hydrocortisone,keep_apart,2 different salt forms on the market,hydrocortisone sodium succinate,2
+hydrocortisone sodium succinate,hydrocortisone,keep_apart,2 different salt forms on the market,hydrocortisone acetate,1
+disodium hydrogen citrate,hydrogen,keep_apart,KEEP_VARIANT list or base is not a drug on its own,,280
+disodium hydrogen citrate m,hydrogen citrate m,keep_apart,KEEP_VARIANT list or base is not a drug on its own,,3
+l carnitine l tartrate,l carnitine l,keep_apart,KEEP_VARIANT list or base is not a drug on its own,,7
+levo levothyroxine sodium,levo levothyroxine,keep_apart,KEEP_VARIANT list or base is not a drug on its own,,1
+manganese sulfate,manganese,keep_apart,KEEP_VARIANT list or base is not a drug on its own,,2
+metoprolol succinate,metoprolol,keep_apart,KEEP_VARIANT list or base is not a drug on its own,metoprolol tartrate,1504
+metoprolol tartrate,metoprolol,keep_apart,KEEP_VARIANT list or base is not a drug on its own,metoprolol succinate,60
+monobasic sodium phosphate,monobasic,keep_apart,KEEP_VARIANT list or base is not a drug on its own,,1
+mouth ulcer choline salicylate sodium,mouth ulcer choline salicylate,keep_apart,KEEP_VARIANT list or base is not a drug on its own,,1
+prednisolone acetate,prednisolone,keep_apart,2 different salt forms on the market,prednisolone sodium phosphate,1
+prednisolone sodium phosphate,prednisolone,keep_apart,2 different salt forms on the market,prednisolone acetate,1
+pyridoxal 5 phosphate,pyridoxal 5,keep_apart,KEEP_VARIANT list or base is not a drug on its own,,13
+quinine sulfate,quinine,keep_apart,KEEP_VARIANT list or base is not a drug on its own,,2
+s metoprolol succinate,s metoprolol,keep_apart,KEEP_VARIANT list or base is not a drug on its own,s metoprolol tartrate,7
+s metoprolol tartrate,s metoprolol,keep_apart,KEEP_VARIANT list or base is not a drug on its own,s metoprolol succinate,2
+sodium acid phosphate,sodium acid,keep_apart,KEEP_VARIANT list or base is not a drug on its own,,1
+tribasic calcium phosphate,tribasic,keep_apart,KEEP_VARIANT list or base is not a drug on its own,,2
+abiraterone acetate,abiraterone,merge,only one salt form exists,,49
+acamprosate calcium,acamprosate,merge,only one salt form exists,,1
+alendronate sodium,alendronate,merge,only one salt form exists,,1
+amantadine hydrochloride,amantadine,merge,only one salt form exists,,1
+ambroxol hydrochloride,ambroxol,merge,only one salt form exists,,2
+amitriptyline hydrochloride,amitriptyline,merge,only one salt form exists,,7
+amlodipine besilate,amlodipine,merge,only one salt form exists,,4
+atracurium besylate,atracurium,merge,only one salt form exists,,1
+atropine sulfate,atropine,merge,only one salt form exists,,2
+azelastine hydrochloride,azelastine,merge,only one salt form exists,,1
+azilsartan medoxomil,azilsartan,merge,only one salt form exists,,121
+beclometasone dipropionate,beclometasone,merge,only one salt form exists,,8
+benidipine hydrochloride,benidipine,merge,only one salt form exists,,1
+bepotastine besilate,bepotastine,merge,only one salt form exists,,1
+bisoprolol fumarate,bisoprolol,merge,only one salt form exists,,4
+brimonidine tartrate,brimonidine,merge,only one salt form exists,,2
+bromfenac sodium,bromfenac,merge,only one salt form exists,,1
+bromhexine hydrochloride,bromhexine,merge,only one salt form exists,,1
+bromocriptine mesylate,bromocriptine,merge,only one salt form exists,,2
+bupivacaine hydrochloride,bupivacaine,merge,only one salt form exists,,1
+caffeine citrate,caffeine,merge,only one salt form exists,,1
+camylofin dihydrochloride,camylofin,merge,only one salt form exists,,1
+carboxymethylcellulose sodium,carboxymethylcellulose,merge,only one salt form exists,,1
+carvedilol phosphate,carvedilol,merge,only one salt form exists,,2
+cefazolin sodium,cefazolin,merge,only one salt form exists,,3
+cefotaxime sodium,cefotaxime,merge,only one salt form exists,,6
+cefpodoxime proxetil,cefpodoxime,merge,only one salt form exists,,6004
+cefuroxime axetil,cefuroxime,merge,only one salt form exists,,11
+chlorhexidine gluconate,chlorhexidine,merge,only one salt form exists,,265
+chlorphenamine maleate,chlorphenamine,merge,only one salt form exists,,3653
+chondroitin sulfate,chondroitin,merge,only one salt form exists,,1
+ciprofloxacin hydrochloride,ciprofloxacin,merge,only one salt form exists,,2
+clidinium bromide,clidinium,merge,only one salt form exists,,2
+clindamycin phosphate,clindamycin,merge,only one salt form exists,,2
+clobetasol propionate,clobetasol,merge,only one salt form exists,,10
+clomiphene citrate,clomiphene,merge,only one salt form exists,,1
+clomipramine hydrochloride,clomipramine,merge,only one salt form exists,,4
+colistimethate sodium,colistimethate,merge,only one salt form exists,,168
+colistin sulfate,colistin,merge,only one salt form exists,,88
+cyproheptadine hydrochloride,cyproheptadine,merge,only one salt form exists,,2
+dabigatran etexilate mesilate,dabigatran etexilate,merge,only one salt form exists,,3
+daunorubicin hydrochloride,daunorubicin,merge,only one salt form exists,,1
+dexchlorpheniramine maleate,dexchlorpheniramine,merge,only one salt form exists,,2
+dextromethorphan hydrobromide,dextromethorphan,merge,only one salt form exists,,563
+dicycloverine hydrochloride,dicycloverine,merge,only one salt form exists,,6
+diethylcarbamazine citrate,diethylcarbamazine,merge,only one salt form exists,,1
+diltiazem hydrochloride,diltiazem,merge,only one salt form exists,,1
+diphenoxylate hydrochloride,diphenoxylate,merge,only one salt form exists,,1
+donepezil hydrochloride,donepezil,merge,only one salt form exists,,3
+dopamine hydrochloride,dopamine,merge,only one salt form exists,,1
+doxylamine succinate,doxylamine,merge,only one salt form exists,,3
+drotaverine hydrochloride,drotaverine,merge,only one salt form exists,,4
+duloxetin hydrochloride,duloxetin,merge,only one salt form exists,,2
+disodium edetate,edetate,merge,only one salt form exists,,8
+enalapril maleate,enalapril,merge,only one salt form exists,,1
+eribulin mesylate,eribulin,merge,only one salt form exists,,8
+escitalopram oxalate,escitalopram,merge,only one salt form exists,,1416
+fexofenadine hydrochloride,fexofenadine,merge,only one salt form exists,,3
+micronized flavanoid fraction mpff diosmin,flavanoid fraction mpff diosmin,merge,only one salt form exists,,1
+flucloxacillin sodium,flucloxacillin,merge,only one salt form exists,,7
+flunarizine dihydrochloride,flunarizine,merge,only one salt form exists,,1
+fluocinolone acetonide,fluocinolone,merge,only one salt form exists,,99
+fluoxetine hydrochloride,fluoxetine,merge,only one salt form exists,,1
+flupirtine maleate,flupirtine,merge,only one salt form exists,,1
+fluticasone propionate,fluticasone,merge,only one salt form exists,,284
+fluvoxamine maleate,fluvoxamine,merge,only one salt form exists,,1
+formoterol fumarate,formoterol,merge,only one salt form exists,,9
+gentamicin sulfate,gentamicin,merge,only one salt form exists,,2
+glatiramer acetate,glatiramer,merge,only one salt form exists,,4
+glucosamine sulfate,glucosamine,merge,only one salt form exists,,3
+goserelin acetate,goserelin,merge,only one salt form exists,,3
+halobetasol propionate,halobetasol,merge,only one salt form exists,,1
+heparin sodium,heparin,merge,only one salt form exists,,3
+histamine dihydrochloride,histamine,merge,only one salt form exists,,2
+homatropine hydrobromide,homatropine,merge,only one salt form exists,,1
+hydroxyzine hydrochloride,hydroxyzine,merge,only one salt form exists,,3
+imatinib mesylate,imatinib,merge,only one salt form exists,,69
+imeglimin hydrochloride,imeglimin,merge,only one salt form exists,,2
+imipramine hydrochloride,imipramine,merge,only one salt form exists,,1
+ipratropium bromide,ipratropium,merge,only one salt form exists,,1
+isoxsuprine hydrochloride,isoxsuprine,merge,only one salt form exists,,1
+itopride hydrochloride,itopride,merge,only one salt form exists,,3
+ketorolac tromethamine,ketorolac,merge,only one salt form exists,,3
+l histidine hydrochloride,l histidine,merge,only one salt form exists,,1
+l methyl folate calcium,l methyl folate,merge,only one salt form exists,,12
+l methylfoate calcium,l methylfoate,merge,only one salt form exists,,1
+labetalol hydrochloride,labetalol,merge,only one salt form exists,,1
+leucovorin calcium,leucovorin,merge,only one salt form exists,,1
+levosalbutamol sulfate,levosalbutamol,merge,only one salt form exists,,1
+levothyroxine sodium,levothyroxine,merge,only one salt form exists,,8
+lidocaine hydrochloride,lidocaine,merge,only one salt form exists,,5
+lobeglitazone sulfate,lobeglitazone,merge,only one salt form exists,,2
+losartan potassium,losartan,merge,only one salt form exists,,2
+lurasidone hydrochloride,lurasidone,merge,only one salt form exists,,3
+mebeverine hydrochloride,mebeverine,merge,only one salt form exists,,1
+medroxyprogesterone acetate,medroxyprogesterone,merge,only one salt form exists,,76
+mefloquine hydrochloride,mefloquine,merge,only one salt form exists,,1
+megestrol acetate,megestrol,merge,only one salt form exists,,1
+memantine hydrochloride,memantine,merge,only one salt form exists,,1
+methylprednisolone sodium succinate,methylprednisolone,merge,only one salt form exists,,1
+metoclopramide hydrochloride,metoclopramide,merge,only one salt form exists,,1
+midodrine hydrochloride,midodrine,merge,only one salt form exists,,3
+mosapride citrate,mosapride,merge,only one salt form exists,,1
+moxifloxacin hydrochloride,moxifloxacin,merge,only one salt form exists,,1
+mycophenolate sodium,mycophenolate,merge,only one salt form exists,,56
+naftifine hydrochloride,naftifine,merge,only one salt form exists,,1
+nebivolol hydrochloride,nebivolol,merge,only one salt form exists,,1
+neomycin sulfate,neomycin,merge,only one salt form exists,,4
+norethisterone acetate,norethisterone,merge,only one salt form exists,,1
+octreotide acetate,octreotide,merge,only one salt form exists,,56
+olmesartan medoxomil,olmesartan,merge,only one salt form exists,,1032
+olopatadine hydrochloride,olopatadine,merge,only one salt form exists,,2
+opipramol dihydrochloride,opipramol,merge,only one salt form exists,,1
+oseltamivir phosphate,oseltamivir,merge,only one salt form exists,,21
+otilonium bromide,otilonium,merge,only one salt form exists,,5
+oxymetazoline hydrochloride,oxymetazoline,merge,only one salt form exists,,1
+pantoprazole sodium,pantoprazole,merge,only one salt form exists,,1
+pentosan polysulfate sodium,pentosan polysulfate,merge,only one salt form exists,,6
+perindopril erbumine,perindopril,merge,only one salt form exists,,39
+pheniramine maleate,pheniramine,merge,only one salt form exists,,2
+phenobarbital sodium,phenobarbital,merge,only one salt form exists,,1
+phenylephrine hydrochloride,phenylephrine,merge,only one salt form exists,,4
+pinaverium bromide,pinaverium,merge,only one salt form exists,,1
+pipecuronium bromide,pipecuronium,merge,only one salt form exists,,1
+polymyxin b sulfate,polymyxin b,merge,only one salt form exists,,2
+pramipexole dihydrochloride,pramipexole,merge,only one salt form exists,,1
+prazosin hydrochloride,prazosin,merge,only one salt form exists,,1
+primaquine phosphate,primaquine,merge,only one salt form exists,,2
+propranolol hydrochloride,propranolol,merge,only one salt form exists,,5
+protamine sulfate,protamine,merge,only one salt form exists,,6
+pyrantel pamoate,pyrantel,merge,only one salt form exists,,17
+pyridostigmine bromide,pyridostigmine,merge,only one salt form exists,,1
+pyridoxamine dihydrochloride,pyridoxamine,merge,only one salt form exists,,7
+quetiapine fumarate,quetiapine,merge,only one salt form exists,,1
+rabeprazole sodium,rabeprazole,merge,only one salt form exists,,2
+s adenosyl l methoinine disulfate tosylate,s adenosyl l methoinine disulfate,merge,only one salt form exists,,7
+selegiline hydrochloride,selegiline,merge,only one salt form exists,,1
+sertraline hydrochloride,sertraline,merge,only one salt form exists,,2
+sitagliptin phosphate,sitagliptin,merge,only one salt form exists,,4
+solifenacin succinate,solifenacin,merge,only one salt form exists,,2
+sulbactam sodium,sulbactam,merge,only one salt form exists,,3
+tamoxifen citrate,tamoxifen,merge,only one salt form exists,,2
+tamsulosin hydrochloride,tamsulosin,merge,only one salt form exists,,4
+tenofovir disoproxil fumarate,tenofovir disoproxil,merge,only one salt form exists,,65
+terbinafine hydrochloride,terbinafine,merge,only one salt form exists,,1
+terbutaline sulfate,terbutaline,merge,only one salt form exists,,1
+testosterone propionate,testosterone,merge,only one salt form exists,,8
+thiamine hydrochloride,thiamine,merge,only one salt form exists,,1
+thiopental sodium,thiopental,merge,only one salt form exists,,12
+timolol maleate,timolol,merge,only one salt form exists,,3
+tiotropium bromide,tiotropium,merge,only one salt form exists,,2
+tolperisone hydrochloride,tolperisone,merge,only one salt form exists,,1
+tolterodine tartrate,tolterodine,merge,only one salt form exists,,4
+tramadol hydrochloride,tramadol,merge,only one salt form exists,,3
+trazodone hydrochloride,trazodone,merge,only one salt form exists,,3
+triamcinolone acetonide,triamcinolone,merge,only one salt form exists,,93
+tricholine citrate,tricholine,merge,only one salt form exists,,920
+trientine hydrochloride,trientine,merge,only one salt form exists,,3
+trihexyphenidyl hydrochloride,trihexyphenidyl,merge,only one salt form exists,,1
+trimetazidine hydrochloride,trimetazidine,merge,only one salt form exists,,2
+ulipristal acetate,ulipristal,merge,only one salt form exists,,24
+valganciclovir hydrochloride,valganciclovir,merge,only one salt form exists,,1
+vancomycin hydrochloride,vancomycin,merge,only one salt form exists,,3
+vecuronium bromide,vecuronium,merge,only one salt form exists,,1
+verapamil hydrochloride,verapamil,merge,only one salt form exists,,1
+vitamin e acetate,vitamin e,merge,only one salt form exists,,1

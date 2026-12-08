@@ -1,0 +1,11 @@
+brand,our_salt_key,our_mrp,online_mrp,online_source,composition_ok,price_status,note
+Fpmat LS 40mg/5mg Tablet SR,flunarizine 5mg + propranolol 40mg | tablet sr,52.00,52.00,medibuddy.in,yes,same,
+Fenaczone P Tablet,aceclofenac 100mg + paracetamol 325mg | tablet,97.00,,not found,unknown,not_found,no listing on major pharmacy sites; possibly discontinued
+Celonac Plus 100mg/650mg Tablet,aceclofenac 100mg + paracetamol 650mg | tablet,49.50,69.30,pharmeasy.in,conflict,conflict,PharmEasy 'Celonac Plus' lists paracetamol 325mg; 1mg URL name still says 100mg/650mg
+Trend 250mg Tablet,divalproex 250mg | tablet,96.25,96.25,medibuddy.in,yes,same,release type not stated anywhere; seizure drug -> high-risk anyway
+Navom 10mg/10mg Tablet,doxylamine 10mg + pyridoxine 10mg | tablet,35.00,48.00,netmeds.com,yes (no strengths on page),changed +37%,
+Hepcinat Tablet,sofosbuvir 400mg | tablet,15000.00,14062.50,truemeds.in,yes,changed -6%,site shows our 15000 as 'Old MRP'
+Gocef 500mg Tablet,cefuroxime 500mg | tablet,675.00,675.00,netmeds.com,yes,same,
+Odyfos Powder Mango,fosfomycin 3000mg | granules,399.00,399.00,apollopharmacy.in,yes,same,
+Ompra 20mg Capsule,omeprazole 20mg | capsule,25.35,~24 (1.6/cap),platinumrx.in,yes,about same,site shows per-capsule price only
+Troid 5mg Tablet,trioxasalen 5mg | tablet,52.00,48.75,truemeds.in,yes,changed -6%,site shows our 52 as 'Old MRP'

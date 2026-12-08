@@ -1,0 +1,149 @@
+{
+ "read1": {
+  "image_check": {
+   "verdict": "ok",
+   "image_kind": "printed_prescription",
+   "reason": "Clear and legible printed prescription"
+  },
+  "lines": [
+   {
+    "line_no": 1,
+    "raw_text": "1. Tab. Amaryl 2mg 1-0-0 (30 days)",
+    "medicine_name": "Amaryl",
+    "strength": "2mg",
+    "form": "tablet",
+    "dose_pattern": "1-0-0",
+    "duration": "30 days",
+    "written_composition": null,
+    "read_status": "clear",
+    "alternate_reading": null,
+    "crossed_out": false,
+    "likely_use": "diabetes",
+    "confidence": 0.99
+   },
+   {
+    "line_no": 2,
+    "raw_text": "2. Tab. Telma 40 0-0-1 (30 days)",
+    "medicine_name": "Telma",
+    "strength": "40",
+    "form": "tablet",
+    "dose_pattern": "0-0-1",
+    "duration": "30 days",
+    "written_composition": null,
+    "read_status": "clear",
+    "alternate_reading": null,
+    "crossed_out": false,
+    "likely_use": "bp_heart",
+    "confidence": 0.99
+   },
+   {
+    "line_no": 3,
+    "raw_text": "3. Tab. Ecosprin 75 0-1-0 (30 days)",
+    "medicine_name": "Ecosprin",
+    "strength": "75",
+    "form": "tablet",
+    "dose_pattern": "0-1-0",
+    "duration": "30 days",
+    "written_composition": null,
+    "read_status": "clear",
+    "alternate_reading": null,
+    "crossed_out": false,
+    "likely_use": "bp_heart",
+    "confidence": 0.99
+   }
+  ],
+  "strip": {
+   "brand_text": null,
+   "composition_text": null,
+   "pack_text": null,
+   "expiry_text": null,
+   "batch_text": null,
+   "mrp_text": null,
+   "mrp_value": null,
+   "mrp_fully_visible": false
+  },
+  "overall_confidence": 0.99
+ },
+ "meta1": {
+  "provider": "gemini",
+  "model": "gemini-3.8-flash",
+  "latency_s": 82.11,
+  "tokens_in": 2358,
+  "tokens_out": 619,
+  "cost_usd": 0.002255
+ },
+ "read2": {
+  "image_check": {
+   "verdict": "ok",
+   "image_kind": "printed_prescription",
+   "reason": "Clear printed medical prescription with clearly visible medication lines."
+  },
+  "lines": [
+   {
+    "line_no": 1,
+    "raw_text": "1. Tab. Amaryl 2mg 1-0-0 (30 days)",
+    "medicine_name": "Amaryl",
+    "strength": "2mg",
+    "form": "tablet",
+    "dose_pattern": "1-0-0",
+    "duration": "30 days",
+    "written_composition": null,
+    "read_status": "clear",
+    "alternate_reading": null,
+    "crossed_out": false,
+    "likely_use": "diabetes",
+    "confidence": 0.99
+   },
+   {
+    "line_no": 2,
+    "raw_text": "2. Tab. Telma 40 0-0-1 (30 days)",
+    "medicine_name": "Telma",
+    "strength": "40",
+    "form": "tablet",
+    "dose_pattern": "0-0-1",
+    "duration": "30 days",
+    "written_composition": null,
+    "read_status": "clear",
+    "alternate_reading": null,
+    "crossed_out": false,
+    "likely_use": "bp_heart",
+    "confidence": 0.99
+   },
+   {
+    "line_no": 3,
+    "raw_text": "3. Tab. Ecosprin 75 0-1-0 (30 days)",
+    "medicine_name": "Ecosprin",
+    "strength": "75",
+    "form": "tablet",
+    "dose_pattern": "0-1-0",
+    "duration": "30 days",
+    "written_composition": null,
+    "read_status": "clear",
+    "alternate_reading": null,
+    "crossed_out": false,
+    "likely_use": "bp_heart",
+    "confidence": 0.99
+   }
+  ],
+  "strip": {
+   "brand_text": null,
+   "composition_text": null,
+   "pack_text": null,
+   "expiry_text": null,
+   "batch_text": null,
+   "mrp_text": null,
+   "mrp_value": null,
+   "mrp_fully_visible": false
+  },
+  "overall_confidence": 0.99
+ },
+ "meta2": {
+  "provider": "gemini",
+  "model": "gemini-3.8-flash",
+  "latency_s": 79.5,
+  "tokens_in": 2358,
+  "tokens_out": 405,
+  "cost_usd": 0.00172
+ },
+ "error": null
+}

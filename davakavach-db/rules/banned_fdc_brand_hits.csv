@@ -1,0 +1,1873 @@
+brand_id,brand_name,fdc_serial,match
+41,Anafortan 25 mg/300 mg Tablet,128,exact
+118,Alerid-D Tablet,102,exact
+120,Allercet-DC Tablet,102,exact
+166,Andre I-Kul Eye Drop,98,exact
+211,Azoflox UTI Tablet,56,exact
+232,Allercet Cold Tablet,103,exact
+434,Allrite DC Tablet ER,103,exact
+451,Acolate Plus Tablet,103,exact
+1011,Acnelak-CLZ Cream,30,exact
+1213,Androanagen Solution,46,exact
+1372,Anneal 60mg/800mg/5mg Tablet,64,exact
+1683,Allercool Eye Drop,98,exact
+1727,Atm-A Gel,26,exact
+1924,Alzero D Tablet,103,exact
+1933,Acolate LP 2.5mg/10mg Tablet,103,exact
+2308,Am-Exidil 5 Topical Solution,46,exact
+2486,Allermin Tablet,103,exact
+3177,Alercid Total 75mg/5mg/10mg Tablet,106,possible_truncated
+3177,Alercid Total 75mg/5mg/10mg Tablet,107,possible_truncated
+3216,ARTHEAL 750MG/50MG/250MG TABLET,32,possible_truncated
+3216,ARTHEAL 750MG/50MG/250MG TABLET,132,possible_truncated
+3589,Asthacold Tablet,103,exact
+3880,Alnamax GM 750mg/50mg/250mg Tablet,32,possible_truncated
+3880,Alnamax GM 750mg/50mg/250mg Tablet,132,possible_truncated
+3918,A Cold 5mg/500mg/30mg Tablet,101,possible_truncated
+3958,Avril 2mg/500mg/10mg Tablet,122,possible_truncated
+4039,Afdcartil 50mg/750mg/250mg Tablet,32,possible_truncated
+4039,Afdcartil 50mg/750mg/250mg Tablet,132,possible_truncated
+4370,Abmont AL 75mg/5mg/10mg Tablet,106,possible_truncated
+4370,Abmont AL 75mg/5mg/10mg Tablet,107,possible_truncated
+4543,Asicold Plus 10mg/500mg/30mg Tablet,101,possible_truncated
+4640,Asmaphylin M 231mg/69mg/10mg Tablet SR,112,possible_truncated
+4640,Asmaphylin M 231mg/69mg/10mg Tablet SR,113,possible_truncated
+4738,Alvikoff M 75mg/5mg/10mg Tablet,106,possible_truncated
+4738,Alvikoff M 75mg/5mg/10mg Tablet,107,possible_truncated
+5204,Alday Cold Syrup,103,exact
+5288,Ashmont Total 75mg/5mg/10mg Tablet SR,106,possible_truncated
+5288,Ashmont Total 75mg/5mg/10mg Tablet SR,107,possible_truncated
+5295,Alerg Total 75mg/5mg/10mg Tablet,106,possible_truncated
+5295,Alerg Total 75mg/5mg/10mg Tablet,107,possible_truncated
+6008,Adhair 5% Solution,46,exact
+6092,Aceeforte 150mg/2.5mg Tablet,108,exact
+6103,Adhair 2% Solution,46,exact
+6389,At Cold 5mg/325mg/10mg Tablet,101,possible_truncated
+6623,Adviser P 50mg/325mg/10mg Tablet,133,possible_truncated
+6680,Axicold L Tablet,103,exact
+6787,Amol SP 50mg/325mg/15mg Tablet,133,possible_truncated
+7328,Alday RD 5 mg/20 mg Tablet,102,exact
+7529,Alpha Zedex  Syrup 50mg/1.25mg/4mg,114,possible_truncated
+7529,Alpha Zedex  Syrup 50mg/1.25mg/4mg,116,possible_truncated
+7962,Anicold 2mg/500mg/5mg Tablet,122,possible_truncated
+8063,Alernyl B 4mg/100mg/1mg/2mg Syrup,118,possible_truncated
+8391,Asta Q 50mg/1.25mg/4mg Syrup,114,possible_truncated
+8391,Asta Q 50mg/1.25mg/4mg Syrup,116,possible_truncated
+8431,Aga Xl Solution,46,exact
+8913,Allercof 5mg/5mg/325mg Tablet,103,exact
+8913,Allercof 5mg/5mg/325mg Tablet,104,possible_truncated
+8913,Allercof 5mg/5mg/325mg Tablet,105,possible_truncated
+8913,Allercof 5mg/5mg/325mg Tablet,107,possible_truncated
+8958,Adicold 5mg/325mg/5mg Tablet,101,possible_truncated
+9453,Avdec SP 50mg/325mg/10mg Tablet,133,possible_truncated
+9514,Analgiawin S 50mg/325mg/10mg Tablet,133,possible_truncated
+9905,Arrest 500mg/12.5mg/10mg Tablet,122,possible_truncated
+10011,Aifenac SP 50mg/325mg/10mg Tablet,133,possible_truncated
+10063,Avoflex 50mg/750mg/250mg Tablet,32,possible_truncated
+10063,Avoflex 50mg/750mg/250mg Tablet,132,possible_truncated
+10233,Albicet AM Plus 75mg/5mg/10mg Tablet SR,106,possible_truncated
+10233,Albicet AM Plus 75mg/5mg/10mg Tablet SR,107,possible_truncated
+10715,Alles D Tablet,103,exact
+10852,Anoril 500mg/25mg/5mg Tablet,122,possible_truncated
+11104,Avidip 2.5mg/5mg/10mg Tablet,7,possible_truncated
+11381,Arthodia GM 50mg/750mg/250mg Tablet,32,possible_truncated
+11381,Arthodia GM 50mg/750mg/250mg Tablet,132,possible_truncated
+11478,Albicold Plus 2mg/500mg/10mg Tablet,122,possible_truncated
+12792,Actiffit 500mg/32mg/25mg Tablet,63,possible_truncated
+12792,Actiffit 500mg/32mg/25mg Tablet,68,possible_truncated
+12792,Actiffit 500mg/32mg/25mg Tablet,133,possible_truncated
+12792,Actiffit 500mg/32mg/25mg Tablet,156,possible_truncated
+12882,Avokold D 5mg/2mg/10mg Tablet,77,possible_truncated
+12882,Avokold D 5mg/2mg/10mg Tablet,78,possible_truncated
+12882,Avokold D 5mg/2mg/10mg Tablet,87,possible_truncated
+12882,Avokold D 5mg/2mg/10mg Tablet,92,possible_truncated
+12882,Avokold D 5mg/2mg/10mg Tablet,96,possible_truncated
+13064,Axocold 5mg/325mg/5mg Tablet,101,possible_truncated
+13165,Asdec SP 50mg/325mg/10mg Tablet,133,possible_truncated
+13511,Alvisafe Tablet,103,exact
+13748,Ayunac SP 50mg/325mg/10mg Tablet,133,possible_truncated
+13990,Axajoint 50mg/750mg/250mg Tablet,32,possible_truncated
+13990,Axajoint 50mg/750mg/250mg Tablet,132,possible_truncated
+14175,Astiflam SP 50mg/325mg/15mg Tablet,133,possible_truncated
+14290,Averca P 50mg/325mg/10mg Tablet,133,possible_truncated
+14425,Avisera Plus 50mg/325mg/10mg Tablet,133,possible_truncated
+14516,Aaptol CZ 5mg/500mg/5mg Tablet,101,possible_truncated
+14605,Axojoint 750mg/50mg/250mg Tablet,32,possible_truncated
+14605,Axojoint 750mg/50mg/250mg Tablet,132,possible_truncated
+14789,Alicare Plus Tablet,103,exact
+15190,Aquaril TH 2mg/37.5mg Injection,134,exact
+15564,Addelo Cold 2mg/500mg/10mg Tablet,122,possible_truncated
+15914,AV Cold 4mg/325mg/5mg Tablet,122,possible_truncated
+16142,Abicet LA 5mg/500mg/5mg Tablet,101,possible_truncated
+16450,Abiba DG 750mg/50mg/250mg Tablet,32,possible_truncated
+16450,Abiba DG 750mg/50mg/250mg Tablet,132,possible_truncated
+16776,Aedical GM 50mg/750mg/250mg Tablet,32,possible_truncated
+16776,Aedical GM 50mg/750mg/250mg Tablet,132,possible_truncated
+16996,Abidryl-A 1.25mg/15mg/50mg/2.5mg Syrup,114,possible_truncated
+16996,Abidryl-A 1.25mg/15mg/50mg/2.5mg Syrup,116,possible_truncated
+17939,Avugesic SP 50mg/325mg/10mg Tablet,133,possible_truncated
+17988,Apizen SP 50mg/325mg/15mg Tablet,133,possible_truncated
+18228,Acerein GM 50mg/750mg/250mg Tablet,32,possible_truncated
+18228,Acerein GM 50mg/750mg/250mg Tablet,132,possible_truncated
+18825,Acrocold 5mg/325mg/10mg Tablet,101,possible_truncated
+19893,Agesik DP 50mg/325mg/10mg Tablet,133,possible_truncated
+20301,Areflex 50mg/750mg/250mg Tablet,32,possible_truncated
+20301,Areflex 50mg/750mg/250mg Tablet,132,possible_truncated
+20346,Asvi Cold 5mg/325mg/5mg Tablet,101,possible_truncated
+20792,Alciz AM 75mg/5mg/10mg Tablet SR,106,possible_truncated
+20792,Alciz AM 75mg/5mg/10mg Tablet SR,107,possible_truncated
+20819,Anviflox UT 200mg/200mg Tablet,56,exact
+20851,Assuflam SP 50mg/325mg/10mg Tablet,133,possible_truncated
+20885,Asticold 5mg/325mg/5mg Tablet,101,possible_truncated
+21370,Agroser DP 50mg/325mg/15mg Tablet,133,possible_truncated
+21644,Agidic SP 50mg/325mg/10mg Tablet,133,possible_truncated
+22779,Apidac SP 50mg/325mg/10mg Tablet,133,possible_truncated
+22965,Alsyt Tablet,103,exact
+23015,Aldase DP 50mg/325mg/10mg Tablet,133,possible_truncated
+23151,Analdic Plus 50mg/500mg/10mg Tablet,133,possible_truncated
+23231,Anncold 5mg/500mg/60mg Tablet,101,possible_truncated
+23412,Ayuser DP 50mg/325mg/10mg Tablet,133,possible_truncated
+23762,Abidryl-A 5mg/2mg/10mg/0.5ml Syrup,77,possible_truncated
+23762,Abidryl-A 5mg/2mg/10mg/0.5ml Syrup,78,possible_truncated
+23762,Abidryl-A 5mg/2mg/10mg/0.5ml Syrup,87,possible_truncated
+23762,Abidryl-A 5mg/2mg/10mg/0.5ml Syrup,92,possible_truncated
+23762,Abidryl-A 5mg/2mg/10mg/0.5ml Syrup,96,possible_truncated
+24384,AD Speed 50mg/325mg/10mg Tablet,133,possible_truncated
+24390,Asradic GM 50mg/750mg/250mg Tablet,32,possible_truncated
+24390,Asradic GM 50mg/750mg/250mg Tablet,132,possible_truncated
+24400,Asradic SP 50mg/325mg/15mg Tablet,133,possible_truncated
+25254,Ameodol SP 50mg/325mg/10mg Tablet,133,possible_truncated
+26285,Biozobid Plus 50mg/325mg/10mg Tablet,133,possible_truncated
+26641,Bromeph 8mg/4mg/15mg Tablet,119,possible_truncated
+26835,Brocet Plus 5mg/325mg/5mg Tablet,101,possible_truncated
+27269,Brethex 100mg/2.5mg/8mg Tablet,114,possible_truncated
+27269,Brethex 100mg/2.5mg/8mg Tablet,116,possible_truncated
+27636,Brick 500mg/25mg/5mg Tablet,122,possible_truncated
+27953,Beucet Plus 75mg/5mg/10mg Tablet,106,possible_truncated
+27953,Beucet Plus 75mg/5mg/10mg Tablet,107,possible_truncated
+28105,Bejoint GM 50mg/750mg/250mg Tablet,32,possible_truncated
+28105,Bejoint GM 50mg/750mg/250mg Tablet,132,possible_truncated
+28289,Belrin-La 75mg/5mg/10mg Tablet,106,possible_truncated
+28289,Belrin-La 75mg/5mg/10mg Tablet,107,possible_truncated
+28431,Ban Cold 5mg/325mg/5mg Tablet,101,possible_truncated
+28686,Bycold 500mg/25mg/4mg Tablet,122,possible_truncated
+29082,Bladospas-O Tablet,56,exact
+29147,Brecold 5mg/325mg/5mg Tablet,101,possible_truncated
+29207,Barohist D 2mg/10mg/1.5mg Syrup,117,possible_truncated
+29418,Bontis 50mg/750mg/250mg Tablet,32,possible_truncated
+29418,Bontis 50mg/750mg/250mg Tablet,132,possible_truncated
+29420,Bio CC 5mg/325mg/10mg Tablet,101,possible_truncated
+29848,Berrycold Tablet,103,exact
+29962,Biodol SP 50mg/325mg/15mg Tablet,133,possible_truncated
+30291,Boneryl Dgm 50mg/750mg/250mg Tablet,32,possible_truncated
+30291,Boneryl Dgm 50mg/750mg/250mg Tablet,132,possible_truncated
+30467,Bone MSM 50mg/750mg/250mg Tablet,32,possible_truncated
+30467,Bone MSM 50mg/750mg/250mg Tablet,132,possible_truncated
+30531,Bonfex Msm 50mg/750mg/250mg Tablet,32,possible_truncated
+30531,Bonfex Msm 50mg/750mg/250mg Tablet,132,possible_truncated
+30675,Bencold 5mg/325mg/5mg Tablet,101,possible_truncated
+30752,Blunac SP 50mg/325mg/10mg Tablet,133,possible_truncated
+31834,Brisco SP 50mg/325mg/10mg Tablet,133,possible_truncated
+31893,Ban Cold LP 5mg/5mg/325mg Tablet,103,exact
+31893,Ban Cold LP 5mg/5mg/325mg Tablet,104,possible_truncated
+31893,Ban Cold LP 5mg/5mg/325mg Tablet,105,possible_truncated
+31893,Ban Cold LP 5mg/5mg/325mg Tablet,107,possible_truncated
+32080,Bypain SP 50mg/325mg/15mg Tablet,133,possible_truncated
+32144,Bfenac SP 100mg/325mg/15mg Tablet,133,possible_truncated
+32258,Bonepower 50mg/750mg/250mg Tablet,32,possible_truncated
+32258,Bonepower 50mg/750mg/250mg Tablet,132,possible_truncated
+32435,Bdiclo SP 50mg/325mg/15mg Tablet,133,possible_truncated
+32719,Betacerin Plus 50mg/750mg/250mg Tablet,32,possible_truncated
+32719,Betacerin Plus 50mg/750mg/250mg Tablet,132,possible_truncated
+32729,Buren Sp 50mg/325mg/10mg Tablet,133,possible_truncated
+32737,Bioserra P 50mg/325mg/15mg Tablet,133,possible_truncated
+32918,Benodik SP 50mg/325mg/15mg Tablet,133,possible_truncated
+33097,Benycold 5mg/325mg/5mg Tablet,101,possible_truncated
+33191,Bentiz KP 50mg/325mg/2mg Tablet,133,possible_truncated
+33911,Cheston Cold Tablet,101,exact
+34138,Cognivel Tablet,64,exact
+34416,Coliwin R Capsule,7,exact
+34781,Cheston Cold Tablet,101,exact
+34840,C Tin Plus 5mg/500mg/5mg Tablet,101,possible_truncated
+34937,Coller F 2mg/500mg/10mg Tablet,122,possible_truncated
+35072,Cooleye Eye Drop,98,exact
+35206,Cheston D Plus 5mg/2mg/10mg Tablet DT,77,possible_truncated
+35206,Cheston D Plus 5mg/2mg/10mg Tablet DT,78,possible_truncated
+35206,Cheston D Plus 5mg/2mg/10mg Tablet DT,87,possible_truncated
+35206,Cheston D Plus 5mg/2mg/10mg Tablet DT,92,possible_truncated
+35206,Cheston D Plus 5mg/2mg/10mg Tablet DT,96,possible_truncated
+35444,Carbamyl Forte 150 mg/2.5 mg Tablet,108,exact
+35585,Cognitive Tablet,64,exact
+35627,CTZ Plus Tablet,102,exact
+35668,Cholinesave 60mg/800mg/5mg Tablet,64,possible_truncated
+35774,Cognikit 60mg/800mg/5mg Tablet,64,possible_truncated
+35967,Cet Plus 500mg/25mg/5mg Tablet,122,possible_truncated
+35993,Cog 3 Tablet,64,exact
+36058,Cetriace Cold 5mg/325mg/5mg Tablet,101,possible_truncated
+36181,Cof Q DX 5mg/2mg/10mg Tablet,77,possible_truncated
+36181,Cof Q DX 5mg/2mg/10mg Tablet,78,possible_truncated
+36181,Cof Q DX 5mg/2mg/10mg Tablet,87,possible_truncated
+36181,Cof Q DX 5mg/2mg/10mg Tablet,92,possible_truncated
+36181,Cof Q DX 5mg/2mg/10mg Tablet,96,possible_truncated
+36221,Corinite 2mg/500mg/60mg Tablet,122,possible_truncated
+36295,CARTIPIL 750MG/50MG/250MG TABLET,32,possible_truncated
+36295,CARTIPIL 750MG/50MG/250MG TABLET,132,possible_truncated
+36321,Chupp 50mg/1.25mg/2mg Syrup,114,possible_truncated
+36321,Chupp 50mg/1.25mg/2mg Syrup,116,possible_truncated
+36411,Camyfyl 25mg/300mg Tablet,128,exact
+36530,Cogtin Plus 60mg/800mg/5mg Tablet,64,exact
+36623,Ceticare Plus 5mg/325mg/5mg Tablet,101,possible_truncated
+36800,Coldmac P 10mg/325mg/5mg Tablet,101,possible_truncated
+37329,Cezarest-D Tablet,103,exact
+37344,Curoflam 50mg/325mg/15mg Tablet,133,possible_truncated
+37416,Cold Plus 5mg/325mg/5mg Tablet,101,possible_truncated
+37419,CC Gesic 2mg/325mg/5mg Tablet,122,possible_truncated
+37461,Cognorm Plus 60mg/800mg/5mg Tablet,64,possible_truncated
+37680,Carlev Forte 300mg/5mg Tablet,109,exact
+37703,Cetiday Cold New 5mg/500mg/5mg Tablet,101,possible_truncated
+37778,Carespas CP 25mg/300mg Tablet,128,exact
+37850,Carvit Plus 50mg/750mg/250mg Tablet,32,possible_truncated
+37850,Carvit Plus 50mg/750mg/250mg Tablet,132,possible_truncated
+37923,Cerebol 60mg/800mg/5mg Tablet,64,exact
+38061,Coldax 2.5mg/5mg/10mg Tablet,7,possible_truncated
+38130,Cetros Plus 5mg/325mg/10mg Tablet,101,possible_truncated
+38641,Cbjoint Forte 50mg/750mg/250mg Tablet,32,possible_truncated
+38641,Cbjoint Forte 50mg/750mg/250mg Tablet,132,possible_truncated
+38789,C U Cold 5mg/325mg/5mg Tablet,101,possible_truncated
+38825,Cethist Cold 5mg/325mg/10mg Tablet,101,possible_truncated
+38939,Citzer Cold New 5mg/500mg/5mg Tablet,101,possible_truncated
+39000,Crayon 75mg/500mg/15mg Tablet,133,possible_truncated
+39037,Coldiset Plus 2mg/500mg/10mg Tablet,122,possible_truncated
+39118,Carbamyl 100 mg/2.5 mg Syrup,108,exact
+39342,Coldawin 5mg/10mg/325mg Tablet,103,exact
+39342,Coldawin 5mg/10mg/325mg Tablet,104,possible_truncated
+39342,Coldawin 5mg/10mg/325mg Tablet,105,possible_truncated
+39342,Coldawin 5mg/10mg/325mg Tablet,107,possible_truncated
+39508,Carbarem 100mg/2mg Tablet,108,exact
+39639,Cybercold 5mg/5mg/500mg Tablet,103,exact
+39639,Cybercold 5mg/5mg/500mg Tablet,104,possible_truncated
+39639,Cybercold 5mg/5mg/500mg Tablet,105,possible_truncated
+39639,Cybercold 5mg/5mg/500mg Tablet,107,possible_truncated
+39655,Ccd 2.5mg/5mg/10mg Tablet,7,possible_truncated
+40010,Cezor Plus 5mg/10mg Tablet,102,exact
+40022,Coldcare 5mg/325mg/5mg Tablet,101,possible_truncated
+40209,Cognitune 60mg/800mg/5mg Tablet,64,exact
+40394,Clenchin-Z Gel,30,exact
+40571,Cosapen M 50mg/750mg/250mg Tablet,32,possible_truncated
+40571,Cosapen M 50mg/750mg/250mg Tablet,132,possible_truncated
+40682,Combit 5mg/325mg/10mg Tablet,101,possible_truncated
+40789,Cold Tech 5mg/325mg/5mg Tablet,101,possible_truncated
+41111,Carlev 150mg/2.5mg Tablet,109,exact
+41216,Chondrogen GM 50mg/750mg/250mg Tablet,32,possible_truncated
+41216,Chondrogen GM 50mg/750mg/250mg Tablet,132,possible_truncated
+41361,Cyclobid CP 25mg/300mg Tablet,128,exact
+41676,Coldzest 2mg/325mg/5mg Tablet,122,possible_truncated
+41774,Carbarem Forte 250mg/5mg Tablet,108,exact
+41850,Coldfar Tablet,103,exact
+41975,Cedo Plus 5mg/500mg/50mg Tablet,101,possible_truncated
+42074,Ciocof 100mg/2.5mg/8mg Tablet,114,possible_truncated
+42074,Ciocof 100mg/2.5mg/8mg Tablet,116,possible_truncated
+42174,Cetricold 5mg/325mg/5mg Tablet,101,possible_truncated
+42234,Colcoff 5mg/2mg/10mg Soft Gelatin Capsule,77,possible_truncated
+42234,Colcoff 5mg/2mg/10mg Soft Gelatin Capsule,78,possible_truncated
+42234,Colcoff 5mg/2mg/10mg Soft Gelatin Capsule,87,possible_truncated
+42234,Colcoff 5mg/2mg/10mg Soft Gelatin Capsule,92,possible_truncated
+42234,Colcoff 5mg/2mg/10mg Soft Gelatin Capsule,96,possible_truncated
+42268,Cericon 50mg/750mg/250mg Tablet,32,possible_truncated
+42268,Cericon 50mg/750mg/250mg Tablet,132,possible_truncated
+42366,Coldwar 5mg/325mg/5mg Tablet,101,possible_truncated
+42452,Chinar 5mg/325mg/5mg Tablet,101,possible_truncated
+42800,Coldmit 5mg/325mg/10mg Tablet,101,possible_truncated
+42905,Coldwin 2mg/325mg/10mg Tablet,122,possible_truncated
+43129,Cold Blow 5mg/500mg/10mg Tablet,101,possible_truncated
+43264,Cold XL 5mg/325mg/5mg Tablet,101,possible_truncated
+43294,Corty liv Plus Tablet,103,exact
+43307,Coldtez 5mg/500mg/10mg Tablet,101,possible_truncated
+43405,Cetley AM 75mg/5mg/10mg Tablet,106,possible_truncated
+43405,Cetley AM 75mg/5mg/10mg Tablet,107,possible_truncated
+43601,Chlosan Forte 2.5mg/5mg/10mg Tablet,7,possible_truncated
+43776,Citcold 5mg/5mg/325mg Tablet,103,exact
+43776,Citcold 5mg/5mg/325mg Tablet,104,possible_truncated
+43776,Citcold 5mg/5mg/325mg Tablet,105,possible_truncated
+43776,Citcold 5mg/5mg/325mg Tablet,107,possible_truncated
+44153,Ceticold 5mg/120mg Tablet,102,exact
+44229,Coldgard-Plus Tablet,103,exact
+44261,Cetkil Plus 5mg/325mg/10mg Tablet,101,possible_truncated
+44284,Clarry AM 30mg/100mg/2.5mg Tablet,110,possible_truncated
+44284,Clarry AM 30mg/100mg/2.5mg Tablet,114,possible_truncated
+44284,Clarry AM 30mg/100mg/2.5mg Tablet,115,possible_truncated
+44284,Clarry AM 30mg/100mg/2.5mg Tablet,116,possible_truncated
+44317,Candicold 5mg/325mg/5mg Tablet,101,possible_truncated
+44499,Ceramint 750mg/50mg/250mg Tablet,32,possible_truncated
+44499,Ceramint 750mg/50mg/250mg Tablet,132,possible_truncated
+44699,CP Cerin GM 50mg/750mg/250mg Tablet,32,possible_truncated
+44699,CP Cerin GM 50mg/750mg/250mg Tablet,132,possible_truncated
+44704,Coldtrack Tablet,103,exact
+45070,Cufset 2mg/500mg/10mg Tablet,122,possible_truncated
+45384,Chymobid DP 50mg/325mg/50000IU Tablet,133,possible_truncated
+45429,Cemol Plus 500mg/4mg/60mg Tablet,122,possible_truncated
+45597,Cuga Plus 50mg/325mg/10mg Tablet,133,possible_truncated
+45645,Cofsiz D 5mg/2mg/10mg Capsule,77,possible_truncated
+45645,Cofsiz D 5mg/2mg/10mg Capsule,78,possible_truncated
+45645,Cofsiz D 5mg/2mg/10mg Capsule,87,possible_truncated
+45645,Cofsiz D 5mg/2mg/10mg Capsule,92,possible_truncated
+45645,Cofsiz D 5mg/2mg/10mg Capsule,96,possible_truncated
+45687,Coldrid 5mg/500mg/60mg Tablet,101,possible_truncated
+45780,Citephi P 5mg/325mg/5mg Tablet,101,possible_truncated
+45840,Codolin 5mg/5mg/500mg Tablet,103,exact
+45840,Codolin 5mg/5mg/500mg Tablet,104,possible_truncated
+45840,Codolin 5mg/5mg/500mg Tablet,105,possible_truncated
+45840,Codolin 5mg/5mg/500mg Tablet,107,possible_truncated
+46090,Cutcold D 5mg/2mg/10mg Tablet,77,possible_truncated
+46090,Cutcold D 5mg/2mg/10mg Tablet,78,possible_truncated
+46090,Cutcold D 5mg/2mg/10mg Tablet,87,possible_truncated
+46090,Cutcold D 5mg/2mg/10mg Tablet,92,possible_truncated
+46090,Cutcold D 5mg/2mg/10mg Tablet,96,possible_truncated
+46352,Cepar Cold 500mg/25mg/5mg Tablet,122,possible_truncated
+46448,Clibtab D 2.5mg/5mg/10mg Tablet,7,possible_truncated
+46752,Clipoxt 2.5mg/5mg/10mg Tablet,7,possible_truncated
+46810,Cetzet D 10mg/5mg Tablet,102,exact
+46992,Contixate O 200mg/200mg Tablet,56,exact
+47170,Cure Spas 2.5mg/5mg/10mg Tablet,7,possible_truncated
+47181,Coldfed Forte 2mg/325mg/10mg Tablet,122,possible_truncated
+47213,Coldnyl 500mg/30mg/4mg Tablet,63,possible_truncated
+47213,Coldnyl 500mg/30mg/4mg Tablet,68,possible_truncated
+47213,Coldnyl 500mg/30mg/4mg Tablet,133,possible_truncated
+47213,Coldnyl 500mg/30mg/4mg Tablet,156,possible_truncated
+47385,Colcet Plus 5mg/325mg/5mg Tablet,101,possible_truncated
+47648,Cough DM 5mg/2mg/10mg Soft Gelatin Capsule,77,possible_truncated
+47648,Cough DM 5mg/2mg/10mg Soft Gelatin Capsule,78,possible_truncated
+47648,Cough DM 5mg/2mg/10mg Soft Gelatin Capsule,87,possible_truncated
+47648,Cough DM 5mg/2mg/10mg Soft Gelatin Capsule,92,possible_truncated
+47648,Cough DM 5mg/2mg/10mg Soft Gelatin Capsule,96,possible_truncated
+48128,Cool Zone-Spas Tablet,10,exact
+48146,Cosaflex 50mg/750mg/250mg Tablet,32,possible_truncated
+48146,Cosaflex 50mg/750mg/250mg Tablet,132,possible_truncated
+48259,Coldcag 5mg/325mg/10mg Tablet,101,possible_truncated
+48487,Cool Cuf 2mg/325mg/5mg Tablet,122,possible_truncated
+48493,Curecold Tablet,103,exact
+48615,Cedrin GM 50mg/750mg/250mg Tablet,32,possible_truncated
+48615,Cedrin GM 50mg/750mg/250mg Tablet,132,possible_truncated
+48836,Colzee 5mg/325mg/5mg Tablet,101,possible_truncated
+49126,Coxifact 500mg/25mg/5mg Tablet,122,possible_truncated
+49261,Cetzil AM 75mg/5mg/10mg Tablet,106,possible_truncated
+49261,Cetzil AM 75mg/5mg/10mg Tablet,107,possible_truncated
+49318,Coldlab P 5mg/500mg/5mg Tablet,101,possible_truncated
+49477,Curific SP 50mg/325mg/10mg Tablet,133,possible_truncated
+49721,C Knot 500mg/25mg/10mg Tablet,122,possible_truncated
+49846,Cefpar SP 50mg/325mg/10mg Tablet,133,possible_truncated
+49879,Cartiforte D 50mg/250mg/750mg Tablet,32,possible_truncated
+49879,Cartiforte D 50mg/250mg/750mg Tablet,132,possible_truncated
+49981,Coldris 1mg/125mg/5mg Tablet,122,possible_truncated
+50023,Coughrow D 5mg/2mg/10mg Soft Gelatin Capsule,77,possible_truncated
+50023,Coughrow D 5mg/2mg/10mg Soft Gelatin Capsule,78,possible_truncated
+50023,Coughrow D 5mg/2mg/10mg Soft Gelatin Capsule,87,possible_truncated
+50023,Coughrow D 5mg/2mg/10mg Soft Gelatin Capsule,92,possible_truncated
+50023,Coughrow D 5mg/2mg/10mg Soft Gelatin Capsule,96,possible_truncated
+50122,Cetcocin 5mg/500mg/5mg Tablet,101,possible_truncated
+50264,Coldace CT 5mg/500mg/60mg Tablet,101,possible_truncated
+50316,Coldat 5mg/325mg/5mg Tablet,101,possible_truncated
+50375,Coldsin 30mg/100mg/2.5mg Tablet,110,possible_truncated
+50375,Coldsin 30mg/100mg/2.5mg Tablet,114,possible_truncated
+50375,Coldsin 30mg/100mg/2.5mg Tablet,115,possible_truncated
+50375,Coldsin 30mg/100mg/2.5mg Tablet,116,possible_truncated
+50463,Codli Plus 5mg/325mg/5mg Tablet,101,possible_truncated
+50548,Cadcof CX Syrup,102,exact
+50663,Cold Relief 500mg/25mg/5mg Tablet,122,possible_truncated
+50967,Carzine P 5mg/325mg/10mg Tablet,101,possible_truncated
+51052,Cet CCF 5mg/500mg/60mg Tablet,101,possible_truncated
+51157,Cetwet AM 30mg/5mg/10mg Tablet,106,possible_truncated
+51157,Cetwet AM 30mg/5mg/10mg Tablet,107,possible_truncated
+52108,Coldsil 500mg/25mg/4mg Tablet,122,possible_truncated
+52346,Cetzoc P 5mg/325mg/10mg Tablet,101,possible_truncated
+52364,Cetcan P 2 Tablet,103,exact
+52390,Cipid CF 5mg/325mg/5mg Tablet,101,possible_truncated
+52432,Cramcipher 750mg/50mg/250mg Tablet,32,possible_truncated
+52432,Cramcipher 750mg/50mg/250mg Tablet,132,possible_truncated
+52497,Cartikit 50mg/750mg/250mg Tablet,32,possible_truncated
+52497,Cartikit 50mg/750mg/250mg Tablet,132,possible_truncated
+52624,Cyptic 60mg/2.5mg/500mg/5mg Tablet,106,possible_truncated
+52624,Cyptic 60mg/2.5mg/500mg/5mg Tablet,107,possible_truncated
+52658,Ckold 500mg/30mg/3mg Tablet,63,possible_truncated
+52658,Ckold 500mg/30mg/3mg Tablet,68,possible_truncated
+52658,Ckold 500mg/30mg/3mg Tablet,133,possible_truncated
+52658,Ckold 500mg/30mg/3mg Tablet,156,possible_truncated
+53034,Coldinix 5mg/5mg/325mg Tablet,103,exact
+53034,Coldinix 5mg/5mg/325mg Tablet,104,possible_truncated
+53034,Coldinix 5mg/5mg/325mg Tablet,105,possible_truncated
+53034,Coldinix 5mg/5mg/325mg Tablet,107,possible_truncated
+53442,Cugesic SP 50mg/325mg/15mg Tablet,133,possible_truncated
+53501,Cabnac DP 50mg/325mg/10mg Tablet,133,possible_truncated
+53610,Cetisfy Plus 5mg/325mg/5mg Tablet,101,possible_truncated
+54312,Corticerin GM 50mg/750mg/250mg Tablet,32,possible_truncated
+54312,Corticerin GM 50mg/750mg/250mg Tablet,132,possible_truncated
+54906,Cetdrine P 10mg/500mg/60mg Tablet,101,possible_truncated
+54966,Canzox 50mg/325mg/10mg Tablet,133,possible_truncated
+55131,Coldfab Plus 5mg/500mg/5mg Tablet,101,possible_truncated
+55558,Ceringuard 750mg/50mg/200mg Tablet,32,possible_truncated
+55558,Ceringuard 750mg/50mg/200mg Tablet,132,possible_truncated
+56164,ColdORest Tablet,103,exact
+56434,Curenac SP 50mg/325mg/15mg Tablet,133,possible_truncated
+56704,Constamol SP 50mg/325mg/10mg Tablet,133,possible_truncated
+56859,Civjoint 50mg/750mg/250mg Tablet,32,possible_truncated
+56859,Civjoint 50mg/750mg/250mg Tablet,132,possible_truncated
+58071,Coldnyl 5mg/325mg/5mg Tablet,101,possible_truncated
+58133,Credosteo 50mg/750mg/250mg Tablet,32,possible_truncated
+58133,Credosteo 50mg/750mg/250mg Tablet,132,possible_truncated
+58222,Cosa G 50mg/750mg/250mg Tablet,32,possible_truncated
+58222,Cosa G 50mg/750mg/250mg Tablet,132,possible_truncated
+58464,Deecee Forte 150 mg/2.5 mg Tablet,108,exact
+58584,Dec Forte Tablet,108,exact
+59314,Diclogal SP 50mg/325mg/10mg Tablet,133,possible_truncated
+59341,Deriphyllin S 231mg/69mg/4mg Tablet PR,112,possible_truncated
+59341,Deriphyllin S 231mg/69mg/4mg Tablet PR,113,possible_truncated
+59794,Dolobrake SP 50mg/325mg/15mg Tablet,133,possible_truncated
+59844,Diclofen SP 50mg/325mg/10mg Tablet,133,possible_truncated
+59978,Delcar Forte 250 mg/5 mg Tablet,108,exact
+59991,Dotaflam 50mg/325mg/15mg Tablet,133,possible_truncated
+60118,Dyrect-P 50mg/325mg/15mg Tablet,133,possible_truncated
+60130,Davalate 5mg/325mg/10mg Tablet,101,possible_truncated
+60139,Diavol 50mg/750mg/250mg Tablet,32,possible_truncated
+60139,Diavol 50mg/750mg/250mg Tablet,132,possible_truncated
+60280,Diclopin SP 50mg/325mg/10mg Tablet,133,possible_truncated
+60328,Derivent S 231mg/69mg/4mg Tablet,112,possible_truncated
+60328,Derivent S 231mg/69mg/4mg Tablet,113,possible_truncated
+60475,DG Plus 50mg/750mg/250mg Tablet,32,possible_truncated
+60475,DG Plus 50mg/750mg/250mg Tablet,132,possible_truncated
+60815,Datio Plus 50mg/325mg/10mg Tablet,133,possible_truncated
+60941,Demlar 5mg/325mg/10mg Tablet,101,possible_truncated
+60981,Dgesic SP 50mg/325mg/10mg Tablet,133,possible_truncated
+61146,Dice GM 750mg/50mg/250mg Tablet,32,possible_truncated
+61146,Dice GM 750mg/50mg/250mg Tablet,132,possible_truncated
+61178,Delcar Tablet,108,exact
+61263,Duorest P 50mg/325mg/10mg Tablet,133,possible_truncated
+61645,Dysurine O 200mg/200mg Tablet,56,exact
+61746,Dodila GD 50mg/750mg/250mg Tablet,32,possible_truncated
+61746,Dodila GD 50mg/750mg/250mg Tablet,132,possible_truncated
+61788,Dylosure S 50mg/325mg/15mg Tablet,133,possible_truncated
+61812,Dicefit GM 50mg/750mg/250mg Tablet,32,possible_truncated
+61812,Dicefit GM 50mg/750mg/250mg Tablet,132,possible_truncated
+61858,Dilona MR 50mg/325mg/2mg Tablet,133,possible_truncated
+61887,Diclowal SP 50mg/325mg/10mg Tablet,133,possible_truncated
+61979,Dfriz 750mg/50mg/250mg Tablet,32,possible_truncated
+61979,Dfriz 750mg/50mg/250mg Tablet,132,possible_truncated
+62021,Duocold 2.5mg/10mg/500mg Tablet,103,exact
+62021,Duocold 2.5mg/10mg/500mg Tablet,104,possible_truncated
+62021,Duocold 2.5mg/10mg/500mg Tablet,105,possible_truncated
+62021,Duocold 2.5mg/10mg/500mg Tablet,107,possible_truncated
+62508,Dolozer SP 50mg/325mg/15mg Tablet,133,possible_truncated
+62522,Davacerin GM 50mg/750mg/250mg Tablet,32,possible_truncated
+62522,Davacerin GM 50mg/750mg/250mg Tablet,132,possible_truncated
+62659,Dexter 2mg/325mg/10mg Tablet,122,possible_truncated
+62736,DG Msm 50mg/750mg/250mg Tablet,32,possible_truncated
+62736,DG Msm 50mg/750mg/250mg Tablet,132,possible_truncated
+62801,Ditaze 50mg/500mg/10mg Tablet,133,possible_truncated
+62815,Dolzy SP 50mg/325mg/10mg Tablet,133,possible_truncated
+63040,Dicarlin BD 150mg/2.5mg Tablet,109,exact
+63056,Diclovis SP 50mg/325mg/10mg Tablet,133,possible_truncated
+63066,Diroflam 50mg/325mg/10mg Tablet,133,possible_truncated
+63134,Dicflarex S 50mg/325mg/10mg Tablet,133,possible_truncated
+63162,Dikium SP 50mg/325mg/10mg Tablet,133,possible_truncated
+63244,Dicomol MR 50mg/325mg/250mg Tablet,133,possible_truncated
+63535,Douse MR 50mg/325mg/2mg Tablet,133,possible_truncated
+63588,Dianex Msm 50mg/750mg/250mg Tablet,32,possible_truncated
+63588,Dianex Msm 50mg/750mg/250mg Tablet,132,possible_truncated
+63698,Dygesic P 50mg/325mg/10mg Tablet,133,possible_truncated
+63940,Diamac GM 50mg/750mg/250mg Tablet,32,possible_truncated
+63940,Diamac GM 50mg/750mg/250mg Tablet,132,possible_truncated
+64088,DavaIndia Diclofenac+Paracetamol+Serratiopeptidase 50mg/325mg/10mg Tablet,133,possible_truncated
+64140,Dru 100mg/325mg/50000IU Tablet XL,133,possible_truncated
+64326,Disera SP 50mg/325mg/10mg Tablet,133,possible_truncated
+64394,Domsafe 5mg/5ml/500mg/5ml Suspension,18,exact
+64535,Diclonist SP 50mg/325mg/10mg Tablet,133,possible_truncated
+64542,Dicliv SP 100mg/325mg/15mg Tablet,133,possible_truncated
+64650,D CD 500mg/25mg/5mg Tablet,122,possible_truncated
+64705,Dinmol SP 50mg/325mg/15mg Tablet,133,possible_truncated
+64811,Diclocin SP 50mg/325mg/10mg Tablet,133,possible_truncated
+64813,Diclon SP 50mg/325mg/10mg Tablet,133,possible_truncated
+64854,Defispas CD 2.5mg/5mg/10mg Tablet,7,possible_truncated
+65053,Diclosaid PM 50mg/325mg/500mg Tablet,133,possible_truncated
+65120,Diczen SP 50mg/325mg/10mg Tablet,133,possible_truncated
+65170,Dolute SP 50mg/325mg/10mg Tablet,133,possible_truncated
+65171,Dipane MR 50mg/325mg/2mg Tablet,133,possible_truncated
+65262,Diamine Forte 50mg/750mg/250mg Tablet,32,possible_truncated
+65262,Diamine Forte 50mg/750mg/250mg Tablet,132,possible_truncated
+65364,Dorclick Plus 50mg/325mg/10mg Tablet,133,possible_truncated
+65433,Dcoldee 5mg/325mg/10mg Tablet,101,possible_truncated
+65434,Diamine M 50mg/750mg/250mg Tablet,32,possible_truncated
+65434,Diamine M 50mg/750mg/250mg Tablet,132,possible_truncated
+65458,Dualscan SP 50mg/325mg/15mg Tablet,133,possible_truncated
+65504,Dysel SP 50mg/325mg/15mg Tablet,133,possible_truncated
+65555,Divosta GM 50mg/750mg/250mg Tablet,32,possible_truncated
+65555,Divosta GM 50mg/750mg/250mg Tablet,132,possible_truncated
+65565,Doltrax MR 50mg/325mg/250mg Tablet,133,possible_truncated
+65583,Dicmak SP 50mg/325mg/10mg Tablet,133,possible_truncated
+65788,D-Joint 500mg/50mg/50mg Capsule,32,possible_truncated
+65788,D-Joint 500mg/50mg/50mg Capsule,132,possible_truncated
+65822,Dakmol SP 50mg/325mg/15mg Tablet,133,possible_truncated
+65957,Doran Spas 10 mg/15 mg Tablet,10,exact
+66008,Diclolive SP 50mg/325mg/10mg Tablet,133,possible_truncated
+66044,Dilotra SP 50mg/325mg/10mg Tablet,133,possible_truncated
+66157,Dimol SP 50mg/325mg/15mg Tablet,133,possible_truncated
+66240,Difsoon SP 50mg/325mg/10mg Tablet,133,possible_truncated
+66271,Dolclox SP 50mg/325mg/10mg Tablet,133,possible_truncated
+66494,Dicloden 50mg/325mg/10mg Tablet,133,possible_truncated
+66514,Delzen PS 50mg/325mg/10mg Tablet,133,possible_truncated
+66582,Dsp Mix 50mg/325mg/15mg Tablet,133,possible_truncated
+66619,Diclotin Plus 50mg/325mg/15mg Tablet,133,possible_truncated
+66682,Dicron SP 50mg/325mg/10mg Tablet,133,possible_truncated
+66685,Difmol SP 50mg/325mg/10mg Tablet,133,possible_truncated
+66768,Dru-SP 50mg/325mg/10mg Tablet,133,possible_truncated
+66822,Diflomol SP 50mg/325mg/15mg Tablet,133,possible_truncated
+66843,Divelt GM 50mg/750mg/250mg Tablet,32,possible_truncated
+66843,Divelt GM 50mg/750mg/250mg Tablet,132,possible_truncated
+66853,Diclopa SP 50mg/325mg/15mg Tablet,133,possible_truncated
+66881,Dicana SP 50mg/325mg/15mg Tablet,133,possible_truncated
+67015,Diplifast 50mg/325mg/10mg Tablet,133,possible_truncated
+67134,Depain 50mg/325mg/15mg Tablet,133,possible_truncated
+67135,Dixaid SP 50mg/325mg/15mg Tablet,133,possible_truncated
+67145,Deejoint 50mg/750mg/250mg Tablet,32,possible_truncated
+67145,Deejoint 50mg/750mg/250mg Tablet,132,possible_truncated
+67150,Daze DP 50mg/325mg/15mg Tablet,133,possible_truncated
+67162,Detosun P 50mg/325mg/10mg Tablet,133,possible_truncated
+67192,Diarka SP 50mg/325mg/10mg Tablet,133,possible_truncated
+67322,Decsir-P 50mg/500mg/10mg Tablet,133,possible_truncated
+67359,Dree Fact T 2mg/37.5mg Injection,134,exact
+67462,Dolzy SP 50mg/325mg/15mg Tablet,133,possible_truncated
+67567,Dicmol SP 50mg/325mg/10mg Tablet,133,possible_truncated
+67633,Dclodoz SP 50mg/325mg/10mg Tablet,133,possible_truncated
+67637,Dicotab SP 50mg/325mg/10mg Tablet,133,possible_truncated
+67715,Dimas SP 50mg/325mg/15mg Tablet,133,possible_truncated
+67779,Dexquil 5mg/2mg/10mg Tablet,77,possible_truncated
+67779,Dexquil 5mg/2mg/10mg Tablet,78,possible_truncated
+67779,Dexquil 5mg/2mg/10mg Tablet,87,possible_truncated
+67779,Dexquil 5mg/2mg/10mg Tablet,92,possible_truncated
+67779,Dexquil 5mg/2mg/10mg Tablet,96,possible_truncated
+67833,Danafol S 50mg/325mg/10mg Tablet,133,possible_truncated
+67881,Dikvin S 50mg/325mg/15mg Tablet,133,possible_truncated
+67954,Diclorix SP 50mg/325mg/10mg Tablet,133,possible_truncated
+67996,Demogesic SP 50mg/325mg/10mg Tablet,133,possible_truncated
+68012,Dial Plus 750mg/50mg/250mg Capsule,32,possible_truncated
+68012,Dial Plus 750mg/50mg/250mg Capsule,132,possible_truncated
+68061,Dyclo SP 50mg/325mg/15mg Tablet,133,possible_truncated
+68082,Dosof SP 50mg/325mg/10mg Tablet,133,possible_truncated
+68175,Decant SP 50mg/325mg/10mg Tablet,133,possible_truncated
+68277,Diclofar SP 50mg/325mg/15mg Tablet,133,possible_truncated
+68292,Diclorix SP 50mg/325mg/15mg Tablet,133,possible_truncated
+68300,Dicomol SP 50mg/325mg/10mg Tablet,133,possible_truncated
+68303,Didase P 50mg/325mg/10mg Tablet,133,possible_truncated
+68373,Dalcold 5mg/325mg/5mg Tablet,101,possible_truncated
+68383,Dinflam SP 50mg/325mg/10mg Tablet,133,possible_truncated
+68509,Diclowis Forte 50mg/325mg/15mg Tablet,133,possible_truncated
+68603,Diclobal SP 50mg/325mg/15mg Tablet,133,possible_truncated
+68691,Decmark SP 50mg/325mg/15mg Tablet,133,possible_truncated
+68833,Daclo SP 50mg/325mg/10mg Tablet,133,possible_truncated
+68839,Douxrein GSM 50mg/750mg/250mg Tablet,32,possible_truncated
+68839,Douxrein GSM 50mg/750mg/250mg Tablet,132,possible_truncated
+68840,Diclofinity SP 50mg/325mg/10mg Tablet,133,possible_truncated
+68884,Diloris SP 50mg/325mg/10mg Tablet,133,possible_truncated
+68905,Diclofiz SP 50mg/325mg/10mg Tablet,133,possible_truncated
+68983,Dicnor SP 50mg/325mg/15mg Tablet,133,possible_truncated
+69007,Diclopar SP 50mg/325mg/10mg Tablet,133,possible_truncated
+69010,Diflox SP 50mg/325mg/15mg Tablet,133,possible_truncated
+69025,Dlyk SP 50mg/325mg/15mg Tablet,133,possible_truncated
+69085,Dicgesic SP 50mg/325mg/15mg Tablet,133,possible_truncated
+69088,Diclodale SP 50mg/325mg/15mg Tablet,133,possible_truncated
+69107,Diacose 50mg/750mg/250mg Capsule,32,possible_truncated
+69107,Diacose 50mg/750mg/250mg Capsule,132,possible_truncated
+69112,Declocap P 50mg/325mg/15mg Tablet,133,possible_truncated
+69133,Decoript SP 100mg/325mg/10mg Tablet,133,possible_truncated
+69139,Diclospeed SP 50mg/325mg/15mg Tablet,133,possible_truncated
+69229,Diacon MG 750mg/50mg/250mg Tablet,32,possible_truncated
+69229,Diacon MG 750mg/50mg/250mg Tablet,132,possible_truncated
+69296,Deklomol SP 50mg/325mg/15mg Tablet,133,possible_truncated
+69336,Diconec SP 50mg/325mg/15mg Tablet,133,possible_truncated
+69337,Dicostra SP 50mg/325mg/15mg Tablet,133,possible_truncated
+69460,Diclolip SP 50mg/325mg/10mg Tablet,133,possible_truncated
+69552,Dicocia SP 50mg/325mg/15mg Tablet,133,possible_truncated
+69659,Dalwofen SP 50mg/325mg/10mg Tablet,133,possible_truncated
+69667,Dicloroz SP 50mg/325mg/10mg Tablet,133,possible_truncated
+69716,Diclozak SP 100mg/325mg/15mg Tablet,133,possible_truncated
+69756,Dilochem SP 50mg/325mg/10mg Tablet,133,possible_truncated
+69762,Defnac SP 50mg/325mg/15mg Tablet,133,possible_truncated
+69771,Diclowik SP 50mg/325mg/10mg Tablet,133,possible_truncated
+69798,Dicodel SP 50mg/325mg/10mg Tablet,133,possible_truncated
+69902,Dipmol S 50mg/325mg/10mg Tablet,133,possible_truncated
+69996,Depain SP 50mg/325mg/10mg Tablet,133,possible_truncated
+70008,Dicloryn SP 50mg/325mg/10mg Tablet,133,possible_truncated
+70033,Difonic SP 50mg/325mg/10mg Tablet,133,possible_truncated
+70146,Deprick SP 50mg/325mg/15mg Tablet,133,possible_truncated
+70148,Diaserchem MSM 50mg/750mg/250mg Tablet,32,possible_truncated
+70148,Diaserchem MSM 50mg/750mg/250mg Tablet,132,possible_truncated
+70154,Dicloton SP 50mg/325mg/10mg Tablet,133,possible_truncated
+70204,Diaster M 50mg/750mg/250mg Tablet,32,possible_truncated
+70204,Diaster M 50mg/750mg/250mg Tablet,132,possible_truncated
+70242,Dislosin SP 50mg/325mg/10mg Tablet,133,possible_truncated
+70246,Dekan SP 50mg/325mg/15mg Tablet,133,possible_truncated
+70346,Dolexo SP 50mg/325mg/10mg Tablet,133,possible_truncated
+70356,Dykiz SP 50mg/325mg/15mg Tablet,133,possible_truncated
+70365,Dflame SP 50mg/325mg/10mg Tablet,133,possible_truncated
+70393,Diclodix SP 50mg/325mg/10mg Tablet,133,possible_truncated
+70481,Dslog SP 50mg/325mg/15mg Tablet,133,possible_truncated
+70499,Diclove SP 50mg/325mg/15mg Tablet,133,possible_truncated
+70542,Diclomet S 50mg/325mg/10mg Tablet,133,possible_truncated
+70610,Dicloplec SP 50mg/325mg/10mg Tablet,133,possible_truncated
+70622,Diford SP 50mg/325mg/10mg Tablet,133,possible_truncated
+70641,Diamerth G 750mg/50mg/250mg Tablet,32,possible_truncated
+70641,Diamerth G 750mg/50mg/250mg Tablet,132,possible_truncated
+70694,Dofotrix SP 50mg/325mg/15mg Tablet,133,possible_truncated
+70796,Dycotif Forte 50mg/325mg/10mg Tablet,133,possible_truncated
+70834,Damflam SP 50mg/325mg/10mg Tablet,133,possible_truncated
+70835,Dictapass S 50mg/325mg/10mg Tablet,133,possible_truncated
+70892,Diknac Plus 50mg/325mg/15mg Tablet,133,possible_truncated
+70940,Dicotan SP 50mg/325mg/10mg Tablet,133,possible_truncated
+71026,Daknos SP 50mg/325mg/15mg Tablet,133,possible_truncated
+71029,Disera P 50mg/325mg/10mg Tablet,133,possible_truncated
+71084,Delcart GM 50mg/750mg/50mg Tablet,32,possible_truncated
+71084,Delcart GM 50mg/750mg/50mg Tablet,132,possible_truncated
+71147,Depflam SP 50mg/325mg/15mg Tablet,133,possible_truncated
+71169,Dicad PS 50mg/325mg/10mg Tablet,133,possible_truncated
+71284,Dolfed SP 50mg/325mg/10mg Tablet,133,possible_truncated
+71313,Difcare SP 50mg/325mg/15mg Tablet,133,possible_truncated
+71327,Diclonox SP 50mg/500mg/15mg Tablet,133,possible_truncated
+71346,Docview SP 50mg/325mg/10mg Tablet,133,possible_truncated
+71354,Diclosil SP 50mg/325mg/10mg Tablet,133,possible_truncated
+71362,Dycofac SP 50mg/325mg/10mg Tablet,133,possible_truncated
+71414,Diclodom SP 50mg/325mg/10mg Tablet,133,possible_truncated
+71417,Dickind SP 50mg/325mg/15mg Tablet,133,possible_truncated
+71429,Dgkryp M 50mg/750mg/250mg Tablet,32,possible_truncated
+71429,Dgkryp M 50mg/750mg/250mg Tablet,132,possible_truncated
+71477,Diclohub SP 50mg/325mg/10mg Tablet,133,possible_truncated
+71497,Diconift SP 50mg/325mg/10mg Tablet,133,possible_truncated
+71498,Daklofen SP 50mg/325mg/15mg Tablet,133,possible_truncated
+71532,Diclosia Plus 50mg/325mg/15mg Tablet,133,possible_truncated
+71544,Dicloreg SP 50mg/325mg/10mg Tablet,133,possible_truncated
+71546,Diclonec SP 50mg/325mg/10mg Tablet,133,possible_truncated
+71553,Difpod SP 50mg/325mg/10mg Tablet,133,possible_truncated
+71569,Decosarin 50mg/750mg/250mg Tablet,32,possible_truncated
+71569,Decosarin 50mg/750mg/250mg Tablet,132,possible_truncated
+71580,Diclorim SP 50mg/325mg/10mg Tablet,133,possible_truncated
+71596,Dicxiga SP 50mg/325mg/10mg Tablet,133,possible_truncated
+71634,Diknac SP 50mg/325mg/10mg Tablet,133,possible_truncated
+71636,Diclocov SP 50mg/325mg/10mg Tablet,133,possible_truncated
+71643,Diatril GM 50mg/750mg/250mg Tablet,32,possible_truncated
+71643,Diatril GM 50mg/750mg/250mg Tablet,132,possible_truncated
+71656,Divorel Dase 75mg/500mg/15mg Tablet,133,possible_truncated
+71691,Dececlo SP 50mg/325mg/10mg Tablet,133,possible_truncated
+71694,Dicnex SP 50mg/325mg/15mg Tablet,133,possible_truncated
+71724,Dicwell SP 50mg/325mg/15mg Tablet,133,possible_truncated
+71757,Demofen SP 50mg/325mg/10mg Tablet,133,possible_truncated
+71774,Delzom G 50mg/750mg/250mg Tablet,32,possible_truncated
+71774,Delzom G 50mg/750mg/250mg Tablet,132,possible_truncated
+71818,Dolbinac SP 50mg/325mg/15mg Tablet,133,possible_truncated
+71855,Diczom SP 50mg/325mg/10mg Tablet,133,possible_truncated
+71896,Deznac Forte 50mg/325mg/10mg Tablet,133,possible_truncated
+71941,Drinzine 5mg/500mg/50mg Tablet,101,possible_truncated
+72125,Diclohex SP 50mg/325mg/15mg Tablet,133,possible_truncated
+72131,Defolam SP 50mg/325mg/10mg Tablet,133,possible_truncated
+72172,Dinfast SP 50mg/325mg/15mg Tablet,133,possible_truncated
+72242,Diclolyn SP 50mg/325mg/10mg Tablet,133,possible_truncated
+72302,Diclocas SP 50mg/325mg/10mg Tablet,133,possible_truncated
+72526,Eofil Forte 250 mg/4 mg Tablet,108,exact
+72699,Evacart 50mg/750mg/250mg Tablet,32,possible_truncated
+72699,Evacart 50mg/750mg/250mg Tablet,132,possible_truncated
+73712,El Joint Msm 50mg/750mg/250mg Tablet,32,possible_truncated
+73712,El Joint Msm 50mg/750mg/250mg Tablet,132,possible_truncated
+74179,Ebcold 2mg/500mg/10mg Tablet,122,possible_truncated
+74288,Ecojoint 50mg/750mg/250mg Tablet,32,possible_truncated
+74288,Ecojoint 50mg/750mg/250mg Tablet,132,possible_truncated
+74621,Elcet-Dec Syrup,109,exact
+74698,Enton 2.5mg/5mg/10mg Tablet,7,possible_truncated
+74903,Encet D 5 mg/10 mg Tablet,103,exact
+74933,Elcet Dec 300mg/5mg Tablet,109,exact
+75193,Entimin AL 5mg/60mg/325mg/5mg/30mg Tablet,106,possible_truncated
+75193,Entimin AL 5mg/60mg/325mg/5mg/30mg Tablet,107,possible_truncated
+75590,Evercold Plus 5mg/325mg/10mg Tablet,101,possible_truncated
+75697,Ezinoz 5mg/325mg/5mg Tablet,101,possible_truncated
+75780,Eurocold 2mg/325mg/5mg Tablet,122,possible_truncated
+75948,Easy Joint 50mg/750mg/250mg Tablet,32,possible_truncated
+75948,Easy Joint 50mg/750mg/250mg Tablet,132,possible_truncated
+77194,Exotus 15mg/2.5mg/10mg/50mg/5mg Syrup,116,possible_truncated
+78034,Ecerin GM 50mg/750mg/250mg Tablet,32,possible_truncated
+78034,Ecerin GM 50mg/750mg/250mg Tablet,132,possible_truncated
+78351,EXPERGESIC 500MG/15MG TABLET,152,exact
+78446,Exclo D 50mg/325mg/10mg Tablet,133,possible_truncated
+78601,Enser DP 50mg/325mg/10mg Tablet,133,possible_truncated
+78652,Elwiflam Sp 50mg/325mg/10mg Tablet,133,possible_truncated
+78842,Ektive 5mg/325mg/5mg Tablet,101,possible_truncated
+78896,EZ Flex 50mg/750mg/250mg Tablet,32,possible_truncated
+78896,EZ Flex 50mg/750mg/250mg Tablet,132,possible_truncated
+79042,Exine 2.5mg/5mg/10mg Tablet,7,possible_truncated
+79149,Elcold 2.5mg/10mg/325mg Tablet,103,exact
+79149,Elcold 2.5mg/10mg/325mg Tablet,104,possible_truncated
+79149,Elcold 2.5mg/10mg/325mg Tablet,105,possible_truncated
+79149,Elcold 2.5mg/10mg/325mg Tablet,107,possible_truncated
+79647,Edcerin GM 50mg/750mg/250mg Tablet,32,possible_truncated
+79647,Edcerin GM 50mg/750mg/250mg Tablet,132,possible_truncated
+79890,Eurodase P 50mg/325mg/15mg Tablet,133,possible_truncated
+79941,Evojoint 50mg/750mg/250mg Tablet,32,possible_truncated
+79941,Evojoint 50mg/750mg/250mg Tablet,132,possible_truncated
+80045,Easycold 5mg/500mg/5mg Tablet,101,possible_truncated
+80307,Effmin CZ 5mg/500mg/30mg Tablet,101,possible_truncated
+81311,Eramol SP 50mg/325mg/10mg Tablet,133,possible_truncated
+81536,Etocold 5mg/325mg/5mg Tablet,101,possible_truncated
+81721,Eridic SP 50mg/325mg/15mg Tablet,133,possible_truncated
+81769,Elcold 5mg/325mg/5mg Tablet,101,possible_truncated
+82085,Eldyne SP 50mg/325mg/15mg Tablet,133,possible_truncated
+82167,Engenac SP 50mg/325mg/10mg Tablet,133,possible_truncated
+82236,Expotus Dmr 5mg/2mg/10mg Tablet,77,possible_truncated
+82236,Expotus Dmr 5mg/2mg/10mg Tablet,78,possible_truncated
+82236,Expotus Dmr 5mg/2mg/10mg Tablet,87,possible_truncated
+82236,Expotus Dmr 5mg/2mg/10mg Tablet,92,possible_truncated
+82236,Expotus Dmr 5mg/2mg/10mg Tablet,96,possible_truncated
+82567,Elspas C 2.5mg/5mg/10mg Tablet,7,possible_truncated
+82747,Expectrol 100mg/2.5mg/8mg Syrup,114,possible_truncated
+82747,Expectrol 100mg/2.5mg/8mg Syrup,116,possible_truncated
+82756,Emisyn 50mg/325mg/15mg Tablet,133,possible_truncated
+82972,Egk-SP 50mg/500mg/15mg Tablet,133,possible_truncated
+83036,Edic GM 50mg/750mg/250mg Tablet,32,possible_truncated
+83036,Edic GM 50mg/750mg/250mg Tablet,132,possible_truncated
+83246,Ethimax GM 50mg/750mg/250mg Tablet,32,possible_truncated
+83246,Ethimax GM 50mg/750mg/250mg Tablet,132,possible_truncated
+83327,Evorcold 5mg/325mg/5mg Tablet,101,possible_truncated
+83405,Ekoflam SP 50mg/325mg/10mg Tablet,133,possible_truncated
+83536,Enycool 5mg/2mg/10mg Tablet,77,possible_truncated
+83536,Enycool 5mg/2mg/10mg Tablet,78,possible_truncated
+83536,Enycool 5mg/2mg/10mg Tablet,87,possible_truncated
+83536,Enycool 5mg/2mg/10mg Tablet,92,possible_truncated
+83536,Enycool 5mg/2mg/10mg Tablet,96,possible_truncated
+83648,Eecold 2.5mg/125mg/2.5mg Tablet,101,possible_truncated
+84015,Evecoldz XL 5mg/325mg/5mg Tablet,101,possible_truncated
+84016,Ekanac SP 50mg/325mg/10mg Tablet,133,possible_truncated
+84331,Flavospas O 200 mg/200 mg Tablet,56,exact
+84679,Flavoride-Plus Tablet,56,exact
+85077,Flamenzo 50mg/325mg/15mg Tablet,133,possible_truncated
+85089,Fill Msm 50mg/750mg/250mg Tablet,32,possible_truncated
+85089,Fill Msm 50mg/750mg/250mg Tablet,132,possible_truncated
+85283,Fricold 2mg/250mg/5mg Suspension,122,possible_truncated
+85352,Fortagesic Tablet,152,exact
+85512,Flam SP 50mg/325mg/10mg Tablet,133,possible_truncated
+85856,Filanil Forte 150mg/2mg Tablet,108,exact
+85937,Fastac SP 50mg/325mg/10mg Tablet,133,possible_truncated
+85987,Fecold New Pack Tablet,103,exact
+86045,Flexo GM 750mg/50mg/250mg Tablet,32,possible_truncated
+86045,Flexo GM 750mg/50mg/250mg Tablet,132,possible_truncated
+86142,F Cold 5mg/500mg/5mg Tablet,101,possible_truncated
+86208,Flavospas D 200 mg/200 mg Tablet,56,exact
+86296,Fastwalk 50mg/750mg/250mg Tablet,32,possible_truncated
+86296,Fastwalk 50mg/750mg/250mg Tablet,132,possible_truncated
+86462,Febrex LP 5 mg/30 mg Tablet SR,103,exact
+86708,Flavonix O 200mg/200mg Tablet,56,exact
+86741,Flamingo SP 50mg/325mg/10mg Tablet,133,possible_truncated
+87114,Flexodin 50mg/750mg/250mg Tablet,32,possible_truncated
+87114,Flexodin 50mg/750mg/250mg Tablet,132,possible_truncated
+87150,FORACET 500MG/15MG TABLET,152,exact
+87206,Flavocute O 200mg/200mg Tablet,56,exact
+87308,Flavocute-O Tablet,56,exact
+87434,Faxcerin GM 50mg/750mg/250mg Tablet,32,possible_truncated
+87434,Faxcerin GM 50mg/750mg/250mg Tablet,132,possible_truncated
+87946,Flexitel 50mg/750mg/250mg Tablet,32,possible_truncated
+87946,Flexitel 50mg/750mg/250mg Tablet,132,possible_truncated
+88043,Flavodac O 200mg/200mg Tablet,56,exact
+88274,Fevril 650mg/30mg/2mg Tablet,63,possible_truncated
+88274,Fevril 650mg/30mg/2mg Tablet,68,possible_truncated
+88274,Fevril 650mg/30mg/2mg Tablet,133,possible_truncated
+88274,Fevril 650mg/30mg/2mg Tablet,156,possible_truncated
+88425,Febrex LP 2.5mg/5mg Syrup,103,exact
+88807,Femcet Plus 75mg/5mg/10mg Tablet,106,possible_truncated
+88807,Femcet Plus 75mg/5mg/10mg Tablet,107,possible_truncated
+88975,Flaux FV 200mg/200mg Tablet,56,exact
+88986,Flavoral Plus Tablet,56,exact
+89025,Flavomeg O 200mg/200mg Tablet,56,exact
+89435,Flexotas 50mg/750mg/250mg Tablet,32,possible_truncated
+89435,Flexotas 50mg/750mg/250mg Tablet,132,possible_truncated
+89468,Flexibel DGM 50mg/750mg/250mg Tablet,32,possible_truncated
+89468,Flexibel DGM 50mg/750mg/250mg Tablet,132,possible_truncated
+89685,Forgesic-SP 50mg/325mg/10mg Tablet,133,possible_truncated
+89757,Fenozil-SP 50mg/325mg/10mg Tablet,133,possible_truncated
+89829,Fensocold 5mg/5mg/325mg Tablet,103,exact
+89829,Fensocold 5mg/5mg/325mg Tablet,104,possible_truncated
+89829,Fensocold 5mg/5mg/325mg Tablet,105,possible_truncated
+89829,Fensocold 5mg/5mg/325mg Tablet,107,possible_truncated
+89980,Fenpar SP 50mg/325mg/10mg Tablet,133,possible_truncated
+90089,Flavorax O 200mg/200mg Tablet,56,exact
+90107,Flavomed O 200mg/200mg Tablet,56,exact
+90333,Flavoscan-OF Tablet,56,exact
+90363,Fradic SP 50mg/325mg/10mg Tablet,133,possible_truncated
+90431,Flavozom O 200mg/200mg Tablet,56,exact
+90610,Flance SP 75mg/325mg/15mg Tablet,133,possible_truncated
+90732,Flavrow-O Tablet,56,exact
+90964,Flavonox OF 200mg/200mg Tablet,56,exact
+91160,Feradic-P 50mg/325mg/10mg Tablet,133,possible_truncated
+91171,Flagof Tablet,56,exact
+91195,Facold 5mg/325mg/5mg Tablet,101,possible_truncated
+91219,Fenty Cold 5mg/5mg/500mg Tablet,103,exact
+91219,Fenty Cold 5mg/5mg/500mg Tablet,104,possible_truncated
+91219,Fenty Cold 5mg/5mg/500mg Tablet,105,possible_truncated
+91219,Fenty Cold 5mg/5mg/500mg Tablet,107,possible_truncated
+91220,Flaxo O 200mg/200mg Tablet,56,exact
+91359,Fenap-SP 50mg/500mg/10mg Tablet,133,possible_truncated
+91421,Fendase 50mg/325mg/10mg Tablet,133,possible_truncated
+91778,Flamee SP 50mg/325mg/15mg Tablet,133,possible_truncated
+91823,Fedicver SP 50mg/500mg/10mg Tablet,133,possible_truncated
+91865,Flavosort-O Tablet,56,exact
+91924,Flavostil-O Tablet,56,exact
+92304,Flamget SP 50mg/325mg/10mg Tablet,133,possible_truncated
+92418,Forteran SP 50mg/325mg/15mg Tablet,133,possible_truncated
+92872,Fensep 50mg/325mg/15mg Tablet,133,possible_truncated
+92873,Flownac SP 50mg/325mg/10mg Tablet,133,possible_truncated
+93402,Flexidik SP 50mg/325mg/15mg Tablet,133,possible_truncated
+93573,Fydogesic SP 50mg/325mg/10mg Tablet,133,possible_truncated
+93856,Fibojoint GM 50mg/750mg/250mg Tablet,32,possible_truncated
+93856,Fibojoint GM 50mg/750mg/250mg Tablet,132,possible_truncated
+93903,Fergesic SP 50mg/325mg/10mg Tablet,133,possible_truncated
+94612,Ginkocetin 60mg/800mg/5mg Tablet,64,exact
+94735,Ginkostat 60mg/800mg/5mg Tablet,64,exact
+94889,Gluco D 50mg/750mg/250mg Tablet,32,possible_truncated
+94889,Gluco D 50mg/750mg/250mg Tablet,132,possible_truncated
+94891,Goonj Forte Tablet,64,exact
+94954,Ginkosan VP 60mg/800mg/5mg Tablet,64,exact
+95018,Gencephal Trio Tablet,64,exact
+95256,Glucoswell Plus 50mg/750mg/250mg Tablet,32,possible_truncated
+95256,Glucoswell Plus 50mg/750mg/250mg Tablet,132,possible_truncated
+95289,Grewit AX Solution,46,exact
+95375,Gainehair 10% Solution,46,exact
+95425,Genericart Diacerein+Glucosamine Sulfate Potassium Chloride+Methyl Sulfonyl Methane 50mg/750mg/250mg Tablet,32,possible_truncated
+95425,Genericart Diacerein+Glucosamine Sulfate Potassium Chloride+Methyl Sulfonyl Methane 50mg/750mg/250mg Tablet,132,possible_truncated
+95431,Ginkolyst 60mg/800mg/5mg Tablet,64,exact
+95516,Goldpar SP 50mg/325mg/10mg Tablet,133,possible_truncated
+95580,Ginkorus-PV Tablet,64,exact
+95581,Gkn-Plus Tablet,64,exact
+95641,Gluco M 750mg/50mg/250mg Tablet,32,possible_truncated
+95641,Gluco M 750mg/50mg/250mg Tablet,132,possible_truncated
+95909,Golcerin GM 750mg/50mg/250mg Tablet,32,possible_truncated
+95909,Golcerin GM 750mg/50mg/250mg Tablet,132,possible_truncated
+96024,Gincolib 60mg/800mg/5mg Tablet,64,possible_truncated
+96116,Glenrest Cold 5mg/325mg/5mg Tablet,101,possible_truncated
+96139,Gcet Cold Tablet,103,exact
+96435,Gurin 50mg/750mg/250mg Tablet,32,possible_truncated
+96435,Gurin 50mg/750mg/250mg Tablet,132,possible_truncated
+96694,Greaswell 50mg/750mg/250mg Tablet,32,possible_truncated
+96694,Greaswell 50mg/750mg/250mg Tablet,132,possible_truncated
+96900,Gremic GM 50mg/750mg/250mg Tablet,32,possible_truncated
+96900,Gremic GM 50mg/750mg/250mg Tablet,132,possible_truncated
+97099,Glujoint Plus 50mg/750mg/250mg Tablet,32,possible_truncated
+97099,Glujoint Plus 50mg/750mg/250mg Tablet,132,possible_truncated
+97369,Ginkotias-G Capsule,65,exact
+97524,Gluvin MSM 50mg/750mg/250mg Tablet,32,possible_truncated
+97524,Gluvin MSM 50mg/750mg/250mg Tablet,132,possible_truncated
+97559,Gripcold Plus 10mg/500mg/30mg Tablet,101,possible_truncated
+97759,Glutex MM 50mg/750mg/250mg Tablet,32,possible_truncated
+97759,Glutex MM 50mg/750mg/250mg Tablet,132,possible_truncated
+97976,Gredic SP 50mg/325mg/15mg Tablet,133,possible_truncated
+98178,Gluco Bone 750mg/50mg/250mg Tablet,32,possible_truncated
+98178,Gluco Bone 750mg/50mg/250mg Tablet,132,possible_truncated
+98214,Gudmuv 3D 50mg/750mg/250mg Tablet,32,possible_truncated
+98214,Gudmuv 3D 50mg/750mg/250mg Tablet,132,possible_truncated
+98233,Glucoserin M 50mg/750mg/250mg Capsule,32,possible_truncated
+98233,Glucoserin M 50mg/750mg/250mg Capsule,132,possible_truncated
+98438,Genflam-SP 50mg/325mg/10mg Tablet,133,possible_truncated
+98848,GDC 100mg/4mg/2mg/10mg Tablet,118,possible_truncated
+98937,Gluroz M 50mg/750mg/250mg Tablet,32,possible_truncated
+98937,Gluroz M 50mg/750mg/250mg Tablet,132,possible_truncated
+99050,Glucoza DM 50mg/750mg/250mg Tablet,32,possible_truncated
+99050,Glucoza DM 50mg/750mg/250mg Tablet,132,possible_truncated
+99339,Gricold 2.5mg/5mg/325mg Tablet,103,exact
+99339,Gricold 2.5mg/5mg/325mg Tablet,104,possible_truncated
+99339,Gricold 2.5mg/5mg/325mg Tablet,105,possible_truncated
+99339,Gricold 2.5mg/5mg/325mg Tablet,107,possible_truncated
+99675,Genkof Syrup,102,exact
+99764,Gradic SP 50mg/325mg/10mg Tablet,133,possible_truncated
+100039,Glucob GM 50mg/750mg/250mg Tablet,32,possible_truncated
+100039,Glucob GM 50mg/750mg/250mg Tablet,132,possible_truncated
+100140,Gencold Tablet,103,exact
+100186,Gluseep GSM 750mg/50mg/250mg Tablet,32,possible_truncated
+100186,Gluseep GSM 750mg/50mg/250mg Tablet,132,possible_truncated
+100554,Glutro GM 750mg/50mg/250mg Tablet,32,possible_truncated
+100554,Glutro GM 750mg/50mg/250mg Tablet,132,possible_truncated
+100676,Gesictor SP 50mg/325mg/10mg Tablet,133,possible_truncated
+100685,Glurax GM 750mg/50mg/250mg Tablet,32,possible_truncated
+100685,Glurax GM 750mg/50mg/250mg Tablet,132,possible_truncated
+101068,Glucozeni M 50mg/750mg/250mg Tablet,32,possible_truncated
+101068,Glucozeni M 50mg/750mg/250mg Tablet,132,possible_truncated
+101193,Glucosum D 50mg/750mg/250mg Tablet,32,possible_truncated
+101193,Glucosum D 50mg/750mg/250mg Tablet,132,possible_truncated
+101334,Gesicare DP 50mg/325mg/15mg Tablet,133,possible_truncated
+101520,Geriat 50mg/750mg/250mg Tablet,32,possible_truncated
+101520,Geriat 50mg/750mg/250mg Tablet,132,possible_truncated
+101745,Glucomark Msm 750mg/50mg/250mg Tablet,32,possible_truncated
+101745,Glucomark Msm 750mg/50mg/250mg Tablet,132,possible_truncated
+102000,Genericart Diclofenac+Paracetamol+Serratiopeptidase 50mg/325mg/10mg Tablet,133,possible_truncated
+102134,Gesispas AC 2.5mg/5mg/10mg Tablet,7,possible_truncated
+102339,Getox 50mg/500mg/2mg Tablet,133,possible_truncated
+102918,Glucerin Plus 750mg/50mg/250mg Tablet,32,possible_truncated
+102918,Glucerin Plus 750mg/50mg/250mg Tablet,132,possible_truncated
+102920,Glucad MD 50mg/750mg/250mg Tablet,32,possible_truncated
+102920,Glucad MD 50mg/750mg/250mg Tablet,132,possible_truncated
+102956,Godic SP 50mg/325mg/10mg Tablet,133,possible_truncated
+103095,Grufen DSP 50mg/325mg/15mg Tablet,133,possible_truncated
+103202,Gludra 50mg/750mg/250mg Tablet,32,possible_truncated
+103202,Gludra 50mg/750mg/250mg Tablet,132,possible_truncated
+103288,Gludotac 50mg/750mg/250mg Tablet,32,possible_truncated
+103288,Gludotac 50mg/750mg/250mg Tablet,132,possible_truncated
+103421,Greasxor 50mg/750mg/250mg Tablet,32,possible_truncated
+103421,Greasxor 50mg/750mg/250mg Tablet,132,possible_truncated
+103751,Hicet-DC Tablet,102,exact
+104201,Histarest Plus 2.5mg/10mg/325mg Tablet,103,exact
+104201,Histarest Plus 2.5mg/10mg/325mg Tablet,104,possible_truncated
+104201,Histarest Plus 2.5mg/10mg/325mg Tablet,105,possible_truncated
+104201,Histarest Plus 2.5mg/10mg/325mg Tablet,107,possible_truncated
+104246,Hairjoy 2% Solution,46,exact
+104385,Hairage Pro Solution,46,exact
+104547,Hairjet Solution,46,exact
+104558,Hold 3D 50mg/325mg/10mg Tablet,133,possible_truncated
+104746,Histadol 5mg/500mg/5mg Tablet,101,possible_truncated
+105142,Hidase DP 50mg/325mg/10mg Tablet,133,possible_truncated
+105206,Histacet Cold NF 5mg/325mg/5mg Tablet,101,possible_truncated
+105311,Histarest Plus Oral Suspension Mango,103,exact
+105350,Habicold C 5mg/325mg/5mg Tablet,101,possible_truncated
+105510,Himont AL 75mg/5mg/10mg Tablet SR,106,possible_truncated
+105510,Himont AL 75mg/5mg/10mg Tablet SR,107,possible_truncated
+105552,Histamat Cold 5mg/500mg/5mg Tablet,101,possible_truncated
+105772,Helicet-D Tablet,103,exact
+105950,Historest 1mg/125mg/2.5mg Tablet,122,possible_truncated
+106045,Healcold 5mg/5mg/325mg Tablet,103,exact
+106045,Healcold 5mg/5mg/325mg Tablet,104,possible_truncated
+106045,Healcold 5mg/5mg/325mg Tablet,105,possible_truncated
+106045,Healcold 5mg/5mg/325mg Tablet,107,possible_truncated
+106091,Histolin 4mg/120mg/50mg Syrup,117,possible_truncated
+106091,Histolin 4mg/120mg/50mg Syrup,120,possible_truncated
+106194,Homcet DP 5mg/500mg/5mg Tablet,101,possible_truncated
+106248,Heclo SP 50mg/325mg/10mg Tablet,133,possible_truncated
+106429,Histarest-DC Syrup,103,exact
+106622,Hazdox SP 50mg/325mg/15mg Tablet,133,possible_truncated
+106704,Hacktus Pearls 5mg/2mg/10mg Soft Gelatin Capsule,77,possible_truncated
+106704,Hacktus Pearls 5mg/2mg/10mg Soft Gelatin Capsule,78,possible_truncated
+106704,Hacktus Pearls 5mg/2mg/10mg Soft Gelatin Capsule,87,possible_truncated
+106704,Hacktus Pearls 5mg/2mg/10mg Soft Gelatin Capsule,92,possible_truncated
+106704,Hacktus Pearls 5mg/2mg/10mg Soft Gelatin Capsule,96,possible_truncated
+106804,Histacet DA 10mg/325mg/5mg Tablet,101,possible_truncated
+106897,Hacktus Cold 2mg/325mg/10mg Tablet,122,possible_truncated
+106994,His-P 5mg/30mg/30mg Tablet,106,possible_truncated
+106994,His-P 5mg/30mg/30mg Tablet,107,possible_truncated
+107316,Histammune Cold 10mg/325mg/5mg Tablet,101,possible_truncated
+107402,Homobone 50mg/750mg/250mg Tablet,32,possible_truncated
+107402,Homobone 50mg/750mg/250mg Tablet,132,possible_truncated
+108579,Iboric Eye Drop,98,exact
+108915,Incerin GM 50mg/750mg/250mg Tablet,32,possible_truncated
+108915,Incerin GM 50mg/750mg/250mg Tablet,132,possible_truncated
+109770,Impraliv SP 50mg/325mg/15mg Tablet,133,possible_truncated
+109816,Iberin 2.5mg/5mg/10mg Tablet,7,possible_truncated
+109902,Inflanol MSM 50mg/750mg/250mg Tablet,32,possible_truncated
+109902,Inflanol MSM 50mg/750mg/250mg Tablet,132,possible_truncated
+109964,Intacare MR 50mg/325mg/250mg Tablet,133,possible_truncated
+110183,Inta-GM 750mg/50mg/250mg Tablet,32,possible_truncated
+110183,Inta-GM 750mg/50mg/250mg Tablet,132,possible_truncated
+110581,Incep-Cold Tablet,103,exact
+110877,Imcold CP 5mg/325mg/5mg Tablet,101,possible_truncated
+110895,Istocuf M 30mg/100mg/2.5mg Tablet,110,possible_truncated
+110895,Istocuf M 30mg/100mg/2.5mg Tablet,114,possible_truncated
+110895,Istocuf M 30mg/100mg/2.5mg Tablet,115,possible_truncated
+110895,Istocuf M 30mg/100mg/2.5mg Tablet,116,possible_truncated
+111900,Ioncold-P 5mg/325mg/5mg Tablet,101,possible_truncated
+112655,Indocerin GM 50mg/750mg/250mg Tablet,32,possible_truncated
+112655,Indocerin GM 50mg/750mg/250mg Tablet,132,possible_truncated
+112930,Incio-FX Tablet,56,exact
+112996,Infatiz P 50mg/325mg/2mg Tablet,133,possible_truncated
+113346,Inkflam SP 50mg/325mg/10mg Tablet,133,possible_truncated
+113853,Iraphyn N 5mg/325mg/5mg Tablet,101,possible_truncated
+114076,Jofree 750mg/50mg/250mg Tablet,32,possible_truncated
+114076,Jofree 750mg/50mg/250mg Tablet,132,possible_truncated
+114077,Jusgo MR 50mg/325mg/2mg Tablet,133,possible_truncated
+114151,JAIZZY GM 750MG/50MG/250MG TABLET,32,possible_truncated
+114151,JAIZZY GM 750MG/50MG/250MG TABLET,132,possible_truncated
+114243,Joint Glu 50mg/750mg/250mg Tablet,32,possible_truncated
+114243,Joint Glu 50mg/750mg/250mg Tablet,132,possible_truncated
+114285,Jivansh 50mg/750mg/250mg Tablet,32,possible_truncated
+114285,Jivansh 50mg/750mg/250mg Tablet,132,possible_truncated
+114350,Jascold 5mg/325mg/5mg Tablet,101,possible_truncated
+114353,Jointolix 750mg/50mg/250mg Tablet,32,possible_truncated
+114353,Jointolix 750mg/50mg/250mg Tablet,132,possible_truncated
+114374,Jemjoint 750mg/50mg/250mg Tablet,32,possible_truncated
+114374,Jemjoint 750mg/50mg/250mg Tablet,132,possible_truncated
+114419,Joxate O 200 mg/200 mg Tablet,56,exact
+114448,Joint Ortho Dgm 750mg/50mg/250mg Tablet,32,possible_truncated
+114448,Joint Ortho Dgm 750mg/50mg/250mg Tablet,132,possible_truncated
+114601,Jortho Msm 50mg/750mg/250mg Tablet,32,possible_truncated
+114601,Jortho Msm 50mg/750mg/250mg Tablet,132,possible_truncated
+114757,Jointloc GM 50mg/750mg/250mg Tablet,32,possible_truncated
+114757,Jointloc GM 50mg/750mg/250mg Tablet,132,possible_truncated
+114760,Joifit 50mg/750mg/250mg Tablet,32,possible_truncated
+114760,Joifit 50mg/750mg/250mg Tablet,132,possible_truncated
+114914,Jointor DN 50mg/750mg/250mg Tablet,32,possible_truncated
+114914,Jointor DN 50mg/750mg/250mg Tablet,132,possible_truncated
+115016,Jenak SP 50mg/325mg/10mg Tablet,133,possible_truncated
+115024,Jointkey GM 50mg/750mg/250mg Tablet,32,possible_truncated
+115024,Jointkey GM 50mg/750mg/250mg Tablet,132,possible_truncated
+115064,Jodic SP 50mg/325mg/10mg Tablet,133,possible_truncated
+115383,Jetcerin GM 50mg/750mg/250mg Tablet,32,possible_truncated
+115383,Jetcerin GM 50mg/750mg/250mg Tablet,132,possible_truncated
+115424,Jovifenac SP 50mg/325mg/15mg Tablet,133,possible_truncated
+115634,Jyocet P 5mg/500mg/50mg Tablet,101,possible_truncated
+115883,Kuftive 100mg/8mg/2mg/10mg Tablet,118,possible_truncated
+116124,KOLQ Oral Drop,102,exact
+116214,Kr U 2.5mg/5mg/10mg Tablet,7,possible_truncated
+116565,Keyrest 2mg/500mg/10mg Tablet,122,possible_truncated
+116572,Kolderon Plus 2mg/500mg/10mg Tablet,122,possible_truncated
+116614,Kylazine Total 75mg/5mg/10mg Tablet SR,106,possible_truncated
+116614,Kylazine Total 75mg/5mg/10mg Tablet SR,107,possible_truncated
+116641,Kneelink 50mg/750mg/250mg Tablet,32,possible_truncated
+116641,Kneelink 50mg/750mg/250mg Tablet,132,possible_truncated
+116820,Kne Joint 50mg/750mg/250mg Tablet,32,possible_truncated
+116820,Kne Joint 50mg/750mg/250mg Tablet,132,possible_truncated
+117003,Kylazine AP 60mg/5mg/5mg Tablet,107,possible_truncated
+117003,Kylazine AP 60mg/5mg/5mg Tablet,110,possible_truncated
+117045,Koldphar 5mg/325mg/5mg Tablet,101,possible_truncated
+117309,Koflu 5mg/2mg/10mg Syrup,77,possible_truncated
+117309,Koflu 5mg/2mg/10mg Syrup,78,possible_truncated
+117309,Koflu 5mg/2mg/10mg Syrup,87,possible_truncated
+117309,Koflu 5mg/2mg/10mg Syrup,92,possible_truncated
+117309,Koflu 5mg/2mg/10mg Syrup,96,possible_truncated
+118062,Karidip Forte 50mg/325mg/15mg Tablet,133,possible_truncated
+118088,Kapicet CC Tablet,103,exact
+118221,Kayamag GM 50mg/750mg/250mg Tablet,32,possible_truncated
+118221,Kayamag GM 50mg/750mg/250mg Tablet,132,possible_truncated
+118263,Kynicold 5mg/5mg/325mg Tablet,103,exact
+118263,Kynicold 5mg/5mg/325mg Tablet,104,possible_truncated
+118263,Kynicold 5mg/5mg/325mg Tablet,105,possible_truncated
+118263,Kynicold 5mg/5mg/325mg Tablet,107,possible_truncated
+118647,Koldcet P 5mg/325mg/5mg Tablet,101,possible_truncated
+118658,Kivoflox UTI 200mg/200mg Tablet,56,exact
+118783,Kavdol SP 50mg/325mg/10mg Tablet,133,possible_truncated
+118990,Kritdec SP 50mg/325mg/15mg Tablet,133,possible_truncated
+119054,Kneemoov 50mg/750mg/250mg Tablet,32,possible_truncated
+119054,Kneemoov 50mg/750mg/250mg Tablet,132,possible_truncated
+119120,Kufzil Syrup,102,exact
+119129,Kuffdac-C Syrup,102,exact
+119373,Kaisera D 50mg/325mg/15mg Tablet,133,possible_truncated
+119427,Koldy 5mg/500mg/5mg Tablet,101,possible_truncated
+119490,Kesrostiff SP 50mg/325mg/15mg Tablet,133,possible_truncated
+119635,Kozyme DP 50mg/325mg/15mg Tablet,133,possible_truncated
+119669,Kevidic SP 50mg/325mg/15mg Tablet,133,possible_truncated
+120385,Kazosteo 50mg/750mg/250mg Tablet,32,possible_truncated
+120385,Kazosteo 50mg/750mg/250mg Tablet,132,possible_truncated
+120528,Kanclofen SP 50mg/325mg/15mg Tablet,133,possible_truncated
+120692,Kryptonac SP 50mg/325mg/10mg Tablet,133,possible_truncated
+120728,Kadiclo SP 50mg/325mg/10mg Tablet,133,possible_truncated
+120746,Kaznac SP 50mg/325mg/15mg Tablet,133,possible_truncated
+121027,Levorid D Tablet,103,exact
+121055,Levocet-D Tablet,103,exact
+121122,Lezyncet D Tablet,103,exact
+121216,Lemolate 325mg/32mg/10mg Tablet,63,possible_truncated
+121216,Lemolate 325mg/32mg/10mg Tablet,68,possible_truncated
+121216,Lemolate 325mg/32mg/10mg Tablet,133,possible_truncated
+121216,Lemolate 325mg/32mg/10mg Tablet,156,possible_truncated
+121521,Levocet-D Plus Tablet,103,exact
+121595,Labocof 4mg/4mg/50mg/5mg/450mg Tablet,119,possible_truncated
+121985,Litacold 2mg/325mg/5mg Tablet,122,possible_truncated
+122213,Lemoson 10 mg/10 mg Tablet,102,exact
+122705,Levotiz Plus Syrup,103,exact
+122859,Levozet AM 75mg/5mg/10mg Tablet,106,possible_truncated
+122859,Levozet AM 75mg/5mg/10mg Tablet,107,possible_truncated
+123420,Lazine D Tablet,103,exact
+123540,Levo Setride Cold Total Tablet,103,exact
+123544,Lizovel Fort 2mg/500mg/10mg Tablet,122,possible_truncated
+123578,Levotramine Cold 5mg/5mg/325mg Tablet,103,exact
+123578,Levotramine Cold 5mg/5mg/325mg Tablet,104,possible_truncated
+123578,Levotramine Cold 5mg/5mg/325mg Tablet,105,possible_truncated
+123578,Levotramine Cold 5mg/5mg/325mg Tablet,107,possible_truncated
+123994,Lemolate 325mg/32mg/10mg Tablet,63,possible_truncated
+123994,Lemolate 325mg/32mg/10mg Tablet,68,possible_truncated
+123994,Lemolate 325mg/32mg/10mg Tablet,133,possible_truncated
+123994,Lemolate 325mg/32mg/10mg Tablet,156,possible_truncated
+124105,Lordizin Plus 5mg/325mg/5mg Tablet,101,possible_truncated
+124233,Lelet MB 75mg/5mg/10mg Tablet SR,106,possible_truncated
+124233,Lelet MB 75mg/5mg/10mg Tablet SR,107,possible_truncated
+124256,Lyncet Cold 5mg/5mg/325mg Tablet,103,exact
+124256,Lyncet Cold 5mg/5mg/325mg Tablet,104,possible_truncated
+124256,Lyncet Cold 5mg/5mg/325mg Tablet,105,possible_truncated
+124256,Lyncet Cold 5mg/5mg/325mg Tablet,107,possible_truncated
+124273,Levo-D Tablet,103,exact
+124807,LPC Tablet,103,exact
+124962,L-Cet P Kid 2.5mg/10mg Tablet,103,exact
+124969,Lwin DC 10mg/10mg Tablet,102,exact
+125290,Locomax GM 750mg/50mg/250mg Tablet,32,possible_truncated
+125290,Locomax GM 750mg/50mg/250mg Tablet,132,possible_truncated
+125366,Lesite AM 75mg/5mg/10mg Tablet,106,possible_truncated
+125366,Lesite AM 75mg/5mg/10mg Tablet,107,possible_truncated
+125469,Lectis-Dec Tablet,109,exact
+125776,Lubisep 50mg/750mg/250mg Tablet,32,possible_truncated
+125776,Lubisep 50mg/750mg/250mg Tablet,132,possible_truncated
+125921,Lazine D Plus Tablet,103,exact
+126025,Levomind Plus 10mg/325mg/5mg Tablet,101,possible_truncated
+126099,Laizal AM 75mg/5mg/10mg Tablet,106,possible_truncated
+126099,Laizal AM 75mg/5mg/10mg Tablet,107,possible_truncated
+126141,Livotec Plus 75mg/5mg/10mg Tablet SR,106,possible_truncated
+126141,Livotec Plus 75mg/5mg/10mg Tablet SR,107,possible_truncated
+126321,Levostar D 5mg/10mg Tablet,103,exact
+126690,Liza Dec 150mg/2.5mg Tablet,109,exact
+126919,Lecen Cold 5mg/5mg/325mg Tablet,103,exact
+126919,Lecen Cold 5mg/5mg/325mg Tablet,104,possible_truncated
+126919,Lecen Cold 5mg/5mg/325mg Tablet,105,possible_truncated
+126919,Lecen Cold 5mg/5mg/325mg Tablet,107,possible_truncated
+127243,Loset Plus 5mg/5mg/325mg Tablet,103,exact
+127243,Loset Plus 5mg/5mg/325mg Tablet,104,possible_truncated
+127243,Loset Plus 5mg/5mg/325mg Tablet,105,possible_truncated
+127243,Loset Plus 5mg/5mg/325mg Tablet,107,possible_truncated
+127448,Levom Plus 75mg/5mg/10mg Tablet,106,possible_truncated
+127448,Levom Plus 75mg/5mg/10mg Tablet,107,possible_truncated
+127635,Lejet-DC Tablet,109,exact
+127878,Levcast Cold Plus 2mg/325mg/10mg Tablet,122,possible_truncated
+128049,Levodec Cold Tablet,103,exact
+128079,Levorhine Cold 5mg/10mg/500mg Tablet,103,exact
+128079,Levorhine Cold 5mg/10mg/500mg Tablet,104,possible_truncated
+128079,Levorhine Cold 5mg/10mg/500mg Tablet,105,possible_truncated
+128079,Levorhine Cold 5mg/10mg/500mg Tablet,107,possible_truncated
+128131,Livcast Cold 2mg/325mg/10mg Tablet,122,possible_truncated
+128504,Lusen D 750mg/50mg/250mg Tablet,32,possible_truncated
+128504,Lusen D 750mg/50mg/250mg Tablet,132,possible_truncated
+128544,LT Zine D 5mg/10mg Tablet,103,exact
+128680,Libsana Forte 2.5mg/5mg/10mg Tablet,7,possible_truncated
+128998,Lezend Forte 5mg/10mg/325mg Tablet,103,exact
+128998,Lezend Forte 5mg/10mg/325mg Tablet,104,possible_truncated
+128998,Lezend Forte 5mg/10mg/325mg Tablet,105,possible_truncated
+128998,Lezend Forte 5mg/10mg/325mg Tablet,107,possible_truncated
+129099,Lebbeck Forte 75mg/5mg/10mg Tablet,106,possible_truncated
+129099,Lebbeck Forte 75mg/5mg/10mg Tablet,107,possible_truncated
+129135,Lydic SP 50mg/325mg/15mg Tablet,133,possible_truncated
+129227,Lex Cold 5mg/325mg/10mg Tablet,101,possible_truncated
+129268,Lxwar C 5mg/325mg/10mg Tablet,101,possible_truncated
+129565,Lotdryl 2mg/500mg/5mg Tablet,122,possible_truncated
+129790,Letinem Plus Syrup,103,exact
+130159,Leforin PP Tablet,103,exact
+130182,Lonac SP 50mg/325mg/15mg Tablet,133,possible_truncated
+130556,Lemcuf LS 5mg/10mg/325mg Tablet,103,exact
+130556,Lemcuf LS 5mg/10mg/325mg Tablet,104,possible_truncated
+130556,Lemcuf LS 5mg/10mg/325mg Tablet,105,possible_truncated
+130556,Lemcuf LS 5mg/10mg/325mg Tablet,107,possible_truncated
+130760,Lusen M 750mg/50mg/250mg Capsule,32,possible_truncated
+130760,Lusen M 750mg/50mg/250mg Capsule,132,possible_truncated
+131209,LPC Syrup,103,exact
+131612,Leafcerin GM 50mg/750mg/200mg Tablet,32,possible_truncated
+131612,Leafcerin GM 50mg/750mg/200mg Tablet,132,possible_truncated
+131679,Linpar Cold 5mg/325mg/5mg Tablet,101,possible_truncated
+131725,Locozine LP 5mg/10mg/325mg Tablet,103,exact
+131725,Locozine LP 5mg/10mg/325mg Tablet,104,possible_truncated
+131725,Locozine LP 5mg/10mg/325mg Tablet,105,possible_truncated
+131725,Locozine LP 5mg/10mg/325mg Tablet,107,possible_truncated
+132225,Lorempar SP 50mg/325mg/15mg Tablet,133,possible_truncated
+132348,Lift Joint 50mg/750mg/250mg Tablet,32,possible_truncated
+132348,Lift Joint 50mg/750mg/250mg Tablet,132,possible_truncated
+132828,Lavidiclo SP 50mg/325mg/15mg Tablet,133,possible_truncated
+133077,Lenkold 4mg/325mg/5mg Tablet,122,possible_truncated
+133085,Lubripill 50mg/750mg/250mg Tablet,32,possible_truncated
+133085,Lubripill 50mg/750mg/250mg Tablet,132,possible_truncated
+133198,Linus SP 50mg/325mg/10mg Tablet,133,possible_truncated
+133350,Looosepain SP 50mg/325mg/15mg Tablet,133,possible_truncated
+134554,Maxigla Soft Gelatin Capsule,70,exact
+134795,Maxfree 50mg/750mg/250mg Tablet,32,possible_truncated
+134795,Maxfree 50mg/750mg/250mg Tablet,132,possible_truncated
+134947,Maxcold 2mg/325mg/5mg Tablet,122,possible_truncated
+135660,Mandcold Tablet,103,exact
+136868,Movewell 50mg/750mg/250mg Tablet,32,possible_truncated
+136868,Movewell 50mg/750mg/250mg Tablet,132,possible_truncated
+137331,Methodec M 50mg/325mg/500mg Tablet,133,possible_truncated
+137532,Metcold AF Tablet,103,exact
+137540,Myvit 750mg/50mg/200mg Tablet,32,possible_truncated
+137540,Myvit 750mg/50mg/200mg Tablet,132,possible_truncated
+137620,Mucosolvin 30mg/100mg/2.5mg Tablet,110,possible_truncated
+137620,Mucosolvin 30mg/100mg/2.5mg Tablet,114,possible_truncated
+137620,Mucosolvin 30mg/100mg/2.5mg Tablet,115,possible_truncated
+137620,Mucosolvin 30mg/100mg/2.5mg Tablet,116,possible_truncated
+137822,Mactuss Cold 2mg/500mg/10mg Tablet,122,possible_truncated
+138012,Minoxy-A Solution,46,exact
+138320,Minscalp Plus Solution,46,exact
+138681,Montem AM 75mg/5mg/10mg Tablet,106,possible_truncated
+138681,Montem AM 75mg/5mg/10mg Tablet,107,possible_truncated
+138794,Maxjoint 50mg/750mg/250mg Tablet,32,possible_truncated
+138794,Maxjoint 50mg/750mg/250mg Tablet,132,possible_truncated
+139239,Megaflam SP 50mg/325mg/10mg Tablet,133,possible_truncated
+139314,M Cold CZ Syrup,103,exact
+139317,MSM Joint 50mg/750mg/250mg Tablet,32,possible_truncated
+139317,MSM Joint 50mg/750mg/250mg Tablet,132,possible_truncated
+139374,Maxcold 5mg/325mg/10mg Tablet,101,possible_truncated
+139393,Moracetam Forte-V Tablet,64,exact
+139400,Movidase 50mg/325mg/10mg Tablet,133,possible_truncated
+139504,Medcerin GM 50mg/750mg/250mg Tablet,32,possible_truncated
+139504,Medcerin GM 50mg/750mg/250mg Tablet,132,possible_truncated
+139517,Mavigain 5 Solution,46,exact
+139716,Movogesic SP 50mg/325mg/10mg Tablet,133,possible_truncated
+139850,Mucomelt Forte Tablet,129,exact
+140684,Monexia AL 75mg/5mg/10mg Tablet SR,106,possible_truncated
+140684,Monexia AL 75mg/5mg/10mg Tablet SR,107,possible_truncated
+140758,MB Fol 1500mcg/100mg/100mg Injection,66,possible_truncated
+140989,Montihill AM 75mg/5mg/10mg Tablet SR,106,possible_truncated
+140989,Montihill AM 75mg/5mg/10mg Tablet SR,107,possible_truncated
+141096,Mantor AM 75mg/5mg/10mg Tablet SR,106,possible_truncated
+141096,Mantor AM 75mg/5mg/10mg Tablet SR,107,possible_truncated
+141250,Medif CB 2.5mg/5mg/10mg Tablet,7,possible_truncated
+141830,Medase DP 50mg/325mg/10mg Tablet,133,possible_truncated
+142406,Movnic D Plus 50mg/325mg/15mg Tablet,133,possible_truncated
+142467,Medac D 50mg/325mg/15mg Tablet,133,possible_truncated
+142821,Metacold 5mg/500mg/30mg Tablet,101,possible_truncated
+142885,Mefenac SP 50mg/325mg/10mg Tablet,133,possible_truncated
+142893,Montiz AL 75mg/5mg/10mg Tablet,106,possible_truncated
+142893,Montiz AL 75mg/5mg/10mg Tablet,107,possible_truncated
+143125,Magicold-P Tablet,103,exact
+143572,Medcy AM 75mg/5mg/10mg Tablet,106,possible_truncated
+143572,Medcy AM 75mg/5mg/10mg Tablet,107,possible_truncated
+143700,Milacerin Forte 50mg/750mg/250mg Tablet,32,possible_truncated
+143700,Milacerin Forte 50mg/750mg/250mg Tablet,132,possible_truncated
+145457,Magarin MG 75mg/750mg/250mg Tablet,32,possible_truncated
+145457,Magarin MG 75mg/750mg/250mg Tablet,132,possible_truncated
+145468,Mincon AX Solution,46,exact
+145591,Maxoflam 50mg/500mg/15mg Tablet,133,possible_truncated
+146215,Montjet A 75mg/5mg/10mg Tablet SR,106,possible_truncated
+146215,Montjet A 75mg/5mg/10mg Tablet SR,107,possible_truncated
+146709,Molasic DSP 50mg/325mg/15mg Tablet,133,possible_truncated
+146908,Mecodryl 5mg/2mg/10mg Tablet,77,possible_truncated
+146908,Mecodryl 5mg/2mg/10mg Tablet,78,possible_truncated
+146908,Mecodryl 5mg/2mg/10mg Tablet,87,possible_truncated
+146908,Mecodryl 5mg/2mg/10mg Tablet,92,possible_truncated
+146908,Mecodryl 5mg/2mg/10mg Tablet,96,possible_truncated
+147039,Macser DP 50mg/500mg/10mg Tablet,133,possible_truncated
+147170,Montelam 75mg/5mg/10mg Tablet SR,106,possible_truncated
+147170,Montelam 75mg/5mg/10mg Tablet SR,107,possible_truncated
+147270,Maodic SP 50mg/325mg/10mg Tablet,133,possible_truncated
+147296,Mobilace 50mg/750mg/250mg Tablet,32,possible_truncated
+147296,Mobilace 50mg/750mg/250mg Tablet,132,possible_truncated
+147346,Medidase DP 50mg/500mg/10mg Tablet,133,possible_truncated
+147676,Manlac SP 50mg/325mg/15mg Tablet,133,possible_truncated
+148261,Monadase Plus 50mg/325mg/15mg Tablet,133,possible_truncated
+151424,Nucet Cold NF 5mg/5mg/325mg Tablet,103,exact
+151424,Nucet Cold NF 5mg/5mg/325mg Tablet,104,possible_truncated
+151424,Nucet Cold NF 5mg/5mg/325mg Tablet,105,possible_truncated
+151424,Nucet Cold NF 5mg/5mg/325mg Tablet,107,possible_truncated
+151447,Niramol Cold 5mg/500mg/10mg Tablet,101,possible_truncated
+151644,New Zeet 8 mg/10 mg Tablet,111,exact
+151659,Nilcold-Forte Tablet,103,exact
+152399,Nexjoint 50mg/750mg/250mg Tablet,32,possible_truncated
+152399,Nexjoint 50mg/750mg/250mg Tablet,132,possible_truncated
+152471,Nam Cold CP 2mg/500mg/10mg Tablet,122,possible_truncated
+152523,Nazofed Plus 5mg/500mg/5mg Tablet,101,possible_truncated
+152530,Nezol Eye Drop,98,exact
+152542,Novacold 2mg/500mg/5mg Tablet,122,possible_truncated
+152655,NCZ 5mg/500mg/5mg Tablet,101,possible_truncated
+153116,Nucolate-Plus Tablet,103,exact
+153164,Novee-Q 30mg/5mg/325mg/5mg Tablet,106,possible_truncated
+153164,Novee-Q 30mg/5mg/325mg/5mg Tablet,107,possible_truncated
+153228,Nikcold 5mg/325mg/5mg Tablet,101,possible_truncated
+153313,Neefit 50mg/750mg/250mg Tablet,32,possible_truncated
+153313,Neefit 50mg/750mg/250mg Tablet,132,possible_truncated
+153467,Niform 50mg/750mg/250mg Tablet,32,possible_truncated
+153467,Niform 50mg/750mg/250mg Tablet,132,possible_truncated
+153566,Niyapar CPM 2mg/325mg/10mg Tablet,122,possible_truncated
+153573,Norcold 5mg/325mg/10mg Tablet,101,possible_truncated
+153648,Numijoint 750mg/50mg/250mg Tablet,32,possible_truncated
+153648,Numijoint 750mg/50mg/250mg Tablet,132,possible_truncated
+153876,Nhance DP 50mg/325mg/15mg Tablet,133,possible_truncated
+153890,Neocold Relief 5mg/325mg/5mg Tablet,101,possible_truncated
+154136,Nicerwin V Tablet,69,exact
+154254,Novocerin GM 750mg/50mg/200mg Tablet,32,possible_truncated
+154254,Novocerin GM 750mg/50mg/200mg Tablet,132,possible_truncated
+154460,Nuromite Gsm 50mg/750mg/250mg Tablet,32,possible_truncated
+154460,Nuromite Gsm 50mg/750mg/250mg Tablet,132,possible_truncated
+154553,Naso 3D Tablet,103,exact
+154577,Neomont LX 75mg/5mg/10mg Tablet,106,possible_truncated
+154577,Neomont LX 75mg/5mg/10mg Tablet,107,possible_truncated
+154605,Nasowell 5mg/325mg/10mg Tablet,101,possible_truncated
+154646,Nosicold 4mg/500mg/5mg Tablet,122,possible_truncated
+154769,NS Cold 5mg/325mg/10mg Tablet,101,possible_truncated
+154800,Numicold 5mg/325mg/5mg Tablet,101,possible_truncated
+154971,Novadase DP 50mg/500mg/10mg Tablet,133,possible_truncated
+155044,Newrin GM 50mg/750mg/250mg Tablet,32,possible_truncated
+155044,Newrin GM 50mg/750mg/250mg Tablet,132,possible_truncated
+155083,N Quill 4mg/500mg/5mg Tablet,122,possible_truncated
+155183,Nactoss SP 50mg/325mg/10mg Tablet,133,possible_truncated
+155348,Nerolina Plus 1000mcg/100mg/100mg Injection,66,possible_truncated
+155429,Ngflam SP 50mg/325mg/15mg Tablet,133,possible_truncated
+155858,Novazace SP 50mg/500mg/10mg Tablet,133,possible_truncated
+156378,Ncold 5mg/325mg/10mg Tablet,101,possible_truncated
+156659,Nancold 5mg/500mg/50mg Tablet,101,possible_truncated
+156725,Nextup 5mg/2mg/10mg Capsule,77,possible_truncated
+156725,Nextup 5mg/2mg/10mg Capsule,78,possible_truncated
+156725,Nextup 5mg/2mg/10mg Capsule,87,possible_truncated
+156725,Nextup 5mg/2mg/10mg Capsule,92,possible_truncated
+156725,Nextup 5mg/2mg/10mg Capsule,96,possible_truncated
+156831,Nacjoy SP 50mg/325mg/10mg Tablet,133,possible_truncated
+157724,Nacstar SP 50mg/325mg/10mg Tablet,133,possible_truncated
+157947,Newser DP 50mg/325mg/10mg Tablet,133,possible_truncated
+158241,Nacion SR 50mg/325mg/10mg Tablet,133,possible_truncated
+158420,Necor SP 50mg/325mg/10mg Tablet,133,possible_truncated
+158470,Nidiflam 50mg/325mg/10mg Tablet,133,possible_truncated
+159210,Notemp LP 5mg/10mg/325mg Tablet,103,exact
+159210,Notemp LP 5mg/10mg/325mg Tablet,104,possible_truncated
+159210,Notemp LP 5mg/10mg/325mg Tablet,105,possible_truncated
+159210,Notemp LP 5mg/10mg/325mg Tablet,107,possible_truncated
+159452,Nedee 2.5mg/5mg/10mg Tablet,7,possible_truncated
+159658,Notokuf AX 30mg/100mg/2.5mg Tablet,110,possible_truncated
+159658,Notokuf AX 30mg/100mg/2.5mg Tablet,114,possible_truncated
+159658,Notokuf AX 30mg/100mg/2.5mg Tablet,115,possible_truncated
+159658,Notokuf AX 30mg/100mg/2.5mg Tablet,116,possible_truncated
+159664,Nacheal SP 50mg/325mg/15mg Tablet,133,possible_truncated
+159742,Nevocit Cold 30mg/325mg/2.5mg/5mg Tablet,63,possible_truncated
+159742,Nevocit Cold 30mg/325mg/2.5mg/5mg Tablet,68,possible_truncated
+159742,Nevocit Cold 30mg/325mg/2.5mg/5mg Tablet,133,possible_truncated
+159742,Nevocit Cold 30mg/325mg/2.5mg/5mg Tablet,156,possible_truncated
+159769,Necse SP 50mg/325mg/15mg Tablet,133,possible_truncated
+159852,Necnil SP 50mg/325mg/10mg Tablet,133,possible_truncated
+160048,Nazokas 5mg/500mg/5mg Tablet,101,possible_truncated
+160241,Nimcee Cold 5mg/325mg/5mg Tablet,101,possible_truncated
+160255,Nilfla DP 50mg/325mg/10mg Tablet,133,possible_truncated
+160421,Ntkold 5mg/325mg/5mg Tablet,101,possible_truncated
+160576,Novodec 50mg/325mg/32.5mg Tablet,133,possible_truncated
+160634,Nettcof-D Syrup,102,exact
+161423,Nikdec SP 50mg/325mg/10mg Tablet,133,possible_truncated
+161479,Nexiwaq SP 50mg/325mg/10mg Tablet,133,possible_truncated
+161903,Okacet Cold Total Tablet,103,exact
+162039,Optihist Plus Eye Drop,76,exact
+162518,Okacet Total 5 mg/10 mg/500 mg Tablet,103,exact
+162896,Ovanac-CC Tablet,57,exact
+162947,Ostomax Plus 50mg/750mg/250mg Tablet,32,possible_truncated
+162947,Ostomax Plus 50mg/750mg/250mg Tablet,132,possible_truncated
+163431,Ostijor 50mg/750mg/250mg Tablet,32,possible_truncated
+163431,Ostijor 50mg/750mg/250mg Tablet,132,possible_truncated
+163844,Ostonil G 50mg/750mg/250mg Tablet,32,possible_truncated
+163844,Ostonil G 50mg/750mg/250mg Tablet,132,possible_truncated
+163861,Orthobact Forte 750mg/50mg/250mg Tablet,32,possible_truncated
+163861,Orthobact Forte 750mg/50mg/250mg Tablet,132,possible_truncated
+163929,Odic 10mg/10mg Tablet,10,exact
+164334,Osteogem Plus 750mg/50mg/250mg Tablet,32,possible_truncated
+164334,Osteogem Plus 750mg/50mg/250mg Tablet,132,possible_truncated
+164513,Ostodia GM 750mg/50mg/250mg Tablet,32,possible_truncated
+164513,Ostodia GM 750mg/50mg/250mg Tablet,132,possible_truncated
+164675,Osteonax GM 50mg/750mg/250mg Tablet,32,possible_truncated
+164675,Osteonax GM 50mg/750mg/250mg Tablet,132,possible_truncated
+164694,Osti G 50mg/750mg/250mg Tablet,32,possible_truncated
+164694,Osti G 50mg/750mg/250mg Tablet,132,possible_truncated
+164777,Orthocerin-G 750mg/50mg/250mg Tablet,32,possible_truncated
+164777,Orthocerin-G 750mg/50mg/250mg Tablet,132,possible_truncated
+164833,Ostamine 50mg/750mg/250mg Tablet,32,possible_truncated
+164833,Ostamine 50mg/750mg/250mg Tablet,132,possible_truncated
+165395,Oflagard-F 200mg/200mg Tablet,56,exact
+165673,Orthoew OD 50mg/750mg/250mg Tablet,32,possible_truncated
+165673,Orthoew OD 50mg/750mg/250mg Tablet,132,possible_truncated
+165784,Orthic 50mg/750mg/250mg/750mcg Tablet,32,possible_truncated
+165784,Orthic 50mg/750mg/250mg/750mcg Tablet,132,possible_truncated
+166483,Ozenin DN 750mg/50mg/250mg Tablet,32,possible_truncated
+166483,Ozenin DN 750mg/50mg/250mg Tablet,132,possible_truncated
+166484,Orther G 750mg/50mg/250mg Tablet,32,possible_truncated
+166484,Orther G 750mg/50mg/250mg Tablet,132,possible_truncated
+166759,Ostomed DGM 50mg/750mg/250mg Tablet,32,possible_truncated
+166759,Ostomed DGM 50mg/750mg/250mg Tablet,132,possible_truncated
+166797,O Sps Tablet,10,exact
+166913,Oridia GM 50mg/750mg/250mg Tablet,32,possible_truncated
+166913,Oridia GM 50mg/750mg/250mg Tablet,132,possible_truncated
+167130,Olyflam Dsp 50mg/325mg/10mg Tablet,133,possible_truncated
+167138,Ofawin F 200mg/200mg Tablet,56,exact
+167297,Ostheomax GM 50mg/750mg/250mg Tablet,32,possible_truncated
+167297,Ostheomax GM 50mg/750mg/250mg Tablet,132,possible_truncated
+167809,Osteojoin-D 750mg/50mg/250mg Tablet,32,possible_truncated
+167809,Osteojoin-D 750mg/50mg/250mg Tablet,132,possible_truncated
+167926,Ozynol SP 50mg/325mg/10mg Tablet,133,possible_truncated
+167927,Ordic SP 50mg/325mg/15mg Tablet,133,possible_truncated
+168000,Orthomin D 750mg/50mg/250mg Tablet,32,possible_truncated
+168000,Orthomin D 750mg/50mg/250mg Tablet,132,possible_truncated
+168021,Orthizone 750mg/50mg/250mg Tablet,32,possible_truncated
+168021,Orthizone 750mg/50mg/250mg Tablet,132,possible_truncated
+168173,Orfenac SP 50mg/325mg/15mg Tablet,133,possible_truncated
+168406,Osteoneed 50mg/750mg/250mg Tablet,32,possible_truncated
+168406,Osteoneed 50mg/750mg/250mg Tablet,132,possible_truncated
+168522,Oflobert-Uti Tablet,56,exact
+168628,Orthowan 50mg/750mg/250mg Tablet,32,possible_truncated
+168628,Orthowan 50mg/750mg/250mg Tablet,132,possible_truncated
+168794,Ossilife 750mg/50mg/250mg Tablet,32,possible_truncated
+168794,Ossilife 750mg/50mg/250mg Tablet,132,possible_truncated
+168929,Oflawik F 200mg/200mg Tablet,56,exact
+169068,Osteoval D 50mg/750mg/250mg Tablet,32,possible_truncated
+169068,Osteoval D 50mg/750mg/250mg Tablet,132,possible_truncated
+169095,Orozest 50mg/750mg/250mg Tablet,32,possible_truncated
+169095,Orozest 50mg/750mg/250mg Tablet,132,possible_truncated
+169480,Ostokyn 50mg/750mg/250mg Tablet,32,possible_truncated
+169480,Ostokyn 50mg/750mg/250mg Tablet,132,possible_truncated
+169758,Outnac SP 50mg/325mg/15mg Tablet,133,possible_truncated
+170026,Opepti DP 50mg/325mg/10mg Tablet,133,possible_truncated
+170059,Orthomox 50mg/750mg/250mg Tablet,32,possible_truncated
+170059,Orthomox 50mg/750mg/250mg Tablet,132,possible_truncated
+170206,Osys F 200mg/200mg Tablet,56,exact
+170209,Osteofol GM 50mg/750mg/250mg Capsule,32,possible_truncated
+170209,Osteofol GM 50mg/750mg/250mg Capsule,132,possible_truncated
+170211,Otel GM 50mg/750mg/250mg Tablet,32,possible_truncated
+170211,Otel GM 50mg/750mg/250mg Tablet,132,possible_truncated
+170357,Overnac SP 50mg/325mg/10mg Tablet,133,possible_truncated
+170493,Orthopax 50mg/325mg/32.5mg Tablet,133,possible_truncated
+170618,Osthemax GM 50mg/750mg/250mg Tablet,32,possible_truncated
+170618,Osthemax GM 50mg/750mg/250mg Tablet,132,possible_truncated
+170668,Orviflu 5mg/325mg/5mg Tablet,101,possible_truncated
+171329,Ostothaks GM 20mg/50mg/100mg Tablet,32,possible_truncated
+171329,Ostothaks GM 20mg/50mg/100mg Tablet,132,possible_truncated
+172218,Oskrit F 200mg/200mg Tablet,56,exact
+172219,Ophar F 200mg/200mg Tablet,56,exact
+174037,Pepsigard-P Suspension,18,exact
+175408,Piratab Forte 60mg/800mg/5mg Tablet,64,exact
+175970,Piracet Plus Tablet,64,exact
+177249,Phenta 5mg/500mg/5mg Tablet,101,possible_truncated
+177584,Pinkold D 5mg/2mg/10mg Tablet,77,possible_truncated
+177584,Pinkold D 5mg/2mg/10mg Tablet,78,possible_truncated
+177584,Pinkold D 5mg/2mg/10mg Tablet,87,possible_truncated
+177584,Pinkold D 5mg/2mg/10mg Tablet,92,possible_truncated
+177584,Pinkold D 5mg/2mg/10mg Tablet,96,possible_truncated
+177835,Padigesic SP 50mg/325mg/10mg Tablet,133,possible_truncated
+178145,Pavlozide 250mg/5mg Tablet,108,exact
+178553,Pcp Forte 5mg/325mg/5mg Tablet,101,possible_truncated
+179048,Pepdic Plus 50mg/500mg/10mg Tablet,133,possible_truncated
+179315,Pepsigard-P Suspension,18,exact
+179405,P-Bone 750mg/50mg/250mg Capsule,32,possible_truncated
+179405,P-Bone 750mg/50mg/250mg Capsule,132,possible_truncated
+180167,Pdk Plus 50mg/500mg/10mg Tablet,133,possible_truncated
+182129,Pelcold 5mg/325mg/5mg Tablet,101,possible_truncated
+182345,Padiser 50mg/500mg/10mg Tablet,133,possible_truncated
+183883,Qtgesic D 50mg/325mg/10mg Tablet,133,possible_truncated
+184000,Qukfen Dsp 50mg/325mg/15mg Tablet,133,possible_truncated
+184524,Robid 50mg/300mg Injection,151,exact
+184578,Ranispas NF 10mg/10mg Tablet,10,exact
+185475,Recool Eye Drop,98,exact
+185606,Rhinocet D Tablet,102,exact
+186091,Realjoint 50mg/750mg/250mg Tablet,32,possible_truncated
+186091,Realjoint 50mg/750mg/250mg Tablet,132,possible_truncated
+186121,Rosejoint 50mg/750mg/250mg Tablet,32,possible_truncated
+186121,Rosejoint 50mg/750mg/250mg Tablet,132,possible_truncated
+186450,R Cold Plus 5mg/325mg/5mg Tablet,101,possible_truncated
+186493,Renol 10 mg/10 mg Tablet,10,exact
+187157,Rezost 50mg/750mg/250mg Tablet,32,possible_truncated
+187157,Rezost 50mg/750mg/250mg Tablet,132,possible_truncated
+187309,Remkalt 5mg/500mg/5mg Tablet,101,possible_truncated
+187586,Rhimo 5mg/500mg/5mg Tablet,101,possible_truncated
+188372,Rinostat L 2.5mg/10mg Tablet,103,exact
+188585,Respolite St 100mg/30mg/2mg Syrup,112,possible_truncated
+188968,Resway 5mg/2mg/10mg Soft Gelatin Capsule,77,possible_truncated
+188968,Resway 5mg/2mg/10mg Soft Gelatin Capsule,78,possible_truncated
+188968,Resway 5mg/2mg/10mg Soft Gelatin Capsule,87,possible_truncated
+188968,Resway 5mg/2mg/10mg Soft Gelatin Capsule,92,possible_truncated
+188968,Resway 5mg/2mg/10mg Soft Gelatin Capsule,96,possible_truncated
+189179,Reeca D 50mg/750mg/250mg Tablet,32,possible_truncated
+189179,Reeca D 50mg/750mg/250mg Tablet,132,possible_truncated
+189224,Rinogard Forte 2mg/500mg/10mg Tablet,122,possible_truncated
+189308,Relizine P Tablet,103,exact
+189391,Relitase Plus 50mg/500mg/10mg Tablet,133,possible_truncated
+189494,Rycez D 10mg/10mg Tablet,102,exact
+189940,Rhinowell Plus 5mg/325mg/5mg Tablet,103,exact
+189940,Rhinowell Plus 5mg/325mg/5mg Tablet,104,possible_truncated
+189940,Rhinowell Plus 5mg/325mg/5mg Tablet,105,possible_truncated
+189940,Rhinowell Plus 5mg/325mg/5mg Tablet,107,possible_truncated
+190006,Rinomune Tablet,103,exact
+190103,Riaser DP 50mg/325mg/10mg Tablet,133,possible_truncated
+190198,Rinzi 5mg/5mg/325mg Tablet,103,exact
+190198,Rinzi 5mg/5mg/325mg Tablet,104,possible_truncated
+190198,Rinzi 5mg/5mg/325mg Tablet,105,possible_truncated
+190198,Rinzi 5mg/5mg/325mg Tablet,107,possible_truncated
+190505,Rhinokast AM 75mg/5mg/10mg Tablet,106,possible_truncated
+190505,Rhinokast AM 75mg/5mg/10mg Tablet,107,possible_truncated
+190543,Rinolife Plus 5mg/325mg/5mg Tablet,101,possible_truncated
+190579,Repsol SP 50mg/325mg/15mg Tablet,133,possible_truncated
+190942,Relief-SD 50mg/500mg/10mg Tablet,133,possible_truncated
+191153,Rensamin GM 50mg/750mg/250mg Tablet,32,possible_truncated
+191153,Rensamin GM 50mg/750mg/250mg Tablet,132,possible_truncated
+191853,Rithmax 1mg/125mg/2.5mg Syrup,122,possible_truncated
+193224,Rotodic P 50mg/325mg/10mg Tablet,133,possible_truncated
+193426,Regenford 750mg/50mg/250mg Tablet,32,possible_truncated
+193426,Regenford 750mg/50mg/250mg Tablet,132,possible_truncated
+193454,Richie K Plus 50mg/500mg/10mg Tablet,133,possible_truncated
+193666,Rbcold 5mg/500mg/5mg Tablet,101,possible_truncated
+194180,Rinwiz GM 750mg/50mg/250mg Tablet,32,possible_truncated
+194180,Rinwiz GM 750mg/50mg/250mg Tablet,132,possible_truncated
+195745,Recuff D 5mg/2mg/10mg Tablet,77,possible_truncated
+195745,Recuff D 5mg/2mg/10mg Tablet,78,possible_truncated
+195745,Recuff D 5mg/2mg/10mg Tablet,87,possible_truncated
+195745,Recuff D 5mg/2mg/10mg Tablet,92,possible_truncated
+195745,Recuff D 5mg/2mg/10mg Tablet,96,possible_truncated
+195907,Ridflu 5mg/325mg/5mg Tablet,101,possible_truncated
+196003,Rikofen SP 50mg/325mg/15mg Tablet,133,possible_truncated
+196118,Relimoov SP 50mg/325mg/10mg Tablet,133,possible_truncated
+196356,Re Pair 750mg/50mg/250mg Tablet,32,possible_truncated
+196356,Re Pair 750mg/50mg/250mg Tablet,132,possible_truncated
+196741,Revadase 50mg/325mg/10mg Tablet,133,possible_truncated
+196815,Respy BX FT 8mg/4mg/200mg Tablet,118,possible_truncated
+197279,Rosegesic SP 50mg/325mg/15mg Tablet,133,possible_truncated
+197372,Ricdic SP 50mg/325mg/15mg Tablet,133,possible_truncated
+197526,Rhinoza AM 75mg/5mg/10mg Tablet,106,possible_truncated
+197526,Rhinoza AM 75mg/5mg/10mg Tablet,107,possible_truncated
+197586,Rovflame SP 50mg/325mg/10mg Tablet,133,possible_truncated
+197987,Rynac SP 50mg/325mg/10mg Tablet,133,possible_truncated
+198048,Razdiclo SP 50mg/500mg/15mg Tablet,133,possible_truncated
+198146,Relkryp SP 50mg/325mg/10mg Tablet,133,possible_truncated
+199459,Ropgesic Plus 50mg/325mg/15mg Tablet,133,possible_truncated
+199552,Sinarest LP New Tablet,103,exact
+199915,Sino Plus Tablet,103,exact
+200388,Spafast D 2mg/37.5mg Injection,134,exact
+200572,Solvin Decongestant Syrup Sugar Free,111,exact
+200944,Starboel 2.5mg/5mg/10mg Tablet,7,possible_truncated
+201364,Sucral D Suspension,18,exact
+201379,Sucrafil DS Oral Suspension,18,exact
+201538,Sologesic Cold Tablet,103,exact
+201655,Saricold 5mg/325mg/10mg Tablet,101,possible_truncated
+201745,S-Cold 2mg/500mg/5mg Tablet,122,possible_truncated
+201865,StayHappi Ambroxol+Levocetirizine+Montelukast 75mg/5mg/10mg Tablet,106,possible_truncated
+201865,StayHappi Ambroxol+Levocetirizine+Montelukast 75mg/5mg/10mg Tablet,107,possible_truncated
+201907,Synoflam 50mg/325mg/10mg Tablet,133,possible_truncated
+201948,Sizler Cold Oral Suspension,103,exact
+202132,Solvin Decongestant Syrup,111,exact
+202265,Srd Plus 50mg/325mg/10mg Tablet,133,possible_truncated
+202591,Sparnac SP 50mg/325mg/15mg Tablet,133,possible_truncated
+202827,Surdex 4mg/500mg/5mg Tablet,122,possible_truncated
+202924,Shreyzid Syrup,18,exact
+202946,Sedase Plus 50mg/500mg/10mg Tablet,133,possible_truncated
+203269,StayHappi Phenylephrine+Chlorpheniramine Maleate+Dextromethorphan Hydrobromide 5mg/2mg/10mg Syrup,77,possible_truncated
+203269,StayHappi Phenylephrine+Chlorpheniramine Maleate+Dextromethorphan Hydrobromide 5mg/2mg/10mg Syrup,78,possible_truncated
+203269,StayHappi Phenylephrine+Chlorpheniramine Maleate+Dextromethorphan Hydrobromide 5mg/2mg/10mg Syrup,87,possible_truncated
+203269,StayHappi Phenylephrine+Chlorpheniramine Maleate+Dextromethorphan Hydrobromide 5mg/2mg/10mg Syrup,92,possible_truncated
+203269,StayHappi Phenylephrine+Chlorpheniramine Maleate+Dextromethorphan Hydrobromide 5mg/2mg/10mg Syrup,96,possible_truncated
+203381,StayHappi Glucosamine+Diacerein+Methyl Sulfonyl Methane 750mg/50mg/250mg Tablet,32,possible_truncated
+203381,StayHappi Glucosamine+Diacerein+Methyl Sulfonyl Methane 750mg/50mg/250mg Tablet,132,possible_truncated
+203412,Sedoril P 1mg/125mg/2.5mg Drop,122,possible_truncated
+203500,Synodox 2mg/500mg/10mg Tablet,122,possible_truncated
+203558,Seram Plus 50mg/325mg/10mg Tablet,133,possible_truncated
+203565,Stonark-5 AX Solution,46,exact
+203599,Sitrizin Cold 5mg/500mg/5mg Tablet,101,possible_truncated
+203840,StayHappi Diclofenac+Paracetamol+Serratiopeptidase 50mg/325mg/10mg Tablet,133,possible_truncated
+204004,Struma 50mg/325mg/10mg Tablet,133,possible_truncated
+204067,Surgicold Tablet,103,exact
+204129,Sinact 5mg/500mg/60mg Tablet,101,possible_truncated
+204504,Setcold 5mg/325mg/10mg Tablet,101,possible_truncated
+204810,Seravir DP 50mg/325mg/10mg Tablet,133,possible_truncated
+204862,Sprucold 5mg/5mg/500mg Tablet,103,exact
+204862,Sprucold 5mg/5mg/500mg Tablet,104,possible_truncated
+204862,Sprucold 5mg/5mg/500mg Tablet,105,possible_truncated
+204862,Sprucold 5mg/5mg/500mg Tablet,107,possible_truncated
+205495,Seramac DP 50mg/325mg/10mg Tablet,133,possible_truncated
+205651,Scot SP 50mg/325mg/10mg Tablet,133,possible_truncated
+205744,Serditer P 50mg/325mg/10mg Tablet,133,possible_truncated
+205752,Serit DP 50mg/325mg/10mg Tablet,133,possible_truncated
+206091,Seridox DP 50mg/325mg/10mg Tablet,133,possible_truncated
+206329,Smodace GM 750mg/50mg/250mg Tablet,32,possible_truncated
+206329,Smodace GM 750mg/50mg/250mg Tablet,132,possible_truncated
+206364,Sedoril Kid 2mg/125mg/2.5mg Syrup,122,possible_truncated
+206376,Sbcold 5mg/500mg/5mg Tablet,101,possible_truncated
+206452,Sweep Plus 50mg/500mg/10mg Tablet,133,possible_truncated
+206681,StayHappi Clindamycin+Zinc acetate Cream,30,exact
+206687,Scotgesic SP 50mg/325mg/10mg Tablet,133,possible_truncated
+206747,Slibnac SP 50mg/325mg/15mg Tablet,133,possible_truncated
+206951,Spnfast SP 50mg/325mg/10mg Tablet,133,possible_truncated
+207013,Serofin-TH Injection,134,exact
+207125,Salinac SP 50mg/325mg/10mg Tablet,133,possible_truncated
+207220,Seramol DP 50mg/325mg/15mg Tablet,133,possible_truncated
+207376,Serafam D 50mg/325mg/15mg Tablet,133,possible_truncated
+207410,Serimet DP 50mg/325mg/10mg Tablet,133,possible_truncated
+207473,Shacold Plus 5mg/325mg/5mg Tablet,101,possible_truncated
+207513,Seen 500mg/25mg/5mg Tablet,122,possible_truncated
+207814,Stencerin GM 750mg/50mg/250mg Tablet,32,possible_truncated
+207814,Stencerin GM 750mg/50mg/250mg Tablet,132,possible_truncated
+207919,Sernzy 50mg/325mg/10mg Tablet,133,possible_truncated
+207935,Syrmac GM 50mg/750mg/250mg Tablet,32,possible_truncated
+207935,Syrmac GM 50mg/750mg/250mg Tablet,132,possible_truncated
+207943,Spasrem 2.5mg/5mg/10mg Tablet,7,possible_truncated
+207983,Sidoflam 50mg/325mg/15mg Tablet,133,possible_truncated
+208220,StayHappi Clidinium+Chlordiazepoxide+Dicyclomine 2.5mg/5mg/10mg Tablet,7,possible_truncated
+208279,Sakit MR 50mg/325mg/250mg Tablet,133,possible_truncated
+208456,Sery DP 50mg/500mg/10mg Tablet,133,possible_truncated
+208502,Saarin Gsm 50mg/750mg/250mg Tablet,32,possible_truncated
+208502,Saarin Gsm 50mg/750mg/250mg Tablet,132,possible_truncated
+208577,Scotcuf M 15mg/50mg/2.5mg Tablet,110,possible_truncated
+208577,Scotcuf M 15mg/50mg/2.5mg Tablet,114,possible_truncated
+208577,Scotcuf M 15mg/50mg/2.5mg Tablet,115,possible_truncated
+208577,Scotcuf M 15mg/50mg/2.5mg Tablet,116,possible_truncated
+208631,StayHappi Ambroxol+Guaifenesin+Terbutaline 15mg/50mg/1.25mg Syrup,110,possible_truncated
+208631,StayHappi Ambroxol+Guaifenesin+Terbutaline 15mg/50mg/1.25mg Syrup,114,possible_truncated
+208631,StayHappi Ambroxol+Guaifenesin+Terbutaline 15mg/50mg/1.25mg Syrup,115,possible_truncated
+208631,StayHappi Ambroxol+Guaifenesin+Terbutaline 15mg/50mg/1.25mg Syrup,116,possible_truncated
+208655,Shacold 500mg/25mg/5mg Tablet,122,possible_truncated
+208657,Sur-D Oral Suspension,18,exact
+208740,Spaxate O 200mg/200mg Tablet,56,exact
+208750,Shotnac SP 50mg/325mg/10mg Tablet,133,possible_truncated
+208812,Serrova DP 50mg/500mg/10mg Tablet,133,possible_truncated
+208898,Sft D Syrup,18,exact
+208911,Sbcold Plus 2mg/500mg/5mg Tablet,122,possible_truncated
+208936,Stilcold 5mg/325mg/5mg Tablet,101,possible_truncated
+208943,Synaxil 2mg/325mg/10mg Tablet,122,possible_truncated
+209028,Shrirest Cold 5mg/325mg/5mg Tablet,101,possible_truncated
+209080,SDP Plus 50mg/500mg/10mg Tablet,133,possible_truncated
+209303,Segflam SP 50mg/325mg/10mg Tablet,133,possible_truncated
+209649,Serex AM 75mg/5mg/10mg Tablet,106,possible_truncated
+209649,Serex AM 75mg/5mg/10mg Tablet,107,possible_truncated
+209669,Sefdic SP 50mg/500mg/10mg Tablet,133,possible_truncated
+209734,Sneazend Tablet,103,exact
+209796,Stericlo SP 50mg/325mg/15mg Tablet,133,possible_truncated
+209838,Serok DP 50mg/325mg/10mg Tablet,133,possible_truncated
+209850,Synotech DPS 50mg/325mg/10mg Tablet,133,possible_truncated
+210001,Sen Kuff 5mg/2mg/10mg Tablet,77,possible_truncated
+210001,Sen Kuff 5mg/2mg/10mg Tablet,78,possible_truncated
+210001,Sen Kuff 5mg/2mg/10mg Tablet,87,possible_truncated
+210001,Sen Kuff 5mg/2mg/10mg Tablet,92,possible_truncated
+210001,Sen Kuff 5mg/2mg/10mg Tablet,96,possible_truncated
+210068,Seravin P 50mg/500mg/15mg Tablet,133,possible_truncated
+210228,Sarine G 50mg/750mg/250mg Tablet,32,possible_truncated
+210228,Sarine G 50mg/750mg/250mg Tablet,132,possible_truncated
+210350,Seranzic P 50mg/325mg/15mg Tablet,133,possible_truncated
+210362,Senacold 5mg/325mg/5mg Tablet,101,possible_truncated
+210442,Scot Joint 50mg/750mg/250mg Tablet,32,possible_truncated
+210442,Scot Joint 50mg/750mg/250mg Tablet,132,possible_truncated
+210603,Saltol Plus 15mg/50mg/1mg Liquid,110,possible_truncated
+210603,Saltol Plus 15mg/50mg/1mg Liquid,114,possible_truncated
+210603,Saltol Plus 15mg/50mg/1mg Liquid,115,possible_truncated
+210603,Saltol Plus 15mg/50mg/1mg Liquid,116,possible_truncated
+210873,Smodic SP 50mg/325mg/15mg Tablet,133,possible_truncated
+210944,Synarcin 1mg/125mg/2.5mg Drop,122,possible_truncated
+210964,Sep P 50mg/500mg/10mg Tablet,133,possible_truncated
+211007,StayHappi Ammonium Chloride+Bromhexine+Dextromethorphan Hydrobromide+Menthol 50mg/4mg/5mg/2.5mg Syrup,118,possible_truncated
+211160,Stop Cuf 5mg/2mg/10mg Tablet,77,possible_truncated
+211160,Stop Cuf 5mg/2mg/10mg Tablet,78,possible_truncated
+211160,Stop Cuf 5mg/2mg/10mg Tablet,87,possible_truncated
+211160,Stop Cuf 5mg/2mg/10mg Tablet,92,possible_truncated
+211160,Stop Cuf 5mg/2mg/10mg Tablet,96,possible_truncated
+211384,Sakit SP 50mg/325mg/15mg Tablet,133,possible_truncated
+211480,Serrag DP 50mg/325mg/10mg Tablet,133,possible_truncated
+211548,Scotcold 5mg/325mg/5mg Tablet,101,possible_truncated
+211846,Seridase P 50mg/500mg/15mg Tablet,133,possible_truncated
+212005,Sestra Plus 50mg/325mg/10mg Tablet,133,possible_truncated
+212013,Sconac SP 50mg/325mg/15mg Tablet,133,possible_truncated
+212048,Syzer DP 50mg/325mg/10mg Tablet,133,possible_truncated
+212089,Synabron Forte 8mg/2mg/100mg Tablet,118,possible_truncated
+212610,Stonark-2 AX Solution,46,exact
+212662,Shaldase Plus 50mg/325mg/15mg Tablet,133,possible_truncated
+212922,Sulfoap DG 750mg/50mg/250mg Tablet,32,possible_truncated
+212922,Sulfoap DG 750mg/50mg/250mg Tablet,132,possible_truncated
+213257,Serael DP 50mg/325mg/10mg Tablet,133,possible_truncated
+213462,Snowbeta 5mg/325mg/5mg Tablet,101,possible_truncated
+213747,Serroz DP 50mg/325mg/15mg Tablet,133,possible_truncated
+213750,Sazodol SP 50mg/325mg/10mg Tablet,133,possible_truncated
+213807,Siacold Plus 5mg/500mg/30mg Tablet,101,possible_truncated
+214131,Sardilop 4mg/50mg/2.5mg/1.25mg Expectorant,118,possible_truncated
+214207,Setcerin GM 750mg/50mg/250mg Tablet,32,possible_truncated
+214207,Setcerin GM 750mg/50mg/250mg Tablet,132,possible_truncated
+214219,Scorien GM 50mg/750mg/750mcg Tablet,32,possible_truncated
+214219,Scorien GM 50mg/750mg/750mcg Tablet,132,possible_truncated
+214519,Sacspas 2.5mg/5mg/10mg Tablet,7,possible_truncated
+214583,Sapgesic SP 50mg/325mg/15mg Tablet,133,possible_truncated
+214687,Sodenac SP 50mg/325mg/10mg Tablet,133,possible_truncated
+215170,Tinzit Tablet,64,exact
+215469,Tinfal Plus Solution,46,exact
+215514,Tencol Plus 5mg/500mg/10mg Tablet,101,possible_truncated
+216578,TusQ-P 1mg/125mg/2.5mg Syrup,122,possible_truncated
+217819,Tusqe D 5mg/2mg/10mg Syrup,77,possible_truncated
+217819,Tusqe D 5mg/2mg/10mg Syrup,78,possible_truncated
+217819,Tusqe D 5mg/2mg/10mg Syrup,87,possible_truncated
+217819,Tusqe D 5mg/2mg/10mg Syrup,92,possible_truncated
+217819,Tusqe D 5mg/2mg/10mg Syrup,96,possible_truncated
+218214,Tricosilk Solution,46,exact
+218419,TD Joint 50mg/750mg/250mg Tablet,32,possible_truncated
+218419,TD Joint 50mg/750mg/250mg Tablet,132,possible_truncated
+218432,Turant 500mg/25mg/5mg Tablet,122,possible_truncated
+218460,Thioage-D Injection,134,exact
+219035,Trumpcold Tablet,103,exact
+219287,Thymoflam 50mg/325mg/15mg Tablet,133,possible_truncated
+219459,Tricosilk Max Solution,46,exact
+220305,Tancold 5mg/325mg/5mg Tablet,101,possible_truncated
+221204,Trizine P 5mg/325mg/10mg Tablet,101,possible_truncated
+221607,Tizy Plus 50mg/325mg/2mg Tablet,133,possible_truncated
+221914,Top DPS 50mg/325mg/10mg Tablet,133,possible_truncated
+222243,Triact Plus 5mg/500mg/50mg Tablet,101,possible_truncated
+222246,Thioser D 2mg/37.5mg Injection,134,exact
+222470,Thermaset C 5mg/5mg/325mg Tablet,103,exact
+222470,Thermaset C 5mg/5mg/325mg Tablet,104,possible_truncated
+222470,Thermaset C 5mg/5mg/325mg Tablet,105,possible_truncated
+222470,Thermaset C 5mg/5mg/325mg Tablet,107,possible_truncated
+223242,Topinex AM Lotion,46,exact
+223615,Tharmal S 2mg/325mg/5mg Tablet,122,possible_truncated
+224120,TLP 37.5mg/325mg/8mg Tablet,156,possible_truncated
+224134,Tricoflam SP 50mg/325mg/15mg Tablet,133,possible_truncated
+224647,Take Off Plus 50mg/325mg/15mg Tablet,133,possible_truncated
+225034,Tridon Syrup,102,exact
+225267,Trypo DP 50mg/325mg/50000IU Tablet,133,possible_truncated
+225379,Tussnil A 30mg/100mg/1.25mg Syrup,110,possible_truncated
+225379,Tussnil A 30mg/100mg/1.25mg Syrup,114,possible_truncated
+225379,Tussnil A 30mg/100mg/1.25mg Syrup,115,possible_truncated
+225379,Tussnil A 30mg/100mg/1.25mg Syrup,116,possible_truncated
+226580,Tyto Sugar Free Syrup,102,exact
+226819,Trypticold 5mg/10mg/325mg Tablet,103,exact
+226819,Trypticold 5mg/10mg/325mg Tablet,104,possible_truncated
+226819,Trypticold 5mg/10mg/325mg Tablet,105,possible_truncated
+226819,Trypticold 5mg/10mg/325mg Tablet,107,possible_truncated
+226900,Teezkof Syrup,102,exact
+227320,Tecold 5mg/325mg/5mg Tablet,101,possible_truncated
+227428,Tosway DP 50mg/325mg/10mg Tablet,133,possible_truncated
+227464,Tripow 50mg/325mg/2mg Tablet,133,possible_truncated
+228440,Tidifenac SP 50mg/325mg/10mg Tablet,133,possible_truncated
+230219,Unicarbazan Forte Tablet,108,exact
+230239,Unicarbazan Forte Tablet,108,exact
+230448,Urivel O 200mg/200mg Tablet,56,exact
+230449,Urifree-O Tablet,56,exact
+230452,Urinet O Tablet,56,exact
+230517,U Mom 50mg/600mg Tablet,57,exact
+230583,Uvnil D 2.5mg/10mg Tablet,103,exact
+230648,Unicarbazan Forte Tablet,108,exact
+230676,Urisol O 200 mg/200 mg Tablet,56,exact
+230729,Unifen MR 50mg/325mg/500mg Tablet,133,possible_truncated
+230876,Uripain OF 200mg/200mg Tablet,56,exact
+230886,UT Spas O 200mg/200mg Tablet,56,exact
+231063,Uribolt-O Tablet,56,exact
+231162,Unijoint GM 750mg/50mg/250mg Tablet,32,possible_truncated
+231162,Unijoint GM 750mg/50mg/250mg Tablet,132,possible_truncated
+231334,Ucoprein GM 50mg/750mg/250mg Tablet,32,possible_truncated
+231334,Ucoprein GM 50mg/750mg/250mg Tablet,132,possible_truncated
+231363,Unijoint DN 750mg/50mg/250mg Tablet,32,possible_truncated
+231363,Unijoint DN 750mg/50mg/250mg Tablet,132,possible_truncated
+231366,Urisort O 200mg/200mg Tablet,56,exact
+231411,Urozet O 200mg/200mg Tablet,56,exact
+231457,Urinorm O 200mg/200mg Tablet,56,exact
+231474,Urixy-O Tablet,56,exact
+231765,Urinage-O 200mg/200mg Tablet,56,exact
+232108,Urinin O 200mg/200mg Tablet,56,exact
+232207,Uniflag DP 50mg/325mg/10mg Tablet,133,possible_truncated
+232662,Ugflam SP 50mg/325mg/10mg Tablet,133,possible_truncated
+232748,Udiclo SP 50mg/325mg/15mg Tablet,133,possible_truncated
+232955,Ucosate M 50mg/750mg/250mg Tablet,32,possible_truncated
+232955,Ucosate M 50mg/750mg/250mg Tablet,132,possible_truncated
+233050,Uastaflam 50mg/325mg/15mg Tablet,133,possible_truncated
+233185,Utzy PP 500mg/25mg/2mg Tablet,122,possible_truncated
+233719,Ventocore AX 75mg/5mg/10mg Tablet,106,possible_truncated
+233719,Ventocore AX 75mg/5mg/10mg Tablet,107,possible_truncated
+234091,Ventex Forte 100mg/2.5mg/8mg Tablet,114,possible_truncated
+234091,Ventex Forte 100mg/2.5mg/8mg Tablet,116,possible_truncated
+234473,Vrichest Cold 1mg/125mg/2.5mg Syrup,122,possible_truncated
+234693,Vilcold Z Tablet,103,exact
+235064,Volter SP 50mg/325mg/10mg Tablet,133,possible_truncated
+235232,Ventex 50mg/1.25mg/2mg Syrup,114,possible_truncated
+235232,Ventex 50mg/1.25mg/2mg Syrup,116,possible_truncated
+235251,Vaidik 50mg/325mg/10mg Tablet,133,possible_truncated
+235338,Vanzoflam 50mg/325mg/15mg Tablet,133,possible_truncated
+235400,Velmont AX 75mg/5mg/10mg Tablet SR,106,possible_truncated
+235400,Velmont AX 75mg/5mg/10mg Tablet SR,107,possible_truncated
+235412,Vinkold Tablet,103,exact
+235414,Votriz-Cold Tablet,103,exact
+235571,Vocetin Cold 5mg/5mg/325mg Tablet,103,exact
+235571,Vocetin Cold 5mg/5mg/325mg Tablet,104,possible_truncated
+235571,Vocetin Cold 5mg/5mg/325mg Tablet,105,possible_truncated
+235571,Vocetin Cold 5mg/5mg/325mg Tablet,107,possible_truncated
+235605,Vexidol Plus 50mg/325mg/10mg Tablet,133,possible_truncated
+235657,Visrin GM 50mg/750mg/250mg Tablet,32,possible_truncated
+235657,Visrin GM 50mg/750mg/250mg Tablet,132,possible_truncated
+235671,Venorex DX Syrup,102,exact
+235918,Ventora AX 75mg/5mg/10mg Tablet,106,possible_truncated
+235918,Ventora AX 75mg/5mg/10mg Tablet,107,possible_truncated
+235938,Vovifen SP 50mg/325mg/10mg Tablet,133,possible_truncated
+236153,Voiznac SP 50mg/325mg/15mg Tablet,133,possible_truncated
+236276,Vicoflam SP 50mg/325mg/15mg Tablet,133,possible_truncated
+236690,Volrin TH 2mg/37.5mg Injection,134,exact
+236936,Varndic Plus 50mg/325mg/10mg Tablet,133,possible_truncated
+237048,Vaxcot 5mg/325mg/5mg Tablet,101,possible_truncated
+237050,Voxila O 200mg/200mg Tablet,56,exact
+237184,Vanflam SP 50mg/325mg/15mg Tablet,133,possible_truncated
+237282,Vognac DGM 50mg/750mg/250mg Tablet,32,possible_truncated
+237282,Vognac DGM 50mg/750mg/250mg Tablet,132,possible_truncated
+237421,Vitacart GM 50mg/750mg/250mg Tablet,32,possible_truncated
+237421,Vitacart GM 50mg/750mg/250mg Tablet,132,possible_truncated
+237425,Voricold 5mg/325mg/10mg Tablet,101,possible_truncated
+237633,Vedcold Plus 5mg/325mg/10mg Tablet,101,possible_truncated
+237919,Vilcold Z Syrup,103,exact
+238169,Vorivo SP 50mg/325mg/10mg Tablet,133,possible_truncated
+238565,Venzicold 5mg/325mg/5mg Tablet,101,possible_truncated
+238801,Vinmac GM 50mg/750mg/250mg Tablet,32,possible_truncated
+238801,Vinmac GM 50mg/750mg/250mg Tablet,132,possible_truncated
+238821,Vivejoint 50mg/750mg/250mg Tablet,32,possible_truncated
+238821,Vivejoint 50mg/750mg/250mg Tablet,132,possible_truncated
+239179,Vosnac SP 50mg/325mg/15mg Tablet,133,possible_truncated
+239332,Vedcold 5mg/325mg/5mg Tablet,101,possible_truncated
+239488,Vcerein GM 50mg/750mg/250mg Tablet,32,possible_truncated
+239488,Vcerein GM 50mg/750mg/250mg Tablet,132,possible_truncated
+239551,Voxadol O 200mg/200mg Tablet,56,exact
+239874,Vanajoint M 50mg/750mg/250mg Capsule,32,possible_truncated
+239874,Vanajoint M 50mg/750mg/250mg Capsule,132,possible_truncated
+240065,Vognac SP 50mg/325mg/10mg Tablet,133,possible_truncated
+240112,Volrin SP 50mg/325mg/15mg Tablet,133,possible_truncated
+240328,Vorinac SP 50mg/325mg/10mg Tablet,133,possible_truncated
+240511,Voxsra DP 50mg/325mg/10mg Tablet,133,possible_truncated
+240542,Valjn Plus 50mg/325mg/15mg Tablet,133,possible_truncated
+240958,Valflam SP 50mg/325mg/15mg Tablet,133,possible_truncated
+241051,Vepoxid CD 2.5mg/5mg/10mg Tablet,7,possible_truncated
+241334,Vitofenac SP 50mg/325mg/15mg Tablet,133,possible_truncated
+241366,Vovituf SP 50mg/325mg/10mg Tablet,133,possible_truncated
+241721,Wancold Plus 2mg/500mg/10mg Tablet,122,possible_truncated
+241805,Waynac SP 50mg/325mg/10mg Tablet,133,possible_truncated
+241890,Wemo Plus 75mg/5mg/10mg Tablet,106,possible_truncated
+241890,Wemo Plus 75mg/5mg/10mg Tablet,107,possible_truncated
+241925,Wicet Plus 5mg/60mg/30mg Tablet,106,possible_truncated
+241925,Wicet Plus 5mg/60mg/30mg Tablet,107,possible_truncated
+241951,Winflu 5mg/10mg/325mg Tablet,103,exact
+241951,Winflu 5mg/10mg/325mg Tablet,104,possible_truncated
+241951,Winflu 5mg/10mg/325mg Tablet,105,possible_truncated
+241951,Winflu 5mg/10mg/325mg Tablet,107,possible_truncated
+241983,Wartus D 5mg/2mg/10mg Soft Gelatin Capsule,77,possible_truncated
+241983,Wartus D 5mg/2mg/10mg Soft Gelatin Capsule,78,possible_truncated
+241983,Wartus D 5mg/2mg/10mg Soft Gelatin Capsule,87,possible_truncated
+241983,Wartus D 5mg/2mg/10mg Soft Gelatin Capsule,92,possible_truncated
+241983,Wartus D 5mg/2mg/10mg Soft Gelatin Capsule,96,possible_truncated
+242206,Well SP 50mg/325mg/15mg Tablet,133,possible_truncated
+242267,Webflu Plus 5mg/500mg/5mg Tablet,101,possible_truncated
+242275,Wellnac SP 50mg/325mg/10mg Tablet,133,possible_truncated
+242299,Worflav-O Tablet,56,exact
+242430,Walfen P 50mg/125mg Tablet,125,exact
+242575,Wifi D Syrup,102,exact
+242763,Waywin 5mg/325mg/5mg Tablet,101,possible_truncated
+242805,Welcerin GM 50mg/750mg/250mg Tablet,32,possible_truncated
+242805,Welcerin GM 50mg/750mg/250mg Tablet,132,possible_truncated
+242822,Willser DP 50mg/325mg/10mg Tablet,133,possible_truncated
+242971,Wancold 5mg/325mg/5mg Tablet,101,possible_truncated
+242996,Wexate O 200mg/200mg Tablet,56,exact
+243149,Welcono 5mg/5mg/325mg Tablet,103,exact
+243149,Welcono 5mg/5mg/325mg Tablet,104,possible_truncated
+243149,Welcono 5mg/5mg/325mg Tablet,105,possible_truncated
+243149,Welcono 5mg/5mg/325mg Tablet,107,possible_truncated
+243366,Waydif SP 50mg/325mg/10mg Tablet,133,possible_truncated
+243428,Wisnac SP 50mg/500mg/10mg Tablet,133,possible_truncated
+243979,Xerofast SP 50mg/325mg/10mg Tablet,133,possible_truncated
+244066,Xany SP 50mg/500mg/10mg Tablet,133,possible_truncated
+244858,Xenspas 10mg/10mg Tablet,10,exact
+245206,Xynosure SP 50mg/325mg/15mg Tablet,133,possible_truncated
+245855,Yama SP 50mg/325mg/15mg Tablet,133,possible_truncated
+245867,Yourglu DM 50mg/750mg/250mg Tablet,32,possible_truncated
+245867,Yourglu DM 50mg/750mg/250mg Tablet,132,possible_truncated
+245896,Yezdi SP 50mg/325mg/15mg Tablet,133,possible_truncated
+246049,Yanicold 5mg/325mg/10mg Tablet,101,possible_truncated
+246111,Yocoflex GM 50mg/500mg/50mg Tablet,32,possible_truncated
+246111,Yocoflex GM 50mg/500mg/50mg Tablet,132,possible_truncated
+246396,Zenflox-UTI Tablet,56,exact
+246703,Zanocin F 200 mg/200 mg Tablet,56,exact
+246884,Zandril 2.5mg/500mg/5mg Tablet,122,possible_truncated
+247000,Zyncet-D Tablet,102,exact
+247279,Zeropecia 5% Solution,46,exact
+247437,Zovaflam 50mg/325mg/10mg Tablet,133,possible_truncated
+247758,Zero Pain SP 50mg/325mg/15mg Tablet,133,possible_truncated
+247795,Zetrion-Plus Tablet,103,exact
+248077,Zedrin Plus 5mg/500mg/5mg Tablet,101,possible_truncated
+248109,Zandril 2.5mg/500mg/5mg Syrup,122,possible_truncated
+248186,Zedex-P Cold Syrup,103,exact
+248655,Zymase DP 50mg/325mg/10mg Tablet,133,possible_truncated
+249128,Zonex SP 50mg/325mg/10mg Tablet,133,possible_truncated
+249224,Zoffy SP 50mg/325mg/10mg Tablet,133,possible_truncated
+250079,Zetcet Plus 500mg/25mg/2mg/30mg Tablet,122,possible_truncated
+250143,Zacra AM 75mg/5mg/10mg Tablet,106,possible_truncated
+250143,Zacra AM 75mg/5mg/10mg Tablet,107,possible_truncated
+250390,Zo Joint 500mg/50mg/50mg Tablet,32,possible_truncated
+250390,Zo Joint 500mg/50mg/50mg Tablet,132,possible_truncated
+250545,Ziodic SP 50mg/325mg/15mg Tablet,133,possible_truncated
+251406,Zexcof-D Syrup,102,exact
+251732,Zokold Plus 5mg/325mg/10mg Tablet,101,possible_truncated
+252121,Zitocold 5mg/325mg/5mg Tablet,101,possible_truncated
+252891,Zcerin Pab 50mg/750mg/250mg Tablet,32,possible_truncated
+252891,Zcerin Pab 50mg/750mg/250mg Tablet,132,possible_truncated
+252982,Zovifast SP 50mg/325mg/10mg Tablet,133,possible_truncated
+253139,Ziomi DX 10mg/10mg Tablet,10,exact
+253465,Zilcet DP 5mg/500mg/5mg Tablet,101,possible_truncated
+253747,Ziclofenac SP 50mg/325mg/15mg Tablet,133,possible_truncated
+253752,Zidfen SP 50mg/500mg/15mg Tablet,133,possible_truncated
+253775,Zoxgee SP 50mg/325mg/10mg Tablet,133,possible_truncated

@@ -1,0 +1,89 @@
+{
+ "read1": {
+  "image_check": {
+   "verdict": "ok",
+   "image_kind": "medicine_box_or_bottle",
+   "reason": "Clear image of a medicine label showing brand name, composition, batch, expiry and MRP."
+  },
+  "lines": [
+   {
+    "line_no": 1,
+    "raw_text": "THYRONORM 50 mcg",
+    "medicine_name": "Thyronorm",
+    "strength": "50 mcg",
+    "form": "tablet",
+    "dose_pattern": null,
+    "duration": null,
+    "written_composition": "Thyroxine Sodium IP eq. to anhydrous Thyroxine Sodium 50 mcg",
+    "read_status": "clear",
+    "alternate_reading": null,
+    "crossed_out": false,
+    "likely_use": "thyroid",
+    "confidence": 1.0
+   }
+  ],
+  "strip": {
+   "brand_text": "THYRONORM 50 mcg",
+   "composition_text": "Each uncoated tablet contains: Thyroxine Sodium IP eq. to anhydrous Thyroxine Sodium 50 mcg",
+   "pack_text": "120 Tablets",
+   "expiry_text": "12/2027",
+   "batch_text": "TN50A33",
+   "mrp_text": "M.R.P. ₹146.24 for 120 Tablets",
+   "mrp_value": 146.24,
+   "mrp_fully_visible": true
+  },
+  "overall_confidence": 1.0
+ },
+ "meta1": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "latency_s": 2.15,
+  "tokens_in": 2374,
+  "tokens_out": 389,
+  "cost_usd": 0.000393
+ },
+ "read2": {
+  "image_check": {
+   "verdict": "ok",
+   "image_kind": "medicine_strip",
+   "reason": "The image clearly shows a medicine box or strip label with brand name, composition, and pricing details."
+  },
+  "lines": [
+   {
+    "line_no": 1,
+    "raw_text": "THYRONORM 50 mcg",
+    "medicine_name": "Thyronorm",
+    "strength": "50 mcg",
+    "form": "tablet",
+    "dose_pattern": null,
+    "duration": null,
+    "written_composition": "Thyroxine Sodium IP eq. to anhydrous Thyroxine Sodium 50 mcg",
+    "read_status": "clear",
+    "alternate_reading": null,
+    "crossed_out": false,
+    "likely_use": "thyroid",
+    "confidence": 1.0
+   }
+  ],
+  "strip": {
+   "brand_text": "THYRONORM 50 mcg",
+   "composition_text": "Each uncoated tablet contains: Thyroxine Sodium IP eq. to anhydrous Thyroxine Sodium 50 mcg",
+   "pack_text": "120 Tablets",
+   "expiry_text": "12/2027",
+   "batch_text": "TN50A33",
+   "mrp_text": "M.R.P. ₹146.24 for 120 Tablets",
+   "mrp_value": 146.24,
+   "mrp_fully_visible": true
+  },
+  "overall_confidence": 1.0
+ },
+ "meta2": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "latency_s": 2.26,
+  "tokens_in": 2374,
+  "tokens_out": 388,
+  "cost_usd": 0.000393
+ },
+ "error": null
+}

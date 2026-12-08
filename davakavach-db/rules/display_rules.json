@@ -1,0 +1,98 @@
+{
+  "_about": "Static display/guardrail rules for the app (code decides; AI never overrides). Read by lib/ on site, 8-9 Dec. Built 6-12-2026.",
+  "free_govt": {
+    "exact": {
+      "when": "medicine_options.free_at_levels is non-empty (SDH/DH lists with exact strength + form)",
+      "badge": "green",
+      "text_en": "₹0 at govt hospital ({levels})",
+      "text_hi": "सरकारी अस्पताल में ₹0 ({levels})"
+    },
+    "salt_only_hint": {
+      "when": "free_at_levels is empty AND free_at_levels_salt_only is non-empty (SHC/PHC/CHC 2026 lists give names only)",
+      "badge": "amber",
+      "never_show_price_zero": true,
+      "counts_in_savings": false,
+      "text_en": "Included on UP govt list — confirm exact mg at counter",
+      "text_hi": "यूपी सरकारी सूची में शामिल — काउंटर पर सही mg पक्का करें"
+    }
+  },
+  "high_risk": {
+    "when": "medicine_options.high_risk OR brand_rules.high_risk",
+    "switch_offered": false,
+    "text_en": "Do not change this medicine's brand without your doctor. Buy the prescribed brand.",
+    "text_hi": "यह दवा डॉक्टर से पूछे बिना न बदलें। लिखा हुआ ब्रांड ही लें।",
+    "esanjeevani": true
+  },
+  "rx_schedule": {
+    "H": {
+      "hold_allowed": true,
+      "token_note_en": "Bring your original prescription",
+      "token_note_hi": "अपनी असली पर्ची साथ लाएँ"
+    },
+    "H1": {
+      "hold_allowed": true,
+      "token_note_en": "Bring your original prescription (the shop keeps a record)",
+      "token_note_hi": "अपनी असली पर्ची साथ लाएँ (दुकान रिकॉर्ड रखेगी)"
+    },
+    "X": {
+      "hold_allowed": false,
+      "text_en": "This medicine can only be bought in person with the original prescription.",
+      "text_hi": "यह दवा सिर्फ़ असली पर्ची के साथ ख़ुद जाकर मिलेगी।",
+      "esanjeevani": true
+    }
+  },
+  "banned_fdc": {
+    "when": "brand id in rules/banned_fdc_brand_hits.csv (match = exact) OR JA drug_code in rules/banned_fdc_ja_hits.csv",
+    "switch_offered": false,
+    "recommend_this_product": false,
+    "text_en": "This combination was banned by the Government of India (Aug 2024). Please show this to your doctor.",
+    "text_hi": "भारत सरकार ने इस दवा-मिश्रण पर अगस्त 2024 में प्रतिबंध लगाया है। कृपया डॉक्टर को दिखाएँ।",
+    "esanjeevani": true,
+    "note": "possible_truncated matches are NOT shown as banned (3rd ingredient unknown); log only."
+  },
+  "pediatric": {
+    "when": "user selects 'for a child' with age, and a row in rules/pediatric_rules.csv matches salts/form/age/strength",
+    "lock_and_verify": {
+      "switch_offered": false,
+      "esanjeevani": true
+    },
+    "verify": {
+      "switch_offered": true,
+      "show_text": true
+    },
+    "banned": {
+      "switch_offered": false,
+      "recommend_this_product": false
+    }
+  },
+  "unsure": {
+    "when": "patient taps 'पक्का नहीं' (not sure) on any line",
+    "switch_offered": false,
+    "esanjeevani": true
+  },
+  "symptom_check": {
+    "when": "matcher status = confirm_by_symptom: handwriting match that is not an exact brands.csv hit (fuzzy spelling), an unsure read, or two reads that disagree",
+    "bare_yes_no_allowed": false,
+    "show_candidate_name_before_pick": false,
+    "grid": [
+      "fever_pain",
+      "acidity_gas",
+      "cough_cold_allergy",
+      "infection",
+      "diabetes",
+      "bp_heart",
+      "thyroid",
+      "mind_sleep",
+      "skin",
+      "vitamins_supplements",
+      "women_health",
+      "dont_know"
+    ],
+    "grid_order": "fixed; never reordered or pre-selected from the model's likely_use",
+    "pass": "picked icon is in the candidate salt_key's therapeutic class (Jan Aushadhi group_name of its single-salt products) -> treat as matched; locks/banned still apply",
+    "fail": "any other pick, 'पता नहीं', or class unknown -> पक्का नहीं (switch_offered false, e-Sanjeevani)",
+    "text_en": "We could not read this medicine clearly. What is it for?",
+    "text_hi": "यह दवा ठीक से नहीं पढ़ पाए। यह दवा किस लिए है? नीचे से चुनें।",
+    "decided": "Kundu, 6 Dec 2026"
+  }
+}

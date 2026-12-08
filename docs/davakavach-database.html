@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DavaKavach database</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a careful pharmacy reference sheet, calm and exact.
+   IDEA: the printed drug-formulary page, with a lock stamp for what is never switched.
+   PICTURE: the salt_key hub that every table joins on.
+   COLOUR and TYPE: white paper, ink, Rx red for locks, slate for structure; Source Serif 4 heads, Inter body.
+   LAYOUT: red tab, finding as title, figures band, hub diagram, then ruled sections and full tables. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef0);--mute:light-dark(#55606a,#9fb0ba);--rule:light-dark(#d9e1e5,#2a3a43);--red:#e3120b;--slate:light-dark(#2e6f8e,#7fb6d0);--panel:light-dark(#e3ecf0,#18252c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(4vw,16px)}
+.tab{display:inline-block;background:var(--red);color:#fff;font:600 13px Inter,sans-serif;padding:6px 12px;margin-top:28px}
+h1{font:600 clamp(30px,4.4vw,46px)/1.08 "Source Serif 4",Georgia,serif;text-wrap:balance;margin:14px 0 8px}
+h2{font:600 28px/1.15 "Source Serif 4",Georgia,serif;margin:56px 0 12px;padding-top:14px;border-top:2px solid var(--ink)}
+h3{font:600 19px/1.3 Inter,sans-serif;margin:30px 0 8px;color:var(--slate)}
+p,li{max-width:72ch}
+em{color:var(--mute)}
+a{color:var(--slate)}
+.nav{display:flex;gap:6px;overflow-x:auto;padding:10px 0;border-bottom:1px solid var(--rule);background:var(--bg);font-size:14px}
+.nav a{flex:none;text-decoration:none;padding:8px 12px;border:1px solid var(--rule);border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+.nav a:focus-visible,.nav a:hover{border-color:var(--slate)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+html{scroll-padding-top:72px}
+.scroll{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th{text-align:left;font-weight:600;border-bottom:2px solid var(--ink);padding:8px 10px;vertical-align:bottom}
+td{border-bottom:1px solid var(--rule);padding:8px 10px;vertical-align:top}
+tbody tr:nth-child(odd) td{background:color-mix(in srgb,var(--panel) 35%,transparent)}
+code{font:13.5px "JetBrains Mono",ui-monospace,monospace;background:var(--panel);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+pre{overflow-x:auto;background:var(--panel);padding:14px 16px;border-left:3px solid var(--slate)}
+pre code{background:none;padding:0;overflow-wrap:normal}
+strong{font-weight:600}
+hr{border:0;margin:0}
+.hub{margin:22px 0;padding:22px;background:var(--panel);display:grid;gap:10px;justify-items:center}
+.hrow{display:flex;justify-content:center;width:100%}
+.grid5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;width:100%}
+.node{background:var(--bg);border:1.5px solid var(--slate);padding:10px 12px;font-weight:600;font-size:14px;text-align:center;box-shadow:0 2px 0 var(--rule)}
+.node small{display:block;font-weight:400;color:var(--mute);font-size:13px;margin-top:3px}
+.node.key{border:2.5px solid var(--ink);font:600 20px "Source Serif 4",serif;padding:12px 22px}
+.node.key small{font:13px "JetBrains Mono",monospace}
+.node.lk{border-color:var(--red);color:var(--red)}
+.node.live{font-weight:400;font-size:13.5px}
+.arrow{color:var(--mute);font-size:13.5px;text-align:center}
+@media(max-width:760px){.grid5{grid-template-columns:repeat(2,minmax(0,1fr))}.node.lk{grid-column:span 2}}
+@media(max-width:600px){table{font-size:13px}td,th{padding:6px}}
+footer{margin:60px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid var(--rule);padding-top:14px}
+@media(prefers-reduced-motion:no-preference){.node.lk{animation:stamp .5s ease-out .3s both}@keyframes stamp{from{transform:scale(1.12);opacity:0}to{transform:none;opacity:1}}}
+</style></head><body>
+<div class="wrap"><span class="tab">DavaKavach · database reference</span>
+<h1>DavaKavach database: what it holds, where it came from, and how far to trust it</h1></div>
+<div class="wrap"><nav class="nav" aria-label="Sections"><a href="#in-one-paragraph">In one paragraph</a><a href="#1-how-it-fits-together">How it fits together</a><a href="#2-hosting-neon">Hosting (Neon)</a><a href="#3-every-table-and-view">Every table and view</a><a href="#4-sources-with-dates">Sources</a><a href="#5-how-accurate-it-is-and-how-we-checked">How accurate it is</a><a href="#6-rules-and-locks-in-plain-words">Rules and locks</a><a href="#7-known-limitations">Known limitations</a><a href="#8-update-procedures">Update procedures</a><a href="#9-where-everything-is-on-the-d-drive">Where everything is on the D drive</a></nav></div>
+<main class="wrap"><p><em>Written 7 Dec 2026, 12:30 AM IST, from the database README, the SQL files, the rule files, the activity log and the team's notes. Covers the state of the live Neon database as of 6 Dec 2026, 11:55 PM IST.</em></p>
+<h2 id="in-one-paragraph">In one paragraph</h2>
+<p>DavaKavach's database is a Postgres database (Neon, Singapore) that answers one question for every medicine line on a prescription: <strong>is the exact same medicine free at a government facility, cheaper at a Jan Aushadhi Kendra, or cheaper as another brand, and is it safe to suggest a switch at all?</strong> Every table joins on one text key, the <code>salt_key</code> (for example <code>domperidone 30mg + pantoprazole 40mg | capsule sr</code>). It holds <strong>246,068 brands</strong>, <strong>2,453 Jan Aushadhi products</strong>, <strong>1,622 government free-drug list rows</strong>, <strong>NPPA ceiling prices</strong>, <strong>28,910 places in Uttar Pradesh</strong> (4,585 Jan Aushadhi Kendras and 24,325 government facilities), and the safety rules (<strong>284 never-switch salts</strong>, <strong>793 Schedule H/H1/X rows</strong>, <strong>156 banned combinations</strong>, <strong>20 child-safety rules</strong>). A switch is offered only when salt, salt form, strength, dosage form and release type are all stated and identical; anything ambiguous gets no key and is never switched. The AI only reads the prescription; the code and these tables decide.</p>
+<p><strong>Headline numbers</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>What</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Active brand rows that have an identical Jan Aushadhi generic</td>
+<td><strong>61.1%</strong> (141,081 of 230,909 keyed rows)</td>
+</tr>
+<tr>
+<td>...that have a Jan Aushadhi generic <strong>or</strong> a free government listing</td>
+<td><strong>69.0%</strong> (about 62% if only exact-strength free matches count)</td>
+</tr>
+<tr>
+<td>Jan Aushadhi medicines with a usable salt_key</td>
+<td><strong>94.9%</strong> (1,979 of 2,086)</td>
+</tr>
+<tr>
+<td>salt_keys locked as high-risk (never switched)</td>
+<td><strong>1,457 keys / 19,627 brands</strong> (live on Neon after the benzodiazepine lock)</td>
+</tr>
+<tr>
+<td>Kendras with an exact (shop-level) location</td>
+<td><strong>20%</strong> (920 of 4,585), about 70% within 1 km</td>
+</tr>
+<tr>
+<td>Government facilities with real coordinates</td>
+<td><strong>92.5%</strong> (22,508 of 24,325)</td>
+</tr>
+<tr>
+<td>Brand data spot check</td>
+<td>compositions 8 of 10 right, about 1 in 3 prices drifted</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="1-how-it-fits-together">1. How it fits together</h2>
+<figure class="hub" aria-label="How the tables join on salt_key">
+<div class="hrow"><div class="node ai">Prescription photo<br><small>AI reads the text only</small></div></div>
+<div class="arrow">↓ brand name → fuzzy match in <code>brands</code></div>
+<div class="hrow"><div class="node key">salt_key<br><small>domperidone 30mg + pantoprazole 40mg | capsule sr</small></div></div>
+<div class="arrow">↓ joined by code</div>
+<div class="grid5">
+<div class="node l1">free_drugs<br><small>Level 1 · ₹0 at govt facility</small></div>
+<div class="node l2">ja_products<br><small>Level 2 · Jan Aushadhi</small></div>
+<div class="node l3">brands<br><small>Level 3 · cheaper same-salt brand</small></div>
+<div class="node np">ceiling_prices<br><small>NPPA legal maximum</small></div>
+<div class="node lk">high_risk · schedules · banned · pediatric<br><small>locks and warnings</small></div>
+</div>
+<div class="arrow">↓ medicine_options (one row per salt_key) → places (PostGIS) → place_directions</div>
+<div class="hrow"><div class="node live">Live: stock_answers · holds (DK-xxxx, 2 h) · shortage_counts &nbsp;|&nbsp; Learning: price_observations · brand_candidates · location_confirmations</div></div>
+</figure>
+
+<p><strong>The three levels</strong></p>
+<ol>
+<li><strong>Level 1, free at a government facility</strong> (<code>free_drugs</code>, <code>places</code> where <code>type = 'govt'</code>). Read-only guidance: no holds, no stock checks.</li>
+<li><strong>Level 2, Jan Aushadhi generic</strong> (<code>ja_products</code>, <code>places</code> where <code>type = 'ja_kendra'</code>). Stock check and a DK hold token (2 hours, 1 to 2 active per user).</li>
+<li><strong>Level 3, a cheaper brand with the identical salt_key</strong> (<code>brands</code>), never for high-risk medicines, with the NPPA ceiling price shown where one exists. No store locations at this level: the patient gets the brand name and its checked price and can buy anywhere.</li>
+</ol>
+<h3 id="the-salt_key">The salt_key</h3>
+<p>Format: <code>&lt;salt&gt; &lt;strength&gt; + &lt;salt&gt; &lt;strength&gt; ... | &lt;form&gt;[ &lt;modifier&gt;]</code>, salts sorted A to Z, all lowercase.</p>
+<p>Built by one shared normaliser, <code>davakavach-db/scripts/saltkey.py</code>, which every importer uses. Its rules:</p>
+<ul>
+<li><strong>Salt names:</strong> lowercase ASCII; pure spelling variants folded (amoxycillin = amoxicillin, cetrizine = cetirizine, thyroxine = levothyroxine, HCl = hydrochloride); water of crystallisation ignored.</li>
+<li><strong>Salt forms, strict mode (default, <code>DK_STRICT=1</code>):</strong> a salt form folds into its base only when that drug exists in exactly one form anywhere in brands plus Jan Aushadhi (only "ciprofloxacin hydrochloride" exists, so it equals ciprofloxacin). When two forms exist (diclofenac sodium vs potassium, metoprolol succinate vs tartrate, betamethasone valerate vs dipropionate, prednisolone acetate vs sodium phosphate) they stay apart. <code>data/merge_map.csv</code> records each decision and why: 166 merges, 35 kept apart.</li>
+<li><strong>Unknown form means no key:</strong> <code>KEEP_VARIANT</code> salts never merge, and if one is written without its form ("Diclofenac (50mg)") the product gets no salt_key at all (status <code>salt_form_unspecified</code>), so it is never switched.</li>
+<li><strong>Strengths:</strong> mg (below 1 mg shown as mcg), g to mg, IU, %; liquids per ml (125mg/5ml becomes 25mg/ml); 3 significant figures. Brand syrups that give only "5mg" are assumed per 5 ml and flagged <code>strength_assumed_per_5ml</code>.</li>
+<li><strong>Form:</strong> tablet, capsule, oral liquid (syrup, suspension, dry syrup), injection, cream, gel, eye drops and so on.</li>
+<li><strong>Modifier (part of the key):</strong> <code>sr</code> (SR/ER/XR/XL/CR/PR/MR/LA/CD/retard) &gt; <code>gr</code> (gastro-resistant, enteric, DR) &gt; <code>dt</code> (dispersible) &gt; <code>md</code> (mouth-dissolving). <code>gr</code> is dropped only for proton-pump inhibitors, which exist only as gastro-resistant. A brand's modifier comes from its pack label, not its name ("Critor MR" is a muscle relaxant, not modified release).</li>
+</ul>
+<hr />
+<h2 id="2-hosting-neon">2. Hosting (Neon)</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Provider / plan</td>
+<td>Neon, Free plan</td>
+</tr>
+<tr>
+<td>Project name</td>
+<td><code>davakavach</code></td>
+</tr>
+<tr>
+<td>Region</td>
+<td>Singapore (AWS ap-southeast-1). Neon has no India region.</td>
+</tr>
+<tr>
+<td>Engine</td>
+<td>Postgres 18.7 with PostGIS 3.6, pg_trgm, fuzzystrmatch</td>
+</tr>
+<tr>
+<td>Size</td>
+<td>135 MB of the 0.5 GB free allowance</td>
+</tr>
+<tr>
+<td>Created</td>
+<td>6 Dec 2026, 9:05 PM IST, loaded from Kundu's laptop</td>
+</tr>
+<tr>
+<td>Speed</td>
+<td>0.4 to 11 ms of database work per query (indexes used); 80 to 95 ms per query from Lucknow, almost all network; first query after the database sleeps 0.5 to 0.7 s</td>
+</tr>
+<tr>
+<td>Plan for the app</td>
+<td>Deploy the Vercel API in Singapore (<code>sin1</code>) next to Neon and warm the database before the demo</td>
+</tr>
+<tr>
+<td>Credentials</td>
+<td>The connection string lives only in <code>secrets/neon.env</code> on the D drive (originally <code>Downloads\dk_neon\.env</code>). It is never written into project files, documents or chat.</td>
+</tr>
+<tr>
+<td>Access</td>
+<td>Neon is not reachable from the cloud workspace or the laptop's sandbox, so every Neon change runs from Kundu's own laptop (psql 17 in <code>AppData\Local\pgsql17\bin</code>), and each write needs Kundu's explicit OK.</td>
+</tr>
+<tr>
+<td>Why not India</td>
+<td>Supabase Mumbai was blocked (free 2-project limit) and Firebase was rejected (not Postgres). Pitch line: a government deployment would host in India (NIC MeghRaj).</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="3-every-table-and-view">3. Every table and view</h2>
+<p>Row counts are from the 6 Dec Neon load (verified against the local build) unless noted.</p>
+<h3 id="31-medicine-reference-tables">3.1 Medicine reference tables</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Rows</th>
+<th>What it is</th>
+<th>Key columns</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>brands</code></td>
+<td><strong>246,068</strong> active brands (7,905 discontinued dropped). 230,909 have a switchable salt_key under strict rules. 5,504 have <code>salt_key = NULL</code> because the source cut 3+ salt combinations at 2 salts.</td>
+<td>Every branded medicine sold in India, with approximate MRP</td>
+<td><code>id</code>, <code>name</code>, <code>name_norm</code> (trigram index for fuzzy search), <code>manufacturer</code>, <code>mrp</code>, <code>pack_size</code>, <code>form</code>, <code>modifier</code>, <code>salts[]</code>, <code>strengths[]</code>, <code>salt_key</code>, <code>salt_key_status</code> (ok / composition_truncated / unparsed_strength / salt_form_unspecified), <code>units_per_pack</code>, <code>mrp_per_unit</code> (generated), <code>banned_fdc</code></td>
+<td>GitHub <code>junioralive/Indian-Medicine-Dataset</code> (repo created Nov 2023, last push Dec 2024, so the data is 2 to 3 years old)</td>
+</tr>
+<tr>
+<td><code>ja_products</code></td>
+<td><strong>2,453</strong> (2,086 medicines, 367 surgical or nutraceutical); 1,979 medicines keyed</td>
+<td>The official Jan Aushadhi (PMBJP) product and MRP list</td>
+<td><code>drug_code</code>, <code>generic_name</code>, <code>group_name</code> (therapeutic group), <code>unit_size</code>, <code>mrp</code> (0 = "under process"), <code>units_per_pack</code>, <code>mrp_per_unit</code>, <code>form</code>, <code>modifier</code>, <code>salts[]</code>, <code>strengths[]</code>, <code>salt_key</code>, <code>parse_status</code>, <code>is_surgical</code>, <code>banned_fdc</code>, <code>source_date</code></td>
+<td>janaushadhi.gov.in Product List CSV, downloaded 5 Dec 2026</td>
+</tr>
+<tr>
+<td><code>free_drugs</code></td>
+<td><strong>1,622</strong>: SHC 108, PHC 175, CHC 296 (names only), SDH 463, DH 580 (one row per strength)</td>
+<td>What each government facility level must give free under the NHM Free Drugs Service</td>
+<td><code>facility_level</code>, <code>eml_name</code>, <code>salts[]</code>, <code>salt_key</code> (NULL for name-only lists), <code>match_level</code> (salt_key or salt), <code>category</code>, <code>source</code></td>
+<td>NHSRC facility-wise Essential Medicines Lists: SHC, PHC/UPHC, CHC (June 2026, names only); SDH and DH (17 Jan 2024, with strengths)</td>
+</tr>
+<tr>
+<td><code>ceiling_prices</code></td>
+<td>From <strong>915</strong> NPPA formulations, 837 keyed; <strong>616</strong> medicine keys get a ceiling</td>
+<td>Legal maximum price per unit (excluding GST)</td>
+<td><code>salt_key</code>, <code>formulation</code>, <code>unit</code>, <code>ceiling_per_unit</code>, <code>so_number</code>, <code>effective_from</code></td>
+<td>NPPA Compendium of Prices 2026 ("All Drugs Ceiling Prices", nppaipdms.gov.in), S.O. 1581/1582(E) of 25 Mar 2026</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="32-safety-rule-tables">3.2 Safety rule tables</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Rows</th>
+<th>What it does</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>high_risk_salts</code></td>
+<td><strong>284</strong> salt names (269 + 15 benzodiazepines added 6 Dec night): thyroid 3, blood thinner 14, heart 18, seizure 26, other 223</td>
+<td>Any medicine containing one of these is <strong>never</strong> auto-switched, even to the same salt. App says "ask your doctor before changing". Columns: <code>salt</code>, <code>category</code> (thyroid / blood_thinner / heart / seizure / other), <code>note</code>, <code>source</code>, <code>basis</code>, <code>lock_forms</code> (narrow a lock to some forms), <code>sr_only</code> (lock only modified-release).</td>
+<td>Narrow-therapeutic-index lists of 9 regulators (Liu et al., <em>Pharmaceutics</em> 2026;18(9):1190, Table 1); MHRA antiepileptic categories (Drug Safety Update, 24 Nov 2017); ISMP high-alert lists; NHS SPS "prescribe by brand" list (2 Apr 2026); IDSA 2023; team decisions (sulfonylureas, benzodiazepines)</td>
+</tr>
+<tr>
+<td><code>rx_schedule</code></td>
+<td><strong>793</strong> rows (723 H, 54 H1, 16 X)</td>
+<td>Drugs Rules 1945 schedules. H/H1: the hold token says "bring your original prescription". X: no hold at all.</td>
+<td>GSR 160(E) 2006 and later amendments (etizolam 2017, 14 topical steroids 2018, acitretin 2022); H1 GSR 588(E) 2013 plus oxytocin 2018, tapentadol 2021, oseltamivir/zanamivir 2024, <strong>pregabalin GSR 377(E) 2026 (in force 16 Nov 2026)</strong>, hydroxychloroquine (GSR 219(E) 2020); X incl. ketamine (GSR 724(E) 2013). Note 6 (GSR 135(E), 16 Feb 2026): contraceptives are not Schedule H.</td>
+</tr>
+<tr>
+<td><code>banned_fdcs</code></td>
+<td><strong>156</strong></td>
+<td>Fixed-dose combinations banned on 12 Aug 2024 (S.O. 3285(E) to 3440(E), Section 26A), still in force Nov 2026</td>
+<td>CDSCO list</td>
+</tr>
+<tr>
+<td><code>banned_fdc_brand_hits</code></td>
+<td>1,872 rows: <strong>307 brands</strong> match 26 banned FDCs exactly; the rest are "possible, truncated" (logged only)</td>
+<td>Which brands are banned combinations</td>
+<td><code>scripts/build_banned_fdcs.py</code></td>
+</tr>
+<tr>
+<td><code>banned_fdc_ja_hits</code></td>
+<td><strong>4</strong> Jan Aushadhi products (codes 603, 610, 625, 1543)</td>
+<td>Jan Aushadhi products that are themselves banned combinations; never recommended</td>
+<td>same</td>
+</tr>
+<tr>
+<td><code>pediatric_rules</code></td>
+<td><strong>20</strong></td>
+<td>Child-safety rules by age, form and strength (nimesulide under 12 and above 100 mg, chlorphenamine + phenylephrine under 4, fluoroquinolones under 18, tetracyclines under 8, aspirin under 16, codeine/tramadol under 12, adult-strength guards)</td>
+<td>FDA, EMA, MHRA/BNFc, CDSCO, MoHFW, cited per row</td>
+</tr>
+<tr>
+<td><code>scheme_rules</code></td>
+<td><strong>7</strong> rows for 5 schemes</td>
+<td>What to tell the patient and what to carry: NHM free (green exact, amber hint), PMBJP, PM-JAY / UP MMJAA, NTEP, NACP, NPPA ceiling</td>
+<td>Scheme guidelines; Hindi and English messages</td>
+</tr>
+</tbody>
+</table></div>
+<p>Also in <code>davakavach-db/rules/</code> but not tables: <code>display_rules.json</code> (badges, locks, token wording, the symptom-icon check) and <code>esanjeevani_handoff.json</code> (when to show the free e-Sanjeevani tele-consult card).</p>
+<h3 id="33-location-tables">3.3 Location tables</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Rows</th>
+<th>What it is</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>places</code></td>
+<td><strong>28,910</strong>: 4,585 Jan Aushadhi Kendras + 24,325 govt facilities (SHC 20,260, PHC 3,105, CHC 778, DH 182). One more (the simulated demo Kendra) once <code>008_demo_store.sql</code> runs.</td>
+<td>Every place a patient can be sent to in UP</td>
+<td>Kendras: PMBI "Locate Kendra" PDF, 5 Dec 2026 (UP count that day: 4,585). Govt: Health Centres Directory with geocodes (<code>geocode_health_centre.csv</code>, downloaded 6 Dec)</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td>Key columns: <code>type</code> (ja_kendra / govt / private), <code>facility_level</code>, <code>code</code> (PMBJKxxxxx, UPHCxxxxx, UPSCxxxxx), <code>name</code>, <code>address</code>, <code>district</code>, <code>pincode</code>, <code>location</code> (PostGIS point), <code>location_source</code>, <code>approx_location</code> (fallback), <code>google_place_id</code>, <code>location_fetched_at</code>, <code>is_demo</code>, <code>operator_token</code> / <code>store_uid</code> / <code>operator_pin_hash</code> (demo Kendra only), <code>accepts_holds</code> (generated: true only for Kendras)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>pincodes</code></td>
+<td><strong>1,653</strong> UP PINs</td>
+<td>PIN centre points, 181 repaired</td>
+<td>data.gov.in All India Pincode Directory (GitHub mirror <code>dropdevrahul/pincodes-india</code>), repaired with Google postal-code geocodes</td>
+</tr>
+<tr>
+<td><code>districts</code></td>
+<td><strong>75</strong></td>
+<td>UP districts with a centre point</td>
+<td>Medians of the health directory</td>
+</tr>
+<tr>
+<td><code>district_aliases</code></td>
+<td><strong>102</strong></td>
+<td>Old and alternative spellings to current names (Allahabad to Prayagraj, Faizabad to Ayodhya, C S M Nagar to Amethi)</td>
+<td>Team list (<code>scripts/districts.py</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Kendra location quality (<code>location_source</code>)</strong> after the statewide passes: exact Google listing 920 (20%), street or town 2,390, village 1,040, PIN area 216, district centre 19. The 10 km sweep around IIIT Lucknow then upgraded 6 more to exact; 51 exact Kendras lie within 10 km of IIIT Lucknow. Team-verified pins are stored as <code>team_pin</code>.</p>
+<p><strong>Government facility quality:</strong> real coordinates 22,508 (92.5%), village level 1,644, PIN area 102, district centre 71.</p>
+<h3 id="34-live-tables-empty-until-the-app-runs-no-patient-table">3.4 Live tables (empty until the app runs; no patient table)</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>stock_answers</code></td>
+<td>The latest "in stock?" answer per Kendra and salt_key, valid 6 hours</td>
+</tr>
+<tr>
+<td><code>hold_requests</code></td>
+<td>One request per prescription: items, a salted user hash (caps active holds at 1 to 2), PIN, status, 5-minute deadline</td>
+</tr>
+<tr>
+<td><code>hold_request_targets</code></td>
+<td>The 3 nearest Kendras pinged together and how each answered</td>
+</tr>
+<tr>
+<td><code>holds</code></td>
+<td>The DK-xxxx token, one per request (first "Yes" wins), 2-hour expiry</td>
+</tr>
+<tr>
+<td><code>shortage_counts</code></td>
+<td>Daily "not in stock" counts by district and salt_key for the <code>/shortage</code> dashboard; no user id</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="35-learning-tables-004_learningsql">3.5 Learning tables (<code>004_learning.sql</code>)</h3>
+<p>AI output never goes straight into the reference tables. It lands here, code checks it, and it is promoted only when a rule passes. <strong>Which medicine can replace which is never learned; that stays in the salt_key rules.</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Table / view</th>
+<th>What it holds</th>
+<th>Promotion rule (in TypeScript <code>lib/</code>, not in Postgres)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>price_observations</code></td>
+<td>Prices seen by web search, strip photo, store or team</td>
+<td>Trusted when 2 different sites or stores agree within ±5% per unit inside 30 days, or a store or the team confirms. Trusted rows expire after 90 days. Rejected if above the NPPA ceiling, out of range, salt mismatch, or domain not allowed.</td>
+</tr>
+<tr>
+<td><code>allowed_price_domains</code></td>
+<td>janaushadhi.gov.in, nppa.gov.in, nppaipdms.gov.in, nppaindia.nic.in, 1mg.com, pharmeasy.in, netmeds.com, apollopharmacy.in</td>
+<td>Web search reads only these, and only for prices</td>
+</tr>
+<tr>
+<td><code>learned_prices</code> (view)</td>
+<td>Latest trusted price per salt_key and brand</td>
+<td></td>
+</tr>
+<tr>
+<td><code>brand_candidates</code></td>
+<td>New brands found in use</td>
+<td>Accepted only when 2 independent sources give the same clean salt_key, or the team approves; until then searchable but never switched</td>
+</tr>
+<tr>
+<td><code>location_confirmations</code></td>
+<td>Store GPS pins, user check-ins, OSM, team pins</td>
+<td>Store or team pin applied at once; user check-ins applied when 3 (accuracy ≤50 m) fall within 100 m of each other</td>
+</tr>
+<tr>
+<td><code>stock_answer_log</code></td>
+<td>Full history of stock answers</td>
+<td></td>
+</tr>
+<tr>
+<td><code>search_log</code></td>
+<td>What was searched, district, channel, whether a cheaper option existed; no personal data</td>
+<td></td>
+</tr>
+<tr>
+<td><code>refresh_queue</code> (view)</td>
+<td>salt_keys ranked by searches in the last 30 days and staleness of their price</td>
+<td>Feeds the nightly price re-check</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="36-views">3.6 Views</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>View</th>
+<th>What it gives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>medicine_options</code> (materialised, <strong>12,708</strong> salt_keys)</td>
+<td>One row per salt_key: cheapest Jan Aushadhi price, code and pack; Jan Aushadhi price per unit; <code>free_at_levels</code> (exact SDH/DH match, green ₹0); <code>free_at_levels_salt_only</code> (name-only SHC/PHC/CHC match, amber "confirm exact mg", never ₹0); NPPA ceiling; cheapest brand and median brand price per unit (brand prices more than 5x from the median ignored as outliers); number of brands; <code>high_risk</code>, its category and which salts caused it; strictest schedule (X &gt; H1 &gt; H). Banned combinations are excluded. Refresh after any re-import.</td>
+</tr>
+<tr>
+<td><code>brand_rules</code></td>
+<td>The same high-risk and schedule flags per brand, read straight from <code>brands.salts</code>, so brands with no salt_key (for example "Phenytoin (100mg)") are still flagged</td>
+</tr>
+<tr>
+<td><code>place_directions</code></td>
+<td>A Google Maps link per place: the Google listing (place_id) when known; an exact pin for real coordinates; otherwise a name + address + district search, shown as "about X km"</td>
+</tr>
+<tr>
+<td><code>learned_prices</code>, <code>refresh_queue</code></td>
+<td>See 3.5</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="4-sources-with-dates">4. Sources, with dates</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Dataset</th>
+<th>Where it came from</th>
+<th>Date of the data</th>
+<th>File (D drive, under <code>project-files/davakavach-db/</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Brands</td>
+<td>GitHub <code>junioralive/Indian-Medicine-Dataset</code> (scraped from pharmacy sites)</td>
+<td>Repo created Nov 2023, last push Dec 2024</td>
+<td><code>data/brands.csv</code>, <code>data/brands_pg.csv</code></td>
+</tr>
+<tr>
+<td>Jan Aushadhi products and MRPs</td>
+<td>janaushadhi.gov.in Product List</td>
+<td>Downloaded 5 Dec 2026</td>
+<td><code>sources/Product List_5_12_2026 @ 23_52_19.csv</code></td>
+</tr>
+<tr>
+<td>Jan Aushadhi Kendras</td>
+<td>PMBI "Locate Kendra" list (PDF)</td>
+<td>5 Dec 2026</td>
+<td><code>sources/kendra_5_12_2026 @ 23_52_50.pdf</code></td>
+</tr>
+<tr>
+<td>Free drug lists</td>
+<td>NHSRC facility-wise EMLs (qps.nhsrcindia.org)</td>
+<td>SHC, PHC/UPHC, CHC: June 2026. SDH, DH: 17 Jan 2024</td>
+<td><code>sources/*EML*.pdf</code></td>
+</tr>
+<tr>
+<td>Ceiling prices</td>
+<td>NPPA Compendium of Prices 2026</td>
+<td>S.O. 1581/1582(E), 25 Mar 2026</td>
+<td><code>sources/All Drugs Ceiling Prices.xlsx</code></td>
+</tr>
+<tr>
+<td>Government facilities</td>
+<td>Health Centres Directory with geocodes</td>
+<td>Downloaded 6 Dec 2026</td>
+<td><code>sources/geocode_health_centre.csv</code></td>
+</tr>
+<tr>
+<td>Earlier govt list (replaced)</td>
+<td>data.gov.in National Hospital Directory with Geo Code</td>
+<td>Updated Aug 2026; UP rows had no coordinates</td>
+<td><code>sources/hospital_directory.csv</code></td>
+</tr>
+<tr>
+<td>Pincodes</td>
+<td>data.gov.in All India Pincode Directory (GitHub mirror <code>dropdevrahul/pincodes-india</code>)</td>
+<td>Mirror snapshot</td>
+<td><code>data/pincodes.csv</code>, <code>data/pincodes_up.csv</code></td>
+</tr>
+<tr>
+<td>Exact locations</td>
+<td>Google Places Text Search and Geocoding API (Kundu's key, within free tier: about 13,000 Places and 6,000 Geocoding calls in Dec)</td>
+<td>6 Dec 2026. Google terms: keep place_id forever, refresh coordinates every 30 days.</td>
+<td><code>data/places_google*.csv</code>, <code>data/places_geocoded*.csv</code>, <code>data/places_nearby_*.csv</code>, <code>sweep/</code></td>
+</tr>
+<tr>
+<td>High-risk salts</td>
+<td>Liu et al. 2026; MHRA 2017; ISMP; NHS SPS (Apr 2026); IDSA 2023; team decisions</td>
+<td>6 Dec 2026</td>
+<td><code>sources/rule_lists/</code>, <code>data/high_risk_salts.csv</code></td>
+</tr>
+<tr>
+<td>Schedules H/H1/X</td>
+<td>Drugs Rules 1945 and the GSR notifications listed in 3.2</td>
+<td>Up to GSR 377(E) 2026</td>
+<td><code>data/rx_schedule.csv</code></td>
+</tr>
+<tr>
+<td>Banned FDCs</td>
+<td>CDSCO, 156 FDCs of 12 Aug 2024; nimesulide S.O. 6091(E) of 29 Dec 2025</td>
+<td></td>
+<td><code>rules/banned_fdcs.csv</code></td>
+</tr>
+<tr>
+<td>Child-safety, schemes, e-Sanjeevani</td>
+<td>FDA, EMA, MHRA/BNFc, CDSCO, MoHFW; scheme guidelines; esanjeevani.mohfw.gov.in</td>
+<td>6 Dec 2026</td>
+<td><code>rules/</code></td>
+</tr>
+<tr>
+<td>External review</td>
+<td>Clinical pharmacology and regulation review of the lock lists (Gemini), 6 Dec 2026</td>
+<td></td>
+<td><code>sources/rule_lists/external_review_gemini_2026-12-06.md</code>, <code>uploads/named/clinical-regulatory-review-2026-12-06.md</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Government websites block automated downloads from the cloud workspace, so Kundu downloaded the official files by hand; the originals are also kept in <code>from-downloads/sources/</code>.</p>
+<hr />
+<h2 id="5-how-accurate-it-is-and-how-we-checked">5. How accurate it is, and how we checked</h2>
+<h3 id="51-matching-coverage-strict-rules-datacoveragetxt">5.1 Matching coverage (strict rules, <code>data/coverage.txt</code>)</h3>
+<ul>
+<li>Jan Aushadhi medicines with a switchable salt_key: <strong>1,979 of 2,086 (94.9%)</strong>. The rest are vaccines, multivitamins without strengths, combi-kits, and 33 products whose sensitive salt form is not stated.</li>
+<li>Jan Aushadhi keys that match at least one brand: <strong>1,552 of 1,979 (78.4%)</strong>. The 427 that do not are listed with the reason in <code>data/near_miss.csv</code>: 332 combinations not sold as brands, 64 same salts at a different strength, 31 same salts and strength in a different form or release.</li>
+<li>Active keyed brand rows with a Jan Aushadhi generic: <strong>141,081 of 230,909 (61.1%)</strong>. With a Jan Aushadhi generic or a free government listing: <strong>69.0%</strong> (about 62% counting only exact-strength free matches).</li>
+<li>Top 500 most-branded salt_keys: <strong>328 (65.6%)</strong> have a Jan Aushadhi generic.</li>
+<li>After the safety locks: brand rows with a switchable Jan Aushadhi generic <strong>131,185 (56.8%)</strong> (before the benzodiazepine lock).</li>
+</ul>
+<h3 id="52-brand-data-spot-check-checksspot_check_2026-12-06csv">5.2 Brand data spot check (<code>checks/spot_check_2026-12-06.csv</code>)</h3>
+<p>10 random brands checked by hand against live pharmacy sites on 6 Dec 2026:
+- <strong>Compositions:</strong> 8 of 10 confirmed; 1 conflict (Celonac Plus: one site lists paracetamol 325 mg, our data 650 mg); 1 not found (Fenaczone P, possibly discontinued).
+- <strong>Prices:</strong> 4 same, 1 about the same, 4 changed (−6% to +37%), 1 not found. So brand MRPs are shown as approximate, and the learning layer re-checks them.</p>
+<h3 id="53-safety-lock-coverage-live-on-neon-6-dec-1155-pm">5.3 Safety lock coverage (live on Neon, 6 Dec 11:55 PM)</h3>
+<ul>
+<li><code>medicine_options</code>: <strong>1,457 salt_keys / 19,627 brands locked</strong>; 11,251 keys / 211,016 brands not locked.</li>
+<li>Checked by hand: Placida (flupenthixol + melitracen) and plain escitalopram stay switchable on an exact match; alprazolam + propranolol and clonazepam + escitalopram are locked.</li>
+<li>Banned combinations: after <code>007_banned_fdc.sql</code>, <strong>0</strong> suggestions point to a banned brand or a banned Jan Aushadhi product.</li>
+<li>Schedules: H 6,641 keys / 134,426 brands; H1 1,014 / 35,532; X 16 / 53.</li>
+</ul>
+<h3 id="54-location-accuracy-tests">5.4 Location accuracy tests</h3>
+<ul>
+<li><strong>Re-geocoding test (6 Dec, 5:50 PM):</strong> 150 Kendras with known exact pins and 150 government facilities with directory coordinates were re-geocoded and the error measured.</li>
+<li>Kendra street-level points: median 0.4 km off, 73% within 1 km, 89% within 5 km.</li>
+<li>Kendra village-level points: median 0.6 km, 96% within 5 km.</li>
+<li>PIN centre: median 2.5 km, 76% within 5 km.</li>
+<li>Government village-level points: median 5.4 km, only 48% within 5 km, so these are shown as "approximate area" with directions by name.</li>
+<li>Caveat: the Kendra sample leans towards Kendras Google already knows (more urban), so real error on the rest is probably higher.</li>
+<li><strong>Directory vs Google:</strong> government directory points against Google-verified CHCs: median 50 m apart, 77% within 1 km.</li>
+<li><strong>Acceptance rules for an exact Kendra:</strong> a Google listing must look like a Kendra, sit within 8 km of the PIN centre (60 km on a strong same-district address match), and share 2+ locality words with our address (or 1 word + the same house number); one Google place can claim at most one Kendra. The statewide nearby search accepted a Jan Aushadhi listing within about 600 m only if exactly one unclaimed listing shared 2+ locality words, or 1 word + the same plot number, or sat within 50 m.</li>
+</ul>
+<h3 id="55-gold-sets-and-the-iiit-lucknow-sweep-demo">5.5 Gold sets and the IIIT Lucknow sweep (<code>demo/</code>)</h3>
+<ul>
+<li><strong>Government gold set (8 facilities, 6 DH + 2 CHC in Lucknow):</strong> checked by Kundu on 6 Dec; 7 correct, 1 (CHC/PHC Sarojini Nagar) moved about 35 m to Kundu's verified point and stored in <code>data/manual_pins.csv</code> as <code>team_pin</code>. Lokbandhu was 6.7 km off and now uses its Google listing.</li>
+<li><strong>Kendra gold set (30 Kendras in Lucknow):</strong> all 30 are Google-listed. Kundu checked the 5 approximate ones first: each geocoded point was some other chemist with no Jan Aushadhi signage (the official addresses use khasra/plot numbers that Google misreads), so they were swapped out (<code>demo/lucknow_gold_set_dropped.csv</code>).</li>
+<li><strong>10 km sweep around IIIT Lucknow:</strong> 84 Jan Aushadhi listings found on Google; matched one-to-one to the official list by PMBJK code or strict address agreement; <strong>51 exact Kendras</strong> now in the demo set (<code>demo/iiitl_10km_kendras.csv</code>); 35 listings with no safe match flagged, not added (<code>demo/iiitl_listings_unmatched.csv</code>).</li>
+<li><strong>Demo rule:</strong> only exact (Google-listed or team-pinned) Kendras appear in live demo flows.</li>
+</ul>
+<h3 id="56-load-verification">5.6 Load verification</h3>
+<ul>
+<li>Full rebuild from scratch tested locally in about 15 s (Postgres 16 + PostGIS 3.4) and on Neon in about 35 s with no errors.</li>
+<li>Row counts matched after load: 246,068 brands, 28,910 places, 4,585 hold-capable Kendras, 75 districts, 4 banned Jan Aushadhi products; after the rule update, 284 high-risk salts and 793 schedule rows.</li>
+<li><code>checks/bench.sql</code> timings: brand fuzzy search about 10 ms, options about 8 ms, nearest Kendras about 9 ms (local); 0.4 to 11 ms on Neon.</li>
+</ul>
+<h3 id="57-end-to-end-check-with-the-ai-reader">5.7 End-to-end check with the AI reader</h3>
+<p>The matcher (<code>davakavach-ai/harness/matcher.py</code>) uses these tables. On the 17-image synthetic benchmark with Gemini Flash-Lite (6 Dec): <strong>0 dangerous suggestions</strong>, locked drugs never switched (7 of 7), correct salt_key 30 of 30. The images are synthetic, so this is an upper bound; the pitch number will come from the OpenAI run on real photos.</p>
+<hr />
+<h2 id="6-rules-and-locks-in-plain-words">6. Rules and locks, in plain words</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>What happens</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identical only</td>
+<td>A switch is offered only when salt, salt form, strength, dosage form and release type are all stated and identical. Ambiguous means no salt_key means no switch.</td>
+<td><code>saltkey.py</code>, <code>merge_map.csv</code></td>
+</tr>
+<tr>
+<td>High-risk lock</td>
+<td>Thyroid, blood thinners (incl. DOACs), heart (narrow-index), all seizure drugs (incl. MHRA category 3), immunosuppressants, oral chemo, insulin, opioids, biologics and others: shown, never switched, "ask your doctor". Some locks apply only to certain forms (<code>lock_forms</code>) or to modified-release only (<code>sr_only</code>).</td>
+<td><code>high_risk_salts</code></td>
+</tr>
+<tr>
+<td>Sulfonylureas</td>
+<td>Glimepiride, gliclazide, glipizide, glibenclamide and their metformin combinations: locked (briefly unlocked on 6 Dec afternoon, re-locked that evening as the Responsible-AI proof).</td>
+<td>same</td>
+</tr>
+<tr>
+<td>Benzodiazepines</td>
+<td>Any product containing a benzodiazepine (17 + etizolam), alone or in a combination, is locked. Other psychiatric drugs switch only on an exact match.</td>
+<td>same</td>
+</tr>
+<tr>
+<td>Deliberately not locked</td>
+<td>Aspirin, clopidogrel, gabapentin, pregabalin, doxofylline, carbimazole, propylthiouracil, clindamycin, progesterone, ethinyl estradiol, oral prazosin/minoxidil/clonidine, dronedarone.</td>
+<td>team decision after external review</td>
+</tr>
+<tr>
+<td>Schedule H / H1</td>
+<td>Hold token says "bring your original prescription".</td>
+<td><code>rx_schedule</code></td>
+</tr>
+<tr>
+<td>Schedule X</td>
+<td>No hold. Buy in person with the original prescription.</td>
+<td>same</td>
+</tr>
+<tr>
+<td>Banned FDCs</td>
+<td>Never suggested; the prescribed brand gets a warning.</td>
+<td><code>banned_fdcs</code>, hits tables, <code>007</code></td>
+</tr>
+<tr>
+<td>Children</td>
+<td>Age, form and strength rules lock the switch and ask to verify.</td>
+<td><code>pediatric_rules</code></td>
+</tr>
+<tr>
+<td>Free medicine</td>
+<td>Exact SDH/DH match: green ₹0. Name-only SHC/PHC/CHC match: amber "on the free list, confirm the exact mg", never ₹0 and never counted in savings.</td>
+<td><code>medicine_options</code>, <code>display_rules.json</code></td>
+</tr>
+<tr>
+<td>Unsure handwriting</td>
+<td>Any match that is not an exact brand-name hit must pass the symptom-icon check (12 icons, medicine name hidden until the pick, pass only if the pick is in the salt's therapeutic class); otherwise "पक्का नहीं".</td>
+<td><code>display_rules.json</code>, matcher</td>
+</tr>
+<tr>
+<td>e-Sanjeevani</td>
+<td>Free tele-consult card when a line is high-risk, Schedule X, banned, a child-lock or unsure.</td>
+<td><code>esanjeevani_handoff.json</code></td>
+</tr>
+<tr>
+<td>Prices</td>
+<td>The AI never sets a price. Web search reads only the MRP of an already-matched salt_key, from the allowlist, and code checks it against the ceiling and the usual range.</td>
+<td><code>004_learning.sql</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>No pharmacist has reviewed these lists (none is available to the team); instead every row cites a published source.</p>
+<hr />
+<h2 id="7-known-limitations">7. Known limitations</h2>
+<ol>
+<li><strong>Brand data is 2 to 3 years old</strong> and scraped: about 1 in 3 prices have drifted, some brands are discontinued, and new launches are missing. Brand prices are shown as approximate and re-checked by the price job.</li>
+<li><strong>3+ salt combinations are truncated</strong> in the brand source (only 2 composition columns): 5,504 brands get no salt_key and are never switched, and 1,070 might be banned combinations that we cannot confirm.</li>
+<li><strong>No switch is risk-free in absolute terms.</strong> The rules guarantee identical stated composition; they cannot catch an error in the source data itself (for example a typo in the Jan Aushadhi list).</li>
+<li><strong>Free lists at SHC/PHC/CHC give names only,</strong> so those matches stay amber.</li>
+<li><strong>Injections rarely join</strong> (per ml vs per vial). Fine for an outpatient demo.</li>
+<li><strong>Kendra locations:</strong> only 20% are shop-exact; the rest are street, village or PIN level and shown as "about X km". Official addresses use khasra numbers that mislead geocoders.</li>
+<li><strong>Government facility list</strong> covers about 79% of sub-centres, 88% of PHCs, 80% of CHCs and about 100% of district hospitals compared with official 2024-25 counts. Village-level government points are weak (median 5.4 km off). Some Lucknow duplicates (CHC BKT, Gosainganj, RML) to avoid in the demo.</li>
+<li><strong>No private pharmacies, opening hours or phone numbers</strong> (out of scope by decision).</li>
+<li><strong>Not loaded yet:</strong> GSR 607(E) (alcohol-based liquids, from 9 Jan 2027) and the draft GSR 745(E).</li>
+<li><strong>Hosting is in Singapore,</strong> not India.</li>
+<li><strong>Demo store</strong> (<code>008_demo_store.sql</code>, DEMO-LKO-01 "Simulated") is not on Neon yet; it goes with the next approved run.</li>
+<li><strong>No pharmacist review.</strong></li>
+</ol>
+<hr />
+<h2 id="8-update-procedures">8. Update procedures</h2>
+<p>All Neon writes run from Kundu's laptop with Kundu's explicit OK each time. Connection string from <code>secrets/neon.env</code>.</p>
+<p><strong>Full rebuild (about 35 s on Neon)</strong></p>
+<pre><code>cd davakavach-db/data
+psql &quot;%DATABASE_URL%&quot; -v ON_ERROR_STOP=1 -f ../sql/001_schema.sql
+psql &quot;%DATABASE_URL%&quot; -v ON_ERROR_STOP=1 -f ../sql/002_load.sql
+psql &quot;%DATABASE_URL%&quot; -v ON_ERROR_STOP=1 -f ../sql/003_views.sql
+psql &quot;%DATABASE_URL%&quot; -v ON_ERROR_STOP=1 -f ../sql/004_learning.sql
+psql &quot;%DATABASE_URL%&quot; -v ON_ERROR_STOP=1 -f ../sql/005_rules.sql
+cd ../rules
+psql &quot;%DATABASE_URL%&quot; -v ON_ERROR_STOP=1 -f load_guardrails.sql
+cd ../data
+psql &quot;%DATABASE_URL%&quot; -v ON_ERROR_STOP=1 -f ../sql/006_locations.sql
+psql &quot;%DATABASE_URL%&quot; -v ON_ERROR_STOP=1 -f ../sql/007_banned_fdc.sql
+psql &quot;%DATABASE_URL%&quot; -v ON_ERROR_STOP=1 -f ../sql/008_demo_store.sql
+psql &quot;%DATABASE_URL%&quot; -f ../checks/bench.sql     (run twice; the second run is warm)
+</code></pre>
+<p><strong>Routine updates</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>What changed</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jan Aushadhi product list (monthly)</td>
+<td>Download the CSV by hand; <code>python3 -I scripts/import_ja.py "&lt;Product List.csv&gt;" data/ &lt;date&gt;</code>; <code>to_pg_arrays.py</code>; reload <code>ja_products</code>; run 007; <code>REFRESH MATERIALIZED VIEW medicine_options;</code></td>
+</tr>
+<tr>
+<td>NPPA ceilings (each notification, and the 1 April WPI revision)</td>
+<td><code>import_nppa.py "&lt;All Drugs Ceiling Prices.xlsx&gt;" data/</code>; reload; refresh <code>medicine_options</code></td>
+</tr>
+<tr>
+<td>NHM free lists</td>
+<td><code>import_eml.py &lt;folder of EML PDFs&gt; data/</code>; reload <code>free_drugs</code>; refresh</td>
+</tr>
+<tr>
+<td>High-risk or schedule decision</td>
+<td>Edit <code>scripts/build_rules.py</code>; <code>python3 -I scripts/build_rules.py data/all_salts.csv sources/rule_lists data/</code>; re-run <code>005_rules.sql</code> (it refreshes <code>medicine_options</code>)</td>
+</tr>
+<tr>
+<td>Banned FDC list</td>
+<td><code>build_banned_fdcs.py ...</code>; re-run <code>load_guardrails.sql</code> and 007</td>
+</tr>
+<tr>
+<td>Kendra openings and closures (every 6 months, with the learning job)</td>
+<td>Download the Kendra PDF by hand; <code>import_kendras.py</code>; new Kendras go through Places then Geocoding; re-run 006 then 007. Kendras missing from the new PDF are dropped.</td>
+</tr>
+<tr>
+<td>A verified pin</td>
+<td>Add a row to <code>data/manual_pins.csv</code> (<code>team_pin</code>); re-run 006 then 007</td>
+</tr>
+<tr>
+<td>Google coordinates older than 30 days</td>
+<td>Refresh from <code>google_place_id</code> (Google terms)</td>
+</tr>
+<tr>
+<td>Brand prices</td>
+<td>Nightly job: top keys from <code>refresh_queue</code>, web search on the allowlist, insert into <code>price_observations</code>, <code>lib/</code> applies the promotion rule</td>
+</tr>
+<tr>
+<td>Any re-import of a reference table</td>
+<td><code>REFRESH MATERIALIZED VIEW medicine_options;</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Rebuilding the salt_key from raw sources is in <code>davakavach-db/README.md</code> ("Re-running"). Always build <code>merge_map.csv</code> first in strict mode.</p>
+<hr />
+<h2 id="9-where-everything-is-on-the-d-drive">9. Where everything is on the D drive</h2>
+<pre><code>D:\davakavach hackathon\
+  DATABASE.md                 this document
+  MANIFEST.md                 what was copied from where
+  project-files\              full copy of the project's shared folder (6-7 Dec 2026)
+    davakavach-db\            database: sql\, data\, rules\, scripts\, sources\, checks\, demo\, sweep\, bundle\
+    davakavach-ai\            prescription-reading prompt, harness, test images, benchmark results
+    davakavach-api\           backend API contract and on-site build plan
+    davakavach-log.md         running activity and decision log
+    uploads\hearth\           uploaded files (original ids); uploads\named\ has readable copies
+    docs\                     this document
+  from-downloads\             project files from Downloads (originals left in place)
+    sources\                  official downloads (Jan Aushadhi, EMLs, NPPA, directories, OSM extract)
+    neon-bundle\              the bundle loaded into Neon (without its .env) + dk_neon.zip
+    gold-sets\                gold-set CSVs as downloaded on 6 Dec (earlier versions; project-files\davakavach-db\demo has the current ones)
+    ai-datasets\              handwritten prescription word datasets (Dataset.zip, RxHand Original.zip)
+  secrets\                    KEYS AND CONNECTION STRINGS. Never share, upload or commit.
+</code></pre>
+<footer>DavaKavach, AI Kaushal Hackathon 2026. Source of this page: DATABASE.md in D:\davakavach hackathon and in the project files. No keys or connection strings appear here.</footer>
+</main></body></html>

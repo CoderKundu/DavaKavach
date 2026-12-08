@@ -1,0 +1,25 @@
+# secrets — never commit
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+
+# python / node
+__pycache__/
+*.pyc
+node_modules/
+.next/
+.vercel/
+
+# big data and raw sources (kept on the shared drive, not in git)
+davakavach-db/sources/
+davakavach-db/bundle/
+*.zip
+davakavach-db/data/brands.csv
+davakavach-db/data/brands_pg.csv
+davakavach-db/data/nearby_raw.jsonl
+
+.DS_Store
+Thumbs.db

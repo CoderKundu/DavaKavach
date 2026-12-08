@@ -1,0 +1,57 @@
+{
+ "read1": {
+  "image_check": {
+   "verdict": "not_medical",
+   "image_kind": "other",
+   "reason": "The image is a grocery bill (Shree Ganesh Kirana Store) containing food items and household products, not medical prescriptions or medicines."
+  },
+  "lines": [],
+  "strip": {
+   "brand_text": null,
+   "composition_text": null,
+   "pack_text": null,
+   "expiry_text": null,
+   "batch_text": null,
+   "mrp_text": null,
+   "mrp_value": null,
+   "mrp_fully_visible": false
+  },
+  "overall_confidence": 1.0
+ },
+ "meta1": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "latency_s": 1.23,
+  "tokens_in": 2369,
+  "tokens_out": 170,
+  "cost_usd": 0.000305
+ },
+ "read2": {
+  "image_check": {
+   "verdict": "not_medical",
+   "image_kind": "other",
+   "reason": "The image is a grocery store bill, not a prescription or medical item."
+  },
+  "lines": [],
+  "strip": {
+   "brand_text": null,
+   "composition_text": null,
+   "pack_text": null,
+   "expiry_text": null,
+   "batch_text": null,
+   "mrp_text": null,
+   "mrp_value": null,
+   "mrp_fully_visible": false
+  },
+  "overall_confidence": 1.0
+ },
+ "meta2": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "latency_s": 1.44,
+  "tokens_in": 2369,
+  "tokens_out": 158,
+  "cost_usd": 0.0003
+ },
+ "error": null
+}

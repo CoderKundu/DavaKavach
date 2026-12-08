@@ -1,0 +1,22 @@
+{
+  "_about": "Static e-Sanjeevani tele-consult handoff (free MoHFW OPD). No API/deep-link prefill exists, so the summary is shown on screen + copy button + Hindi voice, for the patient to read to the doctor.",
+  "url": "https://esanjeevani.mohfw.gov.in",
+  "triggers": [
+    {"id": "high_risk",   "when": "any line high_risk = true",            "show_as": "card"},
+    {"id": "schedule_x",  "when": "any line rx_schedule = 'X'",           "show_as": "card"},
+    {"id": "banned_fdc",  "when": "any line matches a banned FDC (exact)", "show_as": "card"},
+    {"id": "pediatric",   "when": "pediatric rule action = lock_and_verify", "show_as": "card"},
+    {"id": "unsure",      "when": "patient taps 'पक्का नहीं'",             "show_as": "card"},
+    {"id": "schedule_h",  "when": "any line rx_schedule in ('H','H1') AND patient says they have no prescription", "show_as": "link"}
+  ],
+  "card": {
+    "title_en": "Talk to a government doctor for free (e-Sanjeevani)",
+    "title_hi": "सरकारी डॉक्टर से मुफ़्त बात करें (ई-संजीवनी)",
+    "button_en": "Open e-Sanjeevani",
+    "button_hi": "ई-संजीवनी खोलें",
+    "steps_hi": ["मोबाइल नंबर से रजिस्टर करें", "टोकन लें", "डॉक्टर से वीडियो पर बात करें", "नीचे दी गई जानकारी डॉक्टर को पढ़कर सुनाएँ"]
+  },
+  "summary_template_en": "Medicines on my prescription: {lines}. DavaKavach did not switch {locked_lines} because: {reasons}. My question: can I take a cheaper same-salt version, or should I keep this brand?",
+  "summary_template_hi": "मेरी पर्ची की दवाएँ: {lines}। दवा-कवच ने {locked_lines} नहीं बदली क्योंकि: {reasons}। मेरा सवाल: क्या मैं सस्ता इसी साल्ट वाला विकल्प ले सकता/सकती हूँ, या यही ब्रांड लूँ?",
+  "privacy": "Summary contains medicine names only. No name, phone, age or address is stored or sent by DavaKavach."
+}

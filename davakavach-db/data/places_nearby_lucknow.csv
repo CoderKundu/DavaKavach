@@ -1,0 +1,289 @@
+code,status,n_candidates,place_id,g_name,g_address,lat,lon,km_from_geocode
+PMBJK02486,several,3,,,,,,
+PMBJK02490,none,0,,,,,,
+PMBJK02999,ambiguous,1,ChIJ8zf3SgD_mzkRvyOFWGPcleU,Pradhan Mantri Bhartiya Janaushadhi Kendra,"VVGC+CR9, Sarfarazganj, Lucknow, Uttar Pradesh 226003",26.876022499999998,80.87211309999999,0.264
+PMBJK03710,several,2,,,,,,
+PMBJK03778,none,0,,,,,,
+PMBJK04034,several,2,,,,,,
+PMBJK04455,none,0,,,,,,
+PMBJK04654,matched,1,ChIJ970972f-mzkRS2CAE3HP9DI,Avadh Pharmacy bhartiya jan aushadhi kendra,"RVRG+XXH, Mandir Marg, Block E, Rajajipuram, Lucknow, Uttar Pradesh 226017",26.842443,80.877477,0.098
+PMBJK05013,ambiguous,1,ChIJ34T5i_FZmTkRJhDO-dYaZBY,Pradhan Mantri Jan Aushadhi Kendra,"Ground floor ward, Chandan Rd, near Nayara Petrol Pump, Priyadarshini Omakarpuram Colony, Indira Nagar, Lucknow, Uttar Pradesh 226016",26.9015472,80.99971049999999,0.081
+PMBJK05054,several,2,,,,,,
+PMBJK05135,several,2,,,,,,
+PMBJK05171,matched,1,ChIJn8J3YQBZmTkRvRcrTEtGafE,Vinod Gupta Pradhanmantri janaushadhi Kendra faridi nagar,"Chandan Rd, Mayur Vihar, Chandanapur, Indira Nagar, Lucknow, Uttar Pradesh 226015",26.898075799999997,80.99084069999999,0.001
+PMBJK06454,none,0,,,,,,
+PMBJK06682,none,0,,,,,,
+PMBJK06693,none,0,,,,,,
+PMBJK06798,ambiguous,1,ChIJQaSdSQBXmTkRex5qRPu0Qeo,Pradhan Mantri Jan Aushadhi kendra,"Florence Nightingale Degree College, Tulsi Puram, Triveni Nagar 1st, Preeti Nagar, Lucknow, Uttar Pradesh 226020",26.88402,80.9283477,0.841
+PMBJK06811,several,2,,,,,,
+PMBJK07052,several,3,,,,,,
+PMBJK07112,several,2,,,,,,
+PMBJK07142,none,0,,,,,,
+PMBJK07186,several,2,,,,,,
+PMBJK07256,ambiguous,1,ChIJkQPJ51RXmTkRYWK9yD-ehYs,Pradhan Mantri Bhartiya Janaushadhi Kendra,"Sector N, Aliganj, Lucknow, Uttar Pradesh 226021",26.901453099999998,80.9532559,0.637
+PMBJK07501,none,0,,,,,,
+PMBJK07504,none,0,,,,,,
+PMBJK07574,several,2,,,,,,
+PMBJK07713,matched,1,ChIJjah8iQRXmTkRamJwqTSy6fQ,Jan Aushadhi Medical Store,"Front Of Subhash Institute, Janta Complex, IIM Rd, Prabandh Nagar, Mubarakpur, Lucknow, Mubarakpur, Uttar Pradesh 226013",26.940414999999998,80.9016491,0.448
+PMBJK07778,ambiguous,1,ChIJybn7AzH9mzkRm71M5rpP1DY,"Pradhanmantri Bhartiya Janaushadhi kendra, Sadar Cantt","178, Makhaniya Mohal, near Overbridge adjust Hanuman Mandir, Sadar Bazaar, Cantt, Lucknow, Uttar Pradesh 226002",26.8268348,80.9446068,0.169
+PMBJK07876,none,0,,,,,,
+PMBJK07954,none,0,,,,,,
+PMBJK08007,none,0,,,,,,
+PMBJK08516,several,2,,,,,,
+PMBJK08696,none,0,,,,,,
+PMBJK08861,matched,1,ChIJ2bYgsxdXmTkRjochW-dfdyY,Jan Aushadhi Kendra -Bhagwati Vihar,"3, 222, near family hospital, Priyadarshani Yojana, Keshav Nagar, Lucknow, Uttar Pradesh 226020",26.9043675,80.9347555,0.745
+PMBJK08991,several,3,,,,,,
+PMBJK09015,none,0,,,,,,
+PMBJK09019,none,0,,,,,,
+PMBJK09083,ambiguous,1,ChIJYcoFAyb_mzkReJFBkCW6tuc,JAN AUSHADHI KENDRA,"UGF, SHOP NO-1, MUSTFA COMPLEX, Campbell Rd, near BISMILLAH LAWN, Karim Ganj, Lucknow, Uttar Pradesh 226003",26.8697856,80.88045629999999,0.582
+PMBJK09868,ambiguous,1,ChIJQaSdSQBXmTkRex5qRPu0Qeo,Pradhan Mantri Jan Aushadhi kendra,"Florence Nightingale Degree College, Tulsi Puram, Triveni Nagar 1st, Preeti Nagar, Lucknow, Uttar Pradesh 226020",26.88402,80.9283477,0.734
+PMBJK09969,ambiguous,1,ChIJYcoFAyb_mzkReJFBkCW6tuc,JAN AUSHADHI KENDRA,"UGF, SHOP NO-1, MUSTFA COMPLEX, Campbell Rd, near BISMILLAH LAWN, Karim Ganj, Lucknow, Uttar Pradesh 226003",26.8697856,80.88045629999999,0.159
+PMBJK10119,several,2,,,,,,
+PMBJK10179,ambiguous,1,ChIJRQz9FAD9mzkRAV8QTiyAPQ8,"Pradhan Mantri Jan Aushadhi Kendra, Sarai Mali Khan","VW83+X3X, Bal Mukund Bajpai Marg, Chaupatiyan, Chowk, Lucknow, Uttar Pradesh 226003",26.8674885,80.90274939999999,0.586
+PMBJK10230,matched,1,ChIJFUWIGkb_mzkRzKKxke4OBY4,Pradhan Mantri Jan Aushadhi Kendra,"near Krishna Nagar Metro Station, Sector C, LDA Colony, Lucknow, Uttar Pradesh 226012",26.7947445,80.894156,0.041
+PMBJK10267,none,0,,,,,,
+PMBJK11376,matched,1,ChIJJZdFmdv9mzkRHTwrqaZsOLU,Pradhanmantri Bharitya Janaushadhi Kender Proprietor Versha Gupta,"GATE NO. 1, SEWA CHIKAN KE UPPER, Cantonment Rd, opp. MURLINAGAR, Udaiganj, Husainganj, Lucknow, Uttar Pradesh 226001",26.838685299999998,80.93802939999999,0.541
+PMBJK11444,none,0,,,,,,
+PMBJK11497,several,6,,,,,,
+PMBJK11618,several,2,,,,,,
+PMBJK12089,none,0,,,,,,
+PMBJK12093,none,0,,,,,,
+PMBJK12406,none,0,,,,,,
+PMBJK12410,none,0,,,,,,
+PMBJK12449,several,2,,,,,,
+PMBJK12765,matched,1,ChIJJWl1FADlmzkRILS4-1q8h74,Pradhanmantri Jan Aushadhi Kendra Medanta Hospital,"QXGP+MV2, Sushant Golf City, Bagiamau, Lucknow, Muzaffar Nagar Ghusval, Uttar Pradesh 226002",26.7767229,80.9872536,0.119
+PMBJK12916,none,0,,,,,,
+PMBJK12917,none,0,,,,,,
+PMBJK12925,ambiguous,1,ChIJRQz9FAD9mzkRAV8QTiyAPQ8,"Pradhan Mantri Jan Aushadhi Kendra, Sarai Mali Khan","VW83+X3X, Bal Mukund Bajpai Marg, Chaupatiyan, Chowk, Lucknow, Uttar Pradesh 226003",26.8674885,80.90274939999999,0.563
+PMBJK12930,none,0,,,,,,
+PMBJK12932,several,2,,,,,,
+PMBJK12937,matched,1,ChIJO0NBZAD_mzkRiZ47ETPcLks,Pradhan Mantri Jan Aushadhi Kendra Sheikhpur,"M K Plaza, khinni churaha, Eram School Road, Habibpur, Rajajipuram, Lucknow, Uttar Pradesh 226017",26.853536199999997,80.87498049999999,0.376
+PMBJK12946,ambiguous,1,ChIJEZbiQAD9mzkRG6Fg6bMfOy0,Pradhanmantri bhartiya jan ausadhi kendra sujanpura alambagh lucknow.,"Sujanpura Rd, opposite bus stop, Sardari Khera, Adarsh Nagar, Alambagh, Lucknow, Uttar Pradesh 226005",26.8175305,80.90869819999999,0.59
+PMBJK12948,ambiguous,1,ChIJG6rjq3dXmTkR1k07vLElZ7c,Jan Aushadhi kendra Sahitya yadav jaglal petrol pump,"Faijullaganj Hygia University, Gazipur Balram Rd, chauraha, Faijullaganj, Lucknow, Uttar Pradesh 226013",26.905690300000003,80.9132255,0.597
+PMBJK12949,none,0,,,,,,
+PMBJK12974,matched,1,ChIJYVta_61XmTkRT2DF6CShyE8,PRADHAN MANTRI JAN AUSHADHI KENDRA (MEDICAL SHOP),"AIR FORCE ROAD, Sector I, BKT, Jankipuram, Lucknow, Uttar Pradesh 226021",26.9173394,80.95067639999999,0.499
+PMBJK13035,matched,1,ChIJTQWySgDjmzkRvU930RclIT0,Pradhan Mantri Bhartiya Janaushadhi Kendra,"R3W6+WF7, Lolai, Uttar Pradesh 226028",26.8472957,81.0611651,0.544
+PMBJK13036,none,0,,,,,,
+PMBJK13043,matched,1,ChIJw_VzaCpfmTkR_-Rt3f08SMA,Pradhanmantri Jan Aushadhi Kendra,"दुकान नंबर, 10, Faizabad Rd, BCC RK Apartment के पास, शिवदर्शन कॉम्प्लेक्स, Anora Kala, Lucknow, Uttar Pradesh 226028",26.896646399999998,81.08708,0.169
+PMBJK13075,none,0,,,,,,
+PMBJK13079,matched,1,ChIJvctk0Sz9mzkR6WqfSSyaNAc,Pradhan Mantri Bhartiya Jan Aushadhi Kendra,"A 29, beside Punjab National Bank, Nirala Nagar, Lucknow, Uttar Pradesh 226020",26.874593299999997,80.9382699,0.678
+PMBJK13137,none,0,,,,,,
+PMBJK13152,none,0,,,,,,
+PMBJK13202,matched,1,ChIJo6g9PQD5mzkRIFyXJqUVoqY,PRADHANMANTRI JAN AUSHDHI KENDRA HIND NAGAR,"QVMV+JMJ, Hind Nagar, Sector C1, LDA Colony, Lucknow, Uttar Pradesh 226012",26.7840878,80.89415249999999,0.565
+PMBJK13233,several,2,,,,,,
+PMBJK13267,ambiguous,1,ChIJA-EBFwBXmTkRQ6F8x7EL5Mg,jan aushadhi kendra,"0, 60 Feet Rd, Triveni Nagar, Lucknow, Uttar Pradesh 226020",26.8915431,80.92479139999999,0.365
+PMBJK13298,none,0,,,,,,
+PMBJK13474,ambiguous,1,ChIJayIScQDjmzkRFvnaSJaEyhM,Pradhan Mantri Bhartiya Jan Aushadhi Kendra,"15, Semra, Uttar Pradesh 226028",26.883691499999998,81.0485589,0.327
+PMBJK13481,matched,1,ChIJi0elAADjmzkRacK3YLDpFEI,Pradhan mantri jan aushadhi kendra,"Shop no 2 Ajay nagar, lown road, near d k marige, Sanatan Nagar, Harihar Nagar, Kamta, Lucknow, Uttar Pradesh 226028",26.8816331,81.0158222,0.242
+PMBJK13482,none,0,,,,,,
+PMBJK13491,several,2,,,,,,
+PMBJK13581,several,2,,,,,,
+PMBJK13617,matched,1,ChIJHfzUcgCtnjkRlCJa3Jk4z9g,Pradhanmantri Bhartiya Jan Aushdhi Kendra,"XPGF+XW9, Nabi Panah, Uttar Pradesh 226104",26.9774188,80.7248582,0.301
+PMBJK13632,ambiguous,1,ChIJ574iFhr_mzkRzMf0b90rnEA,PRADHANMANTRI JAN AUSHADHI KENDRA,"7B, near goal khidki, Manas Nagar, Krishna Nagar, Alambagh, Lucknow, Uttar Pradesh 226023",26.7931496,80.8810141,0.385
+PMBJK13636,ambiguous,1,ChIJ7e-RiLFXmTkRTKUYCLasDE4,Pradhmantri Jan Aushadhi Kendra,"Shop No-5, First Floor, Purniya Chauraha, near Bon-Bon Bakery, Sector H, Aliganj, Lucknow, Uttar Pradesh 226024",26.893770399999998,80.9431328,0.058
+PMBJK13759,none,0,,,,,,
+PMBJK13873,matched,1,ChIJPze2DgD7mzkRnAzENWri7W0,Pradhan Mantri Bhartiya Jan Aushadhi Kendra,"Telibagh, Lucknow, Uttar Pradesh 226002",26.776510299999998,80.94538370000001,0.619
+PMBJK13921,ambiguous,1,ChIJzS3NdwBXmTkRaSNQoyXfTeo,JAN AUSHADHI KENDRA ATAL TIRAHA,"Shop No.-01, Atal Chauraha, Mahendra Plaza, Janki Vihar Colony, Jankipuram Extension, Lucknow, Uttar Pradesh 226031",26.932663599999998,80.9464757,0.117
+PMBJK13925,matched,1,ChIJS5taal_9mzkR6x2qdnzlXzI,Jan Aushadhi Store,"Ho No A-1363/5, Near Vikas Bhawan, New Sarvodaya Nagar, PO-Indira Nagar, PS-Gazipur, Vaibhav Bazar, Liberty Colony Park, Sarvodaya Nagar, Indira Nagar, Lucknow, Uttar Pradesh 226016",26.8829611,80.969005,0.593
+PMBJK13933,several,2,,,,,,
+PMBJK13962,none,0,,,,,,
+PMBJK14092,several,2,,,,,,
+PMBJK14123,matched,1,ChIJS5BSEgD_mzkRDisZ9aEliSE,Pradhaanamantree jan aushadhi kendra,"VV4R+G3W, Dargah Hazrat Abbas Rd, Saadatganj, Lucknow, Uttar Pradesh 226003",26.8563741,80.89021220000001,0.037
+PMBJK14171,several,2,,,,,,
+PMBJK14250,none,0,,,,,,
+PMBJK14266,matched,1,ChIJRV3yDTv7mzkRf9NIgQVmnX0,Jan Aushadi Kendra,"Pradhan Mantri Jan Aushadi Kendra, Sector-B, Vidya Nagar, Nilmatha, Lucknow, Uttar Pradesh 226002",26.788216700000003,80.9729199,0.11
+PMBJK14429,none,0,,,,,,
+PMBJK14452,several,2,,,,,,
+PMBJK14655,none,0,,,,,,
+PMBJK14686,matched,1,ChIJKXnBDgVXmTkR8jLkhYAHaRE,Pradhanmantri Jan Aushadhi Kendra,"Picnic Spot Rd, beside Tunday kababi, New Rahim Nagar, Lucknow, Uttar Pradesh 226022",26.8859317,80.9625843,0.026
+PMBJK14687,several,2,,,,,,
+PMBJK14732,ambiguous,1,ChIJCVZMXFXjmzkRtVqVrc4tG2A,Pradhan Mantri Jan Aushadhi Kendra,"15, Yamuna vihar colony, near Shree Mega Mart, Ashraf Vihar Colony, Gomti Nagar, Lucknow, Uttar Pradesh 226028",26.866306299999998,81.0375603,0.571
+PMBJK14767,none,0,,,,,,
+PMBJK14798,matched,1,ChIJe1lnYCvjmzkRwoSS_PhWGfw,Pradhan Mantri jan aushadhi Kendra Vardhan khand gomti Nagar extension lucknow,"opposite Panchwati Hanuman Mandir, Vardan Khand, Sector 1, Gomti Nagar, Lucknow, Uttar Pradesh 226010",26.836561,81.00989299999999,0.197
+PMBJK14887,none,0,,,,,,
+PMBJK14889,none,0,,,,,,
+PMBJK14933,none,0,,,,,,
+PMBJK15033,matched,1,ChIJRzgHbgD_mzkRMg2ZBoyMC3s,Pradhan mantri jan aushadhi kendra,"near blooming Dale school, Bhola Khera, Krishna Nagar, Alambagh, Lucknow, Uttar Pradesh 226023",26.8054724,80.8866269,0.802
+PMBJK15080,several,2,,,,,,
+PMBJK15139,none,0,,,,,,
+PMBJK15152,matched,1,ChIJU0n1cp1XmTkRJF0uiS5bNDg,Pradhan Mantri Jan Aushdhi Kendra,"Ayushman hospital,IIM ROAD, Maharishi University Rd, Maharshi Nagar, Diguria, Aziz Nagar, Lucknow, Uttar Pradesh 226013",26.9288895,80.92666369999999,0.072
+PMBJK15246,none,0,,,,,,
+PMBJK15720,none,0,,,,,,
+PMBJK15742,ambiguous,1,ChIJvbPEECH9mzkRvAFzhUHIpMI,"PRADHANMANTRI JANAUSHADHI KENDER, YAHIYAGANJ (अंग्रेजी दवाइयों की सरकारी दुकान, अहियागंज )","Nadan Mahal road, नादान महल रोड, नादान महल मकबरे के सामने यादव लस्सी के बराबर में याहियागंज, makbara yaganj, opposite nadan, Mahal, Ahiyaganj Market, Yahiyaganj, Lucknow, Uttar Pradesh 226003",26.8553963,80.9106432,0.061
+PMBJK15744,none,0,,,,,,
+PMBJK15805,none,0,,,,,,
+PMBJK15888,none,0,,,,,,
+PMBJK15947,several,2,,,,,,
+PMBJK16069,none,0,,,,,,
+PMBJK16214,none,0,,,,,,
+PMBJK16232,none,0,,,,,,
+PMBJK16370,none,0,,,,,,
+PMBJK16390,ambiguous,1,ChIJKQ00AwBXmTkR_vWDHWl9ZSc,Pradhanmantri Jan Aushadhi Kendra,"WW28+G64, Gaur Bheet Rd, Preeti Nagar, Lucknow, Uttar Pradesh 226013",26.9012574,80.9155689,0.494
+PMBJK16408,matched,1,ChIJB1QsKiL7mzkRzcKEldrgR3A,Pradhan Mantri Jan Aushadhi Kendra VIJAY YADAV,"Shop No. 1, LGF Shree Plaza, opposite Babasaheb Bhimrao Ambedkar Central University 226025, Omaxe City, Lucknow, Uttar Pradesh 226025",26.7636574,80.9306488,0.023
+PMBJK16451,ambiguous,1,ChIJLbgIkaXjmzkRxHFNUV08RoU,Pradhanmantri Jan Aushadhi Kendra Malaysia Mau,"Sector 6, Gomti Nagar, Lucknow, Uttar Pradesh 226010",26.8270834,81.0170167,0.475
+PMBJK16601,none,0,,,,,,
+PMBJK16638,ambiguous,1,ChIJ7e-RiLFXmTkRTKUYCLasDE4,Pradhmantri Jan Aushadhi Kendra,"Shop No-5, First Floor, Purniya Chauraha, near Bon-Bon Bakery, Sector H, Aliganj, Lucknow, Uttar Pradesh 226024",26.893770399999998,80.9431328,0.549
+PMBJK16752,several,2,,,,,,
+PMBJK16860,several,3,,,,,,
+PMBJK16956,ambiguous,1,ChIJEZbiQAD9mzkRG6Fg6bMfOy0,Pradhanmantri bhartiya jan ausadhi kendra sujanpura alambagh lucknow.,"Sujanpura Rd, opposite bus stop, Sardari Khera, Adarsh Nagar, Alambagh, Lucknow, Uttar Pradesh 226005",26.8175305,80.90869819999999,0.59
+PMBJK16967,none,0,,,,,,
+PMBJK17047,ambiguous,1,ChIJvbPEECH9mzkRvAFzhUHIpMI,"PRADHANMANTRI JANAUSHADHI KENDER, YAHIYAGANJ (अंग्रेजी दवाइयों की सरकारी दुकान, अहियागंज )","Nadan Mahal road, नादान महल रोड, नादान महल मकबरे के सामने यादव लस्सी के बराबर में याहियागंज, makbara yaganj, opposite nadan, Mahal, Ahiyaganj Market, Yahiyaganj, Lucknow, Uttar Pradesh 226003",26.8553963,80.9106432,0.611
+PMBJK17048,none,0,,,,,,
+PMBJK17049,none,0,,,,,,
+PMBJK17077,none,0,,,,,,
+PMBJK17146,none,0,,,,,,
+PMBJK17431,ambiguous,1,ChIJkQPJ51RXmTkRYWK9yD-ehYs,Pradhan Mantri Bhartiya Janaushadhi Kendra,"Sector N, Aliganj, Lucknow, Uttar Pradesh 226021",26.901453099999998,80.9532559,0.615
+PMBJK17520,none,0,,,,,,
+PMBJK17564,none,0,,,,,,
+PMBJK17739,matched,1,ChIJPTInMQb9mzkRfnpf_vquLeA,Jan Aushadhi Generic Medical Store,"Guru govind, Rasool Khan Hata, Rajeshwar Singh Marg, La Place, Lalkuan, Lucknow, Uttar Pradesh 226001",26.853876099999997,80.94216639999999,0.261
+PMBJK17740,matched,1,ChIJb0rZHr3imzkRMcWcZfS3TRk,Bharatiya Jan Aushadhi Kendra,"V2F4+8M9, Service Rd, Vibhuti Khand, Gomti Nagar, Lucknow, Uttar Pradesh 226028",26.873294899999998,81.0067256,0.595
+PMBJK17741,several,3,,,,,,
+PMBJK17742,none,0,,,,,,
+PMBJK17743,matched,1,ChIJgXEYVsz_mzkRAaOmF3e_1-g,Bhartiya Jan Aushadhi Store,"RVMP+2PQ, Block B, Rajajipuram, Lucknow, Uttar Pradesh 226017",26.8325978,80.8868722,0.498
+PMBJK17744,none,0,,,,,,
+PMBJK17745,several,2,,,,,,
+PMBJK17867,several,2,,,,,,
+PMBJK17870,ambiguous,1,ChIJWVSFCiH_mzkRSqXlroi3nvg,प्रधानमंत्री भारतीय जन औषधि केंद्र (सरकारी मेडिकल स्टोर) jan aushdhi kendra (sarkari medical),"Faridipur, Dubagga Ring Road Ajijul Market , near Raju Pahelwaan Furniture , Lucknow फरीदीपुर दुबग्गा, रिंग रोड, अजीजुल मार्केट के सामने, राजू पहलवान फर्नीचर के पास, Faridipur, Lucknow, Uttar Pradesh 226101",26.8633436,80.8578278,0.682
+PMBJK17951,none,0,,,,,,
+PMBJK17968,ambiguous,1,ChIJayIScQDjmzkRFvnaSJaEyhM,Pradhan Mantri Bhartiya Jan Aushadhi Kendra,"15, Semra, Uttar Pradesh 226028",26.883691499999998,81.0485589,0.364
+PMBJK17973,none,0,,,,,,
+PMBJK17974,none,0,,,,,,
+PMBJK17975,none,0,,,,,,
+PMBJK17976,ambiguous,1,ChIJfwhYtiP9mzkRDfjnZ8oUe6Q,Pradhan Mantri Jan Aushadhi kendra Bazar khala,"opp. Bazar khala, Khala Bazar, kotawli, Asharfabad, Lucknow, Uttar Pradesh 226003",26.8529286,80.902141,0.279
+PMBJK17977,none,0,,,,,,
+PMBJK17978,ambiguous,1,ChIJfwhYtiP9mzkRDfjnZ8oUe6Q,Pradhan Mantri Jan Aushadhi kendra Bazar khala,"opp. Bazar khala, Khala Bazar, kotawli, Asharfabad, Lucknow, Uttar Pradesh 226003",26.8529286,80.902141,0.598
+PMBJK18027,none,0,,,,,,
+PMBJK18176,none,0,,,,,,
+PMBJK18239,matched,1,ChIJgyUoRgD_mzkRyENC47xzt6Y,Pradhan mantri bhartiye janaushadhi kendir,"544c/868N, near dhobiya Baba mandir, Raja Vihar Colony, Balaganj, Lucknow, Uttar Pradesh 226003",26.868361699999998,80.8684841,0.114
+PMBJK18350,matched,1,ChIJXQmuLQD_mzkRqrIEHdYH5wM,Pradhan mantri jan aushadhikendra,"QVXF+GFR, Balkrishna Nagar, Kesari Nagar, Lucknow, Uttar Pradesh 226008",26.798868499999998,80.873646,0.585
+PMBJK18420,ambiguous,1,ChIJ574iFhr_mzkRzMf0b90rnEA,PRADHANMANTRI JAN AUSHADHI KENDRA,"7B, near goal khidki, Manas Nagar, Krishna Nagar, Alambagh, Lucknow, Uttar Pradesh 226023",26.7931496,80.8810141,0.428
+PMBJK18421,several,2,,,,,,
+PMBJK18627,ambiguous,1,ChIJCVZMXFXjmzkRtVqVrc4tG2A,Pradhan Mantri Jan Aushadhi Kendra,"15, Yamuna vihar colony, near Shree Mega Mart, Ashraf Vihar Colony, Gomti Nagar, Lucknow, Uttar Pradesh 226028",26.866306299999998,81.0375603,0.463
+PMBJK18660,ambiguous,1,ChIJMyi_5d7jmzkREBw5V1KNCZA,Pradhanmantri Jan Aushadhi Kendra (Medical Store/Pharmacy),"Viraj Khand Rd, above family store, Viraj Khand, Gomti Nagar, Lucknow, Uttar Pradesh 226010",26.8599821,81.02321669999999,0.534
+PMBJK18661,ambiguous,1,ChIJ09Kt0sD_mzkRwdcM25yHSjg,Jan aushadhi Kendra rolly icecream bulaki adda,"Bulaki Adda, near rolly icecream tikaitganj, Tikaitganj, Rajajipuram, Lucknow, Uttar Pradesh 226017",26.8471543,80.89079530000001,0.525
+PMBJK18977,ambiguous,1,ChIJMyi_5d7jmzkREBw5V1KNCZA,Pradhanmantri Jan Aushadhi Kendra (Medical Store/Pharmacy),"Viraj Khand Rd, above family store, Viraj Khand, Gomti Nagar, Lucknow, Uttar Pradesh 226010",26.8599821,81.02321669999999,0.324
+PMBJK19015,none,0,,,,,,
+PMBJK19287,several,2,,,,,,
+PMBJK19293,ambiguous,1,ChIJA-EBFwBXmTkRQ6F8x7EL5Mg,jan aushadhi kendra,"0, 60 Feet Rd, Triveni Nagar, Lucknow, Uttar Pradesh 226020",26.8915431,80.92479139999999,0.727
+PMBJK19325,ambiguous,1,ChIJzS3NdwBXmTkRaSNQoyXfTeo,JAN AUSHADHI KENDRA ATAL TIRAHA,"Shop No.-01, Atal Chauraha, Mahendra Plaza, Janki Vihar Colony, Jankipuram Extension, Lucknow, Uttar Pradesh 226031",26.932663599999998,80.9464757,0.53
+PMBJK19369,matched,1,ChIJ6x5OK4_jmzkRY7sFHVIgZnE,PRADHAN MANTRI BHARTIYA JANAUSHADHI KENDRA,"mithaiwala chauraha, Vivek Khand 1, Gomti Nagar, Lucknow, Uttar Pradesh 226010",26.8612832,80.9935173,0.496
+PMBJK19534,matched,1,ChIJ08p9UXX7mzkRtosyBZ1y1ro,Pradhan Mantri Bhartiya Janaushadhi Kendra (प्रधानमंत्री भारतीय जनऔषधि केन्द्र) Jan Aushadhi Kendra (जन औषधि केन्द्र ),"UGF 102, near Bijnor, Sabji Mandi, Moholla Gadhi, Bijnor, Lucknow, Uttar Pradesh 226002",26.7441197,80.904857,0.515
+PMBJK19547,none,0,,,,,,
+PMBJK19566,several,2,,,,,,
+PMBJK19635,ambiguous,1,ChIJ_xS9q4X7mzkRaEAjpslcpjI,Jan Aushadhi Kendra,"Shop No 7 UG, SAI TEJ COMPLEX, FRONT RELIANCE TREND, RAIBERAILEY ROAD, beside KFC AND PIZZA HUT, Haibat Mau Mawaiya, Lucknow, Uttar Pradesh 226029",26.750136100000002,80.9506147,0.01
+PMBJK19652,none,0,,,,,,
+PMBJK19653,ambiguous,1,ChIJG6rjq3dXmTkR1k07vLElZ7c,Jan Aushadhi kendra Sahitya yadav jaglal petrol pump,"Faijullaganj Hygia University, Gazipur Balram Rd, chauraha, Faijullaganj, Lucknow, Uttar Pradesh 226013",26.905690300000003,80.9132255,0.132
+PMBJK19654,several,3,,,,,,
+PMBJK19694,matched,1,ChIJQ2THXhn_mzkRF0gUSy0c-ro,Pradhan Mantri Jan Aushadhi Kendra,"Shop no.2, Urmila guest house, Swarnim public school, Devpur, Rajajipuram, Lucknow, Uttar Pradesh 226017",26.8326267,80.87387280000002,0.288
+PMBJK19697,ambiguous,1,ChIJMyi_5d7jmzkREBw5V1KNCZA,Pradhanmantri Jan Aushadhi Kendra (Medical Store/Pharmacy),"Viraj Khand Rd, above family store, Viraj Khand, Gomti Nagar, Lucknow, Uttar Pradesh 226010",26.8599821,81.02321669999999,0.534
+PMBJK19709,none,0,,,,,,
+PMBJK19720,several,3,,,,,,
+PMBJK19792,none,0,,,,,,
+PMBJK19798,none,0,,,,,,
+PMBJK19830,none,0,,,,,,
+PMBJK19873,ambiguous,1,ChIJ8zf3SgD_mzkRvyOFWGPcleU,Pradhan Mantri Bhartiya Janaushadhi Kendra,"VVGC+CR9, Sarfarazganj, Lucknow, Uttar Pradesh 226003",26.876022499999998,80.87211309999999,0.264
+PMBJK19878,none,0,,,,,,
+PMBJK19910,matched,1,ChIJ420E-dj5mzkRelFadm24ipk,Pradhan Mantri Bhartiya Janaushadhi Kendra,"ke samne, Kanpur - Lucknow Rd, near UCO Bank, Krishan lok colony, phase I, Daroga Kheda, Miranpur Pinvat, Lucknow, Uttar Pradesh 226401",26.719933299999997,80.8449839,0.32
+PMBJK19920,none,0,,,,,,
+PMBJK19922,none,0,,,,,,
+PMBJK19923,ambiguous,1,ChIJKQ00AwBXmTkR_vWDHWl9ZSc,Pradhanmantri Jan Aushadhi Kendra,"WW28+G64, Gaur Bheet Rd, Preeti Nagar, Lucknow, Uttar Pradesh 226013",26.9012574,80.9155689,0.175
+PMBJK19997,none,0,,,,,,
+PMBJK20161,none,0,,,,,,
+PMBJK20164,none,0,,,,,,
+PMBJK20249,several,3,,,,,,
+PMBJK20328,ambiguous,1,ChIJLbgIkaXjmzkRxHFNUV08RoU,Pradhanmantri Jan Aushadhi Kendra Malaysia Mau,"Sector 6, Gomti Nagar, Lucknow, Uttar Pradesh 226010",26.8270834,81.0170167,0.475
+PMBJK20471,several,4,,,,,,
+PMBJK20473,none,0,,,,,,
+PMBJK20503,ambiguous,1,ChIJOSKdLAD9mzkRUVfX_0QDH6s,Pradhan mantri Jan aushadhi lekhraj metro,"B18, Billoch Pura, Murari Nagar, Sanjay Gandhi Puram, Lucknow, Uttar Pradesh 226016",26.870079000000004,80.9717082,0.142
+PMBJK20597,ambiguous,1,ChIJybn7AzH9mzkRm71M5rpP1DY,"Pradhanmantri Bhartiya Janaushadhi kendra, Sadar Cantt","178, Makhaniya Mohal, near Overbridge adjust Hanuman Mandir, Sadar Bazaar, Cantt, Lucknow, Uttar Pradesh 226002",26.8268348,80.9446068,0.325
+PMBJK20598,several,3,,,,,,
+PMBJK20600,none,0,,,,,,
+PMBJK20601,none,0,,,,,,
+PMBJK20602,several,4,,,,,,
+PMBJK20704,none,0,,,,,,
+PMBJK20727,none,0,,,,,,
+PMBJK20919,none,0,,,,,,
+PMBJK21400,none,0,,,,,,
+PMBJK21446,ambiguous,1,ChIJG6rjq3dXmTkR1k07vLElZ7c,Jan Aushadhi kendra Sahitya yadav jaglal petrol pump,"Faijullaganj Hygia University, Gazipur Balram Rd, chauraha, Faijullaganj, Lucknow, Uttar Pradesh 226013",26.905690300000003,80.9132255,0.596
+PMBJK21548,ambiguous,1,ChIJkQPJ51RXmTkRYWK9yD-ehYs,Pradhan Mantri Bhartiya Janaushadhi Kendra,"Sector N, Aliganj, Lucknow, Uttar Pradesh 226021",26.901453099999998,80.9532559,0.299
+PMBJK21594,several,2,,,,,,
+PMBJK21653,ambiguous,1,ChIJYcoFAyb_mzkReJFBkCW6tuc,JAN AUSHADHI KENDRA,"UGF, SHOP NO-1, MUSTFA COMPLEX, Campbell Rd, near BISMILLAH LAWN, Karim Ganj, Lucknow, Uttar Pradesh 226003",26.8697856,80.88045629999999,0.28
+PMBJK21681,ambiguous,1,ChIJA-EBFwBXmTkRQ6F8x7EL5Mg,jan aushadhi kendra,"0, 60 Feet Rd, Triveni Nagar, Lucknow, Uttar Pradesh 226020",26.8915431,80.92479139999999,0.674
+PMBJK21704,ambiguous,1,ChIJMyi_5d7jmzkREBw5V1KNCZA,Pradhanmantri Jan Aushadhi Kendra (Medical Store/Pharmacy),"Viraj Khand Rd, above family store, Viraj Khand, Gomti Nagar, Lucknow, Uttar Pradesh 226010",26.8599821,81.02321669999999,0.365
+PMBJK21791,none,0,,,,,,
+PMBJK21813,ambiguous,1,ChIJWVSFCiH_mzkRSqXlroi3nvg,प्रधानमंत्री भारतीय जन औषधि केंद्र (सरकारी मेडिकल स्टोर) jan aushdhi kendra (sarkari medical),"Faridipur, Dubagga Ring Road Ajijul Market , near Raju Pahelwaan Furniture , Lucknow फरीदीपुर दुबग्गा, रिंग रोड, अजीजुल मार्केट के सामने, राजू पहलवान फर्नीचर के पास, Faridipur, Lucknow, Uttar Pradesh 226101",26.8633436,80.8578278,0.166
+PMBJK21857,several,3,,,,,,
+PMBJK21860,ambiguous,1,ChIJ09Kt0sD_mzkRwdcM25yHSjg,Jan aushadhi Kendra rolly icecream bulaki adda,"Bulaki Adda, near rolly icecream tikaitganj, Tikaitganj, Rajajipuram, Lucknow, Uttar Pradesh 226017",26.8471543,80.89079530000001,0.435
+PMBJK21913,none,0,,,,,,
+PMBJK21977,several,3,,,,,,
+PMBJK22061,none,0,,,,,,
+PMBJK22077,several,2,,,,,,
+PMBJK22117,several,2,,,,,,
+PMBJK22141,none,0,,,,,,
+PMBJK22209,ambiguous,1,ChIJKQ00AwBXmTkR_vWDHWl9ZSc,Pradhanmantri Jan Aushadhi Kendra,"WW28+G64, Gaur Bheet Rd, Preeti Nagar, Lucknow, Uttar Pradesh 226013",26.9012574,80.9155689,0.691
+PMBJK22210,matched,1,ChIJgSa2ufxXmTkReTgoeb6LszM,Jan Aushadhi Kendra,"Sahara States Rd, Sector H, Sector G, Jankipuram, Lucknow, Uttar Pradesh 226021",26.9190845,80.9523135,0.545
+PMBJK22247,several,2,,,,,,
+PMBJK22396,none,0,,,,,,
+PMBJK22407,matched,1,ChIJF4blr4JXmTkRWixkldMRcYs,Jan Aushadhi Medical Store,"Guramba, Uttar Pradesh 226026, India",26.9307299,80.97668999999999,0.613
+PMBJK22560,none,0,,,,,,
+PMBJK22632,none,0,,,,,,
+PMBJK22645,several,2,,,,,,
+PMBJK22742,ambiguous,1,ChIJOSKdLAD9mzkRUVfX_0QDH6s,Pradhan mantri Jan aushadhi lekhraj metro,"B18, Billoch Pura, Murari Nagar, Sanjay Gandhi Puram, Lucknow, Uttar Pradesh 226016",26.870079000000004,80.9717082,0.301
+PMBJK22747,none,0,,,,,,
+PMBJK22796,none,0,,,,,,
+PMBJK22928,none,0,,,,,,
+PMBJK22964,matched,1,ChIJP3nyGBtVmTkRQ2_xGKmyuM4,JAN AUSHADHI KENDRA,"SHOP NO 4, Shalimar Garden Bay, MAN KHEDA CAREER MEDICAL COLLEGE, Lucknow, Ghaila, Uttar Pradesh 226013",26.918481999999997,80.884677,0.111
+PMBJK22975,none,0,,,,,,
+PMBJK22997,none,0,,,,,,
+PMBJK23014,ambiguous,1,ChIJEZbiQAD9mzkRG6Fg6bMfOy0,Pradhanmantri bhartiya jan ausadhi kendra sujanpura alambagh lucknow.,"Sujanpura Rd, opposite bus stop, Sardari Khera, Adarsh Nagar, Alambagh, Lucknow, Uttar Pradesh 226005",26.8175305,80.90869819999999,0.59
+PMBJK23029,none,0,,,,,,
+PMBJK23034,several,3,,,,,,
+PMBJK23065,several,2,,,,,,
+PMBJK23140,none,0,,,,,,
+PMBJK23163,none,0,,,,,,
+PMBJK23205,matched,1,ChIJFT9ni-T9mzkRglGuxhTSyDU,PRADHANMANTRI JAN AUSHADHI KENDRA (NEW HYDERABAD),"SHOP NO.6, 508/057/1, DEEN DAYAL MARG, near APOLLO PHARMACY MANGAL MEDICAL STORE, New Hyderabad, Nishat Ganj, Lucknow, Uttar Pradesh 226007",26.867948799999997,80.9481893,0.5
+PMBJK23332,matched,1,ChIJW2OP32BXmTkR4fJ1rpu1gpQ,Jan Aushadhi Kendra,"WXMH+RG9, Guramba, Uttar Pradesh 226026",26.9345297,80.9788584,0.569
+PMBJK23385,none,0,,,,,,
+PMBJK23387,several,3,,,,,,
+PMBJK23429,several,2,,,,,,
+PMBJK23431,none,0,,,,,,
+PMBJK23489,several,2,,,,,,
+PMBJK23541,none,0,,,,,,
+PMBJK23600,ambiguous,1,ChIJ34T5i_FZmTkRJhDO-dYaZBY,Pradhan Mantri Jan Aushadhi Kendra,"Ground floor ward, Chandan Rd, near Nayara Petrol Pump, Priyadarshini Omakarpuram Colony, Indira Nagar, Lucknow, Uttar Pradesh 226016",26.9015472,80.99971049999999,0.649
+PMBJK23602,several,3,,,,,,
+PMBJK23671,none,0,,,,,,
+PMBJK23680,none,0,,,,,,
+PMBJK23701,none,0,,,,,,
+PMBJK23702,several,2,,,,,,
+PMBJK23868,none,0,,,,,,
+PMBJK23917,none,0,,,,,,
+PMBJK23947,several,2,,,,,,
+PMBJK23949,matched,1,ChIJf8bsTgD9mzkRjpXCH14zt3Y,Jan Aushadhi Kendra,"1, Aliganj Main Rd, Nirala Nagar, Lucknow, Uttar Pradesh 226020",26.877424,80.93246529999999,0.742
+PMBJK23951,matched,1,ChIJdbacmDrjmzkRG_0WVUq_AKw,Pradhan Mantri Bhartiya Jan Aushadhi Kendra,"C-705, near Aravali Marg, Sector 18, Indira Nagar, Lucknow, Uttar Pradesh 226016",26.8754784,80.99057119999999,0.307
+PMBJK24166,matched,1,ChIJLfQjdv9XmTkRHEARosv-IqE,PRADHANMANTRI JAN AUSHADHI KENDRA,"TRINITY PUBLIC SCHOOL, ROAD, BHARATNAGAR, TADIKHANA, Lucknow, Uttar Pradesh 226021",26.9078025,80.9314449,0.604
+PMBJK24337,several,6,,,,,,
+PMBJK24341,ambiguous,1,ChIJ8QsZrvn_mzkRuNAAw1Xt9B8,Pradhan Mantri Jan Aushadhi Kendra (Rashmi Tripathi),"Shop Number 7, Kalyangiri Market, Hardoi Rd, Thakurganj, Balaganj, Lucknow, Uttar Pradesh 226003",26.872880799999997,80.88997859999999,0.509
+PMBJK24367,several,2,,,,,,
+PMBJK24368,matched,1,ChIJ096ulQz9mzkRsy0ZuA0YtNU,Pradhanmantri Bhartiya Jan Aushadhi Kendra,"1190, Kanpur Rd, Ashiyana Colony, Sector K, Ashiyana, Lucknow, Uttar Pradesh 226012",26.787052,80.9134692,0.67
+PMBJK24485,several,2,,,,,,
+PMBJK24607,none,0,,,,,,
+PMBJK24664,none,0,,,,,,
+PMBJK24736,ambiguous,1,ChIJOSKdLAD9mzkRUVfX_0QDH6s,Pradhan mantri Jan aushadhi lekhraj metro,"B18, Billoch Pura, Murari Nagar, Sanjay Gandhi Puram, Lucknow, Uttar Pradesh 226016",26.870079000000004,80.9717082,0.475
+PMBJK24769,none,0,,,,,,
+PMBJK24770,none,0,,,,,,
+PMBJK24828,several,2,,,,,,
+PMBJK24881,several,2,,,,,,
+PMBJK24883,none,0,,,,,,
+PMBJK24884,ambiguous,1,ChIJG6rjq3dXmTkR1k07vLElZ7c,Jan Aushadhi kendra Sahitya yadav jaglal petrol pump,"Faijullaganj Hygia University, Gazipur Balram Rd, chauraha, Faijullaganj, Lucknow, Uttar Pradesh 226013",26.905690300000003,80.9132255,0.597
+PMBJK24911,several,3,,,,,,
+PMBJK24925,none,0,,,,,,
+PMBJK24948,none,0,,,,,,
+PMBJK24971,matched,1,ChIJVfWyGAD7mzkRNB42TeyDaCM,Jan aushadhi Kendra,"6A/702, Babhnan Basti, Akash Enclave, Vrindavan Colony, Lucknow, Uttar Pradesh 226029",26.7755121,80.9521358,0.344
+PMBJK24976,none,0,,,,,,
+PMBJK24978,several,3,,,,,,
+PMBJK25060,ambiguous,1,ChIJCVZMXFXjmzkRtVqVrc4tG2A,Pradhan Mantri Jan Aushadhi Kendra,"15, Yamuna vihar colony, near Shree Mega Mart, Ashraf Vihar Colony, Gomti Nagar, Lucknow, Uttar Pradesh 226028",26.866306299999998,81.0375603,0.635
+PMBJK25078,ambiguous,1,ChIJ_xS9q4X7mzkRaEAjpslcpjI,Jan Aushadhi Kendra,"Shop No 7 UG, SAI TEJ COMPLEX, FRONT RELIANCE TREND, RAIBERAILEY ROAD, beside KFC AND PIZZA HUT, Haibat Mau Mawaiya, Lucknow, Uttar Pradesh 226029",26.750136100000002,80.9506147,0.294
+PMBJK25127,none,0,,,,,,
+PMBJK25160,none,0,,,,,,
+PMBJK25250,none,0,,,,,,
+PMBJK25286,ambiguous,1,ChIJ8QsZrvn_mzkRuNAAw1Xt9B8,Pradhan Mantri Jan Aushadhi Kendra (Rashmi Tripathi),"Shop Number 7, Kalyangiri Market, Hardoi Rd, Thakurganj, Balaganj, Lucknow, Uttar Pradesh 226003",26.872880799999997,80.88997859999999,0.281

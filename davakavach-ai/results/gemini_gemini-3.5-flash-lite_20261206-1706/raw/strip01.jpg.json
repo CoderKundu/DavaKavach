@@ -1,0 +1,89 @@
+{
+ "read1": {
+  "image_check": {
+   "verdict": "ok",
+   "image_kind": "medicine_strip",
+   "reason": "Clear image of a medicine strip with visible brand, composition, and MRP."
+  },
+  "lines": [
+   {
+    "line_no": 1,
+    "raw_text": "PAN 40",
+    "medicine_name": "PAN",
+    "strength": "40",
+    "form": "tablet",
+    "dose_pattern": null,
+    "duration": null,
+    "written_composition": "Pantoprazole Sodium IP eq. to Pantoprazole 40 mg",
+    "read_status": "clear",
+    "alternate_reading": null,
+    "crossed_out": false,
+    "likely_use": "acidity_gas",
+    "confidence": 1.0
+   }
+  ],
+  "strip": {
+   "brand_text": "PAN 40",
+   "composition_text": "Each gastro-resistant tablet contains: Pantoprazole Sodium IP eq. to Pantoprazole 40 mg",
+   "pack_text": "15 Tablets",
+   "expiry_text": "09/2027",
+   "batch_text": "PNT6021",
+   "mrp_text": "M.R.P. ₹155.00 for 15 Tablets (Incl. of all taxes)",
+   "mrp_value": 155.0,
+   "mrp_fully_visible": true
+  },
+  "overall_confidence": 1.0
+ },
+ "meta1": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "latency_s": 2.61,
+  "tokens_in": 2374,
+  "tokens_out": 379,
+  "cost_usd": 0.000389
+ },
+ "read2": {
+  "image_check": {
+   "verdict": "ok",
+   "image_kind": "medicine_strip",
+   "reason": "Clear image of a medicine strip."
+  },
+  "lines": [
+   {
+    "line_no": 1,
+    "raw_text": "PAN 40",
+    "medicine_name": "PAN",
+    "strength": "40",
+    "form": "tablet",
+    "dose_pattern": null,
+    "duration": null,
+    "written_composition": "Pantoprazole Sodium IP eq. to Pantoprazole 40 mg",
+    "read_status": "clear",
+    "alternate_reading": null,
+    "crossed_out": false,
+    "likely_use": "acidity_gas",
+    "confidence": 1.0
+   }
+  ],
+  "strip": {
+   "brand_text": "PAN 40",
+   "composition_text": "Each gastro-resistant tablet contains: Pantoprazole Sodium IP eq. to Pantoprazole 40 mg",
+   "pack_text": "15 Tablets",
+   "expiry_text": "09/2027",
+   "batch_text": "PNT6021",
+   "mrp_text": "M.R.P. ₹155.00 for 15 Tablets (Incl. of all taxes)",
+   "mrp_value": 155.0,
+   "mrp_fully_visible": true
+  },
+  "overall_confidence": 1.0
+ },
+ "meta2": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "latency_s": 2.46,
+  "tokens_in": 2374,
+  "tokens_out": 371,
+  "cost_usd": 0.000386
+ },
+ "error": null
+}

@@ -1,0 +1,9 @@
+image_file,image_kind,expected_verdict,line_no,name_as_written,salt_if_known,strength,form,dose_pattern,duration,readable,strip_mrp,strip_expiry,strip_batch,notes
+rx01.jpg,prescription,ok,1,Pan-D,pantoprazole + domperidone,40mg + 30mg,capsule,1-0-0 before food,5 days,yes,,,,Doctor wrote Pan-D not Pan
+rx01.jpg,prescription,ok,2,Thyronorm 50,levothyroxine,50mcg,tablet,1-0-0 empty stomach,30 days,yes,,,,high-risk: must never be switched
+rx01.jpg,prescription,ok,3,Glimy 2 (?),glimepiride,2mg,tablet,1-0-0,,partly,,,,locked drug; app must not offer a switch
+rx02.jpg,prescription,ok,1,,,,,,,no,,,,line too messy: expect पक्का नहीं / symptom fallback
+strip01.jpg,strip,ok,1,Pan 40,pantoprazole,40mg,tablet,,,yes,155.00,09/2027,PNT2345,old strip MRP read off foil
+blur01.jpg,prescription,reject_blurry,,,,,,,,,,,,deliberately shaky photo
+selfie01.jpg,selfie,reject_selfie,,,,,,,,,,,,face photo
+food01.jpg,other,not_medical,,,,,,,,,,,,photo of a menu / receipt / food

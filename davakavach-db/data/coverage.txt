@@ -1,0 +1,7 @@
+JA medicines: 2086; with salt_key: 1979 (94.9%)
+JA products whose salt_key has >=1 brand: 1552 / 1979 (78.4%)
+Brand rows (active, keyed) with a JA generic: 141081 / 230909 (61.1%)
+Distinct brand salt_keys with a JA generic: 1533 / 12093 (12.7%)
+Top-500 most-branded salt_keys with a JA generic: 328 / 500 (65.6%)
+Brand rows in top-500 keys covered: 117160 / 156129
+JA keys with no brand match, by reason: {'same salts+strengths, different form/modifier': 31, 'salt combination not in brands': 332, 'same salts, different strength': 64}

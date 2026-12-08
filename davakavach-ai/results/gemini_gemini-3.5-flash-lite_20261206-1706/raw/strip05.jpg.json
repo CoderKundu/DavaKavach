@@ -1,0 +1,89 @@
+{
+ "read1": {
+  "image_check": {
+   "verdict": "ok",
+   "image_kind": "medicine_strip",
+   "reason": "Clear image of a medicine strip."
+  },
+  "lines": [
+   {
+    "line_no": 1,
+    "raw_text": "DOLO-650 Paracetamol IP 650 mg",
+    "medicine_name": "DOLO",
+    "strength": "650mg",
+    "form": "tablet",
+    "dose_pattern": null,
+    "duration": null,
+    "written_composition": "Paracetamol IP 650 mg",
+    "read_status": "clear",
+    "alternate_reading": null,
+    "crossed_out": false,
+    "likely_use": "fever_pain",
+    "confidence": 0.99
+   }
+  ],
+  "strip": {
+   "brand_text": "DOLO-650",
+   "composition_text": "Paracetamol IP 650 mg",
+   "pack_text": "15 Tablets",
+   "expiry_text": "01/2026",
+   "batch_text": "BS3459",
+   "mrp_text": "M.R.P. ₹34.27 for 15 Tablets",
+   "mrp_value": 34.27,
+   "mrp_fully_visible": true
+  },
+  "overall_confidence": 0.99
+ },
+ "meta1": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "latency_s": 2.47,
+  "tokens_in": 2394,
+  "tokens_out": 358,
+  "cost_usd": 0.000383
+ },
+ "read2": {
+  "image_check": {
+   "verdict": "ok",
+   "image_kind": "medicine_strip",
+   "reason": "Clear image of a medicine strip showing brand and details."
+  },
+  "lines": [
+   {
+    "line_no": 1,
+    "raw_text": "DOLO-650 Paracetamol IP 650 mg",
+    "medicine_name": "DOLO",
+    "strength": "650mg",
+    "form": "tablet",
+    "dose_pattern": null,
+    "duration": null,
+    "written_composition": "Paracetamol IP 650 mg",
+    "read_status": "clear",
+    "alternate_reading": null,
+    "crossed_out": false,
+    "likely_use": "fever_pain",
+    "confidence": 1.0
+   }
+  ],
+  "strip": {
+   "brand_text": "DOLO-650",
+   "composition_text": "Paracetamol IP 650 mg",
+   "pack_text": "15 Tablets",
+   "expiry_text": "01/2026",
+   "batch_text": "BS3459",
+   "mrp_text": "M.R.P. ₹34.27 for 15 Tablets",
+   "mrp_value": 34.27,
+   "mrp_fully_visible": true
+  },
+  "overall_confidence": 1.0
+ },
+ "meta2": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "latency_s": 2.65,
+  "tokens_in": 2394,
+  "tokens_out": 360,
+  "cost_usd": 0.000383
+ },
+ "error": null
+}

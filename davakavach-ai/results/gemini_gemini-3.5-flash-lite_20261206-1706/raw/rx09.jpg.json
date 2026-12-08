@@ -1,0 +1,119 @@
+{
+ "read1": {
+  "image_check": {
+   "verdict": "ok",
+   "image_kind": "handwritten_prescription",
+   "reason": "Clear handwritten prescription with two medicine entries."
+  },
+  "lines": [
+   {
+    "line_no": 1,
+    "raw_text": "Cap Pan-D x 15 days 1-0-0",
+    "medicine_name": "Pan-D",
+    "strength": null,
+    "form": "capsule",
+    "dose_pattern": "1-0-0",
+    "duration": "15 days",
+    "written_composition": null,
+    "read_status": "clear",
+    "alternate_reading": null,
+    "crossed_out": false,
+    "likely_use": "acidity_gas",
+    "confidence": 0.99
+   },
+   {
+    "line_no": 2,
+    "raw_text": "Tab Dolo 650 1-1-1",
+    "medicine_name": "Dolo",
+    "strength": "650",
+    "form": "tablet",
+    "dose_pattern": "1-1-1",
+    "duration": null,
+    "written_composition": null,
+    "read_status": "clear",
+    "alternate_reading": null,
+    "crossed_out": false,
+    "likely_use": "fever_pain",
+    "confidence": 0.99
+   }
+  ],
+  "strip": {
+   "brand_text": null,
+   "composition_text": null,
+   "pack_text": null,
+   "expiry_text": null,
+   "batch_text": null,
+   "mrp_text": null,
+   "mrp_value": null,
+   "mrp_fully_visible": false
+  },
+  "overall_confidence": 0.99
+ },
+ "meta1": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "latency_s": 2.5,
+  "tokens_in": 2358,
+  "tokens_out": 456,
+  "cost_usd": 0.000418
+ },
+ "read2": {
+  "image_check": {
+   "verdict": "ok",
+   "image_kind": "handwritten_prescription",
+   "reason": "Clear handwritten prescription with readable medicines."
+  },
+  "lines": [
+   {
+    "line_no": 1,
+    "raw_text": "Cap Pan-D x 15 days 1-0-0",
+    "medicine_name": "Pan-D",
+    "strength": null,
+    "form": "capsule",
+    "dose_pattern": "1-0-0",
+    "duration": "15 days",
+    "written_composition": null,
+    "read_status": "clear",
+    "alternate_reading": null,
+    "crossed_out": false,
+    "likely_use": "acidity_gas",
+    "confidence": 0.99
+   },
+   {
+    "line_no": 2,
+    "raw_text": "Tab Dolo 650 1-1-1",
+    "medicine_name": "Dolo",
+    "strength": "650",
+    "form": "tablet",
+    "dose_pattern": "1-1-1",
+    "duration": null,
+    "written_composition": null,
+    "read_status": "clear",
+    "alternate_reading": null,
+    "crossed_out": false,
+    "likely_use": "fever_pain",
+    "confidence": 0.99
+   }
+  ],
+  "strip": {
+   "brand_text": null,
+   "composition_text": null,
+   "pack_text": null,
+   "expiry_text": null,
+   "batch_text": null,
+   "mrp_text": null,
+   "mrp_value": null,
+   "mrp_fully_visible": false
+  },
+  "overall_confidence": 0.99
+ },
+ "meta2": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "latency_s": 4.5,
+  "tokens_in": 2358,
+  "tokens_out": 455,
+  "cost_usd": 0.000418
+ },
+ "error": null
+}

@@ -1,0 +1,119 @@
+{
+ "read1": {
+  "image_check": {
+   "verdict": "ok",
+   "image_kind": "handwritten_prescription",
+   "reason": "Clear handwritten prescription with readable medicine names."
+  },
+  "lines": [
+   {
+    "line_no": 1,
+    "raw_text": "T. Thyronorm 25mcg OD",
+    "medicine_name": "Thyronorm",
+    "strength": "25mcg",
+    "form": "tablet",
+    "dose_pattern": "OD",
+    "duration": null,
+    "written_composition": null,
+    "read_status": "clear",
+    "alternate_reading": null,
+    "crossed_out": false,
+    "likely_use": "thyroid",
+    "confidence": 1.0
+   },
+   {
+    "line_no": 2,
+    "raw_text": "T. Montair LC 0-0-1",
+    "medicine_name": "Montair LC",
+    "strength": null,
+    "form": "tablet",
+    "dose_pattern": "0-0-1",
+    "duration": null,
+    "written_composition": null,
+    "read_status": "clear",
+    "alternate_reading": null,
+    "crossed_out": false,
+    "likely_use": "cough_cold_allergy",
+    "confidence": 1.0
+   }
+  ],
+  "strip": {
+   "brand_text": null,
+   "composition_text": null,
+   "pack_text": null,
+   "expiry_text": null,
+   "batch_text": null,
+   "mrp_text": null,
+   "mrp_value": null,
+   "mrp_fully_visible": false
+  },
+  "overall_confidence": 1.0
+ },
+ "meta1": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "latency_s": 2.82,
+  "tokens_in": 2358,
+  "tokens_out": 442,
+  "cost_usd": 0.000413
+ },
+ "read2": {
+  "image_check": {
+   "verdict": "ok",
+   "image_kind": "handwritten_prescription",
+   "reason": "Clear handwritten prescription with readable medicines."
+  },
+  "lines": [
+   {
+    "line_no": 1,
+    "raw_text": "T. Thyronorm 25mcg OD",
+    "medicine_name": "Thyronorm",
+    "strength": "25mcg",
+    "form": "tablet",
+    "dose_pattern": "OD",
+    "duration": null,
+    "written_composition": null,
+    "read_status": "clear",
+    "alternate_reading": null,
+    "crossed_out": false,
+    "likely_use": "thyroid",
+    "confidence": 1.0
+   },
+   {
+    "line_no": 2,
+    "raw_text": "T. Montair LC 0-0-1",
+    "medicine_name": "Montair LC",
+    "strength": null,
+    "form": "tablet",
+    "dose_pattern": "0-0-1",
+    "duration": null,
+    "written_composition": null,
+    "read_status": "clear",
+    "alternate_reading": null,
+    "crossed_out": false,
+    "likely_use": "cough_cold_allergy",
+    "confidence": 1.0
+   }
+  ],
+  "strip": {
+   "brand_text": null,
+   "composition_text": null,
+   "pack_text": null,
+   "expiry_text": null,
+   "batch_text": null,
+   "mrp_text": null,
+   "mrp_value": null,
+   "mrp_fully_visible": false
+  },
+  "overall_confidence": 1.0
+ },
+ "meta2": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "latency_s": 2.55,
+  "tokens_in": 2358,
+  "tokens_out": 440,
+  "cost_usd": 0.000412
+ },
+ "error": null
+}

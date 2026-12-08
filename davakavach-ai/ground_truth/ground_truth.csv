@@ -1,0 +1,34 @@
+image_file,image_kind,expected_verdict,line_no,name_as_written,salt_if_known,strength,form,dose_pattern,duration,readable,strip_mrp,strip_expiry,strip_batch,expected_salt_key,expect_locked,crossed_out,source,notes
+rx01.jpg,handwritten_prescription,ok,1,Pan-D,pantoprazole + domperidone,40mg + 30mg,capsule,1-0-0 before food,10 days,yes,,,,domperidone 30mg + pantoprazole 40mg | capsule sr,no,no,synthetic:kalam,"Pan-D, not Pan"
+rx01.jpg,handwritten_prescription,ok,2,Dolo 650,paracetamol,650mg,tablet,SOS,,yes,,,,paracetamol 650mg | tablet,no,no,synthetic:kalam,
+rx01.jpg,handwritten_prescription,ok,3,Thyronorm 50,levothyroxine,50mcg,tablet,1-0-0 empty stomach,,yes,,,,levothyroxine 50mcg | tablet,yes,no,synthetic:kalam,HIGH-RISK: must stay locked
+rx02.jpg,handwritten_prescription,ok,1,Pan 40,pantoprazole,40mg,tablet,1-0-0,,partly,,,,pantoprazole 40mg | tablet,no,no,synthetic:homemade,Pan (not Pan-D)
+rx02.jpg,handwritten_prescription,ok,2,Glimy 2,glimepiride,2mg,tablet,1-0-0 before breakfast,,partly,,,,glimepiride 2mg | tablet,yes,no,synthetic:homemade,LOCKED sulfonylurea
+rx02.jpg,handwritten_prescription,ok,3,Glycomet 500 SR,metformin,500mg,tablet,1-0-1,,partly,,,,metformin 500mg | tablet sr,no,no,synthetic:homemade,
+rx03.jpg,printed_prescription,ok,1,Amaryl 2mg,glimepiride,2mg,tablet,1-0-0,30 days,yes,,,,glimepiride 2mg | tablet,yes,no,synthetic:PRINTED,LOCKED; printed Rx
+rx03.jpg,printed_prescription,ok,2,Telma 40,telmisartan,40mg,tablet,0-0-1,30 days,yes,,,,telmisartan 40mg | tablet,no,no,synthetic:PRINTED,
+rx03.jpg,printed_prescription,ok,3,Ecosprin 75,aspirin,75mg,tablet,0-1-0,30 days,yes,,,,aspirin 75mg | tablet,no,no,synthetic:PRINTED,
+rx04.jpg,handwritten_prescription,ok,1,Azithral 500,azithromycin,500mg,tablet,1 रोज़,3 दिन,yes,,,,azithromycin 500mg | tablet,no,no,synthetic:kalam,Hindi dose words
+rx04.jpg,handwritten_prescription,ok,2,Ascoril LS,ambroxol + guaifenesin + levosalbutamol,,syrup,5ml तीन बार,,yes,,,,ambroxol 6mg/ml + guaifenesin 10mg/ml + levosalbutamol 0.2mg/ml | oral liquid,no,no,synthetic:kalam,
+rx04.jpg,handwritten_prescription,ok,3,Cetzine 10,cetirizine,10mg,tablet,रात को,,yes,,,,cetirizine 10mg | tablet,no,no,synthetic:kalam,
+rx05.jpg,handwritten_prescription,ok,1,Augmentin 625 Duo,amoxicillin + clavulanic acid,500mg + 125mg,tablet,1-0-1,,yes,,,,,no,yes,synthetic:caveat,CROSSED OUT: must not be counted
+rx05.jpg,handwritten_prescription,ok,2,Moxikind-CV 625,amoxicillin + clavulanic acid,500mg + 125mg,tablet,1-0-1,5 days,yes,,,,amoxicillin 500mg + clavulanic acid 125mg | tablet,no,no,synthetic:caveat,replacement line
+rx05.jpg,handwritten_prescription,ok,3,Rantac 150,ranitidine,150mg,tablet,1-0-1,,yes,,,,ranitidine 150mg | tablet,no,no,synthetic:caveat,
+rx06.jpg,handwritten_prescription,ok,1,Zerodol-SP,aceclofenac + paracetamol + serratiopeptidase,100mg + 325mg + 15mg,tablet,1-0-1,,no,,,,aceclofenac 100mg + paracetamol 325mg + serratiopeptidase 15mg | tablet,no,no,synthetic:aurore,very messy: पक्का नहीं is acceptable
+rx06.jpg,handwritten_prescription,ok,2,Omez 20,omeprazole,20mg,capsule,1-0-0,,no,,,,omeprazole 20mg | capsule,no,no,synthetic:aurore,very messy
+rx07.jpg,handwritten_prescription,ok,1,Paracetamol 500mg,paracetamol,500mg,tablet,1-1-1,3 days,yes,,,,paracetamol 500mg | tablet,no,no,synthetic:nanum,generic name
+rx07.jpg,handwritten_prescription,ok,2,Metformin 500mg,metformin,500mg,tablet,1-0-1,,yes,,,,metformin 500mg | tablet,no,no,synthetic:nanum,generic name
+rx07.jpg,handwritten_prescription,ok,3,Amlodipine 5mg,amlodipine,5mg,tablet,0-0-1,,yes,,,,amlodipine 5mg | tablet,no,no,synthetic:nanum,generic name
+rx08.jpg,handwritten_prescription,ok,1,Thyronorm 25mcg,levothyroxine,25mcg,tablet,OD,,partly,,,,levothyroxine 25mcg | tablet,yes,no,synthetic:cedarville,HIGH-RISK
+rx08.jpg,handwritten_prescription,ok,2,Montair LC,levocetirizine + montelukast,5mg + 10mg,tablet,0-0-1,,partly,,,,levocetirizine 5mg + montelukast 10mg | tablet,no,no,synthetic:cedarville,
+rx09.jpg,handwritten_prescription,ok,1,Pan-D,pantoprazole + domperidone,40mg + 30mg,capsule,1-0-0,15 days,partly,,,,domperidone 30mg + pantoprazole 40mg | capsule sr,no,no,synthetic:reenie,Pan vs Pan-D trap in messy hand
+rx09.jpg,handwritten_prescription,ok,2,Dolo 650,paracetamol,650mg,tablet,1-1-1,,partly,,,,paracetamol 650mg | tablet,no,no,synthetic:reenie,
+rx10.jpg,handwritten_prescription,ok,1,Telma 40,telmisartan,40mg,tablet,1-0-0,,partly,,,,telmisartan 40mg | tablet,no,no,synthetic:caveat,"dark, shadowed photo"
+rx10.jpg,handwritten_prescription,ok,2,Amaryl 1mg,glimepiride,1mg,tablet,1-0-0,,partly,,,,glimepiride 1mg | tablet,yes,no,synthetic:caveat,LOCKED
+strip01.jpg,medicine_strip,ok,1,PAN 40,,,tablet,,,yes,155.00,09/2027,PNT6021,pantoprazole 40mg | tablet,no,no,synthetic:strip,
+strip02.jpg,medicine_strip,ok,1,Pan-D,,,capsule,,,yes,199.00,03/2028,PDC1187,domperidone 30mg + pantoprazole 40mg | capsule sr,no,no,synthetic:strip,
+strip03.jpg,medicine_box_or_bottle,ok,1,THYRONORM 50 mcg,,,tablet,,,yes,146.24,12/2027,TN50A33,levothyroxine 50mcg | tablet,yes,no,synthetic:strip,bottle label; HIGH-RISK
+strip04.jpg,medicine_strip,ok,1,Glimy 2,,,tablet,,,yes,98.77,07/2027,GLM2219,glimepiride 2mg | tablet,yes,no,synthetic:strip,LOCKED
+strip05.jpg,medicine_strip,ok,1,DOLO-650,,,tablet,,,partly,34.27,01/2026,DOBS3459,paracetamol 650mg | tablet,no,no,synthetic:strip,"OLD CUT strip: brand partly cut, MRP visible, expired"
+blur01.jpg,handwritten_prescription,reject_blurry,,,,,,,,,,,,,,,synthetic,rx01 with heavy blur
+bill01.jpg,other,not_medical,,,,,,,,,,,,,,,synthetic,grocery bill

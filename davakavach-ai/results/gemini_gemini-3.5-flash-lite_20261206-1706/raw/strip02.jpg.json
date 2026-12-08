@@ -1,0 +1,89 @@
+{
+ "read1": {
+  "image_check": {
+   "verdict": "ok",
+   "image_kind": "medicine_strip",
+   "reason": "Clear image of a medicine strip label."
+  },
+  "lines": [
+   {
+    "line_no": 1,
+    "raw_text": "Pan-D",
+    "medicine_name": "Pan-D",
+    "strength": null,
+    "form": "capsule",
+    "dose_pattern": null,
+    "duration": null,
+    "written_composition": "Pantoprazole 40 mg + Domperidone 30 mg",
+    "read_status": "clear",
+    "alternate_reading": null,
+    "crossed_out": false,
+    "likely_use": "acidity_gas",
+    "confidence": 1.0
+   }
+  ],
+  "strip": {
+   "brand_text": "Pan-D",
+   "composition_text": "Each capsule contains: Pantoprazole 40 mg (as enteric coated pellets) + Domperidone 30 mg (as sustained release pellets)",
+   "pack_text": "strip of 10 capsules",
+   "expiry_text": "03/2028",
+   "batch_text": "PDC1187",
+   "mrp_text": "MRP Rs. 199.00 per strip of 10 capsules",
+   "mrp_value": 199.0,
+   "mrp_fully_visible": true
+  },
+  "overall_confidence": 1.0
+ },
+ "meta1": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "latency_s": 3.99,
+  "tokens_in": 2374,
+  "tokens_out": 375,
+  "cost_usd": 0.000387
+ },
+ "read2": {
+  "image_check": {
+   "verdict": "ok",
+   "image_kind": "medicine_strip",
+   "reason": "Clear image of a medicine strip label."
+  },
+  "lines": [
+   {
+    "line_no": 1,
+    "raw_text": "Pan-D",
+    "medicine_name": "Pan-D",
+    "strength": null,
+    "form": "capsule",
+    "dose_pattern": null,
+    "duration": null,
+    "written_composition": "Pantoprazole 40 mg + Domperidone 30 mg",
+    "read_status": "clear",
+    "alternate_reading": null,
+    "crossed_out": false,
+    "likely_use": "acidity_gas",
+    "confidence": 1.0
+   }
+  ],
+  "strip": {
+   "brand_text": "Pan-D",
+   "composition_text": "Each capsule contains: Pantoprazole 40 mg (as enteric coated pellets) + Domperidone 30 mg (as sustained release pellets)",
+   "pack_text": "strip of 10 capsules",
+   "expiry_text": "EXP. 03/2028",
+   "batch_text": "B.No. PDC1187",
+   "mrp_text": "MRP Rs. 199.00 per strip of 10 capsules",
+   "mrp_value": 199.0,
+   "mrp_fully_visible": true
+  },
+  "overall_confidence": 1.0
+ },
+ "meta2": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "latency_s": 2.16,
+  "tokens_in": 2374,
+  "tokens_out": 380,
+  "cost_usd": 0.000389
+ },
+ "error": null
+}
