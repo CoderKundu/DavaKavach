@@ -58,13 +58,26 @@ export default function PrescriptionPickup({ lines = [], lang = "en" }: { lines?
   const [error, setError] = useState("");
   const pendingCreate = useRef<string | null>(null);
   const requestVersion = useRef(0);
-  const choices = lines.flatMap((line) => {
+  const reviewLines = lines.map((line) => {
     const product = line.levels?.L2_jan_aushadhi;
-    return line.status === "matched" && product?.hold_allowed && line.hold_ticket
-      ? [{ number: line.line_no, ticket: line.hold_ticket, product }] : [];
+    const choice = line.status === "matched" && !line.flags.locked && !line.levels?.locked && product?.hold_allowed && line.hold_ticket
+      ? { number: line.line_no, ticket: line.hold_ticket, product } : null;
+    return { line, choice };
   });
-  const selected = choices.filter((choice) => !excluded.includes(choice.number));
+  const hasEligibleLines = reviewLines.some(({ choice }) => choice !== null);
+  const selected = reviewLines.flatMap(({ choice }) => choice && !excluded.includes(choice.number) ? [choice] : []);
   const duplicates = new Set(selected.map((choice) => choice.product.drug_code)).size < selected.length;
+
+  function cannotSendReason(line: LineResult) {
+    if (line.status === "not_found") return tr("Check the medicine name above.", "ऊपर दवा का नाम जाँचें।");
+    if (line.status !== "matched") return tr("Confirm the medicine above.", "ऊपर दवा की पुष्टि करें।");
+    const product = line.levels?.L2_jan_aushadhi;
+    if (line.flags.locked || line.levels?.locked || product?.hold_allowed === false) {
+      return tr("Pickup reservations are unavailable for this medicine.", "इस दवा के लिए होल्ड उपलब्ध नहीं है।");
+    }
+    if (!product) return tr("No Jan Aushadhi pickup option is listed.", "जन औषधि से यह दवा लेने का विकल्प सूची में नहीं है।");
+    return tr("Check this medicine again before requesting a hold.", "होल्ड माँगने से पहले इस दवा को फिर से जाँचें।");
+  }
 
   useEffect(() => {
     const saved = history();
@@ -174,42 +187,67 @@ export default function PrescriptionPickup({ lines = [], lang = "en" }: { lines?
         setError("");
         setId(event.target.value || undefined);
       }}>
-        <option value="">{choices.length ? tr("Start another search", "नई खोज करें") : tr("Choose a search", "खोज चुनें")}</option>
+        <option value="">{lines.length ? tr("Review current prescription", "मौजूदा पर्चा जाँचें") : tr("Choose a search", "खोज चुनें")}</option>
         {ids.map((saved, index) => <option key={saved} value={saved}>{index === 0 ? tr("Most recent", "सबसे हाल की") :
           tr(`Earlier search ${index}`, `पहले की खोज ${index}`)} · {saved.slice(0, 6)}</option>)}
       </select>
     </label>}
     {error && <p role="alert" className="text-sm text-rose-900">{error}</p>}
-    {!id && choices.length > 0 && <form className="space-y-4" onSubmit={start}>
+    {!id && lines.length > 0 && <form className="space-y-4" onSubmit={start}>
       <fieldset className="space-y-2">
-        <legend className="text-sm font-semibold">{tr("Review medicines and packs", "दवाएँ और पैक जाँचें")}</legend>
-        {choices.map(({ number, product }) => {
-          const checked = !excluded.includes(number);
-          return <div key={number} className="flex items-center justify-between gap-3 text-sm">
-            <label className="flex items-center gap-2"><input type="checkbox" checked={checked} onChange={(event) =>
-              setExcluded(event.target.checked ? excluded.filter((line) => line !== number) : [...excluded, number])} />
-              {product.generic_name}{product.unit_size ? ` · ${product.unit_size}` : ""}
-            </label>
-            <input className={`${inputClass} w-17`} aria-label={tr(`Packs of ${product.generic_name}`, `${product.generic_name} के पैक`)}
-              type="number" min="1" max="5" disabled={!checked} required value={packs[number] ?? "1"}
-              onChange={(event) => setPacks({ ...packs, [number]: event.target.value })} />
-          </div>;
-        })}
+        <legend className="text-sm font-semibold">{tr("Review all prescription lines", "पर्चे की सभी दवाएँ जाँचें")}</legend>
+        <p role="status" className="text-sm font-medium">
+          {tr(`${selected.length} of ${lines.length} lines selected for pharmacy search`, `${lines.length} में से ${selected.length} दवाएँ खोज के लिए चुनी गईं`)}
+        </p>
+        <ul className="space-y-2">
+          {reviewLines.map(({ line, choice }) => {
+            const number = line.line_no;
+            const product = choice?.product;
+            const medicineName = line.medicine?.prescribed_brand?.name || line.read_as || product?.generic_name ||
+              (line.status === "matched" && (lang === "hi" ? line.medicine?.display_hi : line.medicine?.display_en)) ||
+              tr("Medicine name needs review", "दवा का नाम जाँचें");
+            const pickupDetails = product && [product.generic_name !== medicineName && product.generic_name, product.unit_size].filter(Boolean).join(" · ");
+            const title = tr(`Line ${number} · ${medicineName}`, `पंक्ति ${number} · ${medicineName}`);
+            const checked = Boolean(choice && !excluded.includes(number));
+            return <li key={number} className="flex flex-wrap items-start justify-between gap-3 rounded-xl border border-teal-100 bg-white px-3 py-2 text-sm">
+              <div className="min-w-0 flex-1 space-y-1 break-words">
+                {choice ? <label className="flex items-start gap-2 font-semibold">
+                  <input className="mt-1" type="checkbox" checked={checked} disabled={busy} onChange={(event) =>
+                    setExcluded(event.target.checked ? excluded.filter((value) => value !== number) : [...excluded, number])} />
+                  <span>{title}</span>
+                </label> : <p className="font-semibold">{title}</p>}
+                {pickupDetails && <p className="text-xs text-slate-700">{pickupDetails}</p>}
+                <p className={`text-xs ${checked ? "text-teal-800" : "text-slate-700"}`}>
+                  {checked ? tr("Included in search", "खोज में शामिल") : tr("Left out of search", "खोज में शामिल नहीं")}
+                  {!choice && ` · ${cannotSendReason(line)}`}
+                </p>
+              </div>
+              {choice && <label className="grid gap-1 text-xs text-slate-700">
+                {tr("Packs", "पैक")}
+                <input className={`${inputClass} w-17`} aria-label={tr(`Packs for line ${number}`, `पंक्ति ${number} के पैक`)}
+                  type="number" min="1" max="5" disabled={!checked || busy} required value={packs[number] ?? "1"}
+                  onChange={(event) => setPacks({ ...packs, [number]: event.target.value })} />
+              </label>}
+            </li>;
+          })}
+        </ul>
         {duplicates && <p className="text-sm text-rose-900">{tr("Select each medicine once and combine its packs on one line.", "एक दवा एक बार चुनें और उसके पैक एक पंक्ति में रखें।")}</p>}
         {selected.length > 5 && <p className="text-sm text-rose-900">{tr("Choose up to five medicines per search.", "एक बार में पाँच दवाएँ चुनें।")}</p>}
       </fieldset>
-      <div className="flex flex-wrap items-end gap-2">
-        <label className="grid gap-1 text-sm">{tr("Your PIN code", "आपका पिन कोड")}
-          <input className={inputClass} inputMode="numeric" maxLength={6} pattern="[1-9][0-9]{5}" value={pincode}
-            required={!location} onChange={(event) => { setLocation(null); setPincode(event.target.value); }} />
-        </label>
-        <button type="button" className={secondary} disabled={locating} onClick={gps}>
-          {location ? tr("Location selected", "स्थान चुना गया") : tr("Use my location", "मेरे स्थान का उपयोग करें")}
+      {hasEligibleLines && <>
+        <div className="flex flex-wrap items-end gap-2">
+          <label className="grid gap-1 text-sm">{tr("Your PIN code", "आपका पिन कोड")}
+            <input className={inputClass} inputMode="numeric" maxLength={6} pattern="[1-9][0-9]{5}" value={pincode}
+              required={!location} onChange={(event) => { setLocation(null); setPincode(event.target.value); }} />
+          </label>
+          <button type="button" className={secondary} disabled={locating} onClick={gps}>
+            {location ? tr("Location selected", "स्थान चुना गया") : tr("Use my location", "मेरे स्थान का उपयोग करें")}
+          </button>
+        </div>
+        <button className={primary} disabled={busy || locating || !selected.length || selected.length > 5 || duplicates}>
+          {busy ? tr("Starting…", "शुरू हो रही है…") : tr("Ask nearby pharmacies", "पास की फ़ार्मेसी से पूछें")}
         </button>
-      </div>
-      <button className={primary} disabled={busy || locating || !selected.length || selected.length > 5 || duplicates}>
-        {busy ? tr("Starting…", "शुरू हो रही है…") : tr("Ask nearby pharmacies", "पास की फ़ार्मेसी से पूछें")}
-      </button>
+      </>}
     </form>}
     {id && !search && !error && <p role="status" className="text-sm">{tr("Loading pickup plan…", "योजना लोड हो रही है…")}</p>}
     {search && <>
@@ -253,6 +291,5 @@ export default function PrescriptionPickup({ lines = [], lang = "en" }: { lines?
         </button>}
       </div>
     </>}
-    {!id && choices.length === 0 && lines.length > 0 && <p className="text-sm">{tr("Match an eligible medicine to request a hold.", "होल्ड के लिए पहले योग्य दवा की पुष्टि करें।")}</p>}
   </section>;
 }
