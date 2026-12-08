@@ -24,7 +24,7 @@ const MEDICINES = [ // [salt_key, how often it is asked for, normal "not in stoc
   ["telmisartan 40mg | tablet", 1.0, 0.07],
   ["atorvastatin 10mg | tablet", 0.8, 0.08],
   ["azithromycin 500mg | tablet", 0.7, 0.09],
-  ["cetirizine 10mg | tablet", 0.7, 0.05],
+  ["cetirizine hydrochloride 10mg | tablet", 0.7, 0.05],
   ["amoxicillin 500mg | capsule", 0.7, 0.08],
   ["levothyroxine 50mcg | tablet", 0.6, 0.08],
   ["glimepiride 1mg | tablet", 0.6, 0.09],
@@ -53,11 +53,12 @@ async function main() {
     if (clearOnly) { await client.query("COMMIT"); return; }
 
     const { rows: known } = await client.query(
-      "SELECT salt_key FROM medicine_options WHERE salt_key = ANY($1::text[])", [MEDICINES.map((m) => m[0])]);
+      // Only medicines a Kendra can report through /api/store/stock (it checks ja_products).
+      "SELECT DISTINCT m.salt_key FROM medicine_options m JOIN ja_products j USING (salt_key) WHERE m.salt_key = ANY($1::text[])", [MEDICINES.map((m) => m[0])]);
     const ok = new Set(known.map((r) => r.salt_key));
     const meds = MEDICINES.filter((m) => ok.has(m[0]));
     const missing = MEDICINES.filter((m) => !ok.has(m[0])).map((m) => m[0]);
-    if (missing.length) console.log("Skipped (not in medicine_options):", missing.join(", "));
+    if (missing.length) console.log("Skipped (not in medicine_options + ja_products):", missing.join(", "));
 
     const { rows: kendras } = await client.query(
       `SELECT id, district FROM places WHERE type = 'ja_kendra' AND district IS NOT NULL AND NOT is_demo ORDER BY district, id`);
