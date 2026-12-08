@@ -1,6 +1,12 @@
 import { getSql } from "./db";
 import { formatSaltKeyDisplay } from "./rules";
 import { sealTicket } from "./ticket";
+import {
+  buildClinicalFingerprint,
+  parseClinicalIdentity,
+  verifyClinicalEquivalence,
+  verifyTargetLabelMatchesSaltKey,
+} from "./match/clinical-invariants";
 
 export interface PrescribedBrandInfo {
   brand_id: number;
@@ -90,6 +96,7 @@ export interface LineResult {
     | "not_found";
   read_as: string | null;
   input_text?: string | null;
+  requires_label_check?: boolean;
   medicine: {
     salt_key: string;
     display_en: string;
@@ -156,6 +163,10 @@ export async function buildMatchedLine(params: {
   saltKey: string;
   prescribedBrand?: PrescribedBrandInfo | null;
   bannedFdc?: boolean;
+  clinicalVerified?: {
+    readId: string;
+    sourceLabel: string;
+  };
 }): Promise<{ line: LineResult; schemes: SchemeCard[]; esanjeevaniTriggers: string[]; lockReasonSummary: string[] }> {
   const sql = getSql();
   const { lineNo, readAs, saltKey, prescribedBrand = null, bannedFdc = false } = params;
@@ -415,8 +426,11 @@ export async function buildMatchedLine(params: {
       ? (sql`
           SELECT drug_code, generic_name, unit_size, mrp, mrp_per_unit
           FROM ja_products
-          WHERE drug_code = ${opt.cheapest_ja_code} AND NOT banned_fdc
-          LIMIT 1
+          WHERE salt_key = ${saltKey} AND NOT banned_fdc AND mrp > 0
+          ORDER BY (CASE WHEN drug_code = ${opt.cheapest_ja_code} THEN 0 ELSE 1 END),
+                   mrp_per_unit ASC NULLS LAST,
+                   mrp ASC
+          LIMIT 6
         ` as unknown as Promise<
           Array<{
             drug_code: number;
@@ -451,55 +465,86 @@ export async function buildMatchedLine(params: {
   ]);
 
   let L2: LevelsObject["L2_jan_aushadhi"] = null;
-  const ja = jaRows[0];
-  if (ja) {
-    const jaMrp = round2(Number(ja.mrp));
-    const jaPerUnit = ja.mrp_per_unit ? round4(Number(ja.mrp_per_unit)) : null;
-    const refPerUnit =
-      prescribedBrand?.per_unit ||
-      (opt.median_brand_per_unit ? Number(opt.median_brand_per_unit) : null);
+  let clinicalHoldBlockedReason: string | null = null;
+  if (jaRows.length > 0) {
+    const sourceLabel = [prescribedBrand?.name, params.clinicalVerified?.sourceLabel || readAs]
+      .filter(Boolean)
+      .join(" ");
+    const srcIdentity = parseClinicalIdentity(sourceLabel, saltKey);
 
-    let savePerUnit: number | null = null;
-    let savePct: number | null = null;
-    if (jaPerUnit && refPerUnit && refPerUnit > jaPerUnit) {
-      savePerUnit = round2(refPerUnit - jaPerUnit);
-      savePct = Math.round(((refPerUnit - jaPerUnit) / refPerUnit) * 100);
+    let verifiedJa: (typeof jaRows)[number] | null = null;
+    let firstRejectReason: string | null = null;
+    let firstRejectCode: number | null = null;
+    for (const candidateJa of jaRows) {
+      const tgtIdentity = parseClinicalIdentity(candidateJa.generic_name, saltKey);
+      const eqCheck = verifyClinicalEquivalence(srcIdentity, tgtIdentity);
+      const labelCheck = eqCheck.ok
+        ? verifyTargetLabelMatchesSaltKey(candidateJa.generic_name, saltKey)
+        : eqCheck;
+      if (labelCheck.ok) {
+        verifiedJa = candidateJa;
+        break;
+      }
+      if (!firstRejectReason) {
+        firstRejectReason = labelCheck.reason;
+        firstRejectCode = candidateJa.drug_code;
+      }
     }
 
-    const tokenNoteEn =
-      rxSchedule === "H1"
-        ? "Bring your original prescription (the shop keeps a record)"
-        : rxSchedule === "H"
-          ? "Bring your original prescription"
-          : null;
-    const tokenNoteHi =
-      rxSchedule === "H1"
-        ? "अपनी असली पर्ची साथ लाएँ (दुकान रिकॉर्ड रखेगी)"
-        : rxSchedule === "H"
-          ? "अपनी असली पर्ची साथ लाएँ"
-          : null;
+    if (!verifiedJa) {
+      clinicalHoldBlockedReason = firstRejectReason || "clinical_parity_failed";
+      esanjeevaniTriggers.push("clinical_review");
+      lockReasonSummary.push(`Clinical parity check blocked JA #${firstRejectCode}: ${clinicalHoldBlockedReason}`);
+    } else {
+      const ja = verifiedJa;
+      const jaMrp = round2(Number(ja.mrp));
+      const jaPerUnit = ja.mrp_per_unit ? round4(Number(ja.mrp_per_unit)) : null;
+      const refPerUnit =
+        prescribedBrand?.per_unit ||
+        (opt.median_brand_per_unit ? Number(opt.median_brand_per_unit) : null);
 
-    L2 = {
-      drug_code: ja.drug_code,
-      generic_name: ja.generic_name,
-      unit_size: ja.unit_size,
-      mrp: jaMrp,
-      per_unit: jaPerUnit,
-      price_source: "ja_list_2026",
-      save_per_unit: savePerUnit,
-      save_pct: savePct,
-      hold_allowed: !isScheduleX,
-      token_note_en: tokenNoteEn,
-      token_note_hi: tokenNoteHi,
-    };
+      let savePerUnit: number | null = null;
+      let savePct: number | null = null;
+      if (jaPerUnit && refPerUnit && refPerUnit > jaPerUnit) {
+        savePerUnit = round2(refPerUnit - jaPerUnit);
+        savePct = Math.round(((refPerUnit - jaPerUnit) / refPerUnit) * 100);
+      }
 
-    schemes.push({
-      scheme: "PMBJP (Jan Aushadhi)",
-      message_en: `Same salt at Jan Aushadhi Kendra (Code #${ja.drug_code}) for ₹${jaMrp}.`,
-      message_hi: `यही दवा जन औषधि केंद्र (कोड #${ja.drug_code}) पर ₹${jaMrp} में उपलब्ध है।`,
-      carry_en: tokenNoteEn || "Show the generic name or drug code at any Jan Aushadhi Kendra.",
-      carry_hi: tokenNoteHi || "किसी भी जन औषधि केंद्र पर दवा का नाम या कोड दिखाएँ।",
-    });
+      const tokenNoteEn =
+        rxSchedule === "H1"
+          ? "Bring your original prescription (the shop keeps a record)"
+          : rxSchedule === "H"
+            ? "Bring your original prescription"
+            : null;
+      const tokenNoteHi =
+        rxSchedule === "H1"
+          ? "अपनी असली पर्ची साथ लाएँ (दुकान रिकॉर्ड रखेगी)"
+          : rxSchedule === "H"
+            ? "अपनी असली पर्ची साथ लाएँ"
+            : null;
+
+      L2 = {
+        drug_code: ja.drug_code,
+        generic_name: ja.generic_name,
+        unit_size: ja.unit_size,
+        mrp: jaMrp,
+        per_unit: jaPerUnit,
+        price_source: "ja_list_2026",
+        save_per_unit: savePerUnit,
+        save_pct: savePct,
+        hold_allowed: Boolean(params.clinicalVerified) && !isScheduleX,
+        token_note_en: tokenNoteEn,
+        token_note_hi: tokenNoteHi,
+      };
+
+      schemes.push({
+        scheme: "PMBJP (Jan Aushadhi)",
+        message_en: `Same salt at Jan Aushadhi Kendra (Code #${ja.drug_code}) for ₹${jaMrp}.`,
+        message_hi: `यही दवा जन औषधि केंद्र (कोड #${ja.drug_code}) पर ₹${jaMrp} में उपलब्ध है।`,
+        carry_en: tokenNoteEn || "Show the generic name or drug code at any Jan Aushadhi Kendra.",
+        carry_hi: tokenNoteHi || "किसी भी जन औषधि केंद्र पर दवा का नाम या कोड दिखाएँ।",
+      });
+    }
   }
 
   const L3: LevelsObject["L3_cheaper_brand"] =
@@ -538,16 +583,42 @@ export async function buildMatchedLine(params: {
       textEn = `Save ${L2.save_pct}% at Jan Aushadhi (₹${L2.mrp})`;
       textHi = `जन औषधि पर ${L2.save_pct}% बचत (₹${L2.mrp})`;
     }
+  } else if (clinicalHoldBlockedReason) {
+    badge = "amber";
+    textEn = "Pharmacist verification needed — release, route, or concentration differs";
+    textHi = "फ़ार्मासिस्ट से पुष्टि ज़रूरी — दवा का रूप, रिलीज़ या मात्रा अलग हो सकती है";
+    voiceHi = `${readAs} के लिए सही रिलीज़ या मात्रा की पुष्टि फ़ार्मासिस्ट से करें।`;
   } else if (!L1 && !L3) {
     badge = "amber";
     textEn = "Matched — no cheaper Jan Aushadhi listing found";
     textHi = "दवा मिल गई — जन औषधि विकल्प उपलब्ध नहीं";
+  } else if (L1?.kind === "salt_only_hint" && !L3) {
+    badge = "amber";
+    textEn = "On UP govt list — confirm exact strength/form at counter";
+    textHi = "यूपी सरकारी सूची में शामिल — काउंटर पर सही ताकत और रूप पक्का करें";
   }
+
+  const sealedHoldTicket =
+    L2?.hold_allowed && params.clinicalVerified
+      ? sealTicket({
+          kind: "hold",
+          read_id: params.clinicalVerified.readId,
+          line_no: lineNo,
+          salt_key: saltKey,
+          drug_code: L2.drug_code,
+          query_label: `${params.clinicalVerified.sourceLabel} [${buildClinicalFingerprint({
+            sourceLabel: params.clinicalVerified.sourceLabel,
+            saltKey,
+            drugCode: L2.drug_code,
+            jaGenericName: L2.generic_name,
+          })}]`,
+        })
+      : undefined;
 
   return {
     line: {
       line_no: lineNo,
-      status: "matched",
+      status: clinicalHoldBlockedReason ? "unsure" : "matched",
       read_as: readAs,
       medicine: {
         salt_key: saltKey,
@@ -561,22 +632,20 @@ export async function buildMatchedLine(params: {
         rx_schedule: rxSchedule,
         banned_fdc: false,
       },
-      switch_allowed: true,
+      switch_allowed: !clinicalHoldBlockedReason,
       display: { badge, text_en: textEn, text_hi: textHi },
       levels: {
         locked: null,
         L1_free_govt: L1,
         L2_jan_aushadhi: L2,
-        L3_cheaper_brand: L3,
+        L3_cheaper_brand: clinicalHoldBlockedReason ? null : L3,
         nppa,
       },
       ticket: null,
       symptom_check: null,
       choices: null,
       voice_hi: voiceHi.trim(),
-      hold_ticket: L2?.hold_allowed ? sealTicket({
-        kind: "hold", read_id: "", line_no: lineNo, salt_key: saltKey, drug_code: L2.drug_code,
-      }) : undefined,
+      hold_ticket: sealedHoldTicket,
     },
     schemes,
     esanjeevaniTriggers,
