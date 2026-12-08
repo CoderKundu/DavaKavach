@@ -88,11 +88,11 @@ ANALYZE places;
 --     data/districts_up.csv = 75 UP districts + centre (median of health-directory points);
 --     data/district_aliases.csv = every old/variant spelling seen in our sources -> current name.
 CREATE TABLE IF NOT EXISTS districts (district text PRIMARY KEY, centre geography(Point,4326));
+CREATE TABLE IF NOT EXISTS district_aliases (alias text PRIMARY KEY, district text REFERENCES districts);
 TRUNCATE district_aliases, districts;
 CREATE TEMP TABLE dcen (district text, lat double precision, lon double precision);
 \copy dcen FROM 'districts_up.csv' WITH (FORMAT csv, HEADER true)
 INSERT INTO districts SELECT district, ST_SetSRID(ST_MakePoint(lon, lat), 4326)::geography FROM dcen;
-CREATE TABLE IF NOT EXISTS district_aliases (alias text PRIMARY KEY, district text REFERENCES districts);
 \copy district_aliases FROM 'district_aliases.csv' WITH (FORMAT csv, HEADER true)
 UPDATE places p   SET district = a.district FROM district_aliases a WHERE a.alias = lower(p.district) AND p.district <> a.district;
 UPDATE pincodes p SET district = a.district FROM district_aliases a WHERE a.alias = lower(p.district) AND p.district <> a.district;

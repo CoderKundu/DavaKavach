@@ -260,7 +260,9 @@ export default function StoreCounter({ operatorToken }: { operatorToken?: string
           </button>
         </div>}
         {active && confirmRelease === hold.token && <div className="confirm-release">
-          <p>Release medicines from {hold.token}? The patient can search again for these items.</p>
+          <p>Release medicines from {hold.token}? {hold.prescription_search
+            ? "The patient will see which medicines you release."
+            : "The patient can search again for these items."}</p>
           {hold.prescription_search && <fieldset>
             <legend>Items to release</legend>
             {hold.items.map((item) => <label className="check" key={item.drug_code}>

@@ -10,9 +10,11 @@ import { fuzzystrmatch } from "@electric-sql/pglite/contrib/fuzzystrmatch";
 import { postgis } from "@electric-sql/pglite-postgis";
 import { PGLiteSocketServer } from "@electric-sql/pglite-socket";
 import { sealTicket } from "../lib/ticket.ts";
+import { loadPreviewReferenceData } from "./preview-reference-data.mjs";
 
 const host = "127.0.0.1";
-const port = Number(process.env.PHARMACY_SIM_PORT ?? 3230);
+const website = process.argv.includes("--website");
+const port = Number(process.env.PHARMACY_SIM_PORT ?? (website ? 3240 : 3230));
 const dir = fileURLToPath(new URL("../", import.meta.url));
 const samplePin = "226001";
 const sampleMedicine = ["A", "B", "C", "D"].map((name, index) => ({
@@ -55,22 +57,29 @@ async function listen(handler, listenPort = 0) {
 }
 
 async function seed() {
-  for (const migration of ["001_schema", "003_views", "004_learning", "009_store_auth", "010_store_followup",
+  await db.exec(await readFile(new URL("../../davakavach-db/sql/001_schema.sql", import.meta.url), "utf8"));
+  if (website) await loadPreviewReferenceData(db);
+  else await db.exec(await readFile(new URL("../../davakavach-db/sql/003_views.sql", import.meta.url), "utf8"));
+  for (const migration of ["004_learning", "009_store_auth", "010_store_followup",
     "011_store_offer_queue", "012_prescription_search", "013_gap_only_prescription_search", "014_prescription_release_recovery"]) {
     const file = new URL(`../../davakavach-db/sql/${migration}.sql`, import.meta.url);
     await db.exec(await readFile(file, "utf8"));
   }
-  for (const medicine of sampleMedicine) {
-    await db.query(`INSERT INTO ja_products (drug_code, generic_name, mrp, unit_size, parse_status, salt_key, salts)
-      VALUES ($1, $2, 10, '10 tablets', 'ok', $3, ARRAY[$4])`,
-      [medicine.code, `${medicine.name} 10 mg tablet`, `${medicine.salt} 10mg | tablet`, medicine.salt]);
+  if (!website) {
+    for (const medicine of sampleMedicine) {
+      await db.query(`INSERT INTO ja_products (drug_code, generic_name, mrp, unit_size, parse_status, salt_key, salts)
+        VALUES ($1, $2, 10, '10 tablets', 'ok', $3, ARRAY[$4])`,
+        [medicine.code, `${medicine.name} 10 mg tablet`, `${medicine.salt} 10mg | tablet`, medicine.salt]);
+    }
+    await db.query("REFRESH MATERIALIZED VIEW medicine_options");
   }
-  await db.query("REFRESH MATERIALIZED VIEW medicine_options");
-  await db.query(`INSERT INTO pincodes (pincode, location) VALUES ($1, ST_SetSRID(ST_MakePoint(80.9, 26.8), 4326)::geography)`, [samplePin]);
+  await db.query(`INSERT INTO pincodes (pincode, district, location)
+    VALUES ($1, 'Lucknow', ST_SetSRID(ST_MakePoint(80.9, 26.8), 4326)::geography)
+    ON CONFLICT (pincode) DO UPDATE SET location = EXCLUDED.location`, [samplePin]);
   for (const [index, store] of stores.entries()) {
     store.credentials = { store_uid: `SIM-${index + 1}`, operator_token: randomBytes(32).toString("hex") };
-    await db.query(`INSERT INTO places (type, name, address, district, store_uid, operator_token, is_demo, location)
-      VALUES ('ja_kendra', $1, 'Simulated location', 'Simulation', $2, $3, true,
+    await db.query(`INSERT INTO places (type, name, address, district, store_uid, operator_token, is_demo, location_source, location)
+      VALUES ('ja_kendra', $1, 'Local test counter', 'Lucknow', $2, $3, true, 'store_pin',
         ST_SetSRID(ST_MakePoint($4, 26.8), 4326)::geography)`,
       [store.name, store.credentials.store_uid, store.credentials.operator_token, store.longitude]);
   }
@@ -140,16 +149,17 @@ async function run() {
     DATABASE_URL: `postgresql://postgres@${socket.getServerConn()}/postgres`, DEMO_MODE: "1",
     TICKET_KEY: randomBytes(32).toString("base64"), USER_HASH_SALT: randomBytes(32).toString("hex"),
     STORE_SESSION_KEY: randomBytes(32).toString("hex"), ADMIN_SECRET: randomBytes(32).toString("hex"),
-    VAPID_PUBLIC_KEY: "", VAPID_PRIVATE_KEY: "", VAPID_SUBJECT: "", GEMINI_API_KEY: "", OPENAI_API_KEY: "",
+    VAPID_PUBLIC_KEY: "", VAPID_PRIVATE_KEY: "", VAPID_SUBJECT: "",
   });
+  if (!website) Object.assign(process.env, { GEMINI_API_KEY: "", OPENAI_API_KEY: "" });
 
   const { default: next } = await import("next");
   app = next({ dev: false, dir, hostname: host, port });
   await app.prepare();
   const handle = app.getRequestHandler();
-  const page = await readFile(new URL("./pharmacy-simulator.html", import.meta.url), "utf8");
-  const samplePhoto = await readFile(new URL("../../davakavach-ai/images/rx01.jpg", import.meta.url));
-  dashboardUrl = await listen(async (req, res) => {
+  const page = website ? null : await readFile(new URL("./pharmacy-simulator.html", import.meta.url), "utf8");
+  const samplePhoto = website ? null : await readFile(new URL("../../davakavach-ai/images/rx01.jpg", import.meta.url));
+  dashboardUrl = await listen(website ? handle : async (req, res) => {
     const { pathname } = new URL(req.url, `http://${req.headers.host}`);
     if (req.method === "GET" && pathname === "/simulation") {
       const actors = [{ name: "Patient", url: "/" }, ...stores.map(({ name, distance, url }) => ({ name, distance, url }))];
@@ -213,8 +223,11 @@ async function run() {
       await sleep(3000, undefined, { signal: control.signal }).catch(() => undefined);
     }
   })();
-  console.log(`Pharmacy simulation is ready at ${dashboardUrl}/simulation`);
-  console.log(`Sample PIN code ${samplePin} · press Ctrl+C to stop and discard the sample data`);
+  if (website) {
+    console.log(`DavaKavach website is ready at ${dashboardUrl}/`);
+    for (const { name, url } of stores) console.log(`${name} ${url}`);
+  } else console.log(`Pharmacy simulation is ready at ${dashboardUrl}/simulation`);
+  console.log(`Local test PIN code ${samplePin} · press Ctrl+C to stop and discard the local database`);
 }
 
 async function stop() {

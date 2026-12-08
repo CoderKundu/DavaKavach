@@ -12,6 +12,14 @@ export function parsePackUnit(
 ): { dimension: UnitDimension; label: string } {
   const p = (packOrUnit || "").toLowerCase().trim();
 
+  // A strength in the product name does not describe the size of a tablet or capsule pack.
+  if (/\bcap(?:s|sules?)?\b/.test(p)) {
+    return { dimension: "count", label: lang === "hi" ? "कैप्सूल" : "cap" };
+  }
+  if (/\btab(?:s|lets?)?\b/.test(p)) {
+    return { dimension: "count", label: lang === "hi" ? "गोली" : "tab" };
+  }
+
   // Volume (syrups, suspensions, drops, liquid injections like "100 ml", "5ml Drops", "vial of 2 ml Injection")
   if (/\b\d+(?:\.\d+)?\s*ml\b/.test(p) || /\bml\b/.test(p)) {
     return {
@@ -67,14 +75,6 @@ export function parsePackUnit(
     };
   }
 
-  // Capsules
-  if (p.includes("cap")) {
-    return {
-      dimension: "count",
-      label: lang === "hi" ? "कैप्सूल" : "cap",
-    };
-  }
-
   // Single-unit mono-packs ("1's", "One in Mono-Pack", "1's mono-carton")
   if (/^1's\b/.test(p) || p.includes("one in mono") || p.includes("pair in mono")) {
     return {
@@ -83,8 +83,8 @@ export function parsePackUnit(
     };
   }
 
-  // Tablets & standard strips ("10's", "15's", "strip of 10 tablets")
-  if (p.includes("tab") || /\b\d+\s*'s\b/.test(p)) {
+  // Standard strips ("10's", "15's")
+  if (/\b\d+\s*'s\b/.test(p)) {
     return {
       dimension: "count",
       label: lang === "hi" ? "गोली" : "tab",

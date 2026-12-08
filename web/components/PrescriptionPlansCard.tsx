@@ -55,7 +55,7 @@ export default function PrescriptionPlansCard({
   let p1JaCount = 0;
   let p1ChemistCount = 0;
 
-  // Plan 2: Confirmed Plan (Reserve all holdable L2 Jan Aushadhi in 1 live-confirmed DK token)
+  // Plan 2: Search for live holds for eligible L2 Jan Aushadhi medicines.
   let confirmedTotal = 0;
   let confirmedRetailComparable = 0;
   let confirmedComparableCost = 0;
@@ -207,9 +207,11 @@ export default function PrescriptionPlansCard({
       onBookConfirmedPlan();
       return;
     }
-    const el = document.getElementById("nearby-stores-section");
+    onSelectPlan?.("confirmed");
+    const el = document.getElementById("pharmacy-pickup");
     if (el) {
       el.scrollIntoView({ behavior: "smooth", block: "start" });
+      el.focus({ preventScroll: true });
     }
   };
 
@@ -372,11 +374,11 @@ export default function PrescriptionPlansCard({
                 ✓{" "}
                 {selectedPlan === "confirmed" || plansAreIdentical
                   ? hi
-                    ? "चुना गया · पक्की उपलब्धता"
-                    : "Selected · Guaranteed Stock"
+                    ? "चुना गया · स्टॉक की जाँच"
+                    : "Selected · Stock Check"
                   : hi
-                    ? "सुझाया गया · पक्की उपलब्धता"
-                    : "Recommended · Guaranteed Stock"}
+                    ? "सुझाया गया · स्टॉक की जाँच"
+                    : "Recommended · Stock Check"}
               </span>
               <div className="text-xs font-extrabold text-teal-950">
                 🎟️{" "}
@@ -390,8 +392,8 @@ export default function PrescriptionPlansCard({
               </div>
               <p className="text-[11px] text-teal-900 mt-0.5">
                 {hi
-                  ? "एक ही जन औषधि दुकान से लाइव पुष्टि करके 2 घंटे के लिए अलग रखवाएँ"
-                  : "Live-confirm stock at 1 Jan Aushadhi store & hold for 2 hours"}
+                  ? "पास की जन औषधि दुकानों में स्टॉक जाँचें। ज़रूरत पड़ने पर दवाएँ अलग-अलग दुकानों से लें।"
+                  : "Check nearby Jan Aushadhi pharmacies. You may get pickup tokens for more than one pharmacy."}
               </p>
             </div>
             <div className="text-right shrink-0">
@@ -424,8 +426,8 @@ export default function PrescriptionPlansCard({
               <li>
                 ✅{" "}
                 {hi
-                  ? `${p2ReservedCount} दवा एक साथ बुक होंगी — दुकानदार 'हाँ' कहेगा तभी जाएँ`
-                  : `${p2ReservedCount} medicine${p2ReservedCount > 1 ? "s" : ""} reserved together with a DK token — zero wasted trips`}
+                  ? `${p2ReservedCount} दवाएँ खोजने के लिए उपलब्ध हैं। दुकान की पुष्टि के बाद टोकन मिलेगा।`
+                  : `${p2ReservedCount} medicine${p2ReservedCount > 1 ? "s" : ""} eligible for a stock check. You’ll get a token when a pharmacy confirms a hold.`}
               </li>
             )}
             {p2OtherCount > 0 && (

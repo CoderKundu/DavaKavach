@@ -35,6 +35,8 @@ If every medicine in a pharmacy's request has a fresh out-of-stock report, the s
 
 ### Try the architecture locally
 
+Run `npm run preview:local` from `web/` to open [the regular DavaKavach website](http://127.0.0.1:3240/). This uses the application's real pages and APIs with a disposable database loaded from the reference files in the repository. The terminal prints separate links for the four test pharmacy counters. The preview uses the brand catalog if `brands_pg.csv` is available. OCR and transcription require their normal provider credentials. Phone notifications are disabled in this preview.
+
 From `web/`, run `npm ci` and then `npm run sim:search`. Open [the local simulator](http://127.0.0.1:3230/simulation). The dashboard has a full walkthrough from the patient home to collection, separate scenarios for stock history and retries, four signed-in pharmacy counters, and a live request summary. It runs the real hold, counter, and wave-advancement APIs against a disposable in-memory PostGIS database. Photo and text inputs load a sample prescription. Live OCR, transcription, and phone notifications are disabled in the simulation. Press Ctrl+C to stop the simulator and discard the sample data.
 
 For a store-only smoke test, insert a waiting request and target the demo store in the demo database. Use a medicine already checked against the eligibility rules. Confirm that the request appears, **Hold all items** yields a pickup token, and **Mark collected** records pickup. With two test stores, submit both acceptances concurrently and verify that exactly one hold exists for the request.

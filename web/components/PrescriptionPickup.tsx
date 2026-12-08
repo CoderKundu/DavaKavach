@@ -182,8 +182,9 @@ export default function PrescriptionPickup({ lines = [], lang = "en" }: { lines?
   });
   const itemNames = (codes: number[]) => codes.map((code) => items.get(code)?.generic_name).filter(Boolean).join(", ");
 
-  return <section className="space-y-4 rounded-2xl border border-teal-200 bg-teal-50 p-4 text-slate-900">
-    <h2 className="text-base font-bold">{tr("Pharmacy pickup", "फ़ार्मेसी से दवा लें")}</h2>
+  return <section id="pharmacy-pickup" aria-labelledby="pharmacy-pickup-heading" tabIndex={-1}
+    className="scroll-mt-16 space-y-4 rounded-2xl border border-teal-200 bg-teal-50 p-4 text-slate-900">
+    <h2 id="pharmacy-pickup-heading" className="text-base font-bold">{tr("Pharmacy pickup", "फ़ार्मेसी से दवा लें")}</h2>
     {ids.length > 0 && <label className="grid gap-1 text-sm font-medium">
       {tr("Recent searches", "हाल की खोजें")}
       <select className={inputClass} disabled={busy} value={id ?? ""} onChange={(event) => {

@@ -75,12 +75,12 @@ function buildCarryChecklist(
       items.push({
         id: "dk-token",
         icon: "🎟️",
-        title_en: "Your DK-XXXX Hold Token (screenshot or phone screen)",
+        title_en: "Your DK-XXXX pickup tokens (screenshot or phone screen)",
         title_hi: "आपका DK-XXXX टोकन (स्क्रीनशॉट या फ़ोन स्क्रीन पर)",
         detail_en:
-          "Show this token at the confirmed Jan Aushadhi counter within 2 hours so your reserved medicines are handed over immediately.",
+          "Show each token at the pharmacy listed with it. The pickup deadline appears with the token.",
         detail_hi:
-          "पुष्टि हुए जन औषधि काउंटर पर 2 घंटे के भीतर यह टोकन दिखाएँ — आपकी अलग रखी दवाएँ तुरंत मिल जाएँगी।",
+          "हर टोकन पर लिखी दुकान में उसे दिखाएँ। दवा लेने का समय टोकन के साथ दिया गया है।",
         scheme_en: "PMBJP — Pradhan Mantri Bhartiya Janaushadhi Pariyojana",
         scheme_hi: "PMBJP — प्रधानमंत्री भारतीय जनऔषधि परियोजना",
         medicines: holdableL2Lines.map(lineLabel),
