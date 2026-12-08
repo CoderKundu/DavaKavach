@@ -65,11 +65,11 @@ function presentItems(items: string) { return `(
   JOIN rx_schedule rx ON rx.salt = ANY(j.salts) AND rx.schedule IN ('H', 'H1')
 ) AS prescription_required`; }
 
-const offerItems = `CASE WHEN t.offer_id IS NULL THEN r.items ELSE coalesce((
+function offerItems(codes: "requested_codes" | "offered_codes") { return `CASE WHEN t.offer_id IS NULL THEN r.items ELSE coalesce((
   SELECT jsonb_agg(item ORDER BY position)
   FROM jsonb_array_elements(r.items) WITH ORDINALITY AS i(item, position)
-  WHERE (item->>'drug_code')::int = ANY(t.requested_codes)
-), '[]'::jsonb) END`;
+  WHERE (item->>'drug_code')::int = ANY(t.${codes})
+), '[]'::jsonb) END`; }
 const heldItems = `CASE WHEN NOT h.prescription_search THEN r.items ELSE coalesce((
   SELECT jsonb_agg(item ORDER BY position)
   FROM jsonb_array_elements(r.items) WITH ORDINALITY AS i(item, position)
@@ -78,33 +78,34 @@ const heldItems = `CASE WHEN NOT h.prescription_search THEN r.items ELSE coalesc
 ), '[]'::jsonb) END`;
 
 export async function alerts(placeId: string) {
-  const [stores, pending, holds, provisional] = await Promise.all([
-    db().query(`SELECT store_uid, name, is_demo, now() AS server_time,
-                       coalesce(accepting_searches_until > now(), false) AS accepting_searches
-                FROM places WHERE id = $1`, [placeId]),
-    db().query(
-      `SELECT r.id AS request_id, coalesce(t.offer_expires_at - ${offerSeconds} * interval '1 second', r.created_at) AS pinged_at,
-              LEAST(t.offer_expires_at, r.deadline_at) AS deadline_at,
-              ceil(extract(epoch FROM LEAST(t.offer_expires_at, r.deadline_at) - now()))::int AS seconds_left,
-              t.offer_id, ${presentItems(offerItems)}
-       FROM hold_request_targets t JOIN hold_requests r ON r.id = t.request_id
-       WHERE t.place_id = $1 AND t.status = 'pinged' AND r.status = 'waiting'
-         AND LEAST(t.offer_expires_at, r.deadline_at) > now()
-       ORDER BY deadline_at LIMIT 100`, [placeId],
-    ),
-    db().query(
-      `SELECT h.token, h.expires_at, h.prescription_search, ${presentItems(heldItems)}
-       FROM holds h JOIN hold_requests r ON r.id = h.request_id
-       WHERE h.place_id = $1 AND h.status = 'active' AND h.expires_at > now()
-       ORDER BY h.expires_at LIMIT 100`, [placeId],
-    ),
-    db().query(`SELECT t.offer_id, t.availability_expires_at AS expires_at, ${presentItems(offerItems.replace("t.requested_codes", "t.offered_codes"))}
-      FROM hold_request_targets t JOIN hold_requests r ON r.id = t.request_id
-      WHERE t.place_id = $1 AND t.offer_id IS NOT NULL AND t.status = 'yes' AND r.status = 'waiting'
-        AND t.availability_expires_at > now() ORDER BY t.availability_expires_at LIMIT 100`, [placeId]),
-  ]);
-  if (!stores.rows[0]) throw new ApiError(401, "store_auth_required");
-  return { ...stores.rows[0], pending: pending.rows, active_holds: holds.rows, provisional_offers: provisional.rows };
+  const { rows: [store] } = await db().query(`
+    SELECT p.store_uid, p.name, p.is_demo, now() AS server_time,
+           coalesce(p.accepting_searches_until > now(), false) AS accepting_searches,
+           coalesce((SELECT jsonb_agg(entry ORDER BY entry.deadline_at) FROM (
+             SELECT r.id AS request_id, coalesce(t.offer_expires_at - ${offerSeconds} * interval '1 second', r.created_at) AS pinged_at,
+                    least(t.offer_expires_at, r.deadline_at) AS deadline_at,
+                    ceil(extract(epoch FROM least(t.offer_expires_at, r.deadline_at) - now()))::int AS seconds_left,
+                    t.offer_id, ${presentItems(offerItems("requested_codes"))}
+             FROM hold_request_targets t JOIN hold_requests r ON r.id = t.request_id
+             WHERE t.place_id = p.id AND t.status = 'pinged' AND r.status = 'waiting'
+               AND least(t.offer_expires_at, r.deadline_at) > now()
+             ORDER BY deadline_at LIMIT 100
+           ) entry), '[]'::jsonb) AS pending,
+           coalesce((SELECT jsonb_agg(entry ORDER BY entry.expires_at) FROM (
+             SELECT h.token, h.expires_at, h.prescription_search, ${presentItems(heldItems)}
+             FROM holds h JOIN hold_requests r ON r.id = h.request_id
+             WHERE h.place_id = p.id AND h.status = 'active' AND h.expires_at > now()
+             ORDER BY h.expires_at LIMIT 100
+           ) entry), '[]'::jsonb) AS active_holds,
+           coalesce((SELECT jsonb_agg(entry ORDER BY entry.expires_at) FROM (
+             SELECT t.offer_id, t.availability_expires_at AS expires_at, ${presentItems(offerItems("offered_codes"))}
+             FROM hold_request_targets t JOIN hold_requests r ON r.id = t.request_id
+             WHERE t.place_id = p.id AND t.offer_id IS NOT NULL AND t.status = 'yes' AND r.status = 'waiting'
+               AND t.availability_expires_at > now() ORDER BY t.availability_expires_at LIMIT 100
+           ) entry), '[]'::jsonb) AS provisional_offers
+    FROM places p WHERE p.id = $1`, [placeId]);
+  if (!store) throw new ApiError(401, "store_auth_required");
+  return store;
 }
 
 export async function issueHold(client: PoolClient, id: string, placeId: string, prescriptionSearch = false) {
