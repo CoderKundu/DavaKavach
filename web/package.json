@@ -10,6 +10,7 @@
     "test:store": "node --env-file-if-exists=.env.local --test tests/store.integration.test.mjs",
     "test:search": "node --env-file-if-exists=.env.local --test tests/prescription-search.integration.test.mjs",
     "store:preview": "node --env-file-if-exists=.env.local scripts/seed-store-preview.mjs",
+    "demo:reset": "node --env-file-if-exists=.env.local scripts/reset-demo-kendras.mjs",
     "sim:search": "npm run build && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/simulate-pharmacy-search.mjs",
     "preview:local": "npm run build && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/simulate-pharmacy-search.mjs --website",
     "search:worker": "node --env-file-if-exists=.env.local scripts/prescription-search-worker.mjs"

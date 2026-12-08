@@ -4,12 +4,19 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import type { LineResult, SchemeCard } from "@/lib/levels";
 import { loadPlanSession, type PlanSessionPayload } from "@/lib/plan-session";
+import type {
+  VoiceNearbyHints,
+  VoicePickupSummary,
+} from "@/lib/plan-voice";
 import { useLang, type Lang } from "@/lib/useLang";
 import NearbyPlacesPanel from "./NearbyPlacesPanel";
+import PlanVoiceGuide from "./PlanVoiceGuide";
 import PrescriptionPickup from "./PrescriptionPickup";
 import PrescriptionPlansCard, {
   type SelectedPlanKind,
 } from "./PrescriptionPlansCard";
+
+type WizardStep = "choose" | "book" | "guide";
 
 interface CarryChecklistItem {
   id: string;
@@ -369,7 +376,16 @@ export default function PlanSummaryPage() {
   const [payload, setPayload] = useState<PlanSessionPayload | null>(null);
   const [loaded, setLoaded] = useState(false);
   const [selectedPlan, setSelectedPlan] = useState<SelectedPlanKind>("confirmed");
+  const [step, setStep] = useState<WizardStep>("choose");
   const [copiedSummary, setCopiedSummary] = useState(false);
+  const [showMedRecap, setShowMedRecap] = useState(false);
+  const [pickupSummary, setPickupSummary] = useState<VoicePickupSummary>({
+    holds: [],
+    missedMedicines: [],
+    hasSearch: false,
+  });
+  const [nearbyHints, setNearbyHints] = useState<VoiceNearbyHints>({});
+  const [voicePlaySignal, setVoicePlaySignal] = useState(0);
 
   useEffect(() => {
     const data = loadPlanSession();
@@ -389,6 +405,24 @@ export default function PlanSummaryPage() {
   const hi = lang === "hi";
   const backHref = payload?.source === "scan" ? "/scan" : "/voice";
 
+  const hasHoldableL2 = useMemo(
+    () =>
+      Boolean(
+        payload?.lines.some(
+          (l) =>
+            l.status === "matched" &&
+            !l.flags.locked &&
+            l.levels?.L2_jan_aushadhi?.hold_allowed
+        )
+      ),
+    [payload]
+  );
+
+  const activeHolds = useMemo(
+    () => pickupSummary.holds.filter((h) => h.status === "active" && h.medicines.length > 0),
+    [pickupSummary.holds]
+  );
+
   const carryChecklist = useMemo(() => {
     if (!payload) return [];
     return buildCarryChecklist(payload.lines, payload.schemes, selectedPlan);
@@ -399,20 +433,55 @@ export default function PlanSummaryPage() {
     return resolveESanjeevaniDisplay(payload, lang);
   }, [payload, lang]);
 
-  const speakSummary = () => {
-    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
-    if (!payload) return;
-    const text = payload.lines
-      .filter((l) => l.status === "matched")
-      .map((l) => l.voice_hi)
-      .join(" ");
-    if (!text) return;
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = hi ? "hi-IN" : "en-IN";
-    u.rate = 0.95;
-    window.speechSynthesis.speak(u);
+  const goStep = (next: WizardStep) => {
+    setStep(next);
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   };
+
+  const handleContinueFromPlan = () => {
+    if (selectedPlan === "confirmed" && hasHoldableL2) {
+      goStep("book");
+    } else {
+      goStep("guide");
+    }
+  };
+
+  const handleHeaderBack = () => {
+    if (step === "guide") {
+      goStep(selectedPlan === "confirmed" && hasHoldableL2 ? "book" : "choose");
+    } else if (step === "book") {
+      goStep("choose");
+    }
+  };
+
+  const speakSummary = () => {
+    if (step !== "guide") {
+      setStep("guide");
+      window.setTimeout(() => setVoicePlaySignal((n) => n + 1), 80);
+      return;
+    }
+    setVoicePlaySignal((n) => n + 1);
+    if (typeof document !== "undefined") {
+      document.getElementById("ai-voice-guide")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  };
+
+  const headerTitle =
+    step === "choose"
+      ? hi
+        ? "1. बचत प्लान चुनें"
+        : "1. Choose Savings Plan"
+      : step === "book"
+        ? hi
+          ? "2. दुकान व टोकन बुक करें"
+          : "2. Book Pickup Token"
+        : hi
+          ? "आपकी वॉइस गाइड"
+          : "Your Voice Guide";
+
+  const showBookTab = selectedPlan === "confirmed" && hasHoldableL2;
 
   return (
     <main className="min-h-dvh bg-slate-50 text-slate-900 flex flex-col">
@@ -420,19 +489,29 @@ export default function PlanSummaryPage() {
       <header className="sticky top-0 z-20 bg-white/95 backdrop-blur border-b border-slate-200">
         <div className="mx-auto max-w-md px-4 py-3 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
-            <Link
-              href={backHref}
-              className="rounded-full bg-slate-100 hover:bg-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-800 shrink-0"
-            >
-              ← {hi ? "वापस" : "Back"}
-            </Link>
+            {step === "choose" ? (
+              <Link
+                href={backHref}
+                className="rounded-full bg-slate-100 hover:bg-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-800 shrink-0"
+              >
+                ← {hi ? "वापस" : "Back"}
+              </Link>
+            ) : (
+              <button
+                type="button"
+                onClick={handleHeaderBack}
+                className="rounded-full bg-slate-100 hover:bg-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-800 shrink-0"
+              >
+                ← {hi ? "वापस" : "Back"}
+              </button>
+            )}
             <div className="font-bold text-sm text-slate-900 truncate">
-              {hi ? "आपका बचत प्लान" : "Your Savings Plan"}
+              {headerTitle}
             </div>
           </div>
 
           <div className="flex items-center gap-1.5 shrink-0">
-            {payload && (
+            {payload && step === "guide" && (
               <button
                 type="button"
                 onClick={speakSummary}
@@ -463,6 +542,51 @@ export default function PlanSummaryPage() {
             </div>
           </div>
         </div>
+
+        {/* Clean Step Indicator Bar */}
+        {payload && (
+          <nav
+            aria-label={hi ? "योजना के चरण" : "Plan steps"}
+            className="mx-auto max-w-md px-4 pb-2.5 flex items-center gap-1.5 text-[11px] font-bold"
+          >
+            <button
+              type="button"
+              onClick={() => goStep("choose")}
+              className={`flex-1 rounded-full py-1 px-2 text-center transition ${
+                step === "choose"
+                  ? "bg-teal-700 text-white"
+                  : "bg-teal-50 text-teal-800 hover:bg-teal-100"
+              }`}
+            >
+              1. {hi ? "प्लान" : "Plan"}
+            </button>
+            {showBookTab && (
+              <button
+                type="button"
+                onClick={() => goStep("book")}
+                className={`flex-1 rounded-full py-1 px-2 text-center transition ${
+                  step === "book"
+                    ? "bg-teal-700 text-white"
+                    : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                }`}
+              >
+                2. {hi ? "टोकन" : "Tokens"}
+                {activeHolds.length > 0 ? ` (${activeHolds.length})` : ""}
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => goStep("guide")}
+              className={`flex-1 rounded-full py-1 px-2 text-center transition ${
+                step === "guide"
+                  ? "bg-teal-700 text-white"
+                  : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+              }`}
+            >
+              {showBookTab ? "3." : "2."} {hi ? "वॉइस गाइड" : "Voice Guide"}
+            </button>
+          </nav>
+        )}
       </header>
 
       <div className="mx-auto w-full max-w-md flex-1 px-4 py-5 space-y-4">
@@ -496,9 +620,9 @@ export default function PlanSummaryPage() {
           </div>
         )}
 
-        {payload && (
+        {/* STEP 1: SAVINGS PLAN COMPARISON + E-SANJEEVANI DROPOFF */}
+        {payload && step === "choose" && (
           <>
-            {/* 1. Interactive Two-Plan Summary (tap either plan to update checklist) */}
             <PrescriptionPlansCard
               lines={payload.lines}
               lang={lang}
@@ -506,7 +630,287 @@ export default function PlanSummaryPage() {
               onSelectPlan={setSelectedPlan}
             />
 
-            {/* 2. Plan-Specific "What to Carry" Checklist with Covered Scheme in Brackets */}
+            {/* Primary CTA for the selected plan */}
+            <button
+              type="button"
+              onClick={handleContinueFromPlan}
+              className="w-full rounded-2xl bg-teal-700 hover:bg-teal-800 active:scale-[0.99] text-white font-extrabold text-sm py-3.5 px-4 shadow-sm transition"
+            >
+              {selectedPlan === "confirmed" && hasHoldableL2
+                ? hi
+                  ? "आगे बढ़ें: पास की दुकान खोजें व टोकन बुक करें →"
+                  : "Continue: Find Pharmacy & Book Token →"
+                : hi
+                  ? "आगे बढ़ें: AI वॉइस गाइड व चेकलिस्ट देखें →"
+                  : "Continue: View AI Voice Guide & Checklist →"}
+            </button>
+
+            {/* e-Sanjeevani Free Doctor Consult dropoff (shown when locked/unsure medicines exist) */}
+            {esanjeevaniView.show && (
+              <section className="rounded-2xl bg-sky-50 border border-sky-200 p-4 space-y-2.5 text-xs text-sky-950">
+                <div className="space-y-0.5">
+                  <div className="font-bold text-sm">
+                    🩺 {esanjeevaniView.title}
+                  </div>
+                  <div className="text-[11px] font-semibold text-sky-800">
+                    ({hi
+                      ? "ई-संजीवनी — राष्ट्रीय टेलीमेडिसिन सेवा, भारत सरकार"
+                      : "e-Sanjeevani — National Telemedicine Service, MoHFW"})
+                  </div>
+                </div>
+                <p className="bg-white rounded-xl p-3 border border-sky-200/80 text-xs text-slate-800 leading-relaxed">
+                  {esanjeevaniView.summary}
+                </p>
+                <div className="flex flex-wrap items-center gap-2">
+                  <a
+                    href={esanjeevaniView.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-xl bg-sky-700 hover:bg-sky-800 text-white px-3.5 py-2 font-semibold text-xs"
+                  >
+                    {hi ? "ई-संजीवनी खोलें ↗" : "Open e-Sanjeevani ↗"}
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      navigator.clipboard?.writeText(esanjeevaniView.summary);
+                      setCopiedSummary(true);
+                      window.setTimeout(() => setCopiedSummary(false), 2000);
+                    }}
+                    className="rounded-xl bg-white border border-sky-300 px-3 py-2 font-semibold text-xs text-sky-900"
+                  >
+                    {copiedSummary
+                      ? hi
+                        ? "✓ कॉपी हो गया"
+                        : "✓ Copied"
+                      : hi
+                        ? "सारांश कॉपी करें"
+                        : "Copy summary"}
+                  </button>
+                </div>
+              </section>
+            )}
+
+            {/* Collapsible Confirmed Medicines Recap */}
+            <section className="rounded-2xl bg-white border border-slate-200 p-4 space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <button
+                  type="button"
+                  onClick={() => setShowMedRecap((v) => !v)}
+                  className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-slate-700"
+                >
+                  <span>
+                    ✓ {hi ? "पुष्ट की गई दवाएँ" : "Confirmed Medicines"} ({payload.lines.length})
+                  </span>
+                  <span className="text-[10px] text-slate-400">
+                    {showMedRecap ? "▲" : "▼"}
+                  </span>
+                </button>
+                <Link
+                  href={backHref}
+                  className="text-[11px] font-semibold text-teal-800 underline"
+                >
+                  {hi ? "दवा बदलें" : "Edit medicines"}
+                </Link>
+              </div>
+
+              {showMedRecap && (
+                <ul className="divide-y divide-slate-100 text-xs pt-1">
+                  {payload.lines.map((l) => {
+                    const name =
+                      l.medicine?.prescribed_brand?.name ||
+                      l.medicine?.display_en ||
+                      l.read_as ||
+                      l.input_text ||
+                      (hi ? "दवा" : "Medicine");
+                    const l1Exact = l.levels?.L1_free_govt?.kind === "exact";
+                    const l2 = l.levels?.L2_jan_aushadhi;
+                    return (
+                      <li
+                        key={l.line_no}
+                        className="py-2 flex items-start justify-between gap-2"
+                      >
+                        <div className="min-w-0">
+                          <div className="font-semibold text-slate-900 truncate">
+                            {name}
+                          </div>
+                          {l.medicine && (
+                            <div className="text-[11px] text-slate-500 truncate">
+                              {hi ? l.medicine.display_hi : l.medicine.display_en}
+                            </div>
+                          )}
+                        </div>
+                        <div className="shrink-0 text-right">
+                          {l.flags.locked ? (
+                            <span className="inline-block rounded-full bg-rose-100 text-rose-800 px-2 py-0.5 text-[10px] font-bold">
+                              🔒 {hi ? "बदलें नहीं" : "Locked"}
+                            </span>
+                          ) : l1Exact ? (
+                            <span className="inline-block rounded-full bg-emerald-100 text-emerald-900 px-2 py-0.5 text-[10px] font-bold">
+                              ₹0 {hi ? "सरकारी" : "Govt"}
+                              {l2 ? ` · JA ₹${l2.mrp}` : ""}
+                            </span>
+                          ) : l2 ? (
+                            <span className="inline-block rounded-full bg-teal-100 text-teal-900 px-2 py-0.5 text-[10px] font-bold">
+                              JA ₹{l2.mrp}
+                            </span>
+                          ) : (
+                            <span className="inline-block rounded-full bg-slate-100 text-slate-700 px-2 py-0.5 text-[10px] font-semibold">
+                              {hi ? l.display.text_hi : l.display.text_en}
+                            </span>
+                          )}
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+            </section>
+          </>
+        )}
+
+        {/* STEP 2: LOCATION & TOKEN BOOKING (JAN AUSHADHI PLAN ONLY) */}
+        {payload && step === "book" && (
+          <>
+            <PrescriptionPickup
+              key={payload.read_id}
+              lines={payload.lines}
+              lang={lang}
+              onPickupSummaryChange={setPickupSummary}
+            />
+
+            {/* Proceed to Step 3: Voice Summary & Action Guide */}
+            <div className="rounded-2xl bg-white border border-slate-200 p-4 space-y-2.5">
+              {activeHolds.length > 0 ? (
+                <button
+                  type="button"
+                  onClick={() => goStep("guide")}
+                  className="w-full rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-sm py-3 px-4 shadow-xs transition"
+                >
+                  ✓{" "}
+                  {hi
+                    ? `${activeHolds.length} टोकन पक्के हो गए — AI वॉइस गाइड देखें →`
+                    : `${activeHolds.length} Token${activeHolds.length > 1 ? "s" : ""} Confirmed — Open AI Voice Guide →`}
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => goStep("guide")}
+                  className="w-full rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm py-3 px-4 transition"
+                >
+                  {pickupSummary.hasSearch
+                    ? hi
+                      ? "आगे बढ़ें: AI वॉइस गाइड व विकल्प देखें →"
+                      : "Continue: View AI Voice Guide & Next Steps →"
+                    : hi
+                      ? "बिना टोकन आगे बढ़ें — AI वॉइस गाइड देखें →"
+                      : "Skip Booking — Open AI Voice Guide →"}
+                </button>
+              )}
+
+              <button
+                type="button"
+                onClick={() => goStep("choose")}
+                className="w-full rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs py-2 px-3"
+              >
+                ← {hi ? "बचत प्लान बदलें" : "Change Savings Plan"}
+              </button>
+            </div>
+          </>
+        )}
+
+        {/* STEP 3: AI VOICE SUMMARY, TOKEN CONFIRMATION / FALLBACK, CHECKLIST & DIRECTIONS */}
+        {payload && step === "guide" && (
+          <>
+            {/* Confirmed Token Summary Banner OR Unconfirmed/Missed Banner */}
+            {selectedPlan === "confirmed" && activeHolds.length > 0 && (
+              <section className="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 space-y-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <h2 className="text-sm font-extrabold text-emerald-950">
+                    🎟️ {hi ? "आपके पक्के टोकन" : "Your Confirmed Tokens"}
+                  </h2>
+                  <button
+                    type="button"
+                    onClick={() => goStep("book")}
+                    className="text-[11px] font-semibold text-emerald-800 underline"
+                  >
+                    {hi ? "टोकन विवरण देखें" : "View token details"}
+                  </button>
+                </div>
+                <ul className="space-y-2">
+                  {activeHolds.map((h) => (
+                    <li
+                      key={h.token}
+                      className="rounded-xl bg-white border border-emerald-200/80 p-3 text-xs space-y-1"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-bold text-slate-900">{h.storeName}</span>
+                        <span className="rounded-full bg-emerald-700 text-white px-2.5 py-0.5 text-[11px] font-extrabold tracking-wide">
+                          {h.token}
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-slate-600">
+                        {h.medicines.join(", ")}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+                {pickupSummary.missedMedicines.length > 0 && (
+                  <p className="rounded-xl bg-amber-50 border border-amber-200 px-3 py-2 text-[11px] text-amber-950">
+                    ⚠️{" "}
+                    {hi
+                      ? `अभी टोकन नहीं मिला: ${pickupSummary.missedMedicines.join(", ")}। नीचे दिए विकल्प या पास के जन औषधि केंद्र से लें।`
+                      : `Not confirmed yet: ${pickupSummary.missedMedicines.join(", ")}. Check another Kendra below or ask a local chemist for the cheaper same-salt brand.`}
+                  </p>
+                )}
+              </section>
+            )}
+
+            {selectedPlan === "confirmed" &&
+              hasHoldableL2 &&
+              activeHolds.length === 0 && (
+                <section className="rounded-2xl bg-amber-50 border border-amber-200 p-3.5 text-xs text-amber-950 flex items-center justify-between gap-2">
+                  <div>
+                    <div className="font-bold">
+                      {pickupSummary.hasSearch
+                        ? hi
+                          ? "अभी कोई टोकन पक्का नहीं हुआ"
+                          : "No pickup token confirmed yet"
+                        : hi
+                          ? "टोकन बुक नहीं किया गया (सीधे जा सकते हैं)"
+                          : "No token booked (walk-in mode)"}
+                    </div>
+                    <p className="text-[11px] text-amber-900 mt-0.5">
+                      {hi
+                        ? "आप सीधे पास के जन औषधि केंद्र पर दवा कोड दिखा सकते हैं, या वापस जाकर टोकन बुक करें।"
+                        : "You can walk into any nearby Jan Aushadhi Kendra with the drug code, or go back to book a token."}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => goStep("book")}
+                    className="shrink-0 rounded-xl bg-amber-700 text-white px-3 py-1.5 text-[11px] font-bold"
+                  >
+                    {hi ? "टोकन बुक करें" : "Book Token"}
+                  </button>
+                </section>
+              )}
+
+            {/* AI Voice Guide (Hindi / English) */}
+            <PlanVoiceGuide
+              lines={payload.lines}
+              schemes={payload.schemes}
+              selectedPlan={selectedPlan}
+              lang={lang}
+              onChangeLang={setLang}
+              holds={pickupSummary.holds}
+              missedMedicines={pickupSummary.missedMedicines}
+              hasSearch={pickupSummary.hasSearch}
+              nearby={nearbyHints}
+              externalPlaySignal={voicePlaySignal}
+            />
+
+            {/* What to Carry Checklist */}
             {carryChecklist.length > 0 && (
               <section
                 aria-label={hi ? "साथ क्या ले जाएँ" : "What to carry checklist"}
@@ -523,11 +927,11 @@ export default function PlanSummaryPage() {
                     <p className="text-[11px] text-slate-500 mt-0.5">
                       {selectedPlan === "confirmed"
                         ? hi
-                          ? "चुने गए प्लान के अनुसार: पक्का प्लान (DK टोकन)"
-                          : "Tailored for your selected plan: Confirmed Pickup Plan (DK Token)"
+                          ? "पक्का प्लान (जन औषधि टोकन)"
+                          : "For your Jan Aushadhi Pickup Plan"
                         : hi
-                          ? "चुने गए प्लान के अनुसार: सबसे सस्ता प्लान"
-                          : "Tailored for your selected plan: Cheapest Possible Plan"}
+                          ? "सबसे सस्ता प्लान (मुफ़्त सरकारी अस्पताल)"
+                          : "For your Cheapest / Free Govt Plan"}
                     </p>
                   </div>
                 </div>
@@ -575,119 +979,39 @@ export default function PlanSummaryPage() {
               </section>
             )}
 
-            <PrescriptionPickup key={payload.read_id} lines={payload.lines} lang={lang} />
-            <NearbyPlacesPanel lines={payload.lines} lang={lang} />
+            {/* Nearby Places & Directions */}
+            <NearbyPlacesPanel
+              lines={payload.lines}
+              lang={lang}
+              onNearbyChange={setNearbyHints}
+            />
 
-            {/* 4. Verified Medicines Recap */}
-            <section className="rounded-2xl bg-white border border-slate-200 p-4 space-y-2.5">
-              <div className="flex items-center justify-between">
-                <h2 className="text-xs font-bold uppercase tracking-wide text-slate-600">
-                  ✓ {hi ? "पुष्ट की गई दवाएँ" : "Confirmed Medicines"} (
-                  {payload.lines.length})
-                </h2>
-                <Link
-                  href={backHref}
-                  className="text-[11px] font-semibold text-teal-800 underline"
+            {/* Footer navigation */}
+            <div className="flex items-center gap-2 pt-1">
+              <button
+                type="button"
+                onClick={handleHeaderBack}
+                className="flex-1 rounded-xl bg-white border border-slate-300 text-slate-800 font-semibold text-xs py-2.5 px-3"
+              >
+                ←{" "}
+                {showBookTab
+                  ? hi
+                    ? "टोकन पर वापस"
+                    : "Back to Tokens"
+                  : hi
+                    ? "प्लान बदलें"
+                    : "Change Plan"}
+              </button>
+              {showBookTab && (
+                <button
+                  type="button"
+                  onClick={() => goStep("choose")}
+                  className="rounded-xl bg-slate-100 text-slate-700 font-semibold text-xs py-2.5 px-3"
                 >
-                  {hi ? "दवा बदलें" : "Edit medicines"}
-                </Link>
-              </div>
-              <ul className="divide-y divide-slate-100 text-xs">
-                {payload.lines.map((l) => {
-                  const name =
-                    l.medicine?.prescribed_brand?.name ||
-                    l.medicine?.display_en ||
-                    l.read_as ||
-                    l.input_text ||
-                    (hi ? "दवा" : "Medicine");
-                  const l1Exact = l.levels?.L1_free_govt?.kind === "exact";
-                  const l2 = l.levels?.L2_jan_aushadhi;
-                  return (
-                    <li
-                      key={l.line_no}
-                      className="py-2 flex items-start justify-between gap-2"
-                    >
-                      <div className="min-w-0">
-                        <div className="font-semibold text-slate-900 truncate">
-                          {name}
-                        </div>
-                        {l.medicine && (
-                          <div className="text-[11px] text-slate-500 truncate">
-                            {hi ? l.medicine.display_hi : l.medicine.display_en}
-                          </div>
-                        )}
-                      </div>
-                      <div className="shrink-0 text-right">
-                        {l.flags.locked ? (
-                          <span className="inline-block rounded-full bg-rose-100 text-rose-800 px-2 py-0.5 text-[10px] font-bold">
-                            🔒 {hi ? "बदलें नहीं" : "Locked"}
-                          </span>
-                        ) : l1Exact ? (
-                          <span className="inline-block rounded-full bg-emerald-100 text-emerald-900 px-2 py-0.5 text-[10px] font-bold">
-                            ₹0 {hi ? "सरकारी" : "Govt"}
-                            {l2 ? ` · JA ₹${l2.mrp}` : ""}
-                          </span>
-                        ) : l2 ? (
-                          <span className="inline-block rounded-full bg-teal-100 text-teal-900 px-2 py-0.5 text-[10px] font-bold">
-                            JA ₹{l2.mrp}
-                          </span>
-                        ) : (
-                          <span className="inline-block rounded-full bg-slate-100 text-slate-700 px-2 py-0.5 text-[10px] font-semibold">
-                            {hi ? l.display.text_hi : l.display.text_en}
-                          </span>
-                        )}
-                      </div>
-                    </li>
-                  );
-                })}
-              </ul>
-            </section>
-
-            {/* 5. Graceful e-Sanjeevani Free Doctor Consult (only shown with real summary) */}
-            {esanjeevaniView.show && (
-              <section className="rounded-2xl bg-sky-50 border border-sky-200 p-4 space-y-2.5 text-xs text-sky-950">
-                <div className="space-y-0.5">
-                  <div className="font-bold text-sm">
-                    🩺 {esanjeevaniView.title}
-                  </div>
-                  <div className="text-[11px] font-semibold text-sky-800">
-                    ({hi
-                      ? "ई-संजीवनी — राष्ट्रीय टेलीमेडिसिन सेवा, भारत सरकार"
-                      : "e-Sanjeevani — National Telemedicine Service, MoHFW"})
-                  </div>
-                </div>
-                <p className="bg-white rounded-xl p-3 border border-sky-200/80 text-xs text-slate-800 leading-relaxed">
-                  {esanjeevaniView.summary}
-                </p>
-                <div className="flex flex-wrap items-center gap-2">
-                  <a
-                    href={esanjeevaniView.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="rounded-xl bg-sky-700 hover:bg-sky-800 text-white px-3.5 py-2 font-semibold text-xs"
-                  >
-                    {hi ? "ई-संजीवनी खोलें ↗" : "Open e-Sanjeevani ↗"}
-                  </a>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      navigator.clipboard?.writeText(esanjeevaniView.summary);
-                      setCopiedSummary(true);
-                      window.setTimeout(() => setCopiedSummary(false), 2000);
-                    }}
-                    className="rounded-xl bg-white border border-sky-300 px-3 py-2 font-semibold text-xs text-sky-900"
-                  >
-                    {copiedSummary
-                      ? hi
-                        ? "✓ कॉपी हो गया"
-                        : "✓ Copied"
-                      : hi
-                        ? "सारांश कॉपी करें"
-                        : "Copy summary"}
-                  </button>
-                </div>
-              </section>
-            )}
+                  {hi ? "प्लान बदलें" : "Switch Plan"}
+                </button>
+              )}
+            </div>
           </>
         )}
       </div>

@@ -82,17 +82,20 @@ function RequestCard({ request, send, busy, seconds }: {
   );
 }
 
-function AvailabilityCard({ request, busy, seconds, send }: {
+function AvailabilityCard({ request, busy, seconds, send, reservedByCode = {} }: {
   request: Pending; busy: boolean; seconds: number; send: (answer: object) => void;
+  reservedByCode?: Record<number, number>;
 }) {
   const [packs, setPacks] = useState<Record<number, string>>({});
   const [statusByCode, setStatusByCode] = useState<Record<number, "unchecked" | "in_stock" | "out_of_stock">>({});
+  const minPacksFor = (item: Item) => (reservedByCode[item.drug_code] ?? 0) + item.qty_packs;
+  const defaultPacksFor = (item: Item) => (reservedByCode[item.drug_code] ?? 0) + Math.max(item.qty_packs, 5);
   const allDecided = request.items.every((item) => {
     const st = statusByCode[item.drug_code] ?? "unchecked";
     if (st === "out_of_stock") return true;
     if (st === "in_stock") {
       const n = Number(packs[item.drug_code]);
-      return Number.isInteger(n) && n >= 1;
+      return Number.isInteger(n) && n >= minPacksFor(item);
     }
     return false;
   });
@@ -118,8 +121,9 @@ function AvailabilityCard({ request, busy, seconds, send }: {
             const nextPacks: Record<number, string> = { ...packs };
             for (const item of request.items) {
               nextStatus[item.drug_code] = "in_stock";
-              if (!nextPacks[item.drug_code]) {
-                nextPacks[item.drug_code] = String(Math.max(item.qty_packs, 5));
+              const existing = Number(nextPacks[item.drug_code]);
+              if (!Number.isInteger(existing) || existing < minPacksFor(item)) {
+                nextPacks[item.drug_code] = String(defaultPacksFor(item));
               }
             }
             setStatusByCode(nextStatus);
@@ -134,7 +138,13 @@ function AvailabilityCard({ request, busy, seconds, send }: {
         const st = statusByCode[item.drug_code] ?? "unchecked";
         const previouslyOut = st !== "in_stock" && request.cached_out_of_stock_keys?.includes(item.salt_key);
         const hintId = `${request.offer_id}-${item.drug_code}-prior-stock`;
-        const defaultQty = String(Math.max(item.qty_packs, 5));
+        const reserved = reservedByCode[item.drug_code] ?? 0;
+        const minRequired = minPacksFor(item);
+        const defaultQty = String(defaultPacksFor(item));
+        const enteredQty = Number(packs[item.drug_code] ?? defaultQty);
+        const presets = [minRequired, reserved + 5, reserved + 10].filter(
+          (v, i, arr) => v >= minRequired && arr.indexOf(v) === i
+        );
         return <div key={item.drug_code} style={{ marginBottom: "0.75rem", paddingBottom: "0.5rem", borderBottom: "1px solid #e2e8f0" }}>
           <div>
             <strong>{previouslyOut ? <s>{item.generic_name}</s> : item.generic_name}</strong> · {item.qty_packs} pack(s) requested
@@ -148,7 +158,8 @@ function AvailabilityCard({ request, busy, seconds, send }: {
               aria-pressed={st === "in_stock"}
               onClick={() => {
                 setStatusByCode({ ...statusByCode, [item.drug_code]: "in_stock" });
-                if (!packs[item.drug_code]) {
+                const existing = Number(packs[item.drug_code]);
+                if (!Number.isInteger(existing) || existing < minRequired) {
                   setPacks({ ...packs, [item.drug_code]: defaultQty });
                 }
               }}
@@ -166,12 +177,17 @@ function AvailabilityCard({ request, busy, seconds, send }: {
           </div>
           {st === "in_stock" && <div style={{ marginTop: "0.35rem" }}>
             <label>Total packs on hand (including reserved)
-              <input type="number" min="1" max="100000" step="1" inputMode="numeric" required
+              <input type="number" min={minRequired} max="100000" step="1" inputMode="numeric" required
                 value={packs[item.drug_code] ?? defaultQty}
                 onChange={(event) => setPacks({ ...packs, [item.drug_code]: event.target.value })} />
             </label>
+            {reserved > 0 && (
+              <p style={{ margin: "0.2rem 0", fontSize: "0.8rem", color: enteredQty < minRequired ? "#b91c1c" : "#92400e" }}>
+                ⚠️ {reserved} pack(s) already reserved by active holds — enter at least <strong>{minRequired}</strong> to confirm this order.
+              </p>
+            )}
             <div className="actions" style={{ marginTop: "0.25rem" }}>
-              {[item.qty_packs, 5, 10].filter((v, i, arr) => arr.indexOf(v) === i).map((preset) => (
+              {presets.map((preset) => (
                 <button
                   key={preset}
                   type="button"
@@ -428,10 +444,14 @@ export default function StoreCounter({ operatorToken }: { operatorToken?: string
             <h2>{tr("Incoming requests", "नए अनुरोध")}</h2>
             {!pending.length && <p>{tr("No pending requests.", "अभी कोई अनुरोध नहीं है।")}</p>}
             {pending.map((request) => {
-              const Card = request.offer_id ? AvailabilityCard : RequestCard;
-              return <Card key={request.offer_id || request.request_id} request={request}
-                seconds={Math.ceil((Date.parse(request.deadline_at) - time - serverOffset) / 1000)}
-                busy={busy || connectionLost} send={(answer) => void run(async () => {
+              const reservedByCode: Record<number, number> = {};
+              for (const hold of alerts.active_holds) {
+                for (const item of hold.items) {
+                  reservedByCode[item.drug_code] = (reservedByCode[item.drug_code] ?? 0) + item.qty_packs;
+                }
+              }
+              const seconds = Math.ceil((Date.parse(request.deadline_at) - time - serverOffset) / 1000);
+              const sendAnswer = (answer: object) => void run(async () => {
                 try {
                   const reply = await call<{ token?: string; offered_codes?: number[] }>(request.offer_id ? "availability" : "reply",
                     { request_id: request.request_id, ...answer });
@@ -439,7 +459,13 @@ export default function StoreCounter({ operatorToken }: { operatorToken?: string
                   else if (reply.offered_codes?.length) setNotice("Availability sent. Check the pickup column for a confirmed hold.");
                   else setNotice("Response recorded. जवाब दर्ज हुआ।");
                 } finally { await refresh(); }
-              })} />;
+              });
+              if (request.offer_id) {
+                return <AvailabilityCard key={request.offer_id} request={request} seconds={seconds}
+                  busy={busy || connectionLost} reservedByCode={reservedByCode} send={sendAnswer} />;
+              }
+              return <RequestCard key={request.request_id} request={request} seconds={seconds}
+                busy={busy || connectionLost} send={sendAnswer} />;
             })}
             {alerts.provisional_offers.map((offer) => <article className="card" key={offer.offer_id}>
               <p><strong>Awaiting confirmation · पुष्टि की प्रतीक्षा</strong></p>

@@ -3,14 +3,17 @@
 import { useEffect, useMemo, useState } from "react";
 import type { LineResult } from "@/lib/levels";
 import type { NearbyResult } from "@/lib/places";
+import type { VoiceNearbyHints } from "@/lib/plan-voice";
 type Lang = "hi" | "en";
 
 export default function NearbyPlacesPanel({
   lines,
   lang,
+  onNearbyChange,
 }: {
   lines: LineResult[];
   lang: Lang;
+  onNearbyChange?: (hints: VoiceNearbyHints) => void;
 }) {
   const [pincode, setPincode] = useState("");
   const [loading, setLoading] = useState(false);
@@ -94,6 +97,10 @@ export default function NearbyPlacesPanel({
       }
       const typed = data as NearbyResult;
       setNearby(typed);
+      onNearbyChange?.({
+        jaKendraName: typed.ja_kendra[0]?.name ?? null,
+        govtHospitalName: typed.govt[0]?.name ?? null,
+      });
       if (typed.ja_kendra.length === 0 && typed.govt.length > 0) {
         setActiveTab("govt");
       } else {

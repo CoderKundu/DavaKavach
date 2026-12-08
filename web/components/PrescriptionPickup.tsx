@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { LineResult } from "@/lib/levels";
+import type { VoiceHoldStop, VoicePickupSummary } from "@/lib/plan-voice";
 
 type Lang = "hi" | "en";
 type SearchItem = { drug_code: number; generic_name: string; unit_size: string | null; qty_packs: number; prescription_required: boolean };
@@ -45,7 +46,17 @@ async function request(lang: Lang, id?: string, input?: object, signal?: AbortSi
   return data;
 }
 
-export default function PrescriptionPickup({ lines = [], lang = "en" }: { lines?: LineResult[]; lang?: Lang }) {
+export default function PrescriptionPickup({
+  lines = [],
+  lang = "en",
+  onHoldsChange,
+  onPickupSummaryChange,
+}: {
+  lines?: LineResult[];
+  lang?: Lang;
+  onHoldsChange?: (holds: VoiceHoldStop[]) => void;
+  onPickupSummaryChange?: (summary: VoicePickupSummary) => void;
+}) {
   const tr = (en: string, hi: string) => lang === "hi" ? hi : en;
   const [ids, setIds] = useState<string[]>([]);
   const [id, setId] = useState<string | undefined>();
@@ -119,6 +130,36 @@ export default function PrescriptionPickup({ lines = [], lang = "en" }: { lines?
       clearTimeout(timer);
     };
   }, [id, lang]);
+
+  useEffect(() => {
+    if (!onHoldsChange && !onPickupSummaryChange) return;
+    if (!search) {
+      onHoldsChange?.([]);
+      onPickupSummaryChange?.({ holds: [], missedMedicines: [], hasSearch: false });
+      return;
+    }
+    const byCode = new Map(search.items.map((item) => [item.drug_code, item.generic_name]));
+    const mapped: VoiceHoldStop[] = search.holds.map((hold) => ({
+      token: hold.token,
+      storeName: hold.name,
+      medicines: hold.codes.map((c) => byCode.get(c)).filter((n): n is string => Boolean(n)),
+      status: hold.status,
+    }));
+    const filledCodes = new Set(
+      search.holds
+        .filter((h) => h.status === "active" || h.status === "collected")
+        .flatMap((h) => h.codes)
+    );
+    const missedMedicines = search.items
+      .filter((item) => !filledCodes.has(item.drug_code))
+      .map((item) => item.generic_name);
+    onHoldsChange?.(mapped);
+    onPickupSummaryChange?.({
+      holds: mapped,
+      missedMedicines,
+      hasSearch: true,
+    });
+  }, [search, onHoldsChange, onPickupSummaryChange]);
 
   function gps() {
     setError("");
