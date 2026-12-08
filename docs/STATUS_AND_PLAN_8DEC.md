@@ -23,9 +23,9 @@ Reconciled across `project-files\`, `DATABASE.md`, `davakavach-api\backend-contr
   - **UP Places & Demo Gold Sets:**
     - `places`: **28,910** rows (`4,585` Jan Aushadhi Kendras + `24,325` govt facilities: `SHC 20,260`, `PHC 3,105`, `CHC 778`, `DH 182`; `92.5%` govt real coords).
     - **Lucknow Gold Set & Sweep:** `30/30` Google-verified Lucknow Kendras, `8` Kundu-verified govt facilities (`CHC Sarojini Nagar` fixed via `team_pin`), and **`51` exact Kendras within 10 km of IIIT Lucknow** (`demo/iiitl_10km_kendras.csv`).
-- **Pending DB / Ops Writes (Do Right Away):**
-  1. `sql/008_demo_store.sql` (`DEMO-LKO-01`, `store_uid: LKO-01`) **is NOT loaded onto Neon yet** — must be run from Kundu's laptop (`AppData\Local\pgsql17\bin`), then inspect generated `operator_token` once (`SELECT store_uid, operator_token FROM places WHERE is_demo`).
-  2. Add small `009_store_auth.sql` on site (`operator_pin_failures int default 0`, `operator_locked_until timestamptz`) per API contract Section 5.1.
+- **DB / Ops Writes Completed (`8 Dec, 4:55 PM IST`):**
+  1. `008_demo_store.sql`, `009_store_auth.sql`, `010_store_followup.sql`, `011_store_offer_queue.sql`, and `012_demo_store_2.sql` (`DEMO-LKO-01` + `DEMO-LKO-02`) are **applied and verified on Neon Singapore**.
+  2. Full Patient Ingestion (Photo/Voice/Text) + Neon Matching + PostGIS Nearby (`POST /api/nearby`) + 4-Store 20s Cascading Hold APIs (`POST/GET /api/holds/*`) + Complete Gated Patient Flow (`/`, `/scan`, `/voice`, `/plan` with 2-Plan Summary, unit-normalized savings, scheme-tagged Carry Checklist, and live `/store` hold integration) are **live-verified** (see `docs/INGESTION_AND_MATCHING_NOTES.md`, `docs/GIS_AND_HOLD_CASCADE_NOTES.md`, and `docs/PATIENT_FLOW_POLISH_NOTES.md`).
   3. Avoid duplicate Lucknow CHCs (`CHC BKT`, `Gosainganj`, `RML`) in live flows; enforce `DEMO_MODE=1` (`exact_location` Kendras only, labelled *"Simulated"* for demo).
 
 ### B. AI Reading Harness (`project-files\davakavach-ai\`)

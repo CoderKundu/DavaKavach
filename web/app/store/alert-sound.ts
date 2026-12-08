@@ -16,7 +16,7 @@ export function playStoreAlert(context: AudioContext) {
     tone.type = "triangle";
     tone.frequency.value = frequency;
     volume.gain.setValueAtTime(0.001, time);
-    volume.gain.exponentialRampToValueAtTime(0.28, time + 0.025);
+    volume.gain.exponentialRampToValueAtTime(0.48, time + 0.025);
     volume.gain.exponentialRampToValueAtTime(0.001, time + 0.17);
     tone.connect(volume).connect(context.destination);
     tone.start(time);

@@ -80,7 +80,9 @@ function samplePrescription() {
   const readId = randomBytes(16).toString("hex");
   const lines = [...sampleMedicine, null].map((medicine, index) => ({
     line_no: index + 1, status: medicine ? "matched" : "unsure", read_as: medicine?.name ?? null,
-    medicine: null, flags: { locked: false, lock_reasons: [], rx_schedule: null, banned_fdc: false },
+    medicine: medicine ? { salt_key: `${medicine.salt} 10mg | tablet`, display_en: medicine.name,
+      display_hi: medicine.name, prescribed_brand: null } : null,
+    flags: { locked: false, lock_reasons: [], rx_schedule: null, banned_fdc: false },
     display: { badge: medicine ? "green" : "amber", text_en: medicine ? "Demo match" : "Needs review",
       text_hi: medicine ? "डेमो दवा" : "जाँचें" },
     levels: medicine ? { locked: null, L2_jan_aushadhi: { drug_code: medicine.code,
@@ -91,6 +93,13 @@ function samplePrescription() {
   return { read_id: readId, transcript: "Demo medicines A, B, C and D, plus one line awaiting review", language_detected: "en",
     needs_repeat: false, lines, schemes: [], esanjeevani: { show: false }, voice_hi: "",
     meta: { provider: "local", model: "sample prescription", latency_ms: 0, tokens_in: 0, tokens_out: 0 } };
+}
+
+function sampleDirectory() {
+  return { origin_kind: "pincode", origin_label: `Sample PIN code ${samplePin}`, radius_used_km: 10, db_ms: 0, govt: [],
+    ja_kendra: stores.map((store, index) => ({ place_id: index + 1, name: store.name, distance_km: parseFloat(store.distance),
+      distance_approx: true, address: "Simulated location", accepts_holds: true, is_demo: true, stock: {},
+      directions_url: `https://www.google.com/maps/search/?api=1&query=26.8%2C${store.longitude}` })) };
 }
 
 async function post(origin, path, data, headers = {}) {
@@ -131,6 +140,10 @@ async function run() {
     if (req.method === "POST" && pathname === "/api/text/ingest") {
       req.resume();
       return send(res, 200, samplePrescription());
+    }
+    if (req.method === "POST" && pathname === "/api/nearby") {
+      req.resume();
+      return send(res, 200, sampleDirectory());
     }
     if (req.method === "POST" && (pathname === "/simulation/advance" || pathname === "/simulation/reset")) {
       if (req.headers.origin !== dashboardUrl) return send(res, 403, { error: "Use the controls on the simulation page." });

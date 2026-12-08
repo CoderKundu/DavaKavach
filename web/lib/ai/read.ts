@@ -258,16 +258,24 @@ interface SingleReadResult {
   model: string;
 }
 
+const GEMINI_READ_FALLBACK_MODELS = [
+  "gemini-3.5-flash-lite",
+  "gemini-3-flash-preview",
+  "gemini-3.8-flash",
+];
+
 async function callGeminiRead(
   base64: string,
   mimeType: string,
   temperature: number,
-  timeoutMs: number
+  timeoutMs: number,
+  modelOverride?: string
 ): Promise<SingleReadResult> {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) throw new Error("GEMINI_API_KEY is not configured");
 
-  const model = process.env.GEMINI_READ_MODEL || "gemini-3.5-flash-lite";
+  const model =
+    modelOverride || process.env.GEMINI_READ_MODEL || "gemini-3.5-flash";
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
     model
   )}:generateContent?key=${encodeURIComponent(apiKey)}`;
@@ -435,20 +443,47 @@ export async function doubleReadPrescription(
 
   try {
     const runOneWithRetry = async (temp: number) => {
-      const fn = () =>
-        provider === "openai"
-          ? callOpenAIRead(base64, mimeType, temp, timeoutMs)
-          : callGeminiRead(base64, mimeType, temp, timeoutMs);
-      try {
-        return await fn();
-      } catch (err) {
-        const msg = String(err || "");
-        if (msg.includes("(429)") || msg.includes("(503)")) {
-          await new Promise((r) => setTimeout(r, 1500));
-          return await fn();
+      if (provider === "openai") {
+        try {
+          return await callOpenAIRead(base64, mimeType, temp, timeoutMs);
+        } catch (err) {
+          const msg = String(err || "");
+          if (msg.includes("(429)") || msg.includes("(503)")) {
+            await new Promise((r) => setTimeout(r, 1500));
+            return await callOpenAIRead(base64, mimeType, temp, timeoutMs);
+          }
+          throw err;
         }
-        throw err;
       }
+
+      const primaryModel =
+        process.env.GEMINI_READ_MODEL || "gemini-3.5-flash";
+      const modelChain = [
+        primaryModel,
+        ...GEMINI_READ_FALLBACK_MODELS.filter((m) => m !== primaryModel),
+      ];
+
+      let lastErr: unknown;
+      for (const m of modelChain) {
+        try {
+          return await callGeminiRead(base64, mimeType, temp, timeoutMs, m);
+        } catch (err) {
+          lastErr = err;
+          const msg = String(err || "");
+          // On 429/503/504/404/timeout, immediately try next healthy fallback model
+          if (
+            msg.includes("(429)") ||
+            msg.includes("(503)") ||
+            msg.includes("(504)") ||
+            msg.includes("(404)") ||
+            msg.includes("AbortError")
+          ) {
+            continue;
+          }
+          throw err;
+        }
+      }
+      throw lastErr;
     };
 
     const [r1, r2] = await Promise.allSettled([

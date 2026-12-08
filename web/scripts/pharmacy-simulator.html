@@ -40,12 +40,13 @@
   <details class="guide" open>
     <summary>Try a search</summary>
     <ol>
-      <li>In <strong>Patient</strong>, select <strong>EN</strong>, type <strong>demo</strong> in the medicine text box, and click <strong>Go</strong>. Scroll to <strong>Pharmacy pickup</strong>. You should see five lines, four selected and one awaiting review.</li>
+      <li>In <strong>Patient</strong>, select <strong>EN</strong>, type <strong>demo</strong> in the medicine text box, and click <strong>Go</strong>. Open <strong>View savings plan</strong> and scroll to <strong>Pharmacy pickup</strong>. You should see five lines, four selected and one awaiting review.</li>
       <li>Enter PIN code <strong>226001</strong> and click <strong>Ask nearby pharmacies</strong>. Open <strong>Pine</strong> and <strong>Market</strong> to see the same request.</li>
       <li>To test one pickup, select all four medicines at Pine, enter <strong>1</strong> pack for each, and click <strong>Send availability</strong>. The patient should receive a single pickup token.</li>
       <li>To test a split, start again after <strong>Reset sample</strong>. Send A and B from Pine and A from Market. <strong>Lake</strong> should see only C and D. Send C from Lake and D from <strong>Hill</strong>. Check the patient’s pickup locations after each reply.</li>
       <li>After the split, choose <strong>Can’t fulfil hold</strong> at Lake and release C. Hill should receive a new request for C because it was previously asked only about D. The other reservations stay in place.</li>
       <li>To test stock history, start a fresh sample and send only A and B from Pine. Stop the search from Patient, select <strong>Review current prescription</strong>, and start another search without resetting the sample. C and D should be crossed out at Pine. Tick C, enter its current pack count, and submit to record it as back in stock.</li>
+      <li>To test skipping a pharmacy, submit Pine’s availability with all four medicines unchecked. Stop the search, then start another with the same four medicines without resetting the sample. Market gets the request, and Pine is skipped.</li>
       <li>To test a silent pharmacy, leave a request unanswered and click <strong>End response window now</strong>. The app will process the timeout. You can also let the normal one-minute window run.</li>
     </ol>
   </details>

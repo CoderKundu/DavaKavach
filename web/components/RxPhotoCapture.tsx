@@ -1,18 +1,24 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { LineResult, SchemeCard } from "@/lib/levels";
+import { savePlanSession } from "@/lib/plan-session";
 import LineDecisionCard from "./LineDecisionCard";
 import PrescriptionPickup from "./PrescriptionPickup";
-
-type Lang = "hi" | "en";
+import RequestProgressChecklist from "./RequestProgressChecklist";
+import { useLang } from "@/lib/useLang";
 
 interface ESanjeevaniBlock {
   show: boolean;
-  reason_hi: string;
-  reason_en: string;
-  copy_text_hi: string;
-  copy_text_en: string;
+  title_hi?: string;
+  title_en?: string;
+  summary_hi?: string;
+  summary_en?: string;
+  reason_hi?: string;
+  reason_en?: string;
+  copy_text_hi?: string;
+  copy_text_en?: string;
   url: string;
 }
 
@@ -207,7 +213,8 @@ async function renderProtectedHighResBlob(
 }
 
 export default function RxPhotoCapture() {
-  const [lang, setLang] = useState<Lang>("hi");
+  const router = useRouter();
+  const [lang, setLang] = useLang("hi");
   const [file, setFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [curtainPct, setCurtainPct] = useState<number>(18);
@@ -215,6 +222,7 @@ export default function RxPhotoCapture() {
   const [uploadStats, setUploadStats] = useState<string | null>(null);
 
   const [scanning, setScanning] = useState(false);
+  const [scanStage, setScanStage] = useState<0 | 1 | 2 | 3>(0);
   const [busyLine, setBusyLine] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [result, setResult] = useState<ReadResponse | null>(null);
@@ -286,9 +294,11 @@ export default function RxPhotoCapture() {
   const handleScan = async () => {
     if (!file || scanning) return;
     setScanning(true);
+    setScanStage(1);
     setErrorMsg(null);
     setResult(null);
 
+    let stageTimer: ReturnType<typeof setTimeout> | null = null;
     try {
       const { blob, width, height, quality } = await renderProtectedHighResBlob(
         file,
@@ -297,6 +307,8 @@ export default function RxPhotoCapture() {
       setUploadStats(
         `${width}×${height}px · ${(blob.size / 1024).toFixed(0)} KB · q=${quality}`
       );
+      setScanStage(2);
+      stageTimer = setTimeout(() => setScanStage(3), 4200);
 
       const form = new FormData();
       form.append("image", blob, "prescription.jpg");
@@ -326,7 +338,9 @@ export default function RxPhotoCapture() {
           : "Network error. Please try again."
       );
     } finally {
+      if (stageTimer) clearTimeout(stageTimer);
       setScanning(false);
+      setScanStage(0);
     }
   };
 
@@ -671,8 +685,8 @@ export default function RxPhotoCapture() {
                 <span className="inline-block h-4 w-4 rounded-full border-2 border-white border-t-transparent animate-spin" />
                 <span>
                   {lang === "hi"
-                    ? "पर्चा पढ़ा जा रहा है (2 बार जाँच)..."
-                    : "Reading prescription (double-check)..."}
+                    ? "पर्चा पढ़ा जा रहा है..."
+                    : "Reading prescription..."}
                 </span>
               </>
             ) : (
@@ -684,6 +698,47 @@ export default function RxPhotoCapture() {
               </span>
             )}
           </button>
+
+          {scanning && (
+            <RequestProgressChecklist
+              title={
+                lang === "hi"
+                  ? "पर्चा जाँच प्रगति"
+                  : "Prescription Scan Progress"
+              }
+              steps={[
+                {
+                  id: "pii",
+                  label:
+                    lang === "hi"
+                      ? "मरीज़ का नाम फ़ोन पर ही मिटाया गया (Zero-PII)"
+                      : "Erasing patient info on-device (Zero-PII)",
+                  status: scanStage > 1 ? "done" : "in_progress",
+                },
+                {
+                  id: "ai",
+                  label:
+                    lang === "hi"
+                      ? "लिखावट की दो बार स्वतंत्र जाँच (AI Double-Read)"
+                      : "Double-reading handwriting (2 parallel AI reads)",
+                  status:
+                    scanStage > 2
+                      ? "done"
+                      : scanStage === 2
+                      ? "in_progress"
+                      : "pending",
+                },
+                {
+                  id: "db",
+                  label:
+                    lang === "hi"
+                      ? "सरकारी डेटाबेस, सुरक्षा लॉक और सस्ते दाम जाँच रहे हैं"
+                      : "Matching Neon DB safety locks & L1/L2/L3 prices",
+                  status: scanStage === 3 ? "in_progress" : "pending",
+                },
+              ]}
+            />
+          )}
         </div>
       )}
 
@@ -777,34 +832,92 @@ export default function RxPhotoCapture() {
                 />
               ))}
 
-              {/* Schemes */}
               <PrescriptionPickup key={result.read_id} lines={result.lines} lang={lang} />
-              {result.schemes.length > 0 && (
-                <div className="rounded-2xl bg-indigo-50/70 border border-indigo-200 p-3 space-y-2">
-                  <div className="text-xs font-bold text-indigo-950">
-                    🏛️{" "}
-                    {lang === "hi"
-                      ? "सरकारी सहायता योजनाएँ"
-                      : "Government Assistance Schemes"}
-                  </div>
-                  {result.schemes.map((s) => (
-                    <div
-                      key={s.scheme}
-                      className="rounded-xl bg-white border border-indigo-100 p-2.5 text-xs space-y-1"
-                    >
-                      <div className="font-bold text-slate-900 uppercase">
-                        {s.scheme}
+
+              {/* Gate: Require all pending medicine choices before proceeding to /plan */}
+              {result.lines.length > 0 &&
+                (() => {
+                  const pendingCount = result.lines.filter(
+                    (l) =>
+                      l.status === "confirm_by_symptom" ||
+                      l.status === "ambiguous"
+                  ).length;
+                  const matchedCount = result.lines.filter(
+                    (l) => l.status === "matched"
+                  ).length;
+
+                  if (pendingCount > 0) {
+                    return (
+                      <div className="rounded-2xl bg-amber-50 border-2 border-amber-300 p-4 text-xs text-amber-950 space-y-1">
+                        <div className="font-bold">
+                          ⏳{" "}
+                          {lang === "hi"
+                            ? `${pendingCount} दवा की पुष्टि अभी बाकी है`
+                            : `${pendingCount} medicine${pendingCount > 1 ? "s" : ""} still need confirmation`}
+                        </div>
+                        <p className="text-amber-900">
+                          {lang === "hi"
+                            ? "ऊपर सभी दवाओं के सही विकल्प चुनें — उसके बाद आपका बचत प्लान और टोकन पेज खुलेगा।"
+                            : "Select the options for every medicine above to unlock your Savings Plan and Hold Token page."}
+                        </p>
                       </div>
-                      <p className="text-slate-700">
-                        {lang === "hi" ? s.message_hi : s.message_en}
-                      </p>
-                      <div className="text-[11px] font-medium text-indigo-800">
-                        🪪 {lang === "hi" ? s.carry_hi : s.carry_en}
+                    );
+                  }
+
+                  if (matchedCount > 0) {
+                    return (
+                      <div className="rounded-2xl bg-teal-50 border-2 border-teal-700 p-4 space-y-2.5">
+                        <div className="text-xs font-bold text-teal-950">
+                          ✅{" "}
+                          {lang === "hi"
+                            ? `${result.lines.length} में से ${matchedCount} दवाओं की पहचान हुई`
+                            : `${matchedCount} of ${result.lines.length} medicines matched`}
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            savePlanSession({
+                              read_id: result.read_id,
+                              source: "scan",
+                              lines: result.lines,
+                              schemes: result.schemes,
+                              esanjeevani: result.esanjeevani.show
+                                ? {
+                                    show: true,
+                                    title_en:
+                                      result.esanjeevani.title_en ||
+                                      "Free Govt Doctor Consult (e-Sanjeevani)",
+                                    title_hi:
+                                      result.esanjeevani.title_hi ||
+                                      "निःशुल्क सरकारी डॉक्टर सलाह (e-Sanjeevani)",
+                                    summary_en:
+                                      result.esanjeevani.summary_en ||
+                                      result.esanjeevani.copy_text_en ||
+                                      result.esanjeevani.reason_en ||
+                                      "",
+                                    summary_hi:
+                                      result.esanjeevani.summary_hi ||
+                                      result.esanjeevani.copy_text_hi ||
+                                      result.esanjeevani.reason_hi ||
+                                      "",
+                                    url: result.esanjeevani.url,
+                                  }
+                                : null,
+                              savedAt: Date.now(),
+                            });
+                            router.push("/plan");
+                          }}
+                          className="w-full rounded-xl bg-teal-700 hover:bg-teal-800 text-white py-3.5 px-4 text-sm font-extrabold shadow-sm active:scale-[0.99]"
+                        >
+                          {lang === "hi"
+                            ? "बचत प्लान देखें →"
+                            : "View savings plan →"}
+                        </button>
                       </div>
-                    </div>
-                  ))}
-                </div>
-              )}
+                    );
+                  }
+                  return null;
+                })()}
 
               {/* e-Sanjeevani handoff */}
               {result.esanjeevani.show && (
@@ -817,17 +930,17 @@ export default function RxPhotoCapture() {
                   </div>
                   <p className="text-xs text-amber-900">
                     {lang === "hi"
-                      ? result.esanjeevani.reason_hi
-                      : result.esanjeevani.reason_en}
+                      ? result.esanjeevani.summary_hi || result.esanjeevani.reason_hi
+                      : result.esanjeevani.summary_en || result.esanjeevani.reason_en}
                   </p>
                   <div className="flex flex-wrap gap-2">
                     <button
                       type="button"
                       onClick={() =>
                         handleCopyESanjeevani(
-                          lang === "hi"
-                            ? result.esanjeevani.copy_text_hi
-                            : result.esanjeevani.copy_text_en
+                          (lang === "hi"
+                            ? result.esanjeevani.summary_hi || result.esanjeevani.copy_text_hi
+                            : result.esanjeevani.summary_en || result.esanjeevani.copy_text_en) || ""
                         )
                       }
                       className="rounded-xl bg-white border border-amber-300 px-3 py-1.5 text-xs font-semibold text-amber-950"

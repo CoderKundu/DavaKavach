@@ -91,6 +91,29 @@ test("expanding prescription search and pickup", async (t) => {
     const [near, backup, middle, far] = stores;
     const [a, b, c, d] = medicine.map(({ code }) => code);
 
+    t.beforeEach(async () => {
+      await db.query("DELETE FROM stock_answers WHERE place_id = ANY($1::bigint[])", [stores.map((store) => store.id)]);
+    });
+
+    await t.test("a pharmacy is skipped only when every requested medicine is cached out of stock", async () => {
+      for (const { key } of medicine) {
+        checked(await call("store/stock", { cookie: near.cookie, input: { salt_key: key, in_stock: false } }));
+      }
+      const skipped = await start([0, 1, 2, 3]);
+      assert.equal(await pending(near, skipped), undefined);
+      assert.equal((await pending(backup, skipped)).items.length, 4);
+      assert.equal((await db.query("SELECT 1 FROM hold_request_targets WHERE request_id = $1 AND place_id = $2",
+        [skipped.id, near.id])).rowCount, 0);
+      await action(skipped, "stop");
+
+      await db.query("UPDATE stock_answers SET expires_at = now() - interval '1 second' WHERE place_id = $1 AND salt_key = $2", [near.id, medicine[3].key]);
+      const reopened = await start([0, 1, 2, 3]);
+      const request = await pending(near, reopened);
+      assert.deepEqual(request.items.map((item) => item.drug_code), [a, b, c, d]);
+      assert.deepEqual(request.cached_out_of_stock_keys, medicine.slice(0, 3).map(({ key }) => key));
+      await action(reopened, "stop");
+    });
+
     await t.test("availability shows the store's fresh negative hints and a restock clears them", async () => {
       const [keyA, keyB, keyC, keyD] = medicine.map(({ key }) => key);
       for (const salt_key of [keyA, keyB, keyC]) {
@@ -284,6 +307,7 @@ test("expanding prescription search and pickup", async (t) => {
       assert.deepEqual(exhausted.active_recovery_codes, []);
       checked(await release());
       assert.equal((await state(search)).status, exhausted.status);
+      await db.query("UPDATE stock_answers SET expires_at = now() - interval '1 second' WHERE place_id = $1 AND salt_key = $2", [backup.id, medicine[0].key]);
       const manual = await action(search, "retry");
       assert.equal(manual.radius_km, 2);
       assert.ok(await pending(backup, search));

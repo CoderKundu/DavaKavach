@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { LineResult } from "@/lib/levels";
 import { SYMPTOM_GRID } from "@/lib/rules";
+import { formatPerUnitPrice } from "@/lib/unit-format";
 
 type Lang = "hi" | "en";
 
@@ -26,7 +27,7 @@ export default function LineDecisionCard({
   onSpeak: (text: string) => void;
 }) {
   const [editing, setEditing] = useState(false);
-  const [draft, setDraft] = useState(line.read_as || "");
+  const [draft, setDraft] = useState(line.read_as || line.input_text || "");
 
   const badgeColors = {
     green: "bg-emerald-100 text-emerald-900 border-emerald-200",
@@ -59,12 +60,22 @@ export default function LineDecisionCard({
             </span>
           </div>
 
-          {line.status !== "confirm_by_symptom" && (
+          {line.status !== "confirm_by_symptom" ? (
             <h3 className="text-base font-bold text-slate-900 mt-1 break-words">
               {line.medicine?.prescribed_brand?.name ||
                 line.read_as ||
+                line.input_text ||
                 (lang === "hi" ? "अस्पष्ट दवा" : "Unclear medicine")}
             </h3>
+          ) : (
+            line.input_text && (
+              <h3 className="text-sm font-bold text-slate-800 mt-1 break-words">
+                <span className="text-slate-500 font-medium">
+                  {lang === "hi" ? "पढ़ा गया / लिखा: " : "Read / Entered: "}
+                </span>
+                &ldquo;{line.input_text}&rdquo;
+              </h3>
+            )
           )}
 
           {line.medicine && (
@@ -75,6 +86,14 @@ export default function LineDecisionCard({
               {line.medicine.prescribed_brand?.mrp
                 ? ` · ₹${line.medicine.prescribed_brand.mrp} (${line.medicine.prescribed_brand.pack || "pack"})`
                 : ""}
+              {(() => {
+                const pu = formatPerUnitPrice(
+                  line.medicine.prescribed_brand?.per_unit,
+                  line.medicine.prescribed_brand?.pack,
+                  lang
+                );
+                return pu ? ` · ${pu}` : "";
+              })()}
             </p>
           )}
         </div>
@@ -83,7 +102,7 @@ export default function LineDecisionCard({
           <button
             type="button"
             onClick={() => {
-              setDraft(line.read_as || "");
+              setDraft(line.read_as || line.input_text || "");
               setEditing((v) => !v);
             }}
             className="rounded-full bg-slate-100 hover:bg-slate-200 px-2.5 py-1 text-[11px] font-semibold text-slate-700"
@@ -257,12 +276,26 @@ export default function LineDecisionCard({
                 <span>
                   🏛 {lang === "hi" ? "स्तर 2 — जन औषधि (PMBJP)" : "Level 2 — Jan Aushadhi"}
                 </span>
-                <span className="font-mono text-sm font-bold text-teal-900">
-                  ₹{line.levels.L2_jan_aushadhi.mrp}
-                  {line.levels.L2_jan_aushadhi.unit_size
-                    ? ` / ${line.levels.L2_jan_aushadhi.unit_size}`
-                    : ""}
-                </span>
+                <div className="text-right shrink-0">
+                  <span className="font-mono text-sm font-bold text-teal-900">
+                    ₹{line.levels.L2_jan_aushadhi.mrp}
+                    {line.levels.L2_jan_aushadhi.unit_size
+                      ? ` / ${line.levels.L2_jan_aushadhi.unit_size}`
+                      : ""}
+                  </span>
+                  {(() => {
+                    const pu = formatPerUnitPrice(
+                      line.levels.L2_jan_aushadhi.per_unit,
+                      `${line.levels.L2_jan_aushadhi.unit_size || ""} ${line.levels.L2_jan_aushadhi.generic_name || ""}`,
+                      lang
+                    );
+                    return pu ? (
+                      <div className="font-mono text-[11px] font-semibold text-teal-700">
+                        {pu}
+                      </div>
+                    ) : null;
+                  })()}
+                </div>
               </div>
               <p className="text-[11px] text-teal-900">
                 Code #{line.levels.L2_jan_aushadhi.drug_code} ·{" "}
@@ -307,6 +340,15 @@ export default function LineDecisionCard({
                       </span>
                       <span className="font-mono font-semibold text-slate-900 shrink-0">
                         ₹{b.mrp}
+                        {(() => {
+                          const pu = formatPerUnitPrice(b.per_unit, b.pack, lang);
+                          return pu ? (
+                            <span className="text-slate-500 font-normal">
+                              {" "}
+                              ({pu})
+                            </span>
+                          ) : null;
+                        })()}
                       </span>
                     </li>
                   ))}

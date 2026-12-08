@@ -31,7 +31,7 @@ Set `USER_HASH_SALT` and `TICKET_KEY` to independent private values in the web a
 
 The patient search opens 2, 5 and 10 km waves, inviting every eligible pharmacy it has yet to contact, with up to 60 seconds for each wave. Within 2 km, the app awards a full prescription immediately if one pharmacy has it. Otherwise, it first confirms the pharmacy covering the most medicines and uses other nearby offers for any additional lines they can fill. Each wider wave receives only unreserved lines and prioritizes filling them, with fewer stops and shorter distances breaking ties. Confirmed orders stay with their pharmacies. The app assigns pickups automatically. In demo mode, patient searches contact simulated stores.
 
-Pharmacy requests still list medicines previously reported out of stock. A fresh six-hour report crosses the medicine out for that pharmacy. The pharmacist can select it, enter the current pack count, and submit to update the stock report.
+If every medicine in a pharmacy's request has a fresh out-of-stock report, the search skips that pharmacy. A mixed request includes all its medicines, with previously unavailable ones crossed out. The pharmacist can select a restocked medicine and submit its current pack count. Reports expire after six hours.
 
 ### Try the architecture locally
 

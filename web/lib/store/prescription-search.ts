@@ -125,17 +125,22 @@ async function openWave(client: PoolClient, search: Search, wave: number, remain
     FROM hold_requests r JOIN prescription_searches s ON s.request_id = r.id
     JOIN places p ON ST_DWithin(p.location, s.origin, $2)
     CROSS JOIN LATERAL (
-      SELECT ARRAY(SELECT code FROM unnest($3::int[]) AS i(code)
-        WHERE NOT EXISTS (SELECT 1 FROM holds h JOIN prescription_hold_lines l ON l.token = h.token
-          WHERE h.request_id = r.id AND h.place_id = p.id AND l.released_by_store AND l.drug_code = i.code)
+      SELECT array_agg(i.drug_code ORDER BY array_position($3::int[], i.drug_code)) AS codes,
+             bool_and(a.salt_key IS NOT NULL) AS all_cached_out
+      FROM jsonb_to_recordset(r.items) AS i(drug_code int, salt_key text)
+      LEFT JOIN stock_answers a ON a.place_id = p.id AND a.salt_key = i.salt_key
+        AND NOT a.in_stock AND a.expires_at > statement_timestamp()
+      WHERE i.drug_code = ANY($3::int[])
+        AND NOT EXISTS (SELECT 1 FROM holds h JOIN prescription_hold_lines l ON l.token = h.token
+          WHERE h.request_id = r.id AND h.place_id = p.id AND l.released_by_store AND l.drug_code = i.drug_code)
         AND (NOT $6::boolean OR NOT EXISTS (SELECT 1 FROM prescription_checked_medicines c
-          WHERE c.request_id = r.id AND c.place_id = p.id AND c.drug_code = i.code))) AS codes
+          WHERE c.request_id = r.id AND c.place_id = p.id AND c.drug_code = i.drug_code))
     ) wanted
     WHERE r.id = $1 AND r.deadline_at > clock_timestamp()
       AND p.accepts_holds AND p.operator_token IS NOT NULL AND p.operator_pin_hash IS NOT NULL
       AND p.accepting_searches_until > clock_timestamp() AND p.is_demo = $5
       AND NOT EXISTS (SELECT 1 FROM hold_request_targets t WHERE t.request_id = r.id AND t.place_id = p.id)
-      AND cardinality(wanted.codes) > 0
+      AND wanted.codes IS NOT NULL AND NOT wanted.all_cached_out
     ORDER BY p.id`, [search.id, radiiKm[wave - 1] * 1000, remaining, waveSeconds,
     process.env.DEMO_MODE === "1", search.active_recovery_codes.length > 0]);
   if (!inserted.rowCount) return false;

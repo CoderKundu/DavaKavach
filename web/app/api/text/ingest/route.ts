@@ -27,6 +27,16 @@ function dedupeSchemes(all: SchemeCard[]): SchemeCard[] {
 }
 
 async function resolveAllLines(readId: string, rawLines: RawSpokenLine[]) {
+  const results = await Promise.all(
+    rawLines.map((raw) =>
+      decideInputLine({
+        readId,
+        line: raw,
+        source: "typed",
+      })
+    )
+  );
+
   const lines: LineResult[] = [];
   const allSchemes: SchemeCard[] = [];
   const triggers: string[] = [];
@@ -34,12 +44,7 @@ async function resolveAllLines(readId: string, rawLines: RawSpokenLine[]) {
   const lockedNames: string[] = [];
   const lockReasons: string[] = [];
 
-  for (const raw of rawLines) {
-    const res = await decideInputLine({
-      readId,
-      line: raw,
-      source: "typed",
-    });
+  for (const res of results) {
     lines.push(res.line);
     allSchemes.push(...res.schemes);
     triggers.push(...res.esanjeevaniTriggers);
@@ -81,6 +86,38 @@ export async function POST(req: NextRequest) {
   const wordCount = trimmedText.split(/\s+/).filter(Boolean).length;
   const parsed = parseBilingualTextToLines(trimmedText);
   const readId = "tx_" + crypto.randomBytes(4).toString("hex");
+
+  // Guardrail: never prescribe medicines for symptom-only inputs (0 DB queries, 0 AI tokens)
+  if (parsed.symptom_only && parsed.lines.length === 0) {
+    return NextResponse.json({
+      read_id: readId,
+      transcript: trimmedText,
+      language_detected: parsed.language_detected,
+      needs_repeat: false,
+      symptom_only: true,
+      lines: [],
+      schemes: [],
+      esanjeevani: {
+        show: true,
+        url: "https://esanjeevani.mohfw.gov.in/",
+        title_en: "Talk to a government doctor for free (e-Sanjeevani)",
+        title_hi: "मुफ़्त सरकारी डॉक्टर से सलाह लें (ई-संजीवनी)",
+        summary_en: `Symptoms shared: "${trimmedText}". DavaKavach does not prescribe medicines for symptoms — please consult a doctor for a prescription, then bring the medicine name here to find free or cheaper options.`,
+        summary_hi: `बताए गए लक्षण: "${trimmedText}"। दवा-कवच लक्षणों के आधार पर दवा नहीं लिखता — कृपया मुफ़्त सरकारी डॉक्टर (ई-संजीवनी) से सलाह लें, फिर पर्ची की दवा यहाँ खोजें।`,
+      },
+      voice_hi:
+        "हम लक्षणों के आधार पर दवा का सुझाव नहीं देते। कृपया डॉक्टर की पर्ची या दवा का नाम बताएँ, या ई-संजीवनी पर मुफ़्त सरकारी डॉक्टर से सलाह लें।",
+      meta: {
+        tier: "symptom-guardrail",
+        provider: "deterministic",
+        model: "symptom-guardrail",
+        cached: false,
+        latency_ms: Math.round(performance.now() - t0),
+        tokens_in: 0,
+        tokens_out: 0,
+      },
+    });
+  }
 
   try {
     let resolved = await resolveAllLines(readId, parsed.lines);

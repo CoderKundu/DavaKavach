@@ -1,6 +1,7 @@
 import { after } from "next/server";
 import { z } from "zod";
 import { ApiError, api, body, json } from "@/lib/store/api";
+import { getPatientHoldRequest, HoldServiceError } from "@/lib/holds/patient";
 import { notifySearch, patientKey, readSearch, searchAction, updateSearch } from "@/lib/store/prescription-search";
 
 type Context = { params: Promise<{ id: string }> };
@@ -12,7 +13,19 @@ async function requestId({ params }: Context) {
 }
 
 export function GET(req: Request, context: Context) {
-  return api(async () => json(await readSearch(patientKey(req), await requestId(context))));
+  return api(async () => {
+    const id = await requestId(context);
+    const deviceId = new URL(req.url).searchParams.get("device_id");
+    if (!req.headers.has("x-hold-key") && deviceId) {
+      try {
+        return json(await getPatientHoldRequest({ requestId: id, deviceId }));
+      } catch (error) {
+        if (error instanceof HoldServiceError) throw new ApiError(error.status, error.code);
+        throw error;
+      }
+    }
+    return json(await readSearch(patientKey(req), id));
+  });
 }
 
 export function POST(req: Request, context: Context) {

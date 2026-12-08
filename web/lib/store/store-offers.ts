@@ -4,12 +4,12 @@ import { transaction } from "./db";
 import { dispatchStorePush, pushConfig } from "./store-push";
 
 export const offerSeconds = 20;
-export const maxOfferStores = 3;
+export const maxOfferStores = 4;
 type Offer = { place_id: string; offer_expires_at: Date };
 
 export async function queueStoreOffers(client: PoolClient, requestId: string, places: string[]) {
   if (!places.length || places.length > maxOfferStores || new Set(places).size !== places.length) {
-    throw new Error("A hold requires up to three distinct stores in offer order");
+    throw new Error("A hold requires up to four distinct stores in offer order");
   }
   await client.query(
     `INSERT INTO hold_request_targets (request_id, place_id, offer_rank, status)
