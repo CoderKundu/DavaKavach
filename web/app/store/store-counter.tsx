@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import { useLang } from "@/lib/useLang";
 import { playStoreAlert } from "./alert-sound";
 import PushToggle, { disableStorePush } from "./push-toggle";
 
@@ -107,11 +108,33 @@ function AvailabilityCard({ request, busy, seconds, send }: {
     <p><strong>{seconds}s left to reply · जवाब देने का समय</strong></p>
     <fieldset>
       <legend>Medicines you can supply · उपलब्ध दवाएँ</legend>
-      <p>Mark every medicine as <strong>In Stock</strong> or <strong>Out of Stock</strong>. For In Stock items, enter total packs physically on hand, including packs already reserved here.</p>
+      <div className="actions" style={{ marginBottom: "0.5rem" }}>
+        <button
+          type="button"
+          className="secondary"
+          disabled={busy}
+          onClick={() => {
+            const nextStatus: Record<number, "unchecked" | "in_stock" | "out_of_stock"> = {};
+            const nextPacks: Record<number, string> = { ...packs };
+            for (const item of request.items) {
+              nextStatus[item.drug_code] = "in_stock";
+              if (!nextPacks[item.drug_code]) {
+                nextPacks[item.drug_code] = String(Math.max(item.qty_packs, 5));
+              }
+            }
+            setStatusByCode(nextStatus);
+            setPacks(nextPacks);
+          }}
+        >
+          ⚡ Mark all In Stock · सभी उपलब्ध चुनें
+        </button>
+      </div>
+      <p>Tap <strong>In Stock</strong> (pre-fills 5+ packs; edit if low stock) or <strong>Out of Stock</strong> for each medicine.</p>
       {request.items.map((item) => {
         const st = statusByCode[item.drug_code] ?? "unchecked";
         const previouslyOut = st !== "in_stock" && request.cached_out_of_stock_keys?.includes(item.salt_key);
         const hintId = `${request.offer_id}-${item.drug_code}-prior-stock`;
+        const defaultQty = String(Math.max(item.qty_packs, 5));
         return <div key={item.drug_code} style={{ marginBottom: "0.75rem", paddingBottom: "0.5rem", borderBottom: "1px solid #e2e8f0" }}>
           <div>
             <strong>{previouslyOut ? <s>{item.generic_name}</s> : item.generic_name}</strong> · {item.qty_packs} pack(s) requested
@@ -125,6 +148,9 @@ function AvailabilityCard({ request, busy, seconds, send }: {
               aria-pressed={st === "in_stock"}
               onClick={() => {
                 setStatusByCode({ ...statusByCode, [item.drug_code]: "in_stock" });
+                if (!packs[item.drug_code]) {
+                  setPacks({ ...packs, [item.drug_code]: defaultQty });
+                }
               }}
             >
               ✅ In Stock · उपलब्ध
@@ -138,11 +164,26 @@ function AvailabilityCard({ request, busy, seconds, send }: {
               ❌ Out of Stock · नहीं है
             </button>
           </div>
-          {st === "in_stock" && <label style={{ marginTop: "0.35rem" }}>Total packs on hand (including reserved)
-            <input type="number" min="1" max="100000" step="1" inputMode="numeric" required placeholder="Physical count"
-              value={packs[item.drug_code] ?? ""}
-              onChange={(event) => setPacks({ ...packs, [item.drug_code]: event.target.value })} />
-          </label>}
+          {st === "in_stock" && <div style={{ marginTop: "0.35rem" }}>
+            <label>Total packs on hand (including reserved)
+              <input type="number" min="1" max="100000" step="1" inputMode="numeric" required
+                value={packs[item.drug_code] ?? defaultQty}
+                onChange={(event) => setPacks({ ...packs, [item.drug_code]: event.target.value })} />
+            </label>
+            <div className="actions" style={{ marginTop: "0.25rem" }}>
+              {[item.qty_packs, 5, 10].filter((v, i, arr) => arr.indexOf(v) === i).map((preset) => (
+                <button
+                  key={preset}
+                  type="button"
+                  className="secondary"
+                  style={{ padding: "0.25rem 0.6rem", fontSize: "0.8rem" }}
+                  onClick={() => setPacks({ ...packs, [item.drug_code]: String(preset) })}
+                >
+                  {preset} packs
+                </button>
+              ))}
+            </div>
+          </div>}
         </div>;
       })}
     </fieldset>
@@ -154,6 +195,9 @@ function AvailabilityCard({ request, busy, seconds, send }: {
 }
 
 export default function StoreCounter({ operatorToken }: { operatorToken?: string }) {
+  const [lang, setLang] = useLang("hi");
+  const hi = lang === "hi";
+  const tr = (en: string, hiText: string) => (hi ? hiText : en);
   const [alerts, setAlerts] = useState<Alerts | null>(null);
   const [shift, setShift] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -325,16 +369,25 @@ export default function StoreCounter({ operatorToken }: { operatorToken?: string
       <header>
         <div>
           <span className="brand">DavaKavach</span>
-          <h1>Store counter</h1>
+          <h1>{tr("Store counter", "दुकान काउंटर")}</h1>
           {alerts && <p>{alerts.name} · {alerts.store_uid}</p>}
         </div>
-        {alerts && <button className="secondary" disabled={busy} onClick={() => void run(async () => {
-          setShift(false);
-          await call("shift", { accepting: false });
-          await disableStorePush().catch(() => undefined);
-          await call("logout", {});
-          window.location.replace("/store");
-        })}>Sign out</button>}
+        <div className="actions">
+          <button
+            type="button"
+            className="secondary"
+            onClick={() => setLang(hi ? "en" : "hi")}
+          >
+            {hi ? "EN" : "हिंदी"}
+          </button>
+          {alerts && <button className="secondary" disabled={busy} onClick={() => void run(async () => {
+            setShift(false);
+            await call("shift", { accepting: false });
+            await disableStorePush().catch(() => undefined);
+            await call("logout", {});
+            window.location.replace("/store");
+          })}>{tr("Sign out", "लॉग आउट")}</button>}
+        </div>
       </header>
       {notice && <p className="notice" role="status">{notice}</p>}
       {connectionLost && <p className="notice" role="status">
@@ -361,19 +414,19 @@ export default function StoreCounter({ operatorToken }: { operatorToken?: string
               setShift(!acceptingSearches);
               await refresh();
             });
-          }}>{acceptingSearches ? "End shift · शिफ्ट बंद करें" : "Start shift · शिफ्ट शुरू करें"}</button>
-          <button className="secondary" onClick={() => void enableSound(true)}>Test sound · आवाज़ जाँचें</button>
+          }}>{acceptingSearches ? tr("End shift", "शिफ्ट बंद करें") : tr("Start shift", "शिफ्ट शुरू करें")}</button>
+          <button className="secondary" onClick={() => void enableSound(true)}>{tr("Test sound", "आवाज़ जाँचें")}</button>
           {shift && <button className="secondary" onClick={() => setMuted(!muted)}>
-            {muted ? "Unmute" : "Mute for 1 minute"}
+            {muted ? tr("Unmute", "आवाज़ चालू करें") : tr("Mute for 1 minute", "1 मिनट शांत करें")}
           </button>}
           <PushToggle />
         </div>
         {audioStatus && <p role="status">{audioStatus}</p>}
-        {shift && <p>Keep this screen open for sound alerts.</p>}
+        {shift && <p>{tr("Keep this screen open for sound alerts.", "आवाज़ अलर्ट के लिए यह स्क्रीन खुली रखें।")}</p>}
         <div className="columns">
           <section>
-            <h2>Incoming requests · नए अनुरोध</h2>
-            {!pending.length && <p>No pending requests.</p>}
+            <h2>{tr("Incoming requests", "नए अनुरोध")}</h2>
+            {!pending.length && <p>{tr("No pending requests.", "अभी कोई अनुरोध नहीं है।")}</p>}
             {pending.map((request) => {
               const Card = request.offer_id ? AvailabilityCard : RequestCard;
               return <Card key={request.offer_id || request.request_id} request={request}
@@ -395,20 +448,20 @@ export default function StoreCounter({ operatorToken }: { operatorToken?: string
             </article>)}
           </section>
           <section>
-            <h2>Pickup · टोकन जाँचें</h2>
-            {issuedToken && <p className="issued" role="status">Hold created · होल्ड बना <strong>{issuedToken}</strong></p>}
+            <h2>{tr("Pickup", "टोकन जाँचें")}</h2>
+            {issuedToken && <p className="issued" role="status">{tr("Hold created", "होल्ड बना")} <strong>{issuedToken}</strong></p>}
             <form className="lookup" onSubmit={(event) => {
               event.preventDefault();
               const token = String(new FormData(event.currentTarget).get("token")).trim().toUpperCase();
               setLookup(null);
               void run(async () => setLookup(await call<Hold>("holds/" + encodeURIComponent(token))));
             }}>
-              <label>Pickup token<input name="token" placeholder="DK-XXXX" maxLength={7} required /></label>
-              <button className="secondary" disabled={busy}>Find</button>
+              <label>{tr("Pickup token", "पिकअप टोकन")}<input name="token" placeholder="DK-XXXX" maxLength={7} required /></label>
+              <button className="secondary" disabled={busy}>{tr("Find", "खोजें")}</button>
             </form>
             {lookup && holdCard(lookup)}
-            <h3>Active holds ({alerts.active_holds.length})</h3>
-            {!alerts.active_holds.length && <p>No active holds.</p>}
+            <h3>{tr("Active holds", "सक्रिय होल्ड")} ({alerts.active_holds.length})</h3>
+            {!alerts.active_holds.length && <p>{tr("No active holds.", "कोई सक्रिय होल्ड नहीं है।")}</p>}
             {alerts.active_holds.filter((hold) => hold.token !== lookup?.token).map(holdCard)}
           </section>
         </div>

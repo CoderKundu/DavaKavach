@@ -2,8 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { GeoJSON as GeoJSONLayer, Map as LeafletMap } from "leaflet";
-
-type Lang = "hi" | "en";
+import { useLang, type Lang } from "@/lib/useLang";
 type Trend = "rising" | "falling" | "steady";
 interface Row {
   rank: number; district: string; salt_key: string; name: string; asked: number; not_in_stock: number;
@@ -78,7 +77,7 @@ async function getJson<T>(url: string): Promise<{ status: number; data?: T }> {
 }
 
 export default function ShortageDashboard() {
-  const [lang, setLang] = useState<Lang>("hi");
+  const [lang, setLang] = useLang("hi");
   const [days, setDays] = useState(7);
   const [saltKey, setSaltKey] = useState("");
   const [district, setDistrict] = useState<string | null>(null);
@@ -304,8 +303,11 @@ function DistrictMap({ cells, selected, onPick, lang }: { cells: Cell[]; selecte
       const L = (await import("leaflet")).default;
       if (cancelled || !box.current || map.current) return;
       const m = L.map(box.current, { zoomSnap: 0.25, attributionControl: true }).setView([27.0, 80.9], 6.25);
-      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 12, minZoom: 5, attribution: "© OpenStreetMap · districts: india-maps-data",
+      L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
+        subdomains: "abcd",
+        maxZoom: 12,
+        minZoom: 5,
+        attribution: "© OpenStreetMap · © CARTO · districts: india-maps-data",
       }).addTo(m);
       map.current = m;
       const geo = await fetch("/geo/up-districts.geojson").then((r) => r.json());

@@ -284,6 +284,15 @@ test("P0 Acamprosate 33 & injection rejected; valid 333mg tablet still matches",
   });
   assert.equal(rOk.line.status, "matched");
   assert.equal(rOk.line.medicine?.salt_key, "acamprosate 333mg | tablet");
+
+  // Indian combo brand written with trailing "mg" ("Augmentin 625mg" -> "augmentin 625 duo tablet")
+  const rAug = await decideInputLine({
+    readId: "acc-5b",
+    source: "typed",
+    line: { line_no: 1, raw_text: "Augmentin 625mg", medicine_name: "Augmentin", strength: "625mg", form: "unknown", confidence: 0.99 },
+  });
+  assert.equal(rAug.line.status, "matched");
+  assert.equal(rAug.line.medicine?.salt_key, "amoxicillin 500mg + clavulanic acid 125mg | tablet");
 });
 
 test("P1 Nearby campus search returns real verified google_places Kendras and preserves Amlodipine 5mg CHC/PHC hints", async () => {

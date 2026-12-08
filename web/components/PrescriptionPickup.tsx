@@ -240,14 +240,39 @@ export default function PrescriptionPickup({ lines = [], lang = "en" }: { lines?
         {selected.length > 5 && <p className="text-sm text-rose-900">{tr("Choose up to five medicines per search.", "एक बार में पाँच दवाएँ चुनें।")}</p>}
       </fieldset>
       {hasEligibleLines && <>
-        <div className="flex flex-wrap items-end gap-2">
-          <label className="grid gap-1 text-sm">{tr("Your PIN code", "आपका पिन कोड")}
-            <input className={inputClass} inputMode="numeric" maxLength={6} pattern="[1-9][0-9]{5}" value={pincode}
-              required={!location} onChange={(event) => { setLocation(null); setPincode(event.target.value); }} />
-          </label>
-          <button type="button" className={secondary} disabled={locating} onClick={gps}>
-            {location ? tr("Location selected", "स्थान चुना गया") : tr("Use my location", "मेरे स्थान का उपयोग करें")}
-          </button>
+        <div className="space-y-2">
+          <div className="flex flex-wrap items-end gap-2">
+            <label className="grid gap-1 text-sm">{tr("Your PIN code", "आपका पिन कोड")}
+              <input className={inputClass} inputMode="numeric" maxLength={6} pattern="[1-9][0-9]{5}" value={pincode}
+                placeholder={location ? tr("Using GPS location", "GPS स्थान चुना गया") : "226002"}
+                required={!location} onChange={(event) => { setLocation(null); setPincode(event.target.value); }} />
+            </label>
+            <button type="button" className={secondary} disabled={locating} onClick={gps}>
+              {locating
+                ? tr("Finding GPS…", "GPS खोज रहे हैं…")
+                : location
+                  ? tr("✓ Refresh GPS", "✓ GPS अपडेट करें")
+                  : tr("📍 Use my location", "📍 मेरा स्थान चुनें")}
+            </button>
+          </div>
+          {location && "lat" in location && (
+            <div className="flex items-center justify-between gap-2 rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-1.5 text-xs text-emerald-900">
+              <span>
+                📍{" "}
+                {tr(
+                  `Using current GPS (${location.lat.toFixed(3)}°N, ${location.lon.toFixed(3)}°E)`,
+                  `वर्तमान GPS स्थान चुना गया (${location.lat.toFixed(3)}°N, ${location.lon.toFixed(3)}°E)`
+                )}
+              </span>
+              <button
+                type="button"
+                className="underline font-semibold text-emerald-800"
+                onClick={() => setLocation(null)}
+              >
+                {tr("Use PIN instead", "पिन कोड लिखें")}
+              </button>
+            </div>
+          )}
         </div>
         <button className={primary} disabled={busy || locating || !selected.length || selected.length > 5 || duplicates}>
           {busy ? tr("Starting…", "शुरू हो रही है…") : tr("Ask nearby pharmacies", "पास की फ़ार्मेसी से पूछें")}

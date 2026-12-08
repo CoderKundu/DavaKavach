@@ -300,39 +300,58 @@ function resolveESanjeevaniDisplay(
     return { show: false, title: "", summary: "", url: "" };
   }
 
-  const lockedNames = lockedLines.map(
-    (l) => l.medicine?.prescribed_brand?.name || l.read_as || "Locked medicine"
-  );
-  const unresolvedNames = unresolvedLines.map(
-    (l) => l.read_as || l.input_text || "Unclear medicine"
-  );
+  const lockedDetailsEn = lockedLines.map((l) => {
+    const name = l.medicine?.prescribed_brand?.name || l.medicine?.display_en || l.read_as || "Restricted medicine";
+    const reason =
+      l.flags.banned_fdc
+        ? "CDSCO banned combination"
+        : l.flags.rx_schedule === "X"
+          ? "Schedule X controlled medicine"
+          : "high-risk narrow therapeutic index medicine (brand change needs doctor approval)";
+    return `${name} (${reason})`;
+  });
+  const lockedDetailsHi = lockedLines.map((l) => {
+    const name = l.medicine?.prescribed_brand?.name || l.medicine?.display_hi || l.read_as || "लॉक दवा";
+    const reason =
+      l.flags.banned_fdc
+        ? "भारत सरकार द्वारा प्रतिबंधित मिश्रण"
+        : l.flags.rx_schedule === "X"
+          ? "शेड्यूल X नियंत्रित दवा"
+          : "संवेदनशील दवा (डॉक्टर की सलाह बिना ब्रांड न बदलें)";
+    return `${name} (${reason})`;
+  });
 
-  const fallbackEn = [
-    lockedNames.length > 0
-      ? `Restricted/sensitive medicines (do not swap without doctor): ${lockedNames.join(", ")}.`
-      : "",
-    unresolvedNames.length > 0
-      ? `Unconfirmed medicines needing doctor review: ${unresolvedNames.join(", ")}.`
-      : "",
-    "Please advise whether a government generic or safe alternative is appropriate.",
+  const unresolvedNames = unresolvedLines.map(
+    (l) => l.read_as || l.input_text || (lang === "hi" ? "अस्पष्ट दवा" : "Unclear medicine")
+  );
+  const allMatchedNames = payload.lines
+    .filter((l) => l.status === "matched" && !l.flags.locked)
+    .map((l) => l.medicine?.prescribed_brand?.name || l.medicine?.display_en || l.read_as)
+    .filter(Boolean);
+
+  const builtEn = [
+    "Doctor consultation note (DavaKavach):",
+    lockedDetailsEn.length > 0 ? `• Needs doctor approval before any switch: ${lockedDetailsEn.join("; ")}.` : "",
+    unresolvedNames.length > 0 ? `• Needs prescription verification: ${unresolvedNames.join(", ")}.` : "",
+    allMatchedNames.length > 0 ? `• Other medicines on this prescription: ${allMatchedNames.join(", ")}.` : "",
+    "Question: Can I safely use a government / Jan Aushadhi same-salt generic for the above, or should I continue the exact prescribed brand?",
   ]
     .filter(Boolean)
     .join(" ");
 
-  const fallbackHi = [
-    lockedNames.length > 0
-      ? `खास/संवेदनशील दवाएँ (डॉक्टर से पूछे बिना न बदलें): ${lockedNames.join(", ")}।`
-      : "",
-    unresolvedNames.length > 0
-      ? `अस्पष्ट दवाएँ जिनकी जाँच ज़रूरी है: ${unresolvedNames.join(", ")}।`
-      : "",
-    "कृपया सलाह दें कि क्या इनके लिए सुरक्षित सरकारी या जेनेरिक विकल्प लिया जा सकता है।",
+  const builtHi = [
+    "डॉक्टर के लिए संक्षिप्त नोट (दवा-कवच):",
+    lockedDetailsHi.length > 0 ? `• बिना डॉक्टर की सलाह ब्रांड न बदलें: ${lockedDetailsHi.join("; ")}।` : "",
+    unresolvedNames.length > 0 ? `• पर्ची से साफ़ पहचान नहीं हो सकी: ${unresolvedNames.join(", ")}।` : "",
+    allMatchedNames.length > 0 ? `• पर्ची की अन्य दवाएँ: ${allMatchedNames.join(", ")}।` : "",
+    "सवाल: क्या मैं इनके लिए सरकारी / जन औषधि जेनेरिक दवा सुरक्षित रूप से ले सकता/सकती हूँ, या लिखा हुआ ब्रांड ही जारी रखूँ?",
   ]
     .filter(Boolean)
     .join(" ");
 
   const hi = lang === "hi";
-  const summary = hi ? existingHi || fallbackHi : existingEn || fallbackEn;
+  const hasLines = payload.lines.length > 0;
+  const summary = hasLines ? (hi ? builtHi : builtEn) : hi ? existingHi || builtHi : existingEn || builtEn;
   if (!summary) return { show: false, title: "", summary: "", url: "" };
 
   return {

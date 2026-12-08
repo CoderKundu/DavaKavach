@@ -157,6 +157,22 @@ export function matchesStrengthHint(candidateText: string, strengthHint: string 
   return reNumOnly.test(normCand);
 }
 
+/**
+ * Checks whether an Indian brand `name_norm` (which often omits "mg", e.g. "augmentin 625 duo tablet",
+ * "dolo 650 tablet", "pan 40 tablet") matches a user's `mg` strength hint without contradicting any unit.
+ * Never allows mcg/g/ml/% or concentrations to bypass strict unit checks.
+ */
+function matchesBrandNameStrength(nameNorm: string, strengthHint: string | null): boolean {
+  if (!strengthHint) return true;
+  if (matchesStrengthHint(nameNorm, strengthHint)) return true;
+  const mgOnly = strengthHint.toLowerCase().replace(/\s+/g, "").match(/^(\d+(?:\.\d+)?)mg$/);
+  if (!mgOnly) return false;
+  const escapedNum = mgOnly[1].replace(".", "\\.");
+  const bareRe = new RegExp(`(^|[^0-9.])${escapedNum}(?![0-9.])`, "i");
+  const conflictRe = new RegExp(`(^|[^0-9.])${escapedNum}\\s*(?:mcg|ml|g|gm|iu|%|\\/)`, "i");
+  return bareRe.test(nameNorm) && !conflictRe.test(nameNorm);
+}
+
 function toPrescribedBrand(b: BrandHitRow): PrescribedBrandInfo {
   return {
     brand_id: b.id,
@@ -392,6 +408,8 @@ export async function decideInputLine(params: {
 
   // 2) Exact or prefix brand lookup in brands
   // Also match unit-attached suffixes seen across Neon `brands` (mg, mcg, gm, g, ml, iu, miu)
+  // AND bare-number brand names when user typed trailing "mg" (e.g. "Augmentin 625mg" -> "augmentin 625 duo tablet")
+  const qNormNoMg = qNorm.replace(/\b(\d+(?:\.\d+)?)\s*mg\b/g, "$1").trim();
   const exactPrefixMatches = (await sql`
     SELECT id, name, name_norm, manufacturer, mrp, pack_size, mrp_per_unit, salt_key, banned_fdc
     FROM brands
@@ -406,6 +424,7 @@ export async function decideInputLine(params: {
         OR name_norm LIKE ${qNorm + "ml%"}
         OR name_norm LIKE ${qNorm + "iu%"}
         OR name_norm LIKE ${qNorm + "miu%"}
+        OR (${qNormNoMg !== qNorm} AND (name_norm = ${qNormNoMg} OR name_norm LIKE ${qNormNoMg + " %"}))
       )
     ORDER BY length(name_norm) ASC
     LIMIT 20
@@ -414,7 +433,7 @@ export async function decideInputLine(params: {
     (r) =>
       matchesWrittenForm(r) &&
       (matchesStrengthHint(r.salt_key, strengthHint) ||
-        matchesStrengthHint(r.name_norm, strengthHint))
+        matchesBrandNameStrength(r.name_norm, strengthHint))
   );
 
   if (exactPrefixRows.length > 0) {
@@ -571,7 +590,7 @@ export async function decideInputLine(params: {
       const exactStrengthMatches = candidateRows.filter(
         (r) =>
           matchesStrengthHint(r.salt_key, strengthHint) ||
-          matchesStrengthHint(r.name_norm, strengthHint)
+          matchesBrandNameStrength(r.name_norm, strengthHint)
       );
       if (exactStrengthMatches.length === 0) {
         return unmatchedLine(line.line_no, queryText, false);
