@@ -14,7 +14,9 @@ import {
   Store,
   Ticket,
   X,
+  Share2,
 } from "lucide-react";
+import { whatsappTokenUrl } from "@/lib/share";
 import { Badge, Button, ButtonLink, IconTile, Notice, cx } from "@/components/ui";
 
 type Lang = "hi" | "en";
@@ -381,6 +383,10 @@ export default function PrescriptionPickup({ lines = [], lang = "en" }: { lines?
             <Notice tone="warn" icon={FileText}>{tr("Bring the original prescription.", "असली पर्ची साथ लाएँ।")}</Notice>}
           <ButtonLink href={directions(hold)} external variant="success" full icon={Navigation}>
             {tr("Directions", "रास्ता देखें")}
+          </ButtonLink>
+          <ButtonLink href={whatsappTokenUrl(lang, { token: hold.token, store: hold.name, address: hold.address, until: clock(hold.expires_at), directions: directions(hold) })}
+            external variant="secondary" full icon={Share2}>
+            {tr("Send on WhatsApp", "WhatsApp पर भेजें")}
           </ButtonLink>
         </div>}
       </article>)}

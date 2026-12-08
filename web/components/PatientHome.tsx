@@ -13,6 +13,7 @@ import {
   Navigation,
   Pill,
   Search,
+  Share2,
   ShieldCheck,
   Store,
   Tablets,
@@ -38,6 +39,7 @@ import type {
   PatientHoldRequestView,
 } from "@/lib/holds/patient";
 import { useLang, type Lang } from "@/lib/useLang";
+import { whatsappTokenUrl } from "@/lib/share";
 
 const ACTIVE_HOLD_STORAGE_KEY = "dk_active_hold_request_id";
 
@@ -330,6 +332,23 @@ export default function PatientHome() {
                     {hi ? "रद्द करें" : "Cancel"}
                   </Button>
                 </div>
+              )}
+              {!confirmCancel && (
+                <ButtonLink
+                  href={whatsappTokenUrl(lang, {
+                    token: held.token,
+                    store: held.store.name,
+                    address: held.store.address,
+                    until: formatExpiryTime(held.expires_at, lang),
+                    directions: held.store.directions_url,
+                  })}
+                  external
+                  variant="secondary"
+                  full
+                  icon={Share2}
+                >
+                  {hi ? "WhatsApp पर भेजें" : "Send on WhatsApp"}
+                </ButtonLink>
               )}
             </div>
           </Card>

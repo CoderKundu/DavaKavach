@@ -79,6 +79,19 @@ const SCALE = [
 ];
 const colorFor = (rate: number | undefined) => (rate === undefined ? "#eef1f0" : SCALE.find((s) => rate < s.max)!.color);
 
+/** Clickable table rows that also work with Tab + Enter/Space and screen readers. */
+function rowKeys(action: () => void, selected?: boolean) {
+  return {
+    onClick: action,
+    tabIndex: 0,
+    role: "button" as const,
+    "aria-pressed": selected,
+    onKeyDown: (e: React.KeyboardEvent) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); action(); }
+    },
+  };
+}
+
 async function getJson<T>(url: string): Promise<{ status: number; data?: T }> {
   const res = await fetch(url, { cache: "no-store", credentials: "same-origin" });
   return { status: res.status, data: res.ok ? ((await res.json()) as T) : undefined };
@@ -217,7 +230,7 @@ export default function ShortageDashboard() {
                   <thead><tr><th>#</th><th>{t("district")}</th><th>{t("worst")}</th><th className="num">{t("rate")}</th><th className="num pcol">{t("allNot")}</th></tr></thead>
                   <tbody>
                     {districts.map((c, i) => (
-                      <tr key={c.district} className={`click${c.district === district ? " sel" : ""}`} onClick={() => { setDistrict(c.district === district ? null : c.district); if (window.innerWidth < 900) document.getElementById("map")?.scrollIntoView({ behavior: "smooth", block: "center" }); }}>
+                      <tr key={c.district} className={`click${c.district === district ? " sel" : ""}`} {...rowKeys(() => { setDistrict(c.district === district ? null : c.district); if (window.innerWidth < 900) document.getElementById("map")?.scrollIntoView({ behavior: "smooth", block: "center" }); }, c.district === district)}>
                         <td className="rank">{i + 1}</td>
                         <td><span className="dot" style={{ background: colorFor(c.worst_rate) }} /><b>{c.district}</b>{c.rising > 0 && <span className="tr-rising"> ↑{c.rising}</span>}</td>
                         <td>{c.worst_medicine ?? "-"}</td>
@@ -238,7 +251,7 @@ export default function ShortageDashboard() {
                 <thead><tr><th>#</th><th>{t("med")}</th>{!detail && <th>{t("district")}</th>}<th className="pcol">{t("priority")}</th><th className="num">{t("rate")}</th><th>{t("trend")}</th></tr></thead>
                 <tbody>
                   {rows.slice(0, 10).map((r, i) => (
-                    <tr key={`${r.district}|${r.salt_key}`} className="click" onClick={() => setDistrict(r.district)}>
+                    <tr key={`${r.district}|${r.salt_key}`} className="click" {...rowKeys(() => setDistrict(r.district))}>
                       <td className="rank">{detail ? i + 1 : r.rank}</td>
                       <td><div className="med">{r.name}</div>
                         <div className="sub">{r.not_in_stock}/{r.asked} · {r.kendras_short} Kendra{r.demand ? ` · ${lang === "hi" ? "माँग" : "demand"} ${r.demand}` : ""}

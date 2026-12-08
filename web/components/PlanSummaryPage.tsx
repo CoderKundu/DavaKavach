@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import {
+  WifiOff,
   Camera,
   Check,
   Copy,
@@ -27,13 +28,14 @@ import {
   Card,
   Content,
   IconTile,
+  Notice,
   Screen,
   SectionTitle,
   cx,
   type Icon,
 } from "@/components/ui";
 import type { LineResult, SchemeCard } from "@/lib/levels";
-import { loadPlanSession, type PlanSessionPayload } from "@/lib/plan-session";
+import { loadPlanSession, registerPlanOffline, type PlanSessionPayload } from "@/lib/plan-session";
 import { useLang, type Lang } from "@/lib/useLang";
 import NearbyPlacesPanel from "./NearbyPlacesPanel";
 import PrescriptionPickup from "./PrescriptionPickup";
@@ -428,6 +430,19 @@ export default function PlanSummaryPage() {
   const [copiedSummary, setCopiedSummary] = useState(false);
   const [ticked, setTicked] = useState<string[]>([]);
   const [targetInView, setTargetInView] = useState(false);
+  const [offline, setOffline] = useState(false);
+
+  useEffect(() => {
+    registerPlanOffline();
+    const update = () => setOffline(!navigator.onLine);
+    update();
+    window.addEventListener("online", update);
+    window.addEventListener("offline", update);
+    return () => {
+      window.removeEventListener("online", update);
+      window.removeEventListener("offline", update);
+    };
+  }, []);
 
   useEffect(() => {
     const data = loadPlanSession();
@@ -523,6 +538,13 @@ export default function PlanSummaryPage() {
       />
 
       <Content bottomBar={Boolean(payload && bottomTarget)}>
+        {offline && payload && (
+          <Notice tone="warn" icon={WifiOff} title={hi ? "इंटरनेट नहीं है" : "No internet"}>
+            {hi
+              ? `यह आपका पिछला प्लान है (${new Date(payload.savedAt).toLocaleString("hi-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })})। दुकान से पूछने के लिए इंटरनेट चाहिए।`
+              : `This is your last saved plan (${new Date(payload.savedAt).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })}). Asking stores needs internet.`}
+          </Notice>
+        )}
         {loaded && !payload && (
           <Card className="space-y-4 px-5 py-8 text-center">
             <IconTile icon={Pill} tone="brand" size="lg" className="mx-auto" />

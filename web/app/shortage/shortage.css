@@ -165,3 +165,6 @@
   .sh select { max-width: 100%; flex: 1 1 10rem; }
   .sh .kpi .value { font-size: 1.45rem; }
 }
+
+.sh tr.click:focus-visible { outline: 3px solid var(--color-brand-600); outline-offset: -3px; }
+.sh tr.click:focus-visible td { background: var(--color-brand-50); }
