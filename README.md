@@ -57,6 +57,17 @@ On the phone, open the counter through a **trusted HTTPS** address. On Android, 
 
 A store release automatically starts a replacement search for the affected lines, leaving other holds in place. If a search is still running, it finishes before the replacement search starts. The replacement search skips pharmacies where a reply or response timeout already covered that specific medicine. A pharmacy that released the medicine stays excluded. When there are no unchecked options within 2 or 5 km, the search moves straight to 10 km. The patient can stop the search or start a fresh manual retry later. Store alerts use fulfilment details and leave the patient’s identity, location, and prescription image private. The `prescription_search_metrics` view summarizes confirmed holds, time to first hold, offers sent, and collection across split plans.
 
+## Future Scope (Post-Hackathon Pilot)
+
+- **Context-dependent & beneficiary government schemes:**
+  - **Ayushman Bharat PM-JAY / UP MMJAA & 70+ Ayushman Vay Vandana** (15-day post-hospital-discharge medicines) — rule row is already seeded in `davakavach-db/rules/scheme_rules.csv`, ready to activate via an optional hospital-discharge / age 70+ context toggle on `/plan`.
+  - **Beneficiary-specific schemes:** JSSK (maternal/newborn), RBSK (child health), and CGHS / ECHS / ESIC.
+- **Production operations & scale:**
+  - Scheduled durable worker (`web/scripts/prescription-search-worker.mjs`) for unattended wave advancement and release recovery when patient tabs are closed.
+  - Real Jan Aushadhi Kendra onboarding, verified enrollment gating, and per-wave broadcast fan-out caps.
+  - Offline AI pack-label backfill across the remaining uncounted `ja_products` & `brands` pack strings via `web/scripts/normalize-pack-labels.mjs --from-db`.
+  - Live WhatsApp Business API channel and Bhashini regional speech/translation integration.
+
 ## Not in git
 
 Secrets (`.env`, Neon connection string, API keys) and large data files (`brands.csv`, raw sources, the Neon bundle zip) are kept out. Ask Kundu for the `.env` and the data bundle.
