@@ -27,6 +27,16 @@ function dedupeSchemes(all: SchemeCard[]): SchemeCard[] {
 }
 
 async function resolveAllLines(readId: string, rawLines: RawSpokenLine[]) {
+  const results = await Promise.all(
+    rawLines.map((raw) =>
+      decideInputLine({
+        readId,
+        line: raw,
+        source: "typed",
+      })
+    )
+  );
+
   const lines: LineResult[] = [];
   const allSchemes: SchemeCard[] = [];
   const triggers: string[] = [];
@@ -34,12 +44,7 @@ async function resolveAllLines(readId: string, rawLines: RawSpokenLine[]) {
   const lockedNames: string[] = [];
   const lockReasons: string[] = [];
 
-  for (const raw of rawLines) {
-    const res = await decideInputLine({
-      readId,
-      line: raw,
-      source: "typed",
-    });
+  for (const res of results) {
     lines.push(res.line);
     allSchemes.push(...res.schemes);
     triggers.push(...res.esanjeevaniTriggers);

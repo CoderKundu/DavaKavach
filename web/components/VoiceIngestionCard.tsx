@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { LineResult, SchemeCard } from "@/lib/levels";
 import type { ESanjeevaniCard } from "@/lib/rules";
 import LineDecisionCard from "./LineDecisionCard";
+import NearbyPlacesPanel from "./NearbyPlacesPanel";
 
 type Lang = "hi" | "en";
 type InputMode = "server" | "browser";
@@ -791,6 +792,9 @@ export default function VoiceIngestionCard() {
               ))}
             </div>
           )}
+
+          {/* Nearby Jan Aushadhi Kendras & Free Govt Hospitals (PostGIS + Google Maps) */}
+          <NearbyPlacesPanel lines={session.lines} lang={lang} />
 
           {/* e-Sanjeevani Free Tele-Consult Card (shown for locked/banned/unsure/not_found) */}
           {session.esanjeevani.show && (

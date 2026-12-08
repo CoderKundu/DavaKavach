@@ -362,75 +362,7 @@ export async function buildMatchedLine(params: {
     };
   }
 
-  // --- Level 2: Jan Aushadhi ---
-  let L2: LevelsObject["L2_jan_aushadhi"] = null;
-  if (opt.cheapest_ja_code && opt.cheapest_ja_price && Number(opt.cheapest_ja_price) > 0) {
-    const jaRows = (await sql`
-      SELECT drug_code, generic_name, unit_size, mrp, mrp_per_unit
-      FROM ja_products
-      WHERE drug_code = ${opt.cheapest_ja_code} AND NOT banned_fdc
-      LIMIT 1
-    `) as Array<{
-      drug_code: number;
-      generic_name: string;
-      unit_size: string | null;
-      mrp: string;
-      mrp_per_unit: string | null;
-    }>;
-
-    const ja = jaRows[0];
-    if (ja) {
-      const jaMrp = round2(Number(ja.mrp));
-      const jaPerUnit = ja.mrp_per_unit ? round4(Number(ja.mrp_per_unit)) : null;
-      const refPerUnit =
-        prescribedBrand?.per_unit ||
-        (opt.median_brand_per_unit ? Number(opt.median_brand_per_unit) : null);
-
-      let savePerUnit: number | null = null;
-      let savePct: number | null = null;
-      if (jaPerUnit && refPerUnit && refPerUnit > jaPerUnit) {
-        savePerUnit = round2(refPerUnit - jaPerUnit);
-        savePct = Math.round(((refPerUnit - jaPerUnit) / refPerUnit) * 100);
-      }
-
-      const tokenNoteEn =
-        rxSchedule === "H1"
-          ? "Bring your original prescription (the shop keeps a record)"
-          : rxSchedule === "H"
-            ? "Bring your original prescription"
-            : null;
-      const tokenNoteHi =
-        rxSchedule === "H1"
-          ? "अपनी असली पर्ची साथ लाएँ (दुकान रिकॉर्ड रखेगी)"
-          : rxSchedule === "H"
-            ? "अपनी असली पर्ची साथ लाएँ"
-            : null;
-
-      L2 = {
-        drug_code: ja.drug_code,
-        generic_name: ja.generic_name,
-        unit_size: ja.unit_size,
-        mrp: jaMrp,
-        per_unit: jaPerUnit,
-        price_source: "ja_list_2026",
-        save_per_unit: savePerUnit,
-        save_pct: savePct,
-        hold_allowed: !isScheduleX,
-        token_note_en: tokenNoteEn,
-        token_note_hi: tokenNoteHi,
-      };
-
-      schemes.push({
-        scheme: "PMBJP (Jan Aushadhi)",
-        message_en: `Same salt at Jan Aushadhi Kendra (Code #${ja.drug_code}) for ₹${jaMrp}.`,
-        message_hi: `यही दवा जन औषधि केंद्र (कोड #${ja.drug_code}) पर ₹${jaMrp} में उपलब्ध है।`,
-        carry_en: tokenNoteEn || "Show the generic name or drug code at any Jan Aushadhi Kendra.",
-        carry_hi: tokenNoteHi || "किसी भी जन औषधि केंद्र पर दवा का नाम या कोड दिखाएँ।",
-      });
-    }
-  }
-
-  // --- Level 3: Cheaper identical brands (5x median sanity band, excluding banned_fdc) ---
+  // --- Level 2 (Jan Aushadhi) + Level 3 (Cheaper Brands) fetched in parallel ---
   const median = opt.median_brand_per_unit ? Number(opt.median_brand_per_unit) : null;
   const minBand = median ? median * 0.2 : 0.01;
   const maxBand = prescribedBrand?.per_unit
@@ -439,25 +371,101 @@ export async function buildMatchedLine(params: {
       ? median * 1.1
       : 999999;
 
-  const l3Rows = (await sql`
-    SELECT id, name, manufacturer, mrp, pack_size, mrp_per_unit
-    FROM brands
-    WHERE salt_key = ${saltKey}
-      AND NOT banned_fdc
-      AND mrp_per_unit IS NOT NULL
-      AND mrp_per_unit >= ${minBand}
-      AND mrp_per_unit < ${maxBand}
-      AND (${prescribedBrand?.brand_id ?? -1} = -1 OR id != ${prescribedBrand?.brand_id ?? -1})
-    ORDER BY mrp_per_unit ASC
-    LIMIT 3
-  `) as Array<{
-    id: number;
-    name: string;
-    manufacturer: string | null;
-    mrp: string;
-    pack_size: string | null;
-    mrp_per_unit: string;
-  }>;
+  const hasJaCandidate = Boolean(
+    opt.cheapest_ja_code && opt.cheapest_ja_price && Number(opt.cheapest_ja_price) > 0
+  );
+
+  const [jaRows, l3Rows] = await Promise.all([
+    hasJaCandidate
+      ? (sql`
+          SELECT drug_code, generic_name, unit_size, mrp, mrp_per_unit
+          FROM ja_products
+          WHERE drug_code = ${opt.cheapest_ja_code} AND NOT banned_fdc
+          LIMIT 1
+        ` as unknown as Promise<
+          Array<{
+            drug_code: number;
+            generic_name: string;
+            unit_size: string | null;
+            mrp: string;
+            mrp_per_unit: string | null;
+          }>
+        >)
+      : Promise.resolve([]),
+    sql`
+      SELECT id, name, manufacturer, mrp, pack_size, mrp_per_unit
+      FROM brands
+      WHERE salt_key = ${saltKey}
+        AND NOT banned_fdc
+        AND mrp_per_unit IS NOT NULL
+        AND mrp_per_unit >= ${minBand}
+        AND mrp_per_unit < ${maxBand}
+        AND (${prescribedBrand?.brand_id ?? -1} = -1 OR id != ${prescribedBrand?.brand_id ?? -1})
+      ORDER BY mrp_per_unit ASC
+      LIMIT 3
+    ` as unknown as Promise<
+      Array<{
+        id: number;
+        name: string;
+        manufacturer: string | null;
+        mrp: string;
+        pack_size: string | null;
+        mrp_per_unit: string;
+      }>
+    >,
+  ]);
+
+  let L2: LevelsObject["L2_jan_aushadhi"] = null;
+  const ja = jaRows[0];
+  if (ja) {
+    const jaMrp = round2(Number(ja.mrp));
+    const jaPerUnit = ja.mrp_per_unit ? round4(Number(ja.mrp_per_unit)) : null;
+    const refPerUnit =
+      prescribedBrand?.per_unit ||
+      (opt.median_brand_per_unit ? Number(opt.median_brand_per_unit) : null);
+
+    let savePerUnit: number | null = null;
+    let savePct: number | null = null;
+    if (jaPerUnit && refPerUnit && refPerUnit > jaPerUnit) {
+      savePerUnit = round2(refPerUnit - jaPerUnit);
+      savePct = Math.round(((refPerUnit - jaPerUnit) / refPerUnit) * 100);
+    }
+
+    const tokenNoteEn =
+      rxSchedule === "H1"
+        ? "Bring your original prescription (the shop keeps a record)"
+        : rxSchedule === "H"
+          ? "Bring your original prescription"
+          : null;
+    const tokenNoteHi =
+      rxSchedule === "H1"
+        ? "अपनी असली पर्ची साथ लाएँ (दुकान रिकॉर्ड रखेगी)"
+        : rxSchedule === "H"
+          ? "अपनी असली पर्ची साथ लाएँ"
+          : null;
+
+    L2 = {
+      drug_code: ja.drug_code,
+      generic_name: ja.generic_name,
+      unit_size: ja.unit_size,
+      mrp: jaMrp,
+      per_unit: jaPerUnit,
+      price_source: "ja_list_2026",
+      save_per_unit: savePerUnit,
+      save_pct: savePct,
+      hold_allowed: !isScheduleX,
+      token_note_en: tokenNoteEn,
+      token_note_hi: tokenNoteHi,
+    };
+
+    schemes.push({
+      scheme: "PMBJP (Jan Aushadhi)",
+      message_en: `Same salt at Jan Aushadhi Kendra (Code #${ja.drug_code}) for ₹${jaMrp}.`,
+      message_hi: `यही दवा जन औषधि केंद्र (कोड #${ja.drug_code}) पर ₹${jaMrp} में उपलब्ध है।`,
+      carry_en: tokenNoteEn || "Show the generic name or drug code at any Jan Aushadhi Kendra.",
+      carry_hi: tokenNoteHi || "किसी भी जन औषधि केंद्र पर दवा का नाम या कोड दिखाएँ।",
+    });
+  }
 
   const L3: LevelsObject["L3_cheaper_brand"] =
     l3Rows.length > 0

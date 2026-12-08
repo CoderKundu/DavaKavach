@@ -202,61 +202,66 @@ export async function POST(req: NextRequest) {
 
     let agreedCount = 0;
 
-    for (let i = 0; i < activeLines.length; i++) {
-      const rxLine = activeLines[i];
-      const readsAgree = doReadsAgreeOnLine(rxLine, read2, i);
-      if (readsAgree) agreedCount++;
+    const settled = await Promise.all(
+      activeLines.map(async (rxLine, i) => {
+        const readsAgree = doReadsAgreeOnLine(rxLine, read2, i);
+        if (readsAgree) agreedCount++;
 
-      // Unreadable line -> safe unsure response
-      if (rxLine.read_status === "unreadable" || !rxLine.medicine_name) {
-        lines.push({
-          line_no: i + 1,
-          status: "unsure",
-          read_as: null,
-          medicine: null,
-          flags: {
-            locked: false,
-            lock_reasons: [],
-            rx_schedule: null,
-            banned_fdc: false,
+        if (rxLine.read_status === "unreadable" || !rxLine.medicine_name) {
+          return {
+            line: {
+              line_no: i + 1,
+              status: "unsure" as const,
+              read_as: null,
+              medicine: null,
+              flags: {
+                locked: false,
+                lock_reasons: [],
+                rx_schedule: null,
+                banned_fdc: false,
+              },
+              switch_allowed: false,
+              display: {
+                badge: "gray" as const,
+                text_en: "Handwriting unreadable — edit name or ask doctor",
+                text_hi: "लिखावट पढ़ी नहीं जा सकी — नाम लिखें या डॉक्टर से पूछें",
+              },
+              levels: null,
+              ticket: null,
+              symptom_check: null,
+              choices: null,
+              voice_hi:
+                "इस दवा की लिखावट साफ़ नहीं है। कृपया डॉक्टर या फार्मासिस्ट से पूछें।",
+            },
+            schemes: [] as SchemeCard[],
+            esanjeevaniTriggers: ["unsure"],
+            lockReasonSummary: ["unreadable handwriting"],
+          };
+        }
+
+        const forceConfirmBySymptom =
+          doubleReadMode === "single_fallback" ||
+          !readsAgree ||
+          rxLine.read_status !== "clear" ||
+          rxLine.confidence < 0.78;
+
+        return await decideInputLine({
+          readId,
+          line: {
+            line_no: i + 1,
+            raw_text: rxLine.raw_text,
+            medicine_name: rxLine.medicine_name,
+            strength: rxLine.strength,
+            form: rxLine.form,
+            confidence: rxLine.confidence,
           },
-          switch_allowed: false,
-          display: {
-            badge: "gray",
-            text_en: "Handwriting unreadable — edit name or ask doctor",
-            text_hi: "लिखावट पढ़ी नहीं जा सकी — नाम लिखें या डॉक्टर से पूछें",
-          },
-          levels: null,
-          ticket: null,
-          symptom_check: null,
-          choices: null,
-          voice_hi: "इस दवा की लिखावट साफ़ नहीं है। कृपया डॉक्टर या फार्मासिस्ट से पूछें।",
+          source: "photo",
+          forceConfirmBySymptom,
         });
-        triggers.push("unsure");
-        lockReasons.push("unreadable handwriting");
-        continue;
-      }
+      })
+    );
 
-      const forceConfirmBySymptom =
-        doubleReadMode === "single_fallback" ||
-        !readsAgree ||
-        rxLine.read_status !== "clear" ||
-        rxLine.confidence < 0.78;
-
-      const decided = await decideInputLine({
-        readId,
-        line: {
-          line_no: i + 1,
-          raw_text: rxLine.raw_text,
-          medicine_name: rxLine.medicine_name,
-          strength: rxLine.strength,
-          form: rxLine.form,
-          confidence: rxLine.confidence,
-        },
-        source: "photo",
-        forceConfirmBySymptom,
-      });
-
+    for (const decided of settled) {
       lines.push(decided.line);
       allSchemes.push(...decided.schemes);
       triggers.push(...decided.esanjeevaniTriggers);

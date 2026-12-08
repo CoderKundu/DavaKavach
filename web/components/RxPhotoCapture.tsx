@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import type { LineResult, SchemeCard } from "@/lib/levels";
 import LineDecisionCard from "./LineDecisionCard";
+import NearbyPlacesPanel from "./NearbyPlacesPanel";
+import RequestProgressChecklist from "./RequestProgressChecklist";
 
 type Lang = "hi" | "en";
 
@@ -214,6 +216,7 @@ export default function RxPhotoCapture() {
   const [uploadStats, setUploadStats] = useState<string | null>(null);
 
   const [scanning, setScanning] = useState(false);
+  const [scanStage, setScanStage] = useState<0 | 1 | 2 | 3>(0);
   const [busyLine, setBusyLine] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [result, setResult] = useState<ReadResponse | null>(null);
@@ -285,9 +288,11 @@ export default function RxPhotoCapture() {
   const handleScan = async () => {
     if (!file || scanning) return;
     setScanning(true);
+    setScanStage(1);
     setErrorMsg(null);
     setResult(null);
 
+    let stageTimer: ReturnType<typeof setTimeout> | null = null;
     try {
       const { blob, width, height, quality } = await renderProtectedHighResBlob(
         file,
@@ -296,6 +301,8 @@ export default function RxPhotoCapture() {
       setUploadStats(
         `${width}×${height}px · ${(blob.size / 1024).toFixed(0)} KB · q=${quality}`
       );
+      setScanStage(2);
+      stageTimer = setTimeout(() => setScanStage(3), 4200);
 
       const form = new FormData();
       form.append("image", blob, "prescription.jpg");
@@ -325,7 +332,9 @@ export default function RxPhotoCapture() {
           : "Network error. Please try again."
       );
     } finally {
+      if (stageTimer) clearTimeout(stageTimer);
       setScanning(false);
+      setScanStage(0);
     }
   };
 
@@ -670,8 +679,8 @@ export default function RxPhotoCapture() {
                 <span className="inline-block h-4 w-4 rounded-full border-2 border-white border-t-transparent animate-spin" />
                 <span>
                   {lang === "hi"
-                    ? "पर्चा पढ़ा जा रहा है (2 बार जाँच)..."
-                    : "Reading prescription (double-check)..."}
+                    ? "पर्चा पढ़ा जा रहा है..."
+                    : "Reading prescription..."}
                 </span>
               </>
             ) : (
@@ -683,6 +692,47 @@ export default function RxPhotoCapture() {
               </span>
             )}
           </button>
+
+          {scanning && (
+            <RequestProgressChecklist
+              title={
+                lang === "hi"
+                  ? "पर्चा जाँच प्रगति"
+                  : "Prescription Scan Progress"
+              }
+              steps={[
+                {
+                  id: "pii",
+                  label:
+                    lang === "hi"
+                      ? "मरीज़ का नाम फ़ोन पर ही मिटाया गया (Zero-PII)"
+                      : "Erasing patient info on-device (Zero-PII)",
+                  status: scanStage > 1 ? "done" : "in_progress",
+                },
+                {
+                  id: "ai",
+                  label:
+                    lang === "hi"
+                      ? "लिखावट की दो बार स्वतंत्र जाँच (AI Double-Read)"
+                      : "Double-reading handwriting (2 parallel AI reads)",
+                  status:
+                    scanStage > 2
+                      ? "done"
+                      : scanStage === 2
+                      ? "in_progress"
+                      : "pending",
+                },
+                {
+                  id: "db",
+                  label:
+                    lang === "hi"
+                      ? "सरकारी डेटाबेस, सुरक्षा लॉक और सस्ते दाम जाँच रहे हैं"
+                      : "Matching Neon DB safety locks & L1/L2/L3 prices",
+                  status: scanStage === 3 ? "in_progress" : "pending",
+                },
+              ]}
+            />
+          )}
         </div>
       )}
 
@@ -775,6 +825,9 @@ export default function RxPhotoCapture() {
                   onSpeak={speakText}
                 />
               ))}
+
+              {/* Nearby Jan Aushadhi Kendras & Free Govt Hospitals (PostGIS + Google Maps) */}
+              <NearbyPlacesPanel lines={result.lines} lang={lang} />
 
               {/* Schemes */}
               {result.schemes.length > 0 && (
