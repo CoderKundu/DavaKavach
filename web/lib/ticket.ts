@@ -4,7 +4,8 @@ export interface SealedTicketPayload {
   v: 1;
   read_id: string;
   line_no: number;
-  kind: "symptom" | "ambiguous";
+  kind: "symptom" | "ambiguous" | "hold";
+  drug_code?: number;
   salt_key?: string;
   brand_id?: number | null;
   brand_name?: string | null;

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { LineResult, SchemeCard } from "@/lib/levels";
 import LineDecisionCard from "./LineDecisionCard";
+import PrescriptionPickup from "./PrescriptionPickup";
 
 type Lang = "hi" | "en";
 
@@ -777,6 +778,7 @@ export default function RxPhotoCapture() {
               ))}
 
               {/* Schemes */}
+              <PrescriptionPickup key={result.read_id} lines={result.lines} lang={lang} />
               {result.schemes.length > 0 && (
                 <div className="rounded-2xl bg-indigo-50/70 border border-indigo-200 p-3 space-y-2">
                   <div className="text-xs font-bold text-indigo-950">

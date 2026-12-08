@@ -35,6 +35,14 @@ export default function HomePage() {
           </Link>
 
           <Link
+            href="/pickup"
+            className="flex items-center justify-between rounded-2xl bg-teal-50 border border-teal-200 text-teal-900 px-4 py-3.5 font-semibold"
+          >
+            <span>Pharmacy pickup searches</span>
+            <span>→</span>
+          </Link>
+
+          <Link
             href="/api/health"
             className="flex items-center justify-between rounded-2xl bg-slate-100 text-slate-800 px-4 py-3 text-sm font-medium"
           >

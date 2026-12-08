@@ -25,8 +25,9 @@ export const replyInput = z.discriminatedUnion("answer", [
   }),
 ]);
 export const stockInput = z.object({ salt_key: saltKey, in_stock: z.boolean() });
+export const releaseInput = z.object({ drug_codes: z.array(z.number().int().positive()).min(1).max(5).optional() });
 
-async function recordStock(client: PoolClient, placeId: string, key: string, inStock: boolean) {
+export async function recordStock(client: PoolClient, placeId: string, key: string, inStock: boolean) {
   await client.query(
     `INSERT INTO stock_answers (place_id, salt_key, in_stock)
      VALUES ($1, $2, $3)
@@ -49,51 +50,70 @@ async function recordStock(client: PoolClient, placeId: string, key: string, inS
   }
 }
 
-const presentItems = `(
+function presentItems(items: string) { return `(
   SELECT jsonb_agg(jsonb_build_object(
     'salt_key', item->'salt_key',
     'drug_code', item->'drug_code',
     'qty_packs', item->'qty_packs',
     'generic_name', coalesce(j.generic_name, item->>'salt_key')
   ) ORDER BY position)
-  FROM jsonb_array_elements(r.items) WITH ORDINALITY AS i(item, position)
+  FROM jsonb_array_elements(${items}) WITH ORDINALITY AS i(item, position)
   LEFT JOIN ja_products j ON j.drug_code::text = item->>'drug_code' AND j.salt_key = item->>'salt_key'
 ) AS items, EXISTS (
-  SELECT 1 FROM jsonb_array_elements(r.items) AS i(item)
+  SELECT 1 FROM jsonb_array_elements(${items}) AS i(item)
   JOIN ja_products j ON j.drug_code::text = i.item->>'drug_code' AND j.salt_key = i.item->>'salt_key'
   JOIN rx_schedule rx ON rx.salt = ANY(j.salts) AND rx.schedule IN ('H', 'H1')
-) AS prescription_required`;
+) AS prescription_required`; }
+
+const offerItems = `CASE WHEN t.offer_id IS NULL THEN r.items ELSE coalesce((
+  SELECT jsonb_agg(item ORDER BY position)
+  FROM jsonb_array_elements(r.items) WITH ORDINALITY AS i(item, position)
+  WHERE (item->>'drug_code')::int = ANY(t.requested_codes)
+), '[]'::jsonb) END`;
+const heldItems = `CASE WHEN NOT h.prescription_search THEN r.items ELSE coalesce((
+  SELECT jsonb_agg(item ORDER BY position)
+  FROM jsonb_array_elements(r.items) WITH ORDINALITY AS i(item, position)
+  JOIN prescription_hold_lines line ON line.token = h.token AND line.drug_code = (item->>'drug_code')::int
+    AND (line.released_at IS NULL OR h.status = 'unfulfilled')
+), '[]'::jsonb) END`;
 
 export async function alerts(placeId: string) {
-  const [stores, pending, holds] = await Promise.all([
-    db().query("SELECT store_uid, name, is_demo, now() AS server_time FROM places WHERE id = $1", [placeId]),
+  const [stores, pending, holds, provisional] = await Promise.all([
+    db().query(`SELECT store_uid, name, is_demo, now() AS server_time,
+                       coalesce(accepting_searches_until > now(), false) AS accepting_searches
+                FROM places WHERE id = $1`, [placeId]),
     db().query(
       `SELECT r.id AS request_id, coalesce(t.offer_expires_at - ${offerSeconds} * interval '1 second', r.created_at) AS pinged_at,
               LEAST(t.offer_expires_at, r.deadline_at) AS deadline_at,
-              ceil(extract(epoch FROM LEAST(t.offer_expires_at, r.deadline_at) - now()))::int AS seconds_left, ${presentItems}
+              ceil(extract(epoch FROM LEAST(t.offer_expires_at, r.deadline_at) - now()))::int AS seconds_left,
+              t.offer_id, ${presentItems(offerItems)}
        FROM hold_request_targets t JOIN hold_requests r ON r.id = t.request_id
        WHERE t.place_id = $1 AND t.status = 'pinged' AND r.status = 'waiting'
          AND LEAST(t.offer_expires_at, r.deadline_at) > now()
        ORDER BY deadline_at LIMIT 100`, [placeId],
     ),
     db().query(
-      `SELECT h.token, h.expires_at, ${presentItems}
+      `SELECT h.token, h.expires_at, h.prescription_search, ${presentItems(heldItems)}
        FROM holds h JOIN hold_requests r ON r.id = h.request_id
        WHERE h.place_id = $1 AND h.status = 'active' AND h.expires_at > now()
        ORDER BY h.expires_at LIMIT 100`, [placeId],
     ),
+    db().query(`SELECT t.offer_id, t.availability_expires_at AS expires_at, ${presentItems(offerItems.replace("t.requested_codes", "t.offered_codes"))}
+      FROM hold_request_targets t JOIN hold_requests r ON r.id = t.request_id
+      WHERE t.place_id = $1 AND t.offer_id IS NOT NULL AND t.status = 'yes' AND r.status = 'waiting'
+        AND t.availability_expires_at > now() ORDER BY t.availability_expires_at LIMIT 100`, [placeId]),
   ]);
   if (!stores.rows[0]) throw new ApiError(401, "store_auth_required");
-  return { ...stores.rows[0], pending: pending.rows, active_holds: holds.rows };
+  return { ...stores.rows[0], pending: pending.rows, active_holds: holds.rows, provisional_offers: provisional.rows };
 }
 
-async function issueHold(client: PoolClient, id: string, placeId: string) {
+export async function issueHold(client: PoolClient, id: string, placeId: string, prescriptionSearch = false) {
   for (let attempt = 0; attempt < 10; attempt++) {
     const token = "DK-" + Array.from({ length: 4 }, () => alphabet[randomInt(alphabet.length)]).join("");
     const { rows: [hold] } = await client.query(
-      `INSERT INTO holds (token, request_id, place_id, expires_at)
-       VALUES ($1, $2, $3, clock_timestamp() + interval '2 hours')
-       ON CONFLICT (token) DO NOTHING RETURNING token, expires_at`, [token, id, placeId],
+      `INSERT INTO holds (token, request_id, place_id, expires_at, prescription_search)
+       VALUES ($1, $2, $3, clock_timestamp() + interval '2 hours', $4)
+       ON CONFLICT (token) DO NOTHING RETURNING token, expires_at`, [token, id, placeId, prescriptionSearch],
     );
     if (hold) return hold;
   }
@@ -108,7 +128,7 @@ export async function reply(placeId: string, input: z.infer<typeof replyInput>) 
       `SELECT r.items, r.status, LEAST(t.offer_expires_at, r.deadline_at) > clock_timestamp() AS open,
               t.status AS target_status, t.offer_rank
        FROM hold_requests r JOIN hold_request_targets t ON t.request_id = r.id
-       WHERE r.id = $1 AND t.place_id = $2`, [id, placeId],
+       WHERE r.id = $1 AND t.place_id = $2 AND t.offer_id IS NULL`, [id, placeId],
     );
     if (!request) throw new ApiError(404, "not_found");
     if (request.target_status === "not_in_stock" && input.answer === "not_in_stock") {
@@ -167,9 +187,9 @@ export async function reply(placeId: string, input: z.infer<typeof replyInput>) 
 export async function getHold(placeId: string, token: string) {
   if (!tokenPattern.test(token)) throw new ApiError(404, "not_found");
   const { rows: [hold] } = await db().query(
-    `SELECT h.token, h.expires_at,
+    `SELECT h.token, h.expires_at, h.prescription_search,
             CASE WHEN h.status = 'active' AND h.expires_at <= now() THEN 'expired' ELSE h.status END AS status,
-            ${presentItems}
+            ${presentItems(heldItems)}
      FROM holds h JOIN hold_requests r ON r.id = h.request_id
      WHERE h.token = $1 AND h.place_id = $2`, [token, placeId],
   );
@@ -191,15 +211,34 @@ export async function collect(placeId: string, token: string) {
   throw new ApiError(409, "hold_expired");
 }
 
-export async function releaseHold(placeId: string, token: string) {
+export async function releaseHold(placeId: string, token: string, codes?: number[]) {
   if (!tokenPattern.test(token)) throw new ApiError(404, "not_found");
   return transaction(async (client) => {
     const { rows: [hold] } = await client.query(
-      `SELECT h.request_id, h.status
+      `SELECT h.request_id, h.prescription_search
        FROM holds h JOIN hold_requests r ON r.id = h.request_id
        WHERE h.token = $1 AND h.place_id = $2 FOR UPDATE OF r`, [token, placeId],
     );
     if (!hold) throw new ApiError(404, "not_found");
+    if (hold.prescription_search) {
+      const { rows: [current] } = await client.query<{ status: string; open: boolean }>(`SELECT status,
+        expires_at > clock_timestamp() AS open FROM holds WHERE token = $1 FOR UPDATE`, [token]);
+      if (current.status === "unfulfilled") return { token, status: "unfulfilled" };
+      if (current.status === "collected") throw new ApiError(409, "hold_already_collected");
+      if (current.status !== "active" || !current.open) throw new ApiError(409, "hold_expired");
+      const { rows } = await client.query<{ drug_code: number }>(
+        "SELECT drug_code FROM prescription_hold_lines WHERE token = $1", [token]);
+      if (codes?.some((code) => !rows.some((line) => line.drug_code === code))) throw new ApiError(400, "invalid_hold_items");
+      const released = await client.query<{ drug_code: number }>(`UPDATE prescription_hold_lines
+        SET released_at = clock_timestamp(), released_by_store = true
+        WHERE token = $1 AND released_at IS NULL AND ($2::int[] IS NULL OR drug_code = ANY($2)) RETURNING drug_code`,
+        [token, codes ?? null]);
+      const remaining = await client.query("SELECT 1 FROM prescription_hold_lines WHERE token = $1 AND released_at IS NULL LIMIT 1", [token]);
+      if (remaining.rowCount) return { token, status: "active", released_codes: released.rows.map((line) => line.drug_code) };
+      await client.query("UPDATE holds SET status = 'unfulfilled' WHERE token = $1", [token]);
+      return { token, status: "unfulfilled" };
+    }
+    if (codes) throw new ApiError(400, "invalid_hold_items");
     const result = await client.query(
       `UPDATE holds SET status = 'unfulfilled'
        WHERE token = $1 AND place_id = $2 AND status = 'active' AND expires_at > clock_timestamp()`, [token, placeId],

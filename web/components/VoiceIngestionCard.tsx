@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { LineResult, SchemeCard } from "@/lib/levels";
 import type { ESanjeevaniCard } from "@/lib/rules";
 import LineDecisionCard from "./LineDecisionCard";
+import PrescriptionPickup from "./PrescriptionPickup";
 
 type Lang = "hi" | "en";
 type InputMode = "server" | "browser";
@@ -770,6 +771,7 @@ export default function VoiceIngestionCard() {
           ))}
 
           {/* Scheme Cards */}
+          <PrescriptionPickup key={session.read_id} lines={session.lines} lang={lang} />
           {session.schemes.length > 0 && (
             <div className="rounded-2xl bg-white border border-slate-200 p-4 space-y-2">
               <h2 className="text-xs font-bold uppercase tracking-wide text-slate-600">

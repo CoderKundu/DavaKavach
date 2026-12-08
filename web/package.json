@@ -8,7 +8,9 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test:store": "node --env-file-if-exists=.env.local --test tests/store.integration.test.mjs",
-    "store:preview": "node --env-file-if-exists=.env.local scripts/seed-store-preview.mjs"
+    "test:search": "node --env-file-if-exists=.env.local --test tests/prescription-search.integration.test.mjs",
+    "store:preview": "node --env-file-if-exists=.env.local scripts/seed-store-preview.mjs",
+    "search:worker": "node --env-file-if-exists=.env.local scripts/prescription-search-worker.mjs"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.0.0",

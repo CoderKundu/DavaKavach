@@ -1,10 +1,10 @@
-import { createHash, timingSafeEqual } from "node:crypto";
 import { after } from "next/server";
 import { z } from "zod";
 import { ApiError, api, body, json } from "@/lib/store/api";
 import { db, transaction } from "@/lib/store/db";
 import { dispatchStorePush, pushConfig } from "@/lib/store/store-push";
 import { maxOfferStores, queueStoreOffers, runStoreOffers } from "@/lib/store/store-offers";
+import { requireAdmin } from "@/lib/store/admin-auth";
 
 export const maxDuration = 90;
 
@@ -13,15 +13,6 @@ const inputSchema = z.union([
   z.object({ request_id: z.string().uuid() }).strict(),
   z.object({ demo_store_uid: storeUid, backup_store_uids: z.array(storeUid).max(maxOfferStores - 1).optional() }).strict(),
 ]);
-
-function requireAdmin(req: Request) {
-  const key = process.env.ADMIN_SECRET;
-  if (!key || key.length < 32) throw new ApiError(503, "push_unavailable");
-  const digest = (value: string) => createHash("sha256").update(value).digest();
-  if (!timingSafeEqual(digest(req.headers.get("authorization") ?? ""), digest(`Bearer ${key}`))) {
-    throw new ApiError(401, "admin_auth_required");
-  }
-}
 
 export function POST(req: Request) {
   return api(async () => {

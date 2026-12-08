@@ -51,4 +51,10 @@ const errorMessages: Record<string, [string, string]> = {
   push_unavailable: ["Phone notifications are not configured.", "फ़ोन सूचनाएँ कॉन्फ़िगर नहीं हैं।"],
   push_provider_unsupported: ["This browser’s push provider is unsupported. Try Chrome on Android.", "इस ब्राउज़र में पुश सेवा समर्थित नहीं है।"],
   admin_auth_required: ["An administrator credential is required.", "प्रशासक की अनुमति आवश्यक है।"],
+  patient_key_required: ["Open this search on the device that started it.", "खोज शुरू करने वाले फ़ोन पर इसे खोलें।"],
+  hold_not_allowed: ["This medicine cannot be reserved. Check the medicine again.", "यह दवा नहीं रखी जा सकती। दवा फिर से जाँचें।"],
+  duplicate_medicine: ["Combine duplicate medicines into one line.", "एक ही दवा को एक पंक्ति में रखें।"],
+  location_unavailable: ["Use your location or check the PIN code.", "अपना स्थान इस्तेमाल करें या पिन कोड जाँचें।"],
+  search_rate_limit: ["Search limit reached. Try again later.", "खोज की सीमा पूरी हो गई। बाद में फिर कोशिश करें।"],
+  search_limit: ["You already have two active searches or pickup plans.", "आपकी पहले से दो खोज या दवा लेने की योजनाएँ चालू हैं।"],
 };

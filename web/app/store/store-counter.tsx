@@ -4,11 +4,12 @@ import { useCallback, useEffect, useRef, useState, type FormEvent } from "react"
 import { playStoreAlert } from "./alert-sound";
 import PushToggle, { disableStorePush } from "./push-toggle";
 
-type Item = { salt_key: string; generic_name: string; qty_packs: number };
-type Pending = { request_id: string; deadline_at: string; items: Item[]; prescription_required: boolean };
-type Hold = { token: string; expires_at: string; items: Item[]; status?: string; prescription_required?: boolean };
+type Item = { salt_key: string; generic_name: string; qty_packs: number; drug_code: number };
+type Pending = { request_id: string; offer_id?: string; deadline_at: string; items: Item[]; prescription_required: boolean };
+type Hold = { token: string; expires_at: string; items: Item[]; status?: string; prescription_required?: boolean; prescription_search?: boolean };
 type Alerts = {
   store_uid: string; name: string; is_demo: boolean; pending: Pending[]; active_holds: Hold[]; server_time: string;
+  accepting_searches: boolean; provisional_offers: { offer_id: string; expires_at: string; items: Item[] }[];
 };
 
 class StoreError extends Error {
@@ -79,6 +80,38 @@ function RequestCard({ request, send, busy, seconds }: {
   );
 }
 
+function AvailabilityCard({ request, busy, seconds, send }: {
+  request: Pending; busy: boolean; seconds: number; send: (answer: object) => void;
+}) {
+  const [packs, setPacks] = useState<Record<number, string>>({});
+  const [inStock, setInStock] = useState<number[]>([]);
+  return <form className="card" onSubmit={(event) => {
+    event.preventDefault();
+    send({ offer_id: request.offer_id, items: request.items.map((item) => ({
+      drug_code: item.drug_code, on_hand_packs: inStock.includes(item.drug_code) ? Number(packs[item.drug_code]) : 0,
+    })) });
+  }}>
+    <p><strong>{seconds}s left to reply · जवाब देने का समय</strong></p>
+    <fieldset>
+      <legend>Medicines you can supply · उपलब्ध दवाएँ</legend>
+      <p>Select what is in stock. Count all packs physically on hand, including packs already reserved here.</p>
+      {request.items.map((item) => <div key={item.drug_code}>
+        <label className="check"><input type="checkbox" checked={inStock.includes(item.drug_code)}
+          onChange={(event) => setInStock(event.target.checked ? [...inStock, item.drug_code] : inStock.filter((code) => code !== item.drug_code))} />
+          {item.generic_name} · {item.qty_packs} pack(s) requested
+        </label>
+        <small>{item.salt_key} · Code {item.drug_code}</small>
+        {inStock.includes(item.drug_code) && <label>Total packs on hand
+          <input type="number" min="1" max="100000" step="1" inputMode="numeric" required
+            value={packs[item.drug_code] ?? ""} onChange={(event) => setPacks({ ...packs, [item.drug_code]: event.target.value })} />
+        </label>}
+      </div>)}
+    </fieldset>
+    {request.prescription_required && <p>Check the original prescription at pickup.</p>}
+    <button disabled={busy}>Send availability · उपलब्धता भेजें</button>
+  </form>;
+}
+
 export default function StoreCounter({ operatorToken }: { operatorToken?: string }) {
   const [alerts, setAlerts] = useState<Alerts | null>(null);
   const [shift, setShift] = useState(false);
@@ -91,12 +124,14 @@ export default function StoreCounter({ operatorToken }: { operatorToken?: string
   const [lookup, setLookup] = useState<Hold | null>(null);
   const [issuedToken, setIssuedToken] = useState<string | null>(null);
   const [confirmRelease, setConfirmRelease] = useState<string | null>(null);
+  const [releaseCodes, setReleaseCodes] = useState<number[]>([]);
   const [muted, setMuted] = useState(false);
   const audio = useRef<AudioContext | null>(null);
   const refreshing = useRef(false);
   const pending = alerts?.pending.filter((request) => Date.parse(request.deadline_at) > time + serverOffset) ?? [];
   const hasPending = !connectionLost && pending.length > 0;
   const trackExpiry = Boolean(alerts?.pending.length);
+  const acceptingSearches = Boolean(alerts?.accepting_searches);
 
   const refresh = useCallback(async () => {
     if (refreshing.current) return;
@@ -126,7 +161,7 @@ export default function StoreCounter({ operatorToken }: { operatorToken?: string
     return () => window.clearInterval(timer);
   }, [trackExpiry]);
   useEffect(() => {
-    if (!shift) return;
+    if (!shift && !acceptingSearches) return;
     void refresh();
     const timer = window.setInterval(() => void refresh(), 3000);
     const refreshOnReturn = () => {
@@ -137,16 +172,16 @@ export default function StoreCounter({ operatorToken }: { operatorToken?: string
       window.clearInterval(timer);
       document.removeEventListener("visibilitychange", refreshOnReturn);
     };
-  }, [refresh, shift]);
+  }, [refresh, shift, acceptingSearches]);
   useEffect(() => {
-    if (!shift || !hasPending || muted) return;
+    if ((!shift && !acceptingSearches) || !hasPending || muted) return;
     function ring() {
       if (audio.current) playStoreAlert(audio.current);
     }
     ring();
     const timer = window.setInterval(ring, 3000);
     return () => window.clearInterval(timer);
-  }, [shift, hasPending, muted]);
+  }, [shift, acceptingSearches, hasPending, muted]);
   useEffect(() => {
     if (!muted) return;
     const timer = window.setTimeout(() => setMuted(false), 60000);
@@ -202,19 +237,30 @@ export default function StoreCounter({ operatorToken }: { operatorToken?: string
             setNotice(`${hold.token} marked collected. दवा दे दी गई है।`);
             await refresh();
           })}>Mark collected · दवा दे दी</button>
-          <button className="secondary danger" disabled={busy} onClick={() => setConfirmRelease(hold.token)}>
+          <button className="secondary danger" disabled={busy} onClick={() => {
+            setConfirmRelease(hold.token);
+            setReleaseCodes(hold.items.map((item) => item.drug_code));
+          }}>
             Can’t fulfil hold · दवा नहीं दे सकते
           </button>
         </div>}
         {active && confirmRelease === hold.token && <div className="confirm-release">
-          <p>Invalidate {hold.token}? The patient will need another store.</p>
+          <p>Release medicines from {hold.token}? The patient can search again for these items.</p>
+          {hold.prescription_search && <fieldset>
+            <legend>Items to release</legend>
+            {hold.items.map((item) => <label className="check" key={item.drug_code}>
+              <input type="checkbox" checked={releaseCodes.includes(item.drug_code)} onChange={(event) => setReleaseCodes(
+                event.target.checked ? [...releaseCodes, item.drug_code] : releaseCodes.filter((code) => code !== item.drug_code)
+              )} />{item.generic_name}
+            </label>)}
+          </fieldset>}
           <div className="actions">
-            <button className="danger-button" disabled={busy} onClick={() => void run(async () => {
-              await call(`holds/${hold.token}/unfulfilled`, {});
+            <button className="danger-button" disabled={busy || (hold.prescription_search && !releaseCodes.length)} onClick={() => void run(async () => {
+              await call(`holds/${hold.token}/unfulfilled`, hold.prescription_search ? { drug_codes: releaseCodes } : {});
               setLookup(null);
               setIssuedToken(null);
               setConfirmRelease(null);
-              setNotice(`${hold.token} invalidated. टोकन रद्द हो गया।`);
+              setNotice(`Released selected medicines from ${hold.token}. चुनी हुई दवाएँ हटा दी गईं।`);
               await refresh();
             })}>Confirm · पुष्टि करें</button>
             <button className="secondary" disabled={busy} onClick={() => setConfirmRelease(null)}>Keep hold</button>
@@ -234,6 +280,7 @@ export default function StoreCounter({ operatorToken }: { operatorToken?: string
         </div>
         {alerts && <button className="secondary" disabled={busy} onClick={() => void run(async () => {
           setShift(false);
+          await call("shift", { accepting: false });
           await disableStorePush().catch(() => undefined);
           await call("logout", {});
           window.location.replace("/store");
@@ -257,10 +304,14 @@ export default function StoreCounter({ operatorToken }: { operatorToken?: string
       {alerts && <>
         {alerts.is_demo && <p className="notice">Simulated store</p>}
         <div className="actions toolbar">
-          <button onClick={() => {
-            if (!shift) void enableSound(false);
-            setShift(!shift);
-          }}>{shift ? "End shift · शिफ्ट बंद करें" : "Start shift · शिफ्ट शुरू करें"}</button>
+          <button disabled={busy} onClick={() => {
+            if (!acceptingSearches) void enableSound(false);
+            void run(async () => {
+              await call("shift", { accepting: !acceptingSearches });
+              setShift(!acceptingSearches);
+              await refresh();
+            });
+          }}>{acceptingSearches ? "End shift · शिफ्ट बंद करें" : "Start shift · शिफ्ट शुरू करें"}</button>
           <button className="secondary" onClick={() => void enableSound(true)}>Test sound · आवाज़ जाँचें</button>
           {shift && <button className="secondary" onClick={() => setMuted(!muted)}>
             {muted ? "Unmute" : "Mute for 1 minute"}
@@ -273,15 +324,25 @@ export default function StoreCounter({ operatorToken }: { operatorToken?: string
           <section>
             <h2>Incoming requests · नए अनुरोध</h2>
             {!pending.length && <p>No pending requests.</p>}
-            {pending.map((request) => <RequestCard key={request.request_id} request={request}
-              seconds={Math.ceil((Date.parse(request.deadline_at) - time - serverOffset) / 1000)}
-              busy={busy || connectionLost} send={(answer) => void run(async () => {
+            {pending.map((request) => {
+              const Card = request.offer_id ? AvailabilityCard : RequestCard;
+              return <Card key={request.offer_id || request.request_id} request={request}
+                seconds={Math.ceil((Date.parse(request.deadline_at) - time - serverOffset) / 1000)}
+                busy={busy || connectionLost} send={(answer) => void run(async () => {
                 try {
-                  const reply = await call<{ token?: string }>("reply", { request_id: request.request_id, ...answer });
+                  const reply = await call<{ token?: string; offered_codes?: number[] }>(request.offer_id ? "availability" : "reply",
+                    { request_id: request.request_id, ...answer });
                   if (reply.token) setIssuedToken(reply.token);
+                  else if (reply.offered_codes?.length) setNotice("Availability sent. Check the pickup column for a confirmed hold.");
                   else setNotice("Response recorded. जवाब दर्ज हुआ।");
                 } finally { await refresh(); }
-              })} />)}
+              })} />;
+            })}
+            {alerts.provisional_offers.map((offer) => <article className="card" key={offer.offer_id}>
+              <p><strong>Awaiting confirmation · पुष्टि की प्रतीक्षा</strong></p>
+              <p>Keep these packs available until the hold is confirmed or the offer closes at {clock(offer.expires_at)}.</p>
+              <Items items={offer.items} />
+            </article>)}
           </section>
           <section>
             <h2>Pickup · टोकन जाँचें</h2>

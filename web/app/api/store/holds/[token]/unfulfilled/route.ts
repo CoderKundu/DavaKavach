@@ -1,8 +1,12 @@
 import type { NextRequest } from "next/server";
-import { api, json } from "@/lib/store/api";
+import { api, body, json } from "@/lib/store/api";
 import { storeId } from "@/lib/store/store-auth";
-import { releaseHold } from "@/lib/store/holds";
+import { releaseHold, releaseInput } from "@/lib/store/holds";
 
 export function POST(req: NextRequest, { params }: { params: Promise<{ token: string }> }) {
-  return api(async () => json(await releaseHold(storeId(req), (await params).token.toUpperCase())));
+  return api(async () => {
+    const placeId = storeId(req);
+    const input = req.body ? await body(req, releaseInput) : {};
+    return json(await releaseHold(placeId, (await params).token.toUpperCase(), input.drug_codes));
+  });
 }

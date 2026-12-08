@@ -1,5 +1,6 @@
 import { getSql } from "./db";
 import { formatSaltKeyDisplay } from "./rules";
+import { sealTicket } from "./ticket";
 
 export interface PrescribedBrandInfo {
   brand_id: number;
@@ -119,6 +120,7 @@ export interface LineResult {
     example_brand: string | null;
   }> | null;
   voice_hi: string;
+  hold_ticket?: string;
 }
 
 interface MedicineOptionRow {
@@ -531,6 +533,9 @@ export async function buildMatchedLine(params: {
       symptom_check: null,
       choices: null,
       voice_hi: voiceHi.trim(),
+      hold_ticket: L2?.hold_allowed ? sealTicket({
+        kind: "hold", read_id: "", line_no: lineNo, salt_key: saltKey, drug_code: L2.drug_code,
+      }) : undefined,
     },
     schemes,
     esanjeevaniTriggers,

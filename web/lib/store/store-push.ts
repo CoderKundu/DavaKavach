@@ -10,6 +10,7 @@ export function pushConfig() {
 type Delivery = {
   subscription_id: string;
   request_id: string;
+  offer_id: string | null;
   deadline_at: Date;
   endpoint: string;
   p256dh: string;
@@ -22,7 +23,7 @@ export async function dispatchStorePush(requestId: string) {
   if (!vapidDetails) throw new ApiError(503, "push_unavailable");
   const { rows: jobs } = await db().query<Delivery>(`
     WITH candidates AS (
-      SELECT s.id AS subscription_id, r.id AS request_id, LEAST(r.deadline_at, t.offer_expires_at) AS deadline_at,
+      SELECT s.id AS subscription_id, r.id AS request_id, t.offer_id, LEAST(r.deadline_at, t.offer_expires_at) AS deadline_at,
              s.endpoint, s.p256dh, s.auth
       FROM hold_request_targets t
       JOIN hold_requests r ON r.id = t.request_id
@@ -32,12 +33,13 @@ export async function dispatchStorePush(requestId: string) {
         AND LEAST(r.deadline_at, t.offer_expires_at) > now()
         AND d.sent_at IS NULL AND coalesce(d.attempts, 0) < 3 AND coalesce(d.retry_at, now()) <= now()
     ), claims AS (
-      INSERT INTO store_push_deliveries (subscription_id, request_id, attempts, retry_at)
-      SELECT subscription_id, request_id, 1, now() + interval '30 seconds' FROM candidates
+      INSERT INTO store_push_deliveries (subscription_id, request_id, attempts, retry_at, offer_id)
+      SELECT subscription_id, request_id, 1, now() + interval '30 seconds', offer_id FROM candidates
       ORDER BY subscription_id
       ON CONFLICT (subscription_id, request_id) DO UPDATE
         SET attempts = store_push_deliveries.attempts + 1, retry_at = excluded.retry_at
-      WHERE store_push_deliveries.sent_at IS NULL AND store_push_deliveries.retry_at <= now()
+      WHERE store_push_deliveries.offer_id IS NOT DISTINCT FROM excluded.offer_id
+        AND store_push_deliveries.sent_at IS NULL AND store_push_deliveries.retry_at <= now()
         AND store_push_deliveries.attempts < 3
       RETURNING subscription_id, request_id
     )
@@ -63,8 +65,8 @@ export async function dispatchStorePush(requestId: string) {
       return "failed";
     }
     await db().query(
-      "UPDATE store_push_deliveries SET sent_at = now() WHERE subscription_id=$1 AND request_id=$2",
-      [job.subscription_id, job.request_id],
+      "UPDATE store_push_deliveries SET sent_at = now() WHERE subscription_id=$1 AND request_id=$2 AND offer_id IS NOT DISTINCT FROM $3::uuid",
+      [job.subscription_id, job.request_id, job.offer_id],
     );
     return "sent";
   }));

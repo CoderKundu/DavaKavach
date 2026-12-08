@@ -4,14 +4,14 @@
 
 The store UI, database transactions, and Vercel-compatible Web Push dispatch are implemented. Deployment, migration of the team's Neon database, and real Android lock-screen delivery have yet to be verified. If asked to continue deployment work, confirm the intended Vercel project and Neon environment with the project owner if they are unspecified. Ask whether they want a live Android test and who has access to the handset. Keep database credentials, operator links, and VAPID private keys in the team's established secret storage.
 
-This checkout has no patient hold-creation or retry endpoint. The hosted demo creates a synthetic request and offers it to ranked stores through the authenticated dispatch endpoint. To integrate patient requests, validate the order, create it with `queueStoreOffers(client, requestId, rankedPlaceIds)` inside the transaction, then schedule `after(() => runStoreOffers(requestId))` after commit. Set the route's duration to 90 seconds for up to three 20-second offers. The existing-request dispatch endpoint sends a push for the current active offer and does not create or advance an offer queue. Keep patient polling and retry as separate integration work, including support for the `unfulfilled` status and exclusion of the store that released the old hold.
+The synthetic counter demo offers one store at a time. Patient prescription searches use the expanding-wave flow documented in the [README](../README.md#run-prescription-pickup-searches). Deploy the search worker alongside the web app for timed advancement and push retries.
 
 ## Vercel and Neon
 
-1. Deploy the revision containing the store backend to the intended Vercel environment with `web/` as the project root. Apply `009_store_auth.sql`, `010_store_followup.sql`, and `011_store_offer_queue.sql` to that environment's database after its normal schema. Use `008_demo_store.sql` to create a simulated store if the demo database needs one.
+1. Deploy the revision containing the store backend to the intended Vercel environment with `web/` as the project root. Apply `009_store_auth.sql`, `010_store_followup.sql`, `011_store_offer_queue.sql`, and `012_prescription_search.sql` to that environment's database after its normal schema. Use `008_demo_store.sql` to create a simulated store if the demo database needs one.
 2. Set `DATABASE_URL`, `STORE_SESSION_KEY`, `ADMIN_SECRET`, `VAPID_SUBJECT`, `VAPID_PUBLIC_KEY`, and `VAPID_PRIVATE_KEY` as server-side environment variables. Generate independent random 32-byte values for the session and admin keys. Use `npx web-push generate-vapid-keys` for the VAPID pair and use the project's real contact for the subject. Keep the VAPID pair stable across deployments.
-3. Use `DEMO_MODE=1` only where you want an administrator to create synthetic requests. The demo route checks that the target store is marked simulated. For a normal deployment, patient request creation should call dispatch after commit.
-4. Open the store on the final HTTPS hostname in Android Chrome and enable notifications. Lock the phone, then trigger a demo request with the host and store ID for the test environment. The endpoint sends from the Next.js server. No standalone worker is required.
+3. Set `DEMO_MODE=1` in the demo environment to restrict searches to simulated stores. For a patient search deployment, configure `USER_HASH_SALT` and `TICKET_KEY` and run the worker against the intended app hostname.
+4. Open the store on the final HTTPS hostname in Android Chrome and enable notifications. Lock the phone, then trigger a demo request with the host and store ID for the test environment. The demo endpoint sends from the Next.js server.
 
 ```powershell
 $storeBase = 'https://YOUR-VERCEL-HOST'
@@ -21,7 +21,7 @@ Invoke-RestMethod -Uri "$storeBase/api/internal/store-push" -Method Post `
   -Body (@{ demo_store_uid = 'LKO-01' } | ConvertTo-Json)
 ```
 
-Use an admin secret already loaded into that terminal through the team's secret manager. The response reports the request ID and counts for attempted, sent, failed, and expired subscriptions. `sent` means the browser's push service accepted the message. Android's lock screen and notification sound still require a real-phone smoke test. If a send fails, an operator can retry the same `request_id` after the 30-second retry window and before the five-minute request expires. Already recorded deliveries are skipped and each subscription gets at most three dispatch attempts. There is currently no scheduled retry service.
+Use an admin secret already loaded into that terminal through the team's secret manager. The response reports the request ID and counts for attempted, sent, failed, and expired subscriptions. `sent` means the browser's push service accepted the message. Android's lock screen and notification sound still require a real-phone smoke test. The prescription worker retries unconfirmed sends while the pharmacy offer is open.
 
 ## Local simulation
 
