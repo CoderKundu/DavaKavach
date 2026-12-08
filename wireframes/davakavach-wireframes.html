@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DavaKavach Wireframes</title>
+<meta name="claude:search" content="Low-fidelity wireframes for a medicine-savings app: a simple, picture-led patient phone app with voice input and spoken answers (Hindi and English), a pharmacy alert screen, a shortage map dashboard and a WhatsApp chat flow. Numbered grey phone and laptop frames with notes under each screen naming the data and rule behind it, a flow map at the top and a shared component sheet at the end.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a build sheet the frontend teammate codes from on site
+   IDEA an engineering datasheet of numbered screens, each with its spec notes
+   PICTURE the frames themselves: phones, laptops and chats, drawn grey with real Hindi copy
+   COLOUR white paper frames, cobalt #1240e0 title strip and notes; green/amber/red only for status
+   TYPE Space Grotesk 700 + Inter, Noto Sans Devanagari for Hindi
+   LAYOUT cobalt strip + flow map on top, then one band per surface with a grid of frames */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#111318,#e8ebf5);--mut:light-dark(#5b6170,#9aa3b8);--zone:light-dark(#eef2ff,#141a2e);--rule:light-dark(#d5dbea,#28304a);--co:#1240e0;--co2:light-dark(#1240e0,#8ea6ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--co);color:#fff}
+.top h1{font-size:clamp(32px,5vw,48px);text-wrap:balance}
+.top p{max-width:68ch;margin:12px 0 0;color:#dfe6ff}
+.top code{color:#fff}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);padding:8px max(5vw,16px);display:flex;gap:6px;overflow-x:auto}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;padding:8px 12px;border-radius:999px}
+.nav a:hover,.nav a:focus-visible{background:var(--zone);outline:2px solid var(--co2)}
+h2{font-size:clamp(28px,3.4vw,36px);margin-bottom:6px}
+.lead{color:var(--mut);max-width:72ch;margin:0 0 24px}
+.z{background:var(--zone)}
+/* flow map */
+.flow{display:grid;gap:14px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.row b{font-family:"Space Grotesk";font-size:14px;color:var(--co2);width:100%}
+.nd{background:var(--bg);border:1.5px solid var(--ink);border-radius:10px;padding:8px 12px;font-size:14px;text-decoration:none;color:var(--ink);white-space:nowrap}
+.nd small{color:var(--mut);font-weight:600;margin-right:6px}
+.nd.lk{border-color:#c62828}.nd.ok{border-color:#2e7d32}
+.ar{color:var(--mut);font-size:18px}
+.br{font-size:14px;color:var(--mut)}
+/* frames grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:36px 28px;align-items:start}
+.fr{display:grid;gap:12px}
+.fr.wide{grid-column:1/-1}
+.cap{display:flex;gap:10px;align-items:baseline}
+.cap span{font-family:"Space Grotesk";font-weight:700;background:var(--co);color:#fff;border-radius:6px;padding:2px 8px;font-size:14px}
+.cap h3{font-size:20px}
+.notes{margin:0;padding:10px 12px 10px 28px;border-left:3px solid var(--co2);font-size:14px;color:var(--ink);background:var(--zone);border-radius:0 8px 8px 0}
+.notes li{margin:2px 0}
+code{font:13px/1.4 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;color:var(--co2)}
+/* device frames: always light paper inside */
+.ph,.lp,.sc{--p:#fff;--i:#14161b;--g:#e9ebef;--g2:#c9ced8;--m:#626a78;color:var(--i);font-size:14px;line-height:1.45}
+.ph{width:100%;max-width:340px;background:#1b1d22;border-radius:34px;padding:10px;box-shadow:0 1px 0 #000}
+.sc{background:var(--p);border-radius:26px;min-height:600px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.sb{display:flex;justify-content:space-between;padding:8px 18px 4px;font-size:13px;font-weight:600}
+.ab{display:flex;align-items:center;gap:8px;padding:8px 14px;border-bottom:1px solid var(--g)}
+.ab .t{font-weight:700;font-size:16px;flex:1}
+.say{display:inline-flex;align-items:center;gap:5px;border:1.5px solid var(--i);border-radius:999px;font-size:14px;font-weight:700;padding:5px 12px;white-space:nowrap;min-height:36px}
+.st{display:flex;gap:10px;align-items:flex-start}
+.st .si{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff}
+.si.gr{background:#2e7d32}.si.rd{background:#c62828}.si.am{background:#d08700}.si.gy{background:#7a808b}
+.si .ic{width:22px;height:22px;stroke-width:2.6}
+.big1{font-size:18px;font-weight:700;line-height:1.3}
+.sy .pic{width:52px;height:44px;border-radius:8px;font-size:13px}
+.sy.p div::before{display:none}
+.lg{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--g2);border-radius:999px;font-size:13px;font-weight:600;padding:3px 10px;white-space:nowrap}
+.lang{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.lang .ph2 b{font-size:15px}
+.vo{display:flex;flex-wrap:wrap;gap:6px}
+.lt{display:flex;border:1px solid var(--g2);border-radius:999px;font-size:13px;overflow:hidden}
+.lt i{font-style:normal;padding:3px 9px}.lt i:first-child{background:var(--i);color:#fff}
+.bd{padding:14px;display:grid;gap:10px;align-content:start;flex:1}
+.ft{padding:12px 14px;border-top:1px solid var(--g);display:grid;gap:8px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:12px;border:1.5px solid var(--i);font-weight:700;padding:8px 12px;text-align:center}
+.btn.p{background:var(--i);color:#fff}
+.btn.big{min-height:120px;flex-direction:column;font-size:18px;border-radius:18px}
+.btn.s{min-height:36px;font-size:13px;font-weight:600;border-width:1px}
+.btn.g{background:#2e7d32;border-color:#2e7d32;color:#fff}
+.btn.r{border-color:#c62828;color:#c62828}
+.cd{border:1px solid var(--g2);border-radius:12px;padding:10px 12px;display:grid;gap:6px;background:var(--p)}
+.cd.gr{border-left:5px solid #2e7d32}.cd.am{border-left:5px solid #d08700}.cd.rd{border-left:5px solid #c62828}.cd.gy{border-left:5px solid #9aa0ab}
+.cd .h{display:flex;justify-content:space-between;gap:8px;align-items:center;font-weight:700}
+.mt{color:var(--m);font-size:13px}
+.chip{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:2px 8px;font-size:13px;font-weight:600;white-space:nowrap;border:1px solid var(--g2);background:var(--g)}
+.chip.gr{background:#e3f3e4;border-color:#9fd1a3;color:#1b5e20}.chip.am{background:#fff3d6;border-color:#f0c76b;color:#7a4f00}.chip.rd{background:#fde4e4;border-color:#f2a3a3;color:#9b1c1c}.chip.sim{background:#fff;border-style:dashed}
+.img{background:repeating-linear-gradient(45deg,var(--g) 0 8px,#f5f6f8 8px 16px);border:1px solid var(--g2);border-radius:10px;display:grid;place-items:center;color:var(--m);font-size:13px}
+.ln{height:9px;border-radius:5px;background:var(--g)}
+.fld{border:1.5px solid var(--g2);border-radius:10px;min-height:44px;padding:10px 12px;color:var(--m)}
+.tg{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--g2);border-radius:12px;padding:10px 12px}
+.sw{width:40px;height:24px;border-radius:12px;background:var(--g2);position:relative;flex:none}.sw::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff}
+.sw.on{background:var(--i)}.sw.on::after{left:19px}
+.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ic.l{width:34px;height:34px}
+.nppa{background:#f1f3f7;border-radius:10px;padding:8px 10px;font-size:13px;display:flex;gap:8px}
+.tk{border:2px dashed var(--i);border-radius:16px;padding:16px;text-align:center;display:grid;gap:4px}
+.tk .c{font-family:"Space Grotesk";font-size:44px;font-weight:700;letter-spacing:.04em}
+.sy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sy div{border:1px solid var(--g2);border-radius:12px;padding:10px 4px;text-align:center;font-size:13px;display:grid;justify-items:center;gap:4px;min-height:84px;align-content:center}
+.sy div::before{content:"";width:30px;height:30px;border-radius:50%;background:var(--g);border:1px solid var(--g2)}
+.pr{height:8px;border-radius:4px;background:var(--g);overflow:hidden}.pr i{display:block;height:100%;width:62%;background:var(--i)}
+.inset{border:1.5px dashed var(--g2);border-radius:12px;padding:10px;display:grid;gap:6px;background:#fafbfc}
+.inset>.mt:first-child{font-weight:700;color:var(--i)}
+.tabs{display:flex;border:1px solid var(--g2);border-radius:10px;overflow:hidden;font-size:13px;font-weight:600}
+.tabs i{flex:1;font-style:normal;text-align:center;padding:8px 4px}.tabs i.on{background:var(--i);color:#fff}
+.pin{display:flex;gap:8px}.pin i{width:44px;height:52px;border:1.5px solid var(--g2);border-radius:10px;display:grid;place-items:center;font-style:normal;font-size:22px;font-weight:700}
+.tr{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.nw{white-space:nowrap}
+/* laptop */
+.lp{background:#1b1d22;border-radius:14px 14px 4px 4px;padding:10px 10px 18px;width:100%}
+.lp .sc{border-radius:6px;min-height:460px}
+.lp .ab{flex-wrap:wrap;row-gap:6px}
+.lp .ab .t{flex:1 1 14em}
+.tabs i{white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;padding:14px}
+.alert{border:3px solid #c62828;border-radius:14px;padding:14px;display:grid;gap:10px;background:#fff7f7}
+.alert .h{font-size:18px}
+.cols>.cd{align-content:start}
+.bars{display:grid;gap:6px}
+.bar{display:grid;grid-template-columns:9em minmax(0,1fr) 2.5em;gap:8px;align-items:center;font-size:13px}
+.bar i{display:block;height:12px;background:var(--i);border-radius:3px}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.map{position:relative;min-height:300px;border:1px solid var(--g2);border-radius:10px;background:#f4f6f9;overflow:hidden}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+/* whatsapp */
+.wa .sc{background:#ece5dd}
+.wa .ab{background:#1f2c34;color:#fff;border:0}
+.ch{padding:10px;display:grid;gap:8px;align-content:start;flex:1}
+.bu{max-width:86%;padding:7px 10px;border-radius:10px;background:#fff;font-size:14px;box-shadow:0 1px 0 #0001}
+.bu.me{justify-self:end;background:#dcf8c6}
+.bu .lb{display:block;margin-top:6px;border-top:1px solid #e3e3e3;padding-top:6px;text-align:center;color:#0b6e99;font-weight:600}
+.bu.pic{height:110px;width:150px;padding:4px;display:grid}
+.bu.pic .img{height:100%}
+.wi{margin:10px;border-radius:999px;background:#fff;padding:10px 14px;color:var(--m)}
+/* components */
+.cmp{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:18px}
+.cmp>div{border:1px solid var(--rule);border-radius:12px;padding:14px;display:grid;gap:10px;align-content:start;background:var(--bg)}
+.cmp h3{font-size:17px}
+.cmp .ph2{background:#fff;color:#14161b;border-radius:10px;padding:10px;display:grid;gap:8px;font-size:14px;--g:#e9ebef;--g2:#c9ced8;--m:#626a78;--i:#14161b;--p:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.legend .chip{font-size:13px;color:#14161b;background:#e9ebef;border-color:#c9ced8}
+.legend .chip.gr{background:#e3f3e4;border-color:#9fd1a3;color:#1b5e20}.legend .chip.am{background:#fff3d6;border-color:#f0c76b;color:#7a4f00}.legend .chip.rd{background:#fde4e4;border-color:#f2a3a3;color:#9b1c1c}.legend .chip.sim{background:#fff;color:#14161b;border:1.5px dashed #14161b}
+.chip.sim{color:#14161b}
+footer{color:var(--mut);font-size:14px}
+@media (prefers-reduced-motion:no-preference){.alert{animation:pulse 1.2s ease-in-out infinite}@keyframes pulse{50%{border-color:#ffb4b4}}}
+@media(max-width:600px){.cap h3{font-size:18px}.bar{grid-template-columns:7em minmax(0,1fr) 2.5em}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="cam" viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="gal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 16 5-5 5 5 3-3 5 5"/></symbol>
+<symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+<symbol id="spk" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="clk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="chk" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+<symbol id="cp" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V4h12"/></symbol>
+<symbol id="doc" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+<symbol id="glb" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+<symbol id="q" viewBox="0 0 24 24"><path d="M9 9a3 3 0 1 1 4 2.8c-.7.3-1 .9-1 1.6V15"/><circle cx="12" cy="18.5" r=".6"/></symbol>
+<symbol id="hos" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 8v8M8 12h8"/></symbol>
+<symbol id="ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></symbol>
+</svg>
+
+<header class="band top"><div class="wrap">
+<h1>DavaKavach wireframes: 32 screens in Hindi and English, read and spoken: patient app, store, shortage map and WhatsApp</h1>
+<p>Low fidelity on purpose: layout, copy and states only. Each frame has a number (P = patient, S = store, D = dashboard, W = WhatsApp) and notes naming the API field and rule behind it, from the backend contract and <code>display_rules.json</code>. Medicine names, prices and stores in the frames are sample data. Frames are drawn in Hindi, the default; every screen can be read, heard and spoken to in Hindi and English; the Languages section shows how.</p>
+</div></header>
+
+<nav class="nav" aria-label="Sections"><a href="#flow">Flow map</a><a href="#languages">Languages</a><a href="#patient">Patient PWA</a><a href="#store">/store</a><a href="#shortage">/shortage</a><a href="#whatsapp">WhatsApp</a><a href="#components">Components</a></nav>
+
+<section class="band z" id="flow"><div class="wrap">
+<h2>The path: photo in, DK token out</h2>
+<p class="lead">Green edges are the happy path, red edges are the safety exits. A locked or unsure medicine never reaches a hold; it goes to e-Sanjeevani instead.</p>
+<div class="flow">
+<div class="row"><b>Patient PWA</b>
+<a class="nd" href="#p0"><small>P0</small>Language</a><span class="ar">→</span>
+<a class="nd" href="#p1"><small>P1</small>Home</a><span class="ar">→</span>
+<a class="nd" href="#p2"><small>P2</small>Photo check</a><span class="ar">→</span>
+<a class="nd" href="#p3"><small>P3</small>Reading</a><span class="ar">→</span>
+<a class="nd" href="#p4"><small>P4</small>Results</a><span class="ar">→</span>
+<a class="nd ok" href="#p6"><small>P6</small>3 levels</a><span class="ar">→</span>
+<a class="nd ok" href="#p9"><small>P9</small>Nearby</a><span class="ar">→</span>
+<a class="nd ok" href="#p10"><small>P10</small>Hold</a><span class="ar">→</span>
+<a class="nd ok" href="#p11"><small>P11</small>Waiting</a><span class="ar">→</span>
+<a class="nd ok" href="#p12"><small>P12</small>DK token</a></div>
+<div class="row"><span class="br">Branches from P4:</span>
+<a class="nd" href="#p5"><small>P5</small>Symptom check</a><span class="br">pass → P6, fail → पक्का नहीं →</span><a class="nd lk" href="#p8"><small>P8</small>e-Sanjeevani</a>
+<span class="br">· locked line →</span><a class="nd lk" href="#p7"><small>P7</small>Locked</a><span class="ar">→</span><a class="nd lk" href="#p8"><small>P8</small>e-Sanjeevani</a>
+<span class="br">· bad photo P3 → P2 · any time →</span><a class="nd" href="#p13"><small>P13</small>Savings + schemes</a><span class="br">· mic on any screen →</span><a class="nd" href="#p14"><small>P14</small>Voice mode</a></div>
+<div class="row"><b>/store (second laptop)</b>
+<a class="nd" href="#s1"><small>S1</small>Login</a><span class="ar">→</span><a class="nd" href="#s2"><small>S2</small>Start shift</a><span class="ar">→</span><a class="nd" href="#s3"><small>S3</small>Alerts</a><span class="ar">→</span><a class="nd" href="#s4"><small>S4</small>Reply result</a><span class="ar">→</span><a class="nd" href="#s5"><small>S5</small>Counter</a>
+<span class="br">· link from WhatsApp/SMS →</span><a class="nd" href="#s6"><small>S6</small>Confirm link</a></div>
+<div class="row"><b>Joins</b><span class="br">P10 sends the request → S3 rings → "हाँ" in S3 → P11 turns into P12. "नहीं है" in S3 → shortage count →</span><a class="nd" href="#d1"><small>D1</small>Shortage map</a><span class="ar">→</span><a class="nd" href="#d2"><small>D2</small>District</a></div>
+<div class="row"><b>WhatsApp</b>
+<a class="nd" href="#w1"><small>W1</small>Hello</a><span class="ar">→</span><a class="nd" href="#w2"><small>W2</small>Photo</a><span class="ar">→</span><a class="nd" href="#w4"><small>W4</small>Results</a><span class="ar">→</span><a class="nd ok" href="#w7"><small>W7</small>Hold + token</a><span class="ar">→</span><a class="nd" href="#w8"><small>W8</small>Reminder</a>
+<span class="br">· W1 asks the language first · voice notes anywhere →</span><a class="nd" href="#w9"><small>W9</small>Voice notes</a><span class="br">· branches:</span><a class="nd" href="#w3"><small>W3</small>Bad photo</a><a class="nd" href="#w5"><small>W5</small>Symptom pick</a><a class="nd lk" href="#w6"><small>W6</small>Locked</a></div>
+</div>
+<div class="legend"><span class="chip gr">सस्ता मिला = matched</span><span class="chip am">जाँच ज़रूरी = confirm by symptom / amber hint</span><span class="chip rd">बदलें नहीं = locked</span><span class="chip">अस्पताल में दी गई = given in clinic</span><span class="chip">पक्का नहीं = unsure</span><span class="chip sim">Simulated = demo store</span></div>
+</div></section>
+
+<section class="band" id="languages"><div class="wrap">
+<h2>Languages: read, hear and speak in Hindi and English</h2>
+<p class="lead">Every surface (app, /store, /shortage, WhatsApp) works fully in Hindi and English: text on screen, spoken output and voice input. The layout never changes per language; only text and voice do. Medicine names, mg, prices and tokens stay the same in every language so the patient can show the screen to a chemist.</p>
+<div class="lang">
+<div><div class="cap"><span>हिंदी</span><h3>Hindi (default)</h3></div><div class="ph2" style="background:#fff;color:#14161b;border-radius:12px;padding:12px;display:grid;gap:8px;border:1px solid #c9ced8"><b>पर्ची की फ़ोटो लें, सस्ती और मुफ़्त दवा पाएँ</b><div class="cd rd"><span>यह दवा डॉक्टर से पूछे बिना न बदलें। लिखा हुआ ब्रांड ही लें।</span></div><span>जन औषधि ₹13 · 87% कम</span></div><div class="vo" style="margin-top:8px"><span class="chip gr">read ✓</span><span class="chip gr">listen ✓</span><span class="chip gr">speak ✓</span></div></div>
+<div><div class="cap"><span>EN</span><h3>English</h3></div><div class="ph2" style="background:#fff;color:#14161b;border-radius:12px;padding:12px;display:grid;gap:8px;border:1px solid #c9ced8"><b>Take a photo of your prescription, find free and cheaper medicine</b><div class="cd rd"><span>Do not change this medicine's brand without your doctor. Buy the prescribed brand.</span></div><span>Jan Aushadhi ₹13 · 87% less</span></div><div class="vo" style="margin-top:8px"><span class="chip gr">read ✓</span><span class="chip gr">listen ✓</span><span class="chip gr">speak ✓</span></div></div>
+</div>
+<div class="cmp" style="margin-top:24px">
+<div><h3>What changes per language</h3><ul class="notes"><li>All UI labels (one string file per language: <code>hi</code>, <code>en</code>).</li><li>Rule and safety text: the API returns <code>text_{lang}</code>; rule files already hold en + hi.</li><li><code>voice_{lang}</code> strings from templates, never model text.</li><li>WhatsApp replies, numbered menus and voice notes.</li><li>Speech in (STT) and speech out (TTS) models per language; one voice per language, used across the app, store and bot.</li></ul></div>
+<div><h3>What never changes</h3><ul class="notes"><li>Medicine and brand names, mg, form, ₹ prices, DK token, distances.</li><li>Colours, chips, icon order of the symptom grid, button positions.</li><li>Digits are always 0–9 (not Devanagari numerals) so tokens and prices read the same at the counter.</li></ul></div>
+<div><h3>Safety fallback</h3><ul class="notes"><li>If a safety line (locked, banned, Schedule X, pediatric) has no checked translation in the chosen language, show it in Hindi with the English line under it. Never machine-translate it live.</li><li>Missing ordinary UI strings fall back to Hindi.</li><li>Voice is a second channel, never the only one: everything spoken is also on screen, and a spoken medicine name goes through the same matcher and symptom check as a typed one.</li></ul></div>
+<div><h3>Other surfaces</h3><ul class="notes"><li>/store: Hindi and English; alerts are spoken aloud and the operator can answer by voice (S3).</li><li>/shortage: Hindi and English; the day's summary can be heard, and districts or medicines searched by voice.</li><li>Provider still to confirm (Bhashini proposed; browser hi-IN / en-IN speech as a stopgap). The design is the same whichever wins.</li><li>WhatsApp: language menu in W1, remembered per number; "भाषा" or "language" any time reopens it.</li></ul></div>
+</div>
+</div></section>
+
+<section class="band z" id="patient"><div class="wrap">
+<h2>Patient PWA: simple enough for anyone</h2>
+<p class="lead">Built for people who read little and use phones lightly. Rules for every patient screen: one main button, big and always at the bottom; one plain sentence per medicine; pictures before words; no jargon (no NPPA, DH, GST, "होल्ड"); prices per pack, not per tablet; a labelled <b>सुनें</b> button on every screen and <b>बोलें</b> wherever we ask something; Hindi by default, English one tap away. Test with 3–4 real people before the demo.</p>
+<div class="grid">
+
+<article class="fr" id="p0"><div class="cap"><span>P0</span><h3>Choose language (first run)</h3></div>
+<div class="ph"><div class="sc"><div class="sb"><span>9:41</span><span>4G</span></div>
+<div class="ab"><span class="t">दवा-कवच</span></div>
+<div class="bd">
+<b style="font-size:18px;line-height:1.3">अपनी भाषा चुनें<br><span class="mt" style="font-size:14px">Choose your language</span></b>
+<div class="btn" style="justify-content:space-between"><span>हिंदी</span><span class="chip gr">पढ़ें · सुनें · बोलें</span></div>
+<div class="btn" style="justify-content:space-between"><span>English</span><span class="chip gr">read · listen · speak</span></div>
+<div class="btn s"><svg class="ic"><use href="#mic"/></svg>या अपनी भाषा में कुछ बोलें, हम पहचान लेंगे</div>
+<span class="mt">बाद में ऊपर <b>हिंदी ▾</b> से बदल सकते हैं</span>
+</div>
+<div class="ft"><div class="btn p">आगे बढ़ें</div></div>
+</div></div>
+<ul class="notes"><li>Shown once; saved in localStorage as <code>lang</code> and sent on every call (<code>lang=hi|en</code>). Default pick = English if the phone is set to English, else Hindi.</li><li>Each option is written in its own script.</li><li>Both languages get the same three abilities: read (text), listen (spoken output) and speak (mic input). Browsers block sound before the first tap, so the screen cannot speak on its own; the first tap anywhere (or the mic button) starts voice.</li><li>Speaking any sentence picks Hindi or English by speech language-ID. Provider still to confirm (Bhashini proposed); design does not change with it.</li></ul></article>
+
+<article class="fr" id="p1"><div class="cap"><span>P1</span><h3>Home</h3></div>
+<div class="ph"><div class="sc"><div class="sb"><span>9:41</span><span>4G</span></div>
+<div class="ab"><span class="t">दवा-कवच</span><span class="say"><svg class="ic"><use href="#spk"/></svg>सुनें</span><span class="lg">हिं ▾</span></div>
+<div class="bd">
+<p style="margin:0;font-size:22px;font-weight:700;line-height:1.3">पर्ची की फ़ोटो लें।<br>हम बताएँगे दवा कहाँ सस्ती या मुफ़्त मिलेगी।</p>
+<div class="btn p big" style="min-height:170px"><svg class="ic l"><use href="#cam"/></svg>पर्ची की फ़ोटो लें</div>
+<div class="btn" style="min-height:56px"><svg class="ic"><use href="#mic"/></svg>या बोलकर बताएँ</div>
+<div class="tr" style="margin-top:6px"><span class="mt" style="text-decoration:underline">फ़ोन से फ़ोटो चुनें</span><span class="mt" style="text-decoration:underline">मेरा टोकन</span></div>
+</div>
+</div></div>
+<ul class="notes"><li>Only one decision on this screen: take the photo. Gallery, typed name and "मेरा टोकन" are small links. Typed name → <code>POST /api/search</code> (priority 2 feature).</li><li>"या बोलकर बताएँ" → P14 voice mode. Child age and hospital questions moved to after the photo (P2).</li><li>Header everywhere: one labelled <b>सुनें</b> button (reads the screen) and the language button. Mic appears as a labelled "बोलें" button only where the screen asks something.</li></ul></article>
+
+<article class="fr" id="p2"><div class="cap"><span>P2</span><h3>Photo check + 2 questions</h3></div>
+<div class="ph"><div class="sc"><div class="sb"><span>9:41</span><span>4G</span></div>
+<div class="ab"><span>←</span><span class="t">फ़ोटो ठीक है?</span><span class="say"><svg class="ic"><use href="#spk"/></svg>सुनें</span><span class="lg">हिं ▾</span></div>
+<div class="bd">
+<div class="img" style="height:170px">पर्ची की फ़ोटो</div>
+<span class="mt">पूरी पर्ची दिखे और साफ़ पढ़ी जाए</span>
+<b>दवा किसके लिए है?</b>
+<div class="tr"><div class="btn" style="flex:1">बड़े के लिए</div><div class="btn" style="flex:1">बच्चे के लिए</div></div>
+<b>क्या मरीज़ अस्पताल में भर्ती था?</b>
+<div class="tr"><div class="btn" style="flex:1">हाँ</div><div class="btn" style="flex:1">नहीं</div></div>
+<div class="inset"><span class="mt">Error state (image_check ≠ ok)</span><span>फ़ोटो साफ़ नहीं है। फिर से फ़ोटो लें।</span></div>
+</div>
+<div class="ft"><div class="btn p">आगे बढ़ें</div><span class="mt" style="text-align:center;text-decoration:underline">फिर से फ़ोटो लें</span></div>
+</div></div>
+<ul class="notes"><li>Two big yes/no style questions instead of toggles. "बच्चे के लिए" opens one number pad: "बच्चे की उम्र?" (साल / महीने) → <code>child_age_years</code>. "हाँ" → <code>context=hospital_discharge</code>.</li><li>Both have a default (बड़े, नहीं) so "आगे बढ़ें" always works; voice can answer too.</li><li>The retake message comes back from <code>/api/read</code> as a 200 with <code>image_check.verdict</code>; show it here.</li></ul></article>
+
+<article class="fr" id="p3"><div class="cap"><span>P3</span><h3>Reading</h3></div>
+<div class="ph"><div class="sc"><div class="sb"><span>9:41</span><span>4G</span></div>
+<div class="ab"><span class="t">पर्ची पढ़ रहे हैं…</span><span class="say"><svg class="ic"><use href="#spk"/></svg>सुनें</span><span class="lg">हिं ▾</span></div>
+<div class="bd">
+<div class="img" style="height:150px">फ़ोटो (धुंधली, पीछे)</div>
+<div class="pr"><i></i></div>
+<div class="cd"><span>✓ पर्ची पढ़ ली</span><span><b>● दवाएँ मिला रहे हैं</b></span><span class="mt">○ सस्ता विकल्प ढूँढ रहे हैं</span></div>
+<span class="mt">लगभग 5 सेकंड</span>
+<div class="cd"><div class="ln" style="width:70%"></div><div class="ln" style="width:45%"></div></div>
+<div class="cd"><div class="ln" style="width:60%"></div><div class="ln" style="width:35%"></div></div>
+</div>
+<div class="ft"><div class="btn s">रद्द करें</div></div>
+</div></div>
+<ul class="notes"><li>Two AI reads run in parallel; p50 target &lt; 5 s. Steps are cosmetic timers, the bar finishes when the response lands.</li><li>Skeleton cards hint at P4 so the jump feels short.</li></ul></article>
+
+<article class="fr" id="p4"><div class="cap"><span>P4</span><h3>Results</h3></div>
+<div class="ph"><div class="sc"><div class="sb"><span>9:41</span><span>4G</span></div>
+<div class="ab"><span class="t">आपकी 6 दवाएँ</span><span class="say"><svg class="ic"><use href="#spk"/></svg>सुनें</span><span class="lg">हिं ▾</span></div>
+<div class="bd">
+<div class="cd" style="background:#e3f3e4;border-color:#9fd1a3"><span class="big1">आप ₹124 बचा सकते हैं</span></div>
+<div class="cd"><div class="st"><span class="si gr"><svg class="ic"><use href="#chk"/></svg></span><div style="display:grid;gap:2px"><b>Pan 40</b><span>ज़िला अस्पताल में मुफ़्त</span></div></div></div>
+<div class="cd"><div class="st"><span class="si gr"><svg class="ic"><use href="#chk"/></svg></span><div style="display:grid;gap:2px"><b>Glycomet 500</b><span>जन औषधि पर ₹11</span></div></div></div>
+<div class="cd"><div class="st"><span class="si rd"><svg class="ic"><use href="#lock"/></svg></span><div style="display:grid;gap:2px"><b>Thyronorm 50</b><span>यही दवा लें, बदलें नहीं</span></div></div></div>
+<div class="cd"><div class="st"><span class="si am"><svg class="ic"><use href="#q"/></svg></span><div style="display:grid;gap:2px"><b>दवा 3</b><span>पढ़ी नहीं गई</span><div class="btn s" style="margin-top:4px">बताएँ यह किस लिए है</div></div></div></div>
+<div class="cd"><div class="st"><span class="si gy"><svg class="ic"><use href="#hos"/></svg></span><div style="display:grid;gap:2px"><b>Inj PCT</b><span>अस्पताल में दी जा चुकी</span></div></div></div>
+<div class="cd"><div class="st"><span class="si gy"><svg class="ic"><use href="#q"/></svg></span><div style="display:grid;gap:2px"><b>USL</b><span>पता नहीं चला, डॉक्टर से पूछें</span></div></div></div>
+</div>
+<div class="ft"><div class="btn p" style="min-height:52px"><svg class="ic"><use href="#pin"/></svg>दवा कहाँ मिलेगी</div></div>
+</div></div>
+<ul class="notes"><li>Each line = a picture (tick, lock, question, hospital) + the brand name the patient knows + one plain sentence. No chips, no percentages here.</li><li>Status → picture: matched ✓ green, locked lock red, confirm_by_symptom ? amber, given_in_clinic hospital grey, unsure ? grey.</li><li>The sentence shows the best option only (L1 exact, else L2, else L3). Fuzzy line never shows a candidate name. Tap a line → P6 / P7 / P5 / P8.</li></ul></article>
+
+<article class="fr" id="p5"><div class="cap"><span>P5</span><h3>Symptom check</h3></div>
+<div class="ph"><div class="sc"><div class="sb"><span>9:41</span><span>4G</span></div>
+<div class="ab"><span>←</span><span class="t">दवा 3</span><span class="say"><svg class="ic"><use href="#spk"/></svg>सुनें</span><span class="lg">हिं ▾</span></div>
+<div class="bd">
+<div class="img" style="height:44px">लिखावट का टुकड़ा</div>
+<b class="big1">यह दवा पढ़ी नहीं गई।<br>यह किस बीमारी की दवा है?</b>
+<div class="sy p"><div><span class="img pic">थर्मामीटर</span>बुखार / दर्द</div><div><span class="img pic">पेट</span>पेट / गैस / उल्टी</div><div><span class="img pic">खाँसता चेहरा</span>खाँसी / ज़ुकाम</div><div><span class="img pic">कीटाणु</span>इन्फ़ेक्शन</div><div><span class="img pic">ग्लूकोमीटर</span>शुगर</div><div><span class="img pic">दिल</span>BP / दिल</div><div><span class="img pic">गला</span>थायराइड</div><div><span class="img pic">चाँद</span>मन / नींद</div><div><span class="img pic">हाथ पर दाने</span>त्वचा</div><div><span class="img pic">गोलियाँ</span>विटामिन</div><div><span class="img pic">महिला</span>महिलाओं की</div><div><span class="img pic">?</span><b>पता नहीं</b></div></div>
+<div class="btn"><svg class="ic"><use href="#mic"/></svg>बोलें: जैसे "शुगर की दवा"</div>
+</div>
+</div></div>
+<ul class="notes"><li>12 picture tiles (thermometer, stomach, glucometer…) with a short label, fixed order, nothing pre-selected, no Yes/No button. Pictures carry the meaning for people who read little; labels kept short.</li><li>Voice answer: the patient's own words are mapped to a tile, shown as "आपने कहा: शुगर", and the patient still taps that tile. The model's guess is never used.</li><li>Tap → <code>POST /api/lines/resolve</code> with the sealed ticket. Pass → P6; any other pick or "पता नहीं" → पक्का नहीं → P8.</li></ul></article>
+
+<article class="fr" id="p6"><div class="cap"><span>P6</span><h3>Medicine: one best answer</h3></div>
+<div class="ph"><div class="sc"><div class="sb"><span>9:41</span><span>4G</span></div>
+<div class="ab"><span>←</span><span class="t">Pan 40</span><span class="say"><svg class="ic"><use href="#spk"/></svg>सुनें</span><span class="lg">हिं ▾</span></div>
+<div class="bd">
+<span class="mt">पैंटोप्राज़ोल 40 mg गोली · दुकान पर ₹103 (10 गोली)</span>
+<div class="cd gr" style="padding:14px"><span class="mt">सबसे अच्छा</span><span class="big1">ज़िला अस्पताल में मुफ़्त</span><span>पर्ची लेकर सरकारी दवा खिड़की पर जाएँ</span><div class="btn g">पास का अस्पताल देखें</div></div>
+<div class="cd" style="padding:14px"><span class="mt">या</span><span class="big1">जन औषधि केंद्र पर ₹13</span><span>वही दवा, 10 गोली · ₹90 कम</span><div class="btn p">दवा रुकवाएँ</div></div>
+<div class="inset"><span class="mt">और जानकारी देखें ▾ (folded)</span><span>दूसरी सस्ती ब्रांड: Brand A ₹40, Brand B ₹51 (10 गोली, लगभग दाम)</span><span>दुकान इससे ज़्यादा नहीं ले सकती: ₹112 (10 गोली)</span></div>
+</div>
+</div></div>
+<ul class="notes"><li>One big answer (L1 exact if present, else L2), one "या" option, everything else folded. Prices shown per pack the patient buys, not per tablet.</li><li>L1 amber variant reads "सरकारी अस्पताल में शायद मुफ़्त · ताक़त काउंटर पर पक्की करें" and is never "सबसे अच्छा"; then L2 is the big answer.</li><li>Folded part = L3 brands and the NPPA ceiling ("दुकान इससे ज़्यादा नहीं ले सकती"). "दवा रुकवाएँ" only when <code>hold_allowed</code>.</li></ul></article>
+
+<article class="fr" id="p7"><div class="cap"><span>P7</span><h3>Locked medicine</h3></div>
+<div class="ph"><div class="sc"><div class="sb"><span>9:41</span><span>4G</span></div>
+<div class="ab"><span>←</span><span class="t">Thyronorm 50</span><span class="say"><svg class="ic"><use href="#spk"/></svg>सुनें</span><span class="lg">हिं ▾</span></div>
+<div class="bd">
+<div class="cd rd" style="background:#fff7f7"><div class="h"><span><svg class="ic"><use href="#lock"/></svg></span><span style="flex:1">बदलें नहीं</span></div><span>यह दवा डॉक्टर से पूछे बिना न बदलें। लिखा हुआ ब्रांड ही लें।</span></div>
+<div class="nppa"><svg class="ic"><use href="#lock"/></svg><span>दुकान इससे ज़्यादा नहीं ले सकती: ₹162 (100 गोली)</span></div>
+<div class="cd"><b>सरकारी डॉक्टर से मुफ़्त बात करें (ई-संजीवनी)</b><span class="mt">दवा बदलनी हो तो डॉक्टर से पूछें</span><div class="btn p">मुफ़्त डॉक्टर से पूछें</div></div>
+<div class="inset"><span class="mt">Same frame, other reasons</span><span>banned_fdc: भारत सरकार ने इस दवा-मिश्रण पर अगस्त 2024 में प्रतिबंध लगाया है। कृपया डॉक्टर को दिखाएँ।</span><span>schedule_x: यह दवा सिर्फ़ असली पर्ची के साथ ख़ुद जाकर मिलेगी।</span><span>pediatric: rule message from pediatric_rules.csv</span></div>
+</div>
+</div></div>
+<ul class="notes"><li><code>locked.reason</code> ∈ high_risk, banned_fdc, pediatric, schedule_x; L1/L2/L3 are all null.</li><li>No alternative names, no hold. NPPA still shown, it protects without switching.</li></ul></article>
+
+<article class="fr" id="p8"><div class="cap"><span>P8</span><h3>e-Sanjeevani handoff</h3></div>
+<div class="ph"><div class="sc"><div class="sb"><span>9:41</span><span>4G</span></div>
+<div class="ab"><span>←</span><span class="t">ई-संजीवनी</span><span class="say"><svg class="ic"><use href="#spk"/></svg>सुनें</span><span class="lg">हिं ▾</span></div>
+<div class="bd">
+<b style="font-size:17px">सरकारी डॉक्टर से मुफ़्त बात करें (ई-संजीवनी)</b>
+<div class="cd"><span>1. मोबाइल नंबर से रजिस्टर करें</span><span>2. टोकन लें</span><span>3. डॉक्टर से वीडियो पर बात करें</span><span>4. नीचे दी गई जानकारी डॉक्टर को पढ़कर सुनाएँ</span></div>
+<div class="cd" style="background:#f1f3f7"><span class="mt">डॉक्टर के लिए</span><span>Thyronorm 50 mcg · रोज़ 1 · ब्रांड बदलना है या नहीं?</span><span>USL · पर्ची में साफ़ नहीं पढ़ी</span><div class="tr"><div class="btn s"><svg class="ic"><use href="#cp"/></svg>कॉपी</div><div class="btn s"><svg class="ic"><use href="#spk"/></svg>सुनें</div></div></div>
+</div>
+<div class="ft"><div class="btn p"><svg class="ic"><use href="#ext"/></svg>ई-संजीवनी खोलें</div><span class="mt" style="text-align:center">esanjeevani.mohfw.gov.in</span></div>
+</div></div>
+<ul class="notes"><li>Copy from <code>esanjeevani_handoff.json</code>. No API prefill exists, so the summary is shown, copied and read aloud.</li><li>Triggers: high_risk, schedule_x, banned_fdc, pediatric lock, unsure; Schedule H without a prescription shows only a link.</li></ul></article>
+
+<article class="fr" id="p9"><div class="cap"><span>P9</span><h3>Nearby stores</h3></div>
+<div class="ph"><div class="sc"><div class="sb"><span>9:41</span><span>4G</span></div>
+<div class="ab"><span>←</span><span class="t">पास की दुकानें</span><span class="say"><svg class="ic"><use href="#spk"/></svg>सुनें</span><span class="lg">हिं ▾</span></div>
+<div class="bd">
+<div class="tr"><span class="chip"><svg class="ic" style="width:13px;height:13px"><use href="#pin"/></svg>आपकी जगह से</span><span class="mt" style="text-decoration:underline">पिन कोड डालें</span></div>
+<div class="tabs"><i class="on">जन औषधि (3)</i><i>सरकारी मुफ़्त (4)</i></div>
+<div class="cd"><div class="h">जन औषधि केंद्र, गोमती नगर <span class="nw mt">1.2 km</span></div><span class="chip gr" style="justify-self:start">पैंटोप्राज़ोल स्टॉक में · 2 घंटे पहले</span><div class="btn s"><svg class="ic"><use href="#ext"/></svg>रास्ता देखें</div></div>
+<div class="cd"><div class="h">डेमो जन औषधि केंद्र <span class="nw mt">2.0 km</span></div><span class="chip sim" style="justify-self:start">डेमो दुकान</span><span class="mt">स्टॉक पता नहीं</span><div class="btn s"><svg class="ic"><use href="#ext"/></svg>रास्ता देखें</div></div>
+<div class="inset"><span class="mt">सरकारी tab card</span><span><b>CHC चिनहट</b> · 3.4 km</span><span class="chip am" style="justify-self:start">मुफ़्त: मेटफ़ॉर्मिन (ताक़त काउंटर पर पूछें)</span><span class="mt">सीधे जाएँ, पर्ची साथ लें</span></div>
+</div>
+<div class="ft"><div class="btn p">दवा रुकवाएँ</div></div>
+</div></div>
+<ul class="notes"><li><code>POST /api/nearby</code>: cards only, no map. Directions = <code>directions_url</code>.</li><li>PIN code origin → distances shown as "लगभग". Radius 10 km, widened once to 25 km.</li><li>Stock badge only when a <code>stock_answers</code> row is under 6 h old.</li></ul></article>
+
+<article class="fr" id="p10"><div class="cap"><span>P10</span><h3>Hold confirm</h3></div>
+<div class="ph"><div class="sc"><div class="sb"><span>9:41</span><span>4G</span></div>
+<div class="ab"><span>←</span><span class="t">दवा रुकवाएँ</span><span class="say"><svg class="ic"><use href="#spk"/></svg>सुनें</span><span class="lg">हिं ▾</span></div>
+<div class="bd">
+<span class="big1">कौन-सी दवा रुकवानी है?</span>
+<div class="cd"><div class="tr"><span>☑ पैंटोप्राज़ोल 40 mg</span><span class="nw">− 2 +</span></div><div class="tr"><span>☑ मेटफ़ॉर्मिन 500 mg</span><span class="nw">− 1 +</span></div><div class="tr mt"><span>☐ Thyronorm (बदल नहीं सकते)</span></div></div>
+<span class="mt">इन 3 केंद्रों से पूछेंगे, जो पहले "हाँ" कहेगा वहाँ 2 घंटे रुकेगी</span>
+<div class="cd"><span>1. गोमती नगर · 1.2 km</span><span>2. डेमो केंद्र · 2.0 km <span class="chip sim">डेमो</span></span><span>3. चिनहट · 3.1 km</span></div>
+<div class="cd" style="background:#f1f3f7"><span>अपनी असली पर्ची साथ लाएँ</span><span class="mt">एक बार में 2 से ज़्यादा जगह दवा नहीं रुकवा सकते</span></div>
+</div>
+<div class="ft"><div class="btn p">3 केंद्रों से पूछें</div></div>
+</div></div>
+<ul class="notes"><li><code>POST /api/holds/requests</code>: max 5 items, 1–5 packs each, only L2-eligible lines are tickable.</li><li><code>409 hold_limit</code> → "पहले वाला टोकन इस्तेमाल करें या रद्द करें" with a link to it.</li></ul></article>
+
+<article class="fr" id="p11"><div class="cap"><span>P11</span><h3>Waiting for a Kendra</h3></div>
+<div class="ph"><div class="sc"><div class="sb"><span>9:41</span><span>4G</span></div>
+<div class="ab"><span class="t">केंद्रों से पूछ रहे हैं…</span><span class="say"><svg class="ic"><use href="#spk"/></svg>सुनें</span><span class="lg">हिं ▾</span></div>
+<div class="bd">
+<div style="display:grid;justify-items:center;gap:4px;padding:10px"><svg viewBox="0 0 100 100" width="120" height="120" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="#e9ebef" stroke-width="8"/><circle cx="50" cy="50" r="44" fill="none" stroke="#14161b" stroke-width="8" stroke-dasharray="276" stroke-dashoffset="70" transform="rotate(-90 50 50)"/><text x="50" y="57" text-anchor="middle" font-size="20" font-weight="700" fill="#14161b">4:32</text></svg><span class="mt">5 मिनट तक जवाब का इंतज़ार</span></div>
+<div class="cd"><div class="tr"><span>गोमती नगर</span><span class="chip">पूछा</span></div><div class="tr"><span>डेमो केंद्र</span><span class="chip">पूछा</span></div><div class="tr"><span>चिनहट</span><span class="chip">पूछा</span></div></div>
+<div class="inset"><span class="mt">no_answer / not_in_stock</span><span>किसी केंद्र ने हाँ नहीं कहा।</span><div class="btn s">अगले 3 केंद्रों से पूछें</div><div class="btn s">सरकारी अस्पताल देखें</div><div class="btn s">सस्ती ब्रांड देखें</div></div>
+</div>
+<div class="ft"><div class="btn s">रद्द करें</div></div>
+</div></div>
+<ul class="notes"><li>Poll <code>GET /api/holds/requests/{id}</code> every 3 s; first "yes" → status <code>held</code> → go to P12.</li><li>Row chips move पूछा → हाँ / नहीं है / रद्द.</li></ul></article>
+
+<article class="fr" id="p12"><div class="cap"><span>P12</span><h3>DK token</h3></div>
+<div class="ph"><div class="sc"><div class="sb"><span>9:41</span><span>4G</span></div>
+<div class="ab"><span class="t">आपकी दवा रुकी है</span><span class="say"><svg class="ic"><use href="#spk"/></svg>सुनें</span><span class="lg">हिं ▾</span></div>
+<div class="bd">
+<div class="tk"><span class="mt">काउंटर पर यह टोकन दिखाएँ</span><span class="c">DK-7K3P</span><span class="chip" style="justify-self:center"><svg class="ic" style="width:13px;height:13px"><use href="#clk"/></svg>1 घंटा 58 मिनट बचे</span></div>
+<div class="cd"><b>डेमो जन औषधि केंद्र</b><span class="mt">पता की पूरी लाइन, लखनऊ</span><div class="btn s"><svg class="ic"><use href="#ext"/></svg>रास्ता देखें</div></div>
+<div class="cd"><div class="tr"><span>पैंटोप्राज़ोल 40 mg × 2</span><span class="nw">₹26</span></div><div class="tr"><span>मेटफ़ॉर्मिन 500 mg × 1</span><span class="nw">₹11</span></div></div>
+<div class="nppa"><span>अपनी असली पर्ची साथ लाएँ</span></div>
+</div>
+<div class="ft"><div class="btn"><svg class="ic"><use href="#spk"/></svg>टोकन सुनें</div><div class="btn s r">रुकवाना रद्द करें</div></div>
+</div></div>
+<ul class="notes"><li><code>GET /api/holds/{token}</code>. Token chars avoid 0/O, 1/I, 5/S, 8/B. Read aloud from <code>voice_{lang}</code>, letter by letter ("डी के सात के तीन पी").</li><li>Expired: card greys out, "समय खत्म", button "फिर से रुकवाएँ".</li></ul></article>
+
+<article class="fr" id="p13"><div class="cap"><span>P13</span><h3>Savings and schemes</h3></div>
+<div class="ph"><div class="sc"><div class="sb"><span>9:41</span><span>4G</span></div>
+<div class="ab"><span>←</span><span class="t">आपकी बचत</span><span class="say"><svg class="ic"><use href="#spk"/></svg>सुनें</span><span class="lg">हिं ▾</span></div>
+<div class="bd">
+<div class="cd" style="background:#f1f3f7"><span class="mt">लिखी दवाएँ → सबसे सस्ता</span><b style="font-size:24px">₹255 → ₹131</b><span>₹124 बचत (49%)</span></div>
+<div class="cd"><div class="tr"><span>Pan 40</span><span class="nw">₹103 → ₹0</span></div><div class="tr"><span>Glycomet 500</span><span class="nw">₹32 → ₹11 *</span></div><div class="tr mt"><span>Thyronorm 50</span><span class="nw">₹120 · बदलें नहीं</span></div><span class="mt">* सरकारी अस्पताल में शायद मुफ़्त भी, ताक़त काउंटर पर पूछें (बचत में नहीं गिना)</span></div>
+<b>आपके लिए योजनाएँ</b>
+<div class="cd gr"><b>सरकारी अस्पताल: मुफ़्त दवा</b><span class="mt">पर्ची दिखाकर दवा खिड़की से लें</span></div>
+<div class="cd"><b>जन औषधि: वही दवा, कम दाम</b><span class="mt">Pan 40 सिर्फ़ ₹13 में</span></div>
+<div class="cd"><b>आयुष्मान कार्ड है?</b><span class="mt">छुट्टी के बाद 15 दिन की दवा इसमें मुफ़्त हो सकती है</span></div>
+</div>
+<div class="ft"><div class="btn s"><svg class="ic"><use href="#cp"/></svg>सारांश कॉपी करें</div></div>
+</div></div>
+<ul class="notes"><li>Scheme cards from <code>scheme_rules.csv</code> (NHM_FREE, NHM_FREE_HINT, PMBJP, PMJAY_MMJAA, NTEP, NACP, NPPA).</li><li>Amber hints never count in savings, so Glycomet counts at the Jan Aushadhi price (₹11), not ₹0; Pan 40 is free at the district hospital (exact match), so it counts as ₹0. Locked lines count at the prescribed price.</li><li>Sample prescription is the same on P4, P10, P12, P13, P14, S3 and W4: Pan 40, Glycomet 500, Thyronorm 50, one unread line, Inj PCT, USL.</li></ul></article>
+
+
+<article class="fr" id="p14"><div class="cap"><span>P14</span><h3>Voice mode</h3></div>
+<div class="ph"><div class="sc"><div class="sb"><span>9:41</span><span>4G</span></div>
+<div class="ab"><span>←</span><span class="t">बोलकर बताएँ</span><span class="lg">हिं ▾</span></div>
+<div class="bd" style="align-content:start">
+<div style="display:grid;justify-items:center;gap:8px;padding:14px 0"><div style="width:96px;height:96px;border-radius:50%;background:#14161b;color:#fff;display:grid;place-items:center"><svg class="ic l"><use href="#mic"/></svg></div><svg viewBox="0 0 160 30" width="160" height="30" aria-hidden="true"><g fill="#14161b"><rect x="0" y="12" width="6" height="6"/><rect x="12" y="6" width="6" height="18"/><rect x="24" y="0" width="6" height="30"/><rect x="36" y="8" width="6" height="14"/><rect x="48" y="3" width="6" height="24"/><rect x="60" y="10" width="6" height="10"/><rect x="72" y="5" width="6" height="20"/><rect x="84" y="0" width="6" height="30"/><rect x="96" y="9" width="6" height="12"/><rect x="108" y="4" width="6" height="22"/><rect x="120" y="11" width="6" height="8"/><rect x="132" y="6" width="6" height="18"/><rect x="144" y="12" width="6" height="6"/></g></svg><span class="mt">सुन रहे हैं… (हिंदी)</span></div>
+<div class="cd" style="background:#f1f3f7"><span class="mt">आपने कहा</span><span>"पैन चालीस और ग्लाइकोमेट पाँच सौ"</span></div>
+<div class="cd"><span class="mt">हमें मिला (लिखकर दिखा रहे हैं)</span><span>1. Pan 40 → नतीजा देखें</span><span>2. Glycomet 500 → नतीजा देखें</span></div>
+<div class="inset"><span class="mt">Spoken reply</span><span>"पैन चालीस जन औषधि केंद्र पर तेरह रुपये में मिलेगी…" <span class="chip">रोकें</span> <span class="chip">फिर से सुनें</span></span></div>
+</div>
+<div class="ft"><div class="tr"><div class="btn s" style="flex:1">लिखकर देखें</div><div class="btn s p" style="flex:1"><svg class="ic"><use href="#mic"/></svg>फिर बोलें</div></div></div>
+</div></div>
+<ul class="notes"><li>STT in the chosen language → <code>POST /api/search</code> per name heard; same matcher, so fuzzy names still go to P5. Voice never confirms a medicine on its own.</li><li>Also works for navigation: "पास की दुकान", "दवा रुकवाओ", "टोकन सुनाओ".</li><li>Replies spoken with TTS from <code>voice_{lang}</code> templates; on-screen text always shown with it.</li></ul></article>
+
+</div></div></section>
+
+<section class="band" id="store"><div class="wrap">
+<h2>/store: Kendra operator alert app</h2>
+<p class="lead">Opened on the second laptop as the demo Kendra. No signup: the secret URL plus store ID plus 4-digit PIN. Alerts loop a sound until someone answers, then speak the request aloud in the operator's language. Everything works in Hindi and English, by tap or by voice.</p>
+<div class="grid">
+
+<article class="fr" id="s1"><div class="cap"><span>S1</span><h3>Login</h3></div>
+<div class="ph"><div class="sc"><div class="sb"><span>/store/t/••••</span><span></span></div>
+<div class="ab"><span class="t">दवा-कवच केंद्र</span><span class="say"><svg class="ic"><use href="#spk"/></svg>सुनें</span><span class="lg">हिं ▾</span></div>
+<div class="bd">
+<span class="mt">स्टोर ID</span><div class="fld">LKO-01</div>
+<span class="mt">4 अंकों का PIN</span><div class="pin"><i>•</i><i>•</i><i>•</i><i></i></div>
+<div class="btn p">खोलें</div>
+<div class="inset"><span class="mt">Errors</span><span>401: जानकारी सही नहीं है</span><span>423: बहुत बार गलत PIN, 15 मिनट बाद कोशिश करें</span></div>
+<div class="inset"><span class="mt">First time (no PIN yet)</span><span>नया PIN बनाएँ · दोबारा डालें</span></div>
+</div>
+</div></div>
+<ul class="notes"><li><code>POST /api/store/login</code> {operator_token from URL, store_uid, pin} → 12 h cookie. Same error text whatever was wrong.</li><li>First-time view → <code>POST /api/store/pin</code>.</li><li>No mic on this screen: the PIN is never spoken or read aloud. Listen reads the labels only.</li></ul></article>
+
+<article class="fr" id="s2"><div class="cap"><span>S2</span><h3>Start shift</h3></div>
+<div class="ph"><div class="sc"><div class="sb"><span>/store</span><span></span></div>
+<div class="ab"><span class="t">LKO-01</span><span class="chip sim">Simulated</span><span class="lg">हिं ▾</span></div>
+<div class="bd" style="align-content:center;justify-items:center;text-align:center">
+<b style="font-size:18px">DavaKavach Demo Jan Aushadhi Kendra</b>
+<div class="btn p big" style="width:100%"><svg class="ic l"><use href="#bell"/></svg>शिफ़्ट शुरू करें<br><span style="font-size:13px;font-weight:400">(अलर्ट की आवाज़ चालू होगी)</span></div>
+<span class="mt">टैब खुला रखें, स्क्रीन बंद न होने दें</span>
+</div>
+</div></div>
+<ul class="notes"><li>Browsers block audio until a tap: this button unlocks it (sound, spoken alerts and mic) and requests a wake lock.</li><li>Operator picks a language here once; saved per store.</li></ul></article>
+
+<article class="fr wide" id="s3"><div class="cap"><span>S3</span><h3>Alerts board (the main store screen)</h3></div>
+<div class="lp"><div class="sc">
+<div class="ab"><span class="t">LKO-01 · Demo Kendra <span class="chip sim">Simulated</span></span><span class="chip rd"><svg class="ic" style="width:13px;height:13px"><use href="#bell"/></svg>आवाज़ चालू</span><span class="btn s">म्यूट 1 मिनट</span><span class="btn s">टोकन डालें</span><span class="say"><svg class="ic"><use href="#spk"/></svg>सुनें</span><span class="lg">हिं ▾</span></div>
+<div class="cols">
+<div class="alert"><div class="tr h"><b>नया अनुरोध</b><span class="nw">4:12 बचे</span></div>
+<div class="cd"><div class="tr"><span>पैंटोप्राज़ोल 40 mg गोली</span><b class="nw">× 2 पत्ते</b></div><div class="tr"><span>मेटफ़ॉर्मिन 500 mg गोली</span><b class="nw">× 1 पत्ता</b></div></div>
+<span class="mt">मरीज़ को असली पर्ची लानी होगी</span>
+<div class="inset"><span class="mt">Spoken after the chime</span><span>"नया अनुरोध: पैंटोप्राज़ोल चालीस, दो पत्ते; मेटफ़ॉर्मिन पाँच सौ, एक पत्ता। हाँ या नहीं बोलें।"</span><span><svg class="ic" style="width:14px;height:14px"><use href="#mic"/></svg> सुना: "हाँ" → 3 सेकंड में भेज रहे हैं <span class="chip">रद्द</span></span></div>
+<div class="tr"><div class="btn g" style="flex:1"><svg class="ic"><use href="#chk"/></svg>हाँ, दवा है</div><div class="btn r" style="flex:1"><svg class="ic"><use href="#x"/></svg>नहीं है</div></div></div>
+<div class="cd"><b>रुकी हुई दवाएँ (2)</b>
+<div class="tr"><span><b>DK-9WRH</b> · सेट्रिज़िन ×1</span><span class="nw mt">1:12 बचे</span></div>
+<div class="tr"><span><b>DK-4MQA</b> · एम्लोडिपिन ×1</span><span class="nw mt">0:41 बचे</span></div>
+<span class="mt">आज: 6 अनुरोध · 4 हाँ · 2 नहीं</span></div>
+</div></div></div>
+<ul class="notes"><li>Poll <code>GET /api/store/alerts</code> every 3 s; loop the sound while <code>pending</code> is non-empty. Several pending cards stack, oldest first.</li><li>Yes / No → <code>POST /api/store/reply</code>. Big buttons, readable from a metre away.</li><li>Voice reply: "हाँ"/"नहीं" (or the same word in the operator's language) starts a 3 s countdown with a cancel button, so a stray word never creates a hold.</li></ul></article>
+
+<article class="fr" id="s4"><div class="cap"><span>S4</span><h3>Reply results</h3></div>
+<div class="ph"><div class="sc"><div class="sb"><span>/store</span><span></span></div>
+<div class="ab"><span class="t">LKO-01</span></div>
+<div class="bd">
+<div class="cd gr"><b>होल्ड बना</b><span class="c" style="font:700 30px 'Space Grotesk'">DK-7K3P</span><span class="mt">2 घंटे तक रखें · मरीज़ को सूचना गई</span></div>
+<div class="cd gy"><b>दूसरे केंद्र ने पहले ले लिया</b><span class="mt">409 request_closed · कुछ नहीं करना</span></div>
+<div class="cd am"><b>कौन-सी दवा नहीं है?</b><span>☑ पैंटोप्राज़ोल 40 mg</span><span>☐ मेटफ़ॉर्मिन 500 mg</span><div class="btn s">भेजें</div></div>
+</div>
+</div></div>
+<ul class="notes"><li>"नहीं है" opens the missing-items pick (<code>missing_salt_keys</code>); each feeds the shortage count.</li></ul></article>
+
+<article class="fr" id="s5"><div class="cap"><span>S5</span><h3>Counter</h3></div>
+<div class="ph"><div class="sc"><div class="sb"><span>/store</span><span></span></div>
+<div class="ab"><span>←</span><span class="t">टोकन जाँचें</span></div>
+<div class="bd">
+<div class="tr"><div class="fld" style="font:700 22px 'Space Grotesk';color:#14161b;flex:1">DK-7K3P</div><div class="btn s"><svg class="ic"><use href="#mic"/></svg></div></div>
+<div class="cd gr"><span>पैंटोप्राज़ोल 40 mg × 2</span><span>मेटफ़ॉर्मिन 500 mg × 1</span><span class="mt">असली पर्ची देखें</span><div class="btn g">दवा दे दी</div></div>
+<b>स्टॉक नोट</b>
+<div class="tg"><span>पैंटोप्राज़ोल 40 mg</span><span class="sw on"></span></div>
+<div class="tg"><span>एम्लोडिपिन 5 mg</span><span class="sw"></span></div>
+</div>
+</div></div>
+<ul class="notes"><li><code>GET /api/store/holds/{token}</code> (this store only) → <code>…/collect</code>. Expired → 409, show "समय खत्म".</li><li>Stock toggles → <code>POST /api/store/stock</code>.</li><li>Token can be spoken ("डी के सात के तीन पी"); the matched card is read back before "दवा दे दी".</li></ul></article>
+
+<article class="fr" id="s6"><div class="cap"><span>S6</span><h3>Reply link confirm</h3></div>
+<div class="ph"><div class="sc"><div class="sb"><span>/s/r/…</span><span></span></div>
+<div class="ab"><span class="t">दवा-कवच</span></div>
+<div class="bd">
+<b>एक मरीज़ ने यह दवा रुकवाने को कहा है</b>
+<div class="cd"><span>पैंटोप्राज़ोल 40 mg × 2</span><span class="mt">3:50 बचे</span></div>
+<div class="btn g">हाँ, दवा है: पक्का करें</div>
+<div class="inset"><span class="mt">Expired / invalid</span><span>यह लिंक अब काम नहीं करता</span></div>
+</div>
+</div></div>
+<ul class="notes"><li>GET only shows; the button POSTs <code>/api/store/r</code>. Link-preview bots never trigger a hold.</li></ul></article>
+
+</div></div></section>
+
+<section class="band z" id="shortage"><div class="wrap">
+<h2>/shortage: where medicines run out</h2>
+<p class="lead">Desktop dashboard for district health officers, in Hindi and English with a spoken summary and voice search. Counts come only from Kendra "नहीं है" answers. The only Leaflet map in the product, with district centres (no Google coordinates).</p>
+<div class="grid">
+<article class="fr wide" id="d1"><div class="cap"><span>D1</span><h3>Shortage map</h3></div>
+<div class="lp"><div class="sc">
+<div class="ab"><span class="t">दवा की कमी · उत्तर प्रदेश</span><span class="tabs" style="width:auto"><i class="on">7 दिन</i><i>30 दिन</i></span><span class="fld" style="min-height:36px;padding:6px 10px">ज़िला: सभी ▾</span><span class="say"><svg class="ic"><use href="#spk"/></svg>सुनें</span><span class="lg">हिं ▾</span></div>
+<div style="padding:8px 14px 0"><span class="chip am">इसमें डेमो (simulated) डेटा भी है</span> <span class="mt">9 Dec 2026, 9:00 AM तक</span> <span class="chip"><svg class="ic" style="width:13px;height:13px"><use href="#spk"/></svg>आज का सारांश सुनें</span></div>
+<div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">
+<div class="map" aria-label="Map placeholder"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet"><path d="M40 120 Q80 60 160 70 Q240 40 300 90 Q370 110 360 170 Q340 240 260 250 Q170 270 110 230 Q40 200 40 120z" fill="#e9ebef" stroke="#9aa0ab"/><g fill="#c62828" fill-opacity=".35" stroke="#c62828"><circle cx="200" cy="140" r="30"/><circle cx="120" cy="120" r="14"/><circle cx="290" cy="170" r="20"/><circle cx="250" cy="100" r="10"/><circle cx="160" cy="210" r="12"/></g><text x="200" y="185" text-anchor="middle" font-size="13" fill="#14161b">लखनऊ 42</text><text x="370" y="290" text-anchor="end" font-size="13" fill="#626a78">Leaflet + OSM tiles</text></svg></div>
+<div style="display:grid;gap:14px;align-content:start">
+<b>सबसे ज़्यादा कमी</b>
+<div class="bars"><div class="bar"><span>मेटफ़ॉर्मिन 500</span><i style="width:100%"></i><span>19</span></div><div class="bar"><span>एम्लोडिपिन 5</span><i style="width:68%"></i><span>13</span></div><div class="bar"><span>पैंटोप्राज़ोल 40</span><i style="width:47%"></i><span>9</span></div><div class="bar"><span>अमॉक्सिसिलिन 500</span><i style="width:31%"></i><span>6</span></div></div>
+<b>रोज़ की रिपोर्ट (पिछले 7 दिन)</b>
+<svg viewBox="0 0 280 70" width="100%" height="70" aria-hidden="true"><g fill="#14161b"><rect x="0" y="45" width="30" height="25"/><rect x="40" y="35" width="30" height="35"/><rect x="80" y="50" width="30" height="20"/><rect x="120" y="25" width="30" height="45"/><rect x="160" y="30" width="30" height="40"/><rect x="200" y="15" width="30" height="55"/><rect x="240" y="5" width="30" height="65"/></g></svg>
+</div></div></div></div>
+<ul class="notes"><li><code>GET /api/shortage?days=7&amp;district=</code>. Bubble size = total reports per district; tap a bubble or pick a district → D2.</li><li>Banner shows while <code>includes_simulated</code> is true. No user data anywhere.</li><li>Hindi and English. Spoken summary: "इस हफ़्ते लखनऊ में बयालीस बार दवा नहीं मिली, सबसे ज़्यादा मेटफ़ॉर्मिन". Mic: "बाराबंकी में क्या कम है?" → sets the filter.</li></ul></article>
+
+<article class="fr wide" id="d2"><div class="cap"><span>D2</span><h3>District drill-down</h3></div>
+<div class="lp"><div class="sc">
+<div class="ab"><span>←</span><span class="t">लखनऊ · 7 दिन · 42 रिपोर्ट</span><span class="chip am">simulated</span></div>
+<div class="cols">
+<div class="cd"><b>दवाएँ</b><div class="tr"><span>मेटफ़ॉर्मिन 500 mg गोली</span><b>11</b></div><div class="tr"><span>एम्लोडिपिन 5 mg गोली</span><b>8</b></div><div class="tr"><span>पैंटोप्राज़ोल 40 mg गोली</span><b>6</b></div><div class="tr"><span>सेट्रिज़िन 10 mg गोली</span><b>4</b></div></div>
+<div class="cd"><b>रुझान</b><div class="img" style="height:120px">7-day line, this district vs UP average</div><span class="mt">ज़िला केंद्र: districts.centre</span></div>
+</div></div></div>
+<ul class="notes"><li>Same endpoint with <code>district</code>; table of top salts, small trend. Export = copy table.</li></ul></article>
+</div></div></section>
+
+<section class="band" id="whatsapp"><div class="wrap">
+<h2>WhatsApp bot: same answers, as chat</h2>
+<p class="lead">Second channel for people who won't install anything. The patient writes first, so every reply is a free service message inside the 24 h window. Numbered replies instead of buttons where possible. Same two languages as the app, by text and by voice note, both ways.</p>
+<div class="grid">
+
+<article class="fr" id="w1"><div class="cap"><span>W1</span><h3>Hello + language</h3></div>
+<div class="ph wa"><div class="sc"><div class="ab"><span class="t">दवा-कवच ✓</span></div><div class="ch">
+<div class="bu me">नमस्ते</div>
+<div class="bu">नमस्ते! Hello!<br>अपनी भाषा चुनें / Choose language:<br>1 हिंदी<br>2 English</div>
+<div class="bu me">1</div>
+<div class="bu">ठीक है! पर्ची की फ़ोटो भेजें, हम बताएँगे दवा कहाँ मुफ़्त या सस्ती मिलेगी।</div>
+</div><div class="wi">संदेश लिखें</div></div></div>
+<ul class="notes"><li>First message from a new number always gets the language menu (each in its own script). Choice is saved against <code>user_hash</code>.</li><li>Typing "भाषा" / "language" reopens it. All later replies (W2–W8) use the chosen language; frames below are drawn in Hindi.</li><li>The menu can be answered by a voice note too ("हिंदी" / "English") and the bot replies with text plus a voice note in that language from here on (see W9).</li></ul></article>
+
+<article class="fr" id="w2"><div class="cap"><span>W2</span><h3>Photo received</h3></div>
+<div class="ph wa"><div class="sc"><div class="ab"><span class="t">दवा-कवच ✓</span></div><div class="ch">
+<div class="bu me pic"><div class="img">पर्ची</div></div>
+<div class="bu">पर्ची मिल गई। पढ़ रहे हैं, लगभग 10 सेकंड…</div>
+</div><div class="wi">संदेश लिखें</div></div></div>
+<ul class="notes"><li>Webhook answers 200 within 5 s; the read runs in <code>after()</code> and the result is sent with the Cloud API.</li></ul></article>
+
+<article class="fr" id="w3"><div class="cap"><span>W3</span><h3>Bad photo</h3></div>
+<div class="ph wa"><div class="sc"><div class="ab"><span class="t">दवा-कवच ✓</span></div><div class="ch">
+<div class="bu me pic"><div class="img">धुंधली</div></div>
+<div class="bu">फ़ोटो धुंधली है। कृपया फिर से भेजें:<br>✓ पूरी पर्ची फ्रेम में<br>✓ रोशनी में<br>✓ हाथ स्थिर</div>
+</div><div class="wi">संदेश लिखें</div></div></div>
+<ul class="notes"><li>Same <code>image_check</code> message as P2.</li></ul></article>
+
+<article class="fr" id="w4"><div class="cap"><span>W4</span><h3>Results</h3></div>
+<div class="ph wa"><div class="sc"><div class="ab"><span class="t">दवा-कवच ✓</span></div><div class="ch">
+<div class="bu"><b>आपकी 6 दवाएँ</b><br><br>1. Pan 40 → पैंटोप्राज़ोल 40 mg<br>· ज़िला अस्पताल में मुफ़्त<br>· या जन औषधि पर ₹13<br><br>2. Glycomet 500 → मेटफ़ॉर्मिन 500 mg<br>· जन औषधि ₹11<br><br>3. Thyronorm 50 → बदलें नहीं, लिखा ब्रांड ही लें<br><br>4. ठीक से नहीं पढ़ी → नीचे देखें<br><br>5. Inj PCT → अस्पताल में दी गई<br><br>6. USL → पक्का नहीं, डॉक्टर से पूछें</div>
+<div class="bu">दवा 1 और 2 रुकवाने के लिए <b>1</b> भेजें<br>पास की दुकानें: <b>2</b> भेजें<span class="lb">पास के सरकारी अस्पताल</span></div>
+</div><div class="wi">संदेश लिखें</div></div></div>
+<ul class="notes"><li>One text per prescription built from the same <code>levels</code> object; Hindi templates only, never model text.</li><li>Stores sent as name + distance + Maps link.</li></ul></article>
+
+<article class="fr" id="w5"><div class="cap"><span>W5</span><h3>Symptom pick</h3></div>
+<div class="ph wa"><div class="sc"><div class="ab"><span class="t">दवा-कवच ✓</span></div><div class="ch">
+<div class="bu me pic"><div class="img">लिखावट</div></div>
+<div class="bu">दवा 3 ठीक से नहीं पढ़ पाए। यह दवा किस लिए है?<span class="lb">≡ चुनें</span></div>
+<div class="bu" style="font-size:13px">1 बुखार/दर्द · 2 गैस/पेट/उल्टी · 3 खाँसी/ज़ुकाम · 4 इन्फ़ेक्शन · 5 शुगर · 6 BP/दिल · 7 थायराइड · 8 मन/नींद · 9 त्वचा · 10 विटामिन · 11 महिला स्वास्थ्य · 12 पता नहीं</div>
+<div class="bu me">2</div>
+</div><div class="wi">संदेश लिखें</div></div></div>
+<ul class="notes"><li>WhatsApp list message (max 10 rows), so the numbered text is the fallback that holds all 12. Bot echoes the cropped line image back. A voice-note answer ("पेट की दवा") maps to a number and is echoed back before it counts.</li></ul></article>
+
+<article class="fr" id="w6"><div class="cap"><span>W6</span><h3>Locked + e-Sanjeevani</h3></div>
+<div class="ph wa"><div class="sc"><div class="ab"><span class="t">दवा-कवच ✓</span></div><div class="ch">
+<div class="bu">Thyronorm 50: यह दवा डॉक्टर से पूछे बिना न बदलें। लिखा हुआ ब्रांड ही लें।<br><br>सरकारी डॉक्टर से मुफ़्त बात करें (ई-संजीवनी):<br>esanjeevani.mohfw.gov.in<br><br>डॉक्टर को यह पढ़कर सुनाएँ: Thyronorm 50 mcg, रोज़ 1</div>
+</div><div class="wi">संदेश लिखें</div></div></div>
+<ul class="notes"><li>Plain text link (no deep link exists). Same triggers as P8.</li></ul></article>
+
+<article class="fr" id="w7"><div class="cap"><span>W7</span><h3>Hold → token</h3></div>
+<div class="ph wa"><div class="sc"><div class="ab"><span class="t">दवा-कवच ✓</span></div><div class="ch">
+<div class="bu me">1</div>
+<div class="bu">पास के 3 जन औषधि केंद्रों से पूछ रहे हैं (5 मिनट)…</div>
+<div class="bu"><b>दवा रुकी है ✓</b><br>टोकन: <b>DK-7K3P</b><br>पैंटोप्राज़ोल 40 mg × 1 · मेटफ़ॉर्मिन 500 mg × 1<br>2 घंटे तक · डेमो जन औषधि केंद्र, 2.0 km<br>अपनी असली पर्ची साथ लाएँ<span class="lb">रास्ता देखें</span></div>
+</div><div class="wi">संदेश लिखें</div></div></div>
+<ul class="notes"><li>Same hold API, 1 pack per item by default (reply "2 पत्ते" to change); the bot polls the request and sends the token. No answer → "अगले 3 केंद्र: 1 भेजें".</li></ul></article>
+
+<article class="fr" id="w8"><div class="cap"><span>W8</span><h3>Expiry reminder</h3></div>
+<div class="ph wa"><div class="sc"><div class="ab"><span class="t">दवा-कवच ✓</span></div><div class="ch">
+<div class="bu">याद दिला रहे हैं: टोकन DK-7K3P 30 मिनट में खत्म होगा।<br>रद्द करने के लिए <b>0</b> भेजें।</div>
+<div class="bu me">0</div>
+<div class="bu">दवा रुकवाना रद्द कर दिया।</div>
+</div><div class="wi">संदेश लिखें</div></div></div>
+<ul class="notes"><li>Still inside the 24 h window, so free-form; outside it a template would be needed.</li><li>Needs a scheduled send 30 min before <code>expires_at</code>; this is not in the backend contract yet.</li></ul></article>
+
+
+<article class="fr" id="w9"><div class="cap"><span>W9</span><h3>Voice notes in and out</h3></div>
+<div class="ph wa"><div class="sc"><div class="ab"><span class="t">दवा-कवच ✓</span></div><div class="ch">
+<div class="bu me"><svg class="ic" style="width:14px;height:14px"><use href="#mic"/></svg> ▶ ▂▅▇▃▆▂▅ 0:06</div>
+<div class="bu" style="font-size:13px">सुना: "मेरी माँ की शुगर की दवा ग्लाइकोमेट पाँच सौ"</div>
+<div class="bu">Glycomet 500 → मेटफ़ॉर्मिन 500 mg<br>· सरकारी अस्पताल में मुफ़्त (ताक़त काउंटर पर पूछें)<br>· जन औषधि ₹11<br>रुकवाने के लिए <b>1</b> भेजें या बोलें</div>
+<div class="bu"><svg class="ic" style="width:14px;height:14px"><use href="#spk"/></svg> ▶ ▂▅▇▃▆▂▅▇▃ 0:14</div>
+<div class="bu me"><svg class="ic" style="width:14px;height:14px"><use href="#mic"/></svg> ▶ ▂▅▃ 0:01 <span class="mt">"एक"</span></div>
+</div><div class="wi">संदेश लिखें</div></div></div>
+<ul class="notes"><li>Incoming audio → STT in the saved language → same <code>/api/search</code> matcher. The bot always echoes what it heard as text, so mistakes are visible.</li><li>Every reply is text + a voice note (TTS from <code>voice_{lang}</code> templates). Numbers can be spoken ("एक") or typed.</li><li>A fuzzy name from voice still goes to the symptom pick (W5), answerable by voice.</li></ul></article>
+
+</div></div></section>
+
+<section class="band z" id="components"><div class="wrap">
+<h2>Shared components (build these first)</h2>
+<p class="lead">Sixteen pieces cover every screen above. Each takes its text in the chosen language from the string files or the API (<code>text_{lang}</code>), never hard-coded copy.</p>
+<div class="cmp">
+<div><h3>AppHeader</h3><div class="ph2"><div class="tr"><b>दवा-कवच</b><span class="say"><svg class="ic"><use href="#spk"/></svg>सुनें</span><span class="lg">हिं ▾</span></div></div><span class="mt">title, back, labelled सुनें, language button</span></div>
+<div><h3>LanguagePicker</h3><div class="ph2"><div class="btn s" style="justify-content:space-between"><span>हिंदी</span><span class="chip gr">पढ़ें · सुनें · बोलें</span></div><div class="btn s" style="justify-content:space-between"><span>English</span><span class="chip gr">read · listen · speak</span></div></div><span class="mt">full screen (P0) or bottom sheet; same three abilities in every language</span></div>
+<div><h3>MedicineCard</h3><div class="ph2"><div class="cd gr"><div class="h">Pan 40 <span class="chip gr">सस्ता मिला</span></div><span class="mt">पैंटोप्राज़ोल 40 mg</span></div></div><span class="mt">line, status → edge colour + chip</span></div>
+<div><h3>StatusIcon + StatusChip</h3><div class="ph2"><div class="st"><span class="si gr"><svg class="ic"><use href="#chk"/></svg></span><span class="si rd"><svg class="ic"><use href="#lock"/></svg></span><span class="si am"><svg class="ic"><use href="#q"/></svg></span><span class="si gy"><svg class="ic"><use href="#hos"/></svg></span></div></div><span class="mt">patients see the picture (P4); chips stay for store/dashboard</span></div>
+<div style="display:none"><h3>StatusChip</h3><div class="ph2"><div style="display:flex;flex-wrap:wrap;gap:6px"><span class="chip gr">सस्ता मिला</span><span class="chip am">जाँच ज़रूरी</span><span class="chip rd">बदलें नहीं</span><span class="chip">अस्पताल में दी गई</span><span class="chip">पक्का नहीं</span></div></div><span class="mt">5 statuses, one colour each</span></div>
+<div><h3>LevelCard L1 / L2 / L3</h3><div class="ph2"><div class="cd gr"><div class="h"><span>1 · सरकारी</span><span class="chip gr">₹0</span></div></div><div class="cd am"><span>यूपी सरकारी सूची में शामिल</span></div></div><span class="mt">kind exact / salt_only_hint, hold button on L2 only</span></div>
+<div><h3>NppaStrip</h3><div class="ph2"><div class="nppa"><span>दुकान इससे ज़्यादा नहीं ले सकती: ₹112 (10 गोली)</span></div></div><span class="mt">ceiling per pack, folded on P6, shown open on locked P7</span></div>
+<div><h3>LockedBanner</h3><div class="ph2"><div class="cd rd"><b>बदलें नहीं</b><span class="mt">reason text</span></div></div><span class="mt">high_risk, banned_fdc, pediatric, schedule_x</span></div>
+<div><h3>ESanjeevaniCard</h3><div class="ph2"><div class="cd"><b>सरकारी डॉक्टर से मुफ़्त बात करें</b><div class="btn s">आगे बढ़ें</div></div></div><span class="mt">card or link variant</span></div>
+<div><h3>SchemeCard</h3><div class="ph2"><div class="cd"><b>PMBJP</b><span class="mt">message_hi</span></div></div><span class="mt">from scheme_rules.csv</span></div>
+<div><h3>StoreCard</h3><div class="ph2"><div class="cd"><div class="h">जन औषधि केंद्र <span class="mt">1.2 km</span></div><div class="btn s">रास्ता देखें</div></div></div><span class="mt">govt / kendra, stock badge, Simulated</span></div>
+<div><h3>TokenCard</h3><div class="ph2"><div class="tk"><span class="c" style="font-size:30px">DK-7K3P</span></div></div><span class="mt">active / expired / collected</span></div>
+<div><h3>Countdown</h3><div class="ph2"><span class="chip"><svg class="ic" style="width:13px;height:13px"><use href="#clk"/></svg>1 घंटा 58 मिनट</span></div><span class="mt">5 min ring (P11, S3) and 2 h chip (P12)</span></div>
+<div><h3>SymptomGrid</h3><div class="ph2"><div class="sy"><div>बुखार / दर्द</div><div>शुगर</div><div>पता नहीं</div></div></div><span class="mt">12 fixed tiles, no default</span></div>
+<div><h3>Mic / Listen</h3><div class="ph2"><div class="tr"><div class="btn s"><svg class="ic"><use href="#spk"/></svg>सुनें</div><div class="btn s"><svg class="ic"><use href="#mic"/></svg>बोलें</div></div></div><span class="mt">in every header; listen reads the screen, mic takes speech, both in the chosen language</span></div>
+<div><h3>VoiceSheet</h3><div class="ph2"><div class="cd" style="background:#f1f3f7"><span class="mt">आपने कहा</span><span>"पैन चालीस"</span></div><span class="chip">रोकें</span></div><span class="mt">listening wave, transcript echo, spoken reply with stop/replay (P14, S3, W9)</span></div>
+<div><h3>SimulatedBadge</h3><div class="ph2"><span class="chip sim">Simulated</span></div><span class="mt">every demo store and demo data</span></div>
+</div>
+</div></section>
+
+<footer class="band"><div class="wrap">Sources: backend contract (§3–8), display_rules.json, esanjeevani_handoff.json, scheme_rules.csv, project decisions up to 8 Dec 2026. Drawn 8 Dec 2026 for the on-site build; Hindi + English with full voice; rechecked 8 Dec, 2:40 PM IST; simplified for first-time phone users 8 Dec, 3:00 PM IST.</div></footer>
+</body>
+</html>

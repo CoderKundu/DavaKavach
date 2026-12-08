@@ -575,3 +575,62 @@ A running log of everything we do and decide. Newest entries at the bottom of ea
 - 🔴 gemini-4-hydrogen on Rx3: HTTP 503 "high demand" again (1 read, 2 attempts). Stopped as agreed, no loop. No Hydrogen vs Flash-Lite comparison yet.
 - 🟢 gemini-3.5-flash-lite on Rx5 (hospital), 2 reads, 7.2 s + 4.4 s, ~$0.002 total: model flagged all 4 STAT/IV lines given_in_clinic (Pan 40, Emeset 4, PCT 1 g, IVF RL) → "nothing to buy". Oflox OZ and Meftal Spas matched exactly (Schedule H). Ondem MD → symptom check, ondansetron 4 mg MD tablet. Pan D (tablet; DB has capsule only), USL (unsure), ORS → पक्का नहीं. Both reads agree. Same result as the hand transcription.
 - 🔧 Symptom icon label "गैस / एसिडिटी / पेट" now also says "उल्टी" so anti-emetics (Ondem) are findable by the patient.
+
+## 8 Dec 2026, 12:25 PM IST — Team GitHub repo
+- 📥 Kundu: make a GitHub repo and add teammates (majorpurp1e, PranjalPV) as collaborators.
+- 🟢 Kundu created private repo https://github.com/CoderKundu/DavaKavach and sent the invites themselves.
+- 🔧 Pushed the prep work to `main` (commit 827b1f0, 168 files): davakavach-db (sql, scripts, rules, checks, demo, data under 5 MB), davakavach-ai (prompt, harness, ground truth, images, results), davakavach-api, docs, this log. README + .gitignore added.
+- ⚠️ Kept out: secrets/.env, __pycache__, davakavach-db/sources/, bundle/dk_neon.zip, brands.csv and brands_pg.csv (~50 MB each). Teammates get `.env` and the data bundle from Kundu directly.
+
+## 8 Dec 2026, 12:25 PM IST — Kundu's own branch
+- 📥 Kundu: teammates work on the same repo, so make a separate branch for me.
+- 🟢 Created branch `kundu` from latest `main` (96c28b9, includes a teammate's Dec 8 docs commit) → https://github.com/CoderKundu/DavaKavach/tree/kundu
+
+## 8 Dec 2026, 12:33 PM IST — Backend branch for the teammate
+- 📥 Kundu: make a place for the backend that a teammate will work on.
+- 🟢 Created branch `backend` from latest `main` (96c28b9) → https://github.com/CoderKundu/DavaKavach/tree/backend. Teammate: `git clone -b backend https://github.com/CoderKundu/DavaKavach.git`.
+- 📌 First steps from the build plan (davakavach-api/backend-contract-and-build-plan.md §10): Next.js app + Vercel sin1 + env vars + lib/db.ts + /api/health, then mock routes by ~12:15 so frontend can build, then lib/errors + lib/rules, then the matcher.py port with the 17-read parity test.
+
+## 8 Dec 2026, 12:50 PM IST — Wireframes: structure proposal
+- 📥 Kundu: make wireframes of everything, but first say what structure they will follow.
+- 🔧 Read the API contract (§3–8), display_rules.json, esanjeevani_handoff.json, scheme_rules.csv. Proposed 29 screens: Patient PWA P1–P13, /store S1–S6, /shortage D1–D2, WhatsApp W1–W8, plus 14 shared components and a flow map.
+- 📌 Waiting for Kundu's OK on the structure and the format (recommended: one grayscale HTML artifact with phone frames, Hindi-first labels, API/rule notes per screen). Nothing drawn yet, nothing pushed.
+
+## 8 Dec 2026, 1:20 PM IST — Wireframes drawn
+- 📥 Kundu approved the structure and chose HTML wireframes.
+- 🟢 Published all 29 screens + flow map + 14 shared components: https://claude.ai/artifact/9wZBVKTae1w18wqwYrL3t4 (private to Kundu until shared). Copy: wireframes/davakavach-wireframes.html.
+- 📌 Hindi copy taken from display_rules.json, esanjeevani_handoff.json and scheme_rules.csv; medicine names, prices and stores in the frames are sample data. Not pushed to git.
+
+## 8 Dec 2026, 1:45 PM IST — Wireframes made multilingual
+- 📥 Kundu: the project is multilingual, edit the wireframes.
+- 🔧 Added P0 first-run language picker (हिंदी, English, अवधी, भोजपुरी, each in its own script, voice badge per language) and a language button in every patient header; WhatsApp W1 now opens with a 4-language menu remembered per number; /store and /shortage get a Hindi/English switch.
+- 🔧 New "Languages" section: same lines shown in all 4 languages, what changes vs never changes (names, mg, ₹, DK token, digits 0–9), safety fallback (untranslated safety text shows Hindi + English, never live machine translation), Urdu as a later option.
+- ⚠️ Awadhi and Bhojpuri text in the wireframes is a draft for a native speaker to check; voice for them is not confirmed. Rule files hold only en + hi today, so awa/bho columns are needed on site.
+- 🟢 Republished the same link (30 screens now) and updated wireframes/davakavach-wireframes.html. Not pushed to git.
+
+## 8 Dec 2026, 2:15 PM IST — Wireframes: full voice + text in all 4 languages
+- 📥 Kundu: multilingual means both reading and speaking, everywhere.
+- 🔧 All surfaces (app, /store, /shortage, WhatsApp) now read, listen and speak in Hindi, English, Awadhi, Bhojpuri. Removed the "Hindi/English only" limits and "voice later" badges.
+- 🔧 Patient: mic + listen + language in every header; new P14 voice mode (speak names or commands, transcript echoed, spoken reply); P5 symptom check answerable by voice (patient still taps the tile). P0 can detect language from speech.
+- 🔧 /store: requests spoken aloud after the chime; voice "हाँ/नहीं" with a 3 s cancel countdown; tokens can be spoken. /shortage: spoken summary + voice search. WhatsApp: new W9 voice notes in and out; every reply = text + voice note.
+- 📌 Safety: voice is never the only channel; spoken names go through the same matcher and symptom check. Voice provider still to confirm (Bhashini proposed). Awadhi/Bhojpuri copy still draft. 32 screens now; same link republished. Not pushed.
+
+## 8 Dec 2026, 2:12 PM IST — Wireframes: legend fix
+- 🐛 Kundu: "Simulated = demo store" legend chip was invisible (white text on white in dark mode; grey legend chips had no background either).
+- ✅ Gave legend chips fixed colours; checked in dark and light. Same link republished.
+
+## 8 Dec 2026, 2:18 PM IST — Wireframes: Hindi + English only
+- 📥 Kundu: keep Hindi and English only.
+- 🔧 Removed Awadhi and Bhojpuri from every screen (P0 picker, Languages section, WhatsApp W1/W9 menus and sample lines, notes, components). `lang=hi|en`. Full read + listen + speak stays for both languages on app, /store, /shortage, WhatsApp. Still 32 screens; same link republished. Not pushed.
+
+## 8 Dec 2026, 2:40 PM IST — Wireframes: full recheck
+- 📥 Kundu: recheck the wireframes properly.
+- 🔍 Checked all 32 frames at laptop and phone width, dark and light, against the backend contract and rule files.
+- 🐛 Fixed: savings maths broke the amber rule (Glycomet counted ₹0; now ₹11, totals ₹255 → ₹144); sample prescription differed between screens (now the same 6 lines on P4/P10/P12/P13/P14/S3/W4); NPPA ceiling (₹3.12) was below the prices shown (now ₹11.20); S3 showed the new request's token as already held (now DK-9WRH); S1 login had a mic (PIN must never be spoken, removed); P0 claimed audio autoplay (browsers block it); WhatsApp photo bubbles rendered as thin strips; store/shortage headers broke on phones; D1 banner in English; "7/30 दिन" wrapped; gendered "लाएगा/चाहता" text; StatusChip showed 4 of 5; AppHeader lacked mic/listen.
+- ⚠️ New gap for backend: W8 expiry reminder needs a scheduled send 30 min before expires_at; not in the contract yet.
+- 🟢 Same link republished. Not pushed.
+
+## 8 Dec 2026, 3:00 PM IST — Wireframes: simplified for poor to middle-class users
+- 📥 Kundu: is the UI understandable to normal people? Target users are poor to middle class; no complicated UI. Chose "simplify all 7 points".
+- 🔧 Patient screens: labelled "सुनें" button in every header (no bare icons), mic as labelled "बोलें" only where we ask something; P1 = camera only (+ "या बोलकर बताएँ"); child/hospital questions moved to P2 as big two-button questions; P4 = picture per status + one plain sentence + "आप ₹124 बचा सकते हैं"; P6 = one big best answer + one "या" option, brands and legal max price folded; prices per pack, not per tablet; P5 picture tiles; jargon removed (NPPA, DH/SDH, GST, GPS, होल्ड, Simulated → plain Hindi); one main button per screen. Simple-UI rules written at the top of the patient section.
+- 📌 Savings now ₹255 → ₹131 (Pan 40 free at district hospital counts ₹0; Glycomet amber counts at JA ₹11). Store app and shortage map unchanged (staff/officers). Suggest a 5-minute test with 3–4 real target users before the demo. Same link republished. Not pushed.
