@@ -39,12 +39,14 @@ Setup steps:
 | Store flow: 6 Gorakhpur Kendras mark a medicine "not in stock" | All 200. Gorakhpur went from 12/72 to 18/78 and the medicine appears in its panel |
 | Forged store cookie | 401 |
 
-## Known issues found in testing
+## Issues found in testing (fixed)
 
-1. The seed uses `cetirizine 10mg | tablet`, which is in `medicine_options` but not in `ja_products`. The
-   dashboard shows it, but a Kendra cannot report it: `/api/store/stock` returns 404. The Jan Aushadhi key
-   is `cetirizine hydrochloride 10mg | tablet`.
-2. `GET /api/shortage/district/<unknown name>` returns 200 with empty data instead of 404.
+1. The seed used `cetirizine 10mg | tablet`, which was in `medicine_options` but not in `ja_products`. The
+   dashboard showed it, but a Kendra could not report it: `/api/store/stock` returned 404.
+   **Fixed:** the seed now uses the Jan Aushadhi key, `cetirizine hydrochloride 10mg | tablet`. It also only
+   seeds medicines that are in both `medicine_options` and `ja_products`.
+2. `GET /api/shortage/district/<unknown name>` returned 200 with empty data.
+   **Fixed:** an unknown district now returns 404 `district_not_found`.
 
 ## Data left in the test database
 

@@ -8,6 +8,7 @@ export class ShortageError extends Error {
 
 const messages = {
   bad_request: ["Check the request.", "अनुरोध जाँचें।"],
+  district_not_found: ["No such district.", "यह ज़िला नहीं मिला।"],
   officer_auth_required: ["Sign in with the officer key.", "अधिकारी कुंजी से लॉग इन करें।"],
   officer_auth_failed: ["Wrong officer key.", "अधिकारी कुंजी गलत है।"],
   officer_locked: ["Too many wrong tries. Wait 15 minutes.", "बहुत बार गलत कुंजी। 15 मिनट रुकें।"],
