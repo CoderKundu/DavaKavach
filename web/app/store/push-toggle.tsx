@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Bell, BellOff } from "lucide-react";
 
 async function updateSubscription(method: "POST" | "DELETE", data: object) {
   const result = await fetch("/api/store/push", {
@@ -100,8 +101,9 @@ export default function PushToggle() {
   if (!publicKey && !enabled) return null;
   return <>
     <button className="secondary" disabled={busy} onClick={() => void toggle()}>
-      {enabled ? "Turn off phone notifications" : "Enable phone notifications"}
+      {enabled ? <BellOff size={18} aria-hidden="true" /> : <Bell size={18} aria-hidden="true" />}
+      {enabled ? "Turn off phone alerts · फ़ोन अलर्ट बंद" : "Phone alerts · फ़ोन अलर्ट"}
     </button>
-    {message && <span role="status">{message}</span>}
+    {message && <span className="status-text" role="status">{message}</span>}
   </>;
 }

@@ -1,12 +1,118 @@
 @import "tailwindcss";
 
+/*
+ * DavaKavach design tokens ("Sarkari trust, simplified").
+ * One brand colour (navy), one accent (saffron, decorative only), and one
+ * colour per meaning: free = green, generic/Jan Aushadhi = brand navy,
+ * warning = amber, locked/danger = red. Every text pair below is WCAG AA
+ * (>= 4.5:1) on its own background. The same tokens are plain CSS variables,
+ * so /store and /shortage (plain CSS) use them too: var(--color-brand-700).
+ */
+@theme {
+  --font-sans: var(--font-mukta), "Noto Sans Devanagari", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* Brand navy (government trust) */
+  --color-brand-50: #eef3fc;
+  --color-brand-100: #dce6f9;
+  --color-brand-200: #b9cdf3;
+  --color-brand-300: #8eaee9;
+  --color-brand-500: #2f62c7;
+  --color-brand-600: #1a4fb0;
+  --color-brand-700: #0b3d91;
+  --color-brand-800: #0a3277;
+  --color-brand-900: #082760;
+
+  /* Saffron accent: fills and stripes only, never body text on white */
+  --color-saffron-50: #fff6ea;
+  --color-saffron-100: #ffe9cc;
+  --color-saffron-300: #fbc47a;
+  --color-saffron-400: #f7a440;
+  --color-saffron-500: #f08c1a;
+  --color-saffron-700: #8a5300;
+
+  /* Neutrals */
+  --color-ink-900: #0e1726;
+  --color-ink-700: #334155;
+  --color-ink-600: #475569;
+  --color-ink-500: #5b6577;
+  --color-line: #e2e6ee;
+  --color-line-strong: #c9d0dc;
+  --color-surface: #f5f7fb;
+  --color-card: #ffffff;
+
+  /* Meaning colours */
+  --color-free-50: #eaf7ef;
+  --color-free-100: #cfeedb;
+  --color-free-200: #a7dcbc;
+  --color-free-600: #178a48;
+  --color-free-700: #12703a;
+  --color-free-800: #0d5a2e;
+  --color-warn-50: #fff7e6;
+  --color-warn-100: #feecc4;
+  --color-warn-200: #f7d58b;
+  --color-warn-500: #e8a317;
+  --color-warn-800: #7a4b00;
+  --color-danger-50: #fdedec;
+  --color-danger-100: #fbd9d6;
+  --color-danger-200: #f5b8b3;
+  --color-danger-700: #b42318;
+  --color-danger-800: #8e1b12;
+
+  --radius-card: 1.25rem;
+  --radius-control: 0.875rem;
+  --shadow-card: 0 1px 2px rgb(16 24 40 / 0.05), 0 1px 3px rgb(16 24 40 / 0.06);
+  --shadow-raised: 0 4px 16px rgb(11 61 145 / 0.10), 0 1px 3px rgb(16 24 40 / 0.08);
+}
+
 :root {
   color-scheme: light;
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 body {
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
-  background: #f8fafc;
-  color: #0f172a;
+  font-family: var(--font-sans);
+  font-size: 1.0625rem; /* 17px: larger base for low-vision and first-time readers */
+  line-height: 1.55;
+  background: var(--color-surface);
+  color: var(--color-ink-900);
   -webkit-tap-highlight-color: transparent;
+  font-feature-settings: "kern";
+}
+
+/* One focus style everywhere: visible on light and dark surfaces. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--color-brand-600);
+  outline-offset: 2px;
+  border-radius: 0.5rem;
+}
+
+::selection {
+  background: var(--color-brand-100);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Native <details> used for "more options": hide the default marker. */
+summary {
+  list-style: none;
+  cursor: pointer;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

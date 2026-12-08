@@ -1,5 +1,7 @@
 "use client";
 
+import { Check, LoaderCircle, Minus, X } from "lucide-react";
+
 export type StepState = "pending" | "in_progress" | "done" | "failed" | "skipped";
 
 export interface ProgressStepItem {
@@ -21,51 +23,55 @@ export default function RequestProgressChecklist({
   steps: ProgressStepItem[];
 }) {
   return (
-    <div className="rounded-2xl bg-slate-50 border border-slate-200 p-3.5 space-y-2.5">
-      <div className="text-xs font-bold text-slate-800">{title}</div>
-      <ol className="space-y-2">
+    <div className="rounded-card border border-line bg-white p-4 shadow-card" aria-live="polite">
+      <div className="mb-3 text-[15px] font-bold text-ink-900">{title}</div>
+      <ol className="space-y-3">
         {steps.map((step) => {
           const icon =
             step.status === "done" ? (
-              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white text-[11px] font-bold">
-                ✓
+              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-free-700 text-white">
+                <Check size={16} strokeWidth={3} aria-hidden="true" />
               </span>
             ) : step.status === "in_progress" ? (
-              <span className="relative flex h-5 w-5 shrink-0 items-center justify-center">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal-400 opacity-60" />
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-teal-700" />
+              <span className="relative grid h-7 w-7 shrink-0 place-items-center">
+                <span className="absolute inset-0 animate-ping rounded-full bg-brand-200 opacity-70" />
+                <span className="relative grid h-7 w-7 place-items-center rounded-full bg-brand-700 text-white">
+                  <LoaderCircle size={16} className="animate-spin" aria-hidden="true" />
+                </span>
               </span>
             ) : step.status === "failed" ? (
-              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-700 border border-rose-300 text-[11px] font-bold">
-                ✕
+              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-danger-100 text-danger-700">
+                <X size={16} strokeWidth={3} aria-hidden="true" />
               </span>
             ) : step.status === "skipped" ? (
-              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-slate-200 text-slate-500 text-[11px] font-bold">
-                –
+              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-ink-900/[0.06] text-ink-500">
+                <Minus size={16} strokeWidth={3} aria-hidden="true" />
               </span>
             ) : (
-              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 border-slate-300 bg-white" />
+              <span className="h-7 w-7 shrink-0 rounded-full border-2 border-line-strong bg-white" />
             );
 
           const textColor =
             step.status === "done"
-              ? "text-emerald-900 font-medium"
+              ? "text-ink-700"
               : step.status === "in_progress"
-              ? "text-teal-950 font-bold"
+              ? "text-ink-900 font-bold"
               : step.status === "failed"
-              ? "text-rose-800"
-              : "text-slate-500";
+              ? "text-danger-800 font-semibold"
+              : "text-ink-500";
 
           return (
-            <li key={step.id} className="flex items-start gap-2.5 text-xs">
+            <li key={step.id} className="flex items-start gap-3 text-[15px]">
               {icon}
               <div className="min-w-0 flex-1 pt-0.5">
-                <div className={`leading-snug ${textColor}`}>{step.label}</div>
-                {step.detail && (
-                  <div className="text-[11px] text-slate-500 mt-0.5">
-                    {step.detail}
-                  </div>
-                )}
+                <div className={`leading-snug ${textColor}`}>
+                  {step.label}
+                  <span className="sr-only">
+                    {" "}
+                    ({step.status === "done" ? "done" : step.status === "in_progress" ? "in progress" : step.status})
+                  </span>
+                </div>
+                {step.detail && <div className="mt-0.5 text-sm text-ink-500">{step.detail}</div>}
               </div>
             </li>
           );

@@ -2,6 +2,37 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import {
+  Camera,
+  ChevronRight,
+  CircleCheck,
+  Clock,
+  History,
+  Hospital,
+  Mic,
+  Navigation,
+  Pill,
+  Search,
+  ShieldCheck,
+  Store,
+  Tablets,
+  Ticket,
+} from "lucide-react";
+import {
+  AppBar,
+  Badge,
+  Button,
+  ButtonLink,
+  Card,
+  Content,
+  IconTile,
+  ListenButton,
+  Notice,
+  Screen,
+  SectionTitle,
+  Spinner,
+  cx,
+} from "@/components/ui";
 import type {
   HoldTokenCard,
   PatientHoldRequestView,
@@ -27,25 +58,13 @@ function formatExpiryTime(iso: string, lang: Lang): string {
   }
 }
 
-function speakText(text: string, lang: Lang) {
-  if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
-  try {
-    window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = lang === "hi" ? "hi-IN" : "en-IN";
-    utter.rate = 0.95;
-    window.speechSynthesis.speak(utter);
-  } catch {
-    // ignore speech synthesis errors on unsupported browsers
-  }
-}
-
 export default function PatientHome() {
   const [lang, switchLang] = useLang("hi");
   const [activeHold, setActiveHold] = useState<PatientHoldRequestView | null>(
     null
   );
   const [cancelling, setCancelling] = useState(false);
+  const [confirmCancel, setConfirmCancel] = useState(false);
   const [cancelError, setCancelError] = useState<string | null>(null);
 
   // Manual token lookup ("मेरा टोकन / My Token")
@@ -149,6 +168,7 @@ export default function PatientHome() {
       }
       window.localStorage.removeItem(ACTIVE_HOLD_STORAGE_KEY);
       setActiveHold(null);
+      setConfirmCancel(false);
     } catch (error) {
       setCancelError((error instanceof Error && error.message) || (lang === "hi"
         ? "होल्ड रद्द नहीं हुआ। फिर से कोशिश करें।"
@@ -202,404 +222,324 @@ export default function PatientHome() {
     (t) => t.status === "offering"
   );
 
-  const heroVoiceText = hi
-    ? "दवा-कवच में आपका स्वागत है। पर्ची की फ़ोटो लें या बोलकर दवा का नाम बताएँ। हम बताएँगे कि दवा कहाँ मुफ़्त या सस्ती मिलेगी।"
-    : "Welcome to DavaKavach. Take a photo of your prescription or speak your medicine name. We will show you where to get it free or at a lower price.";
+  const heroVoice = {
+    hi: "दवा-कवच में आपका स्वागत है। पर्ची की फ़ोटो लें या बोलकर दवा का नाम बताएँ। हम बताएँगे कि दवा कहाँ मुफ़्त या सस्ती मिलेगी।",
+    en: "Welcome to DavaKavach. Take a photo of your prescription or speak your medicine name. We will show you where to get it free or at a lower price.",
+  };
+
+  const held = activeHold?.status === "held" ? activeHold.hold : null;
 
   return (
-    <main className="min-h-dvh bg-slate-50 text-slate-900 flex flex-col">
-      {/* Top Bar */}
-      <header className="sticky top-0 z-20 bg-white/95 backdrop-blur border-b border-slate-200">
-        <div className="mx-auto max-w-md px-4 py-3 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2 min-w-0">
-            <span
-              aria-hidden="true"
-              className="w-9 h-9 rounded-xl bg-teal-700 text-white grid place-items-center text-lg font-bold shrink-0"
-            >
-              द
-            </span>
-            <div className="leading-tight truncate">
-              <div className="font-bold text-base text-slate-900 truncate">
-                {hi ? "दवा-कवच" : "DavaKavach"}
-              </div>
-              <div className="text-[11px] text-slate-500 truncate">
-                {hi ? "सस्ती और मुफ़्त दवा खोजें" : "Free & Affordable Medicines"}
-              </div>
-            </div>
-          </div>
+    <Screen>
+      <AppBar listen={heroVoice} />
 
-          <div className="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={() => speakText(heroVoiceText, lang)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 active:scale-95 hover:bg-slate-50"
-              aria-label={hi ? "सुनें" : "Listen"}
-            >
-              <span aria-hidden="true">🔊</span>
-              <span>{hi ? "सुनें" : "Listen"}</span>
-            </button>
-
-            <div
-              className="inline-flex rounded-full border border-slate-300 bg-slate-100 p-0.5 text-xs font-semibold"
-              role="group"
-              aria-label="Language"
-            >
-              <button
-                type="button"
-                onClick={() => switchLang("hi")}
-                className={`rounded-full px-2.5 py-1 transition ${
-                  hi ? "bg-teal-700 text-white shadow-xs" : "text-slate-700"
-                }`}
-              >
-                हिंदी
-              </button>
-              <button
-                type="button"
-                onClick={() => switchLang("en")}
-                className={`rounded-full px-2.5 py-1 transition ${
-                  !hi ? "bg-teal-700 text-white shadow-xs" : "text-slate-700"
-                }`}
-              >
-                EN
-              </button>
-            </div>
-          </div>
-        </div>
-      </header>
-
-      {/* Main Content */}
-      <div className="mx-auto w-full max-w-md flex-1 px-4 py-5 space-y-5">
-        {/* Active Hold Token Banner (when returning patient has an active hold or live search) */}
-        {activeHold?.status === "held" && activeHold.hold && (
-          <section
-            aria-label={hi ? "आपका सक्रिय टोकन" : "Your active token"}
-            className="rounded-2xl border-2 border-emerald-600 bg-emerald-50 p-4 space-y-3 shadow-xs"
+      <Content>
+        {/* Returning patient: medicine already kept aside */}
+        {held && (
+          <Card
+            tone="free"
+            className="overflow-hidden p-0"
+            aria-label={hi ? "आपका टोकन" : "Your token"}
           >
-            <div className="flex items-start justify-between gap-2">
-              <div>
-                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-700 text-white px-2.5 py-0.5 text-xs font-semibold">
-                  ✓ {hi ? "दवा अलग रखी गई है" : "Medicine Reserved"}
-                </span>
-                <p className="mt-1 text-xs text-emerald-900">
-                  {hi
-                    ? `काउंटर पर यह टोकन दिखाएँ (मान्य: ${formatExpiryTime(activeHold.hold.expires_at, lang)} तक)`
-                    : `Show this token at the counter (valid until ${formatExpiryTime(activeHold.hold.expires_at, lang)})`}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() =>
-                  speakText(
-                    hi
-                      ? activeHold.hold!.voice_hi
-                      : `Your medicine is reserved at ${activeHold.hold!.store.name}. Your token is ${activeHold.hold!.token.split("").join(" ")}.`,
-                    lang
-                  )
+            <div className="flex items-center justify-between gap-2 bg-free-700 px-4 py-2.5 text-white">
+              <span className="flex items-center gap-2 font-bold">
+                <CircleCheck size={20} aria-hidden="true" />
+                {hi ? "दवा आपके लिए रखी है" : "Your medicine is kept aside"}
+              </span>
+              <ListenButton
+                variant="icon"
+                lang={lang}
+                text={
+                  hi
+                    ? held.voice_hi
+                    : `Your medicine is reserved at ${held.store.name}. Your token is ${held.token.split("").join(" ")}.`
                 }
-                className="shrink-0 rounded-full bg-white border border-emerald-300 px-3 py-1 text-xs font-semibold text-emerald-900 active:scale-95"
-              >
-                🔊 {hi ? "सुनें" : "Listen"}
-              </button>
+              />
             </div>
+            <div className="space-y-4 p-4">
+              <div className="rounded-2xl border-2 border-dashed border-free-200 bg-white px-4 py-3 text-center">
+                <div className="text-[15px] text-ink-600">
+                  {hi ? "काउंटर पर यह टोकन दिखाएँ" : "Show this token at the counter"}
+                </div>
+                <div className="font-mono text-4xl font-extrabold tracking-[0.12em] text-ink-900">
+                  {held.token}
+                </div>
+                <div className="mt-1 inline-flex items-center gap-1.5 text-[15px] font-semibold text-free-800">
+                  <Clock size={16} aria-hidden="true" />
+                  {hi
+                    ? `${formatExpiryTime(held.expires_at, lang)} तक`
+                    : `Until ${formatExpiryTime(held.expires_at, lang)}`}
+                </div>
+              </div>
 
-            <div className="rounded-xl bg-white border border-dashed border-emerald-600 py-3 px-4 text-center">
-              <div className="text-3xl font-extrabold tracking-widest text-emerald-900 font-mono">
-                {activeHold.hold.token}
+              <div className="flex items-start gap-3">
+                <IconTile icon={Store} tone="free" size="sm" />
+                <div className="min-w-0">
+                  <div className="font-bold text-ink-900">{held.store.name}</div>
+                  {held.store.address && (
+                    <div className="text-[15px] text-ink-600">{held.store.address}</div>
+                  )}
+                </div>
               </div>
-              <div className="mt-1 text-sm font-bold text-slate-900">
-                {activeHold.hold.store.name}
-              </div>
-              {activeHold.hold.store.address && (
-                <div className="text-xs text-slate-600">
-                  {activeHold.hold.store.address}
+
+              {held.items.length > 0 && (
+                <ul className="divide-y divide-free-100 rounded-2xl bg-white px-3.5 text-[15px]">
+                  {held.items.map((it) => (
+                    <li
+                      key={`${it.drug_code}-${it.salt_key}`}
+                      className="flex items-center justify-between gap-3 py-2.5"
+                    >
+                      <span className="min-w-0 truncate font-medium text-ink-900">
+                        {it.generic_name}{" "}
+                        <span className="text-ink-500">× {it.qty_packs}</span>
+                      </span>
+                      {it.mrp != null && (
+                        <span className="tabular shrink-0 font-bold">₹{it.mrp}</span>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              {confirmCancel ? (
+                <div className="space-y-2 rounded-2xl bg-white p-3">
+                  <p className="text-[15px] font-semibold text-ink-900">
+                    {hi ? "क्या टोकन रद्द करें? दवा दुकान पर वापस चली जाएगी।" : "Cancel this token? The store will put the medicine back."}
+                  </p>
+                  <div className="flex gap-2">
+                    <Button variant="danger" className="flex-1" loading={cancelling} onClick={handleCancelHold}>
+                      {hi ? "हाँ, रद्द करें" : "Yes, cancel"}
+                    </Button>
+                    <Button variant="secondary" className="flex-1" onClick={() => setConfirmCancel(false)}>
+                      {hi ? "नहीं" : "No"}
+                    </Button>
+                  </div>
+                </div>
+              ) : (
+                <div className="flex gap-2">
+                  <ButtonLink
+                    href={held.store.directions_url}
+                    external
+                    variant="success"
+                    icon={Navigation}
+                    className="flex-1"
+                  >
+                    {hi ? "रास्ता देखें" : "Directions"}
+                  </ButtonLink>
+                  <Button variant="secondary" onClick={() => setConfirmCancel(true)}>
+                    {hi ? "रद्द करें" : "Cancel"}
+                  </Button>
                 </div>
               )}
             </div>
-
-            {activeHold.hold.items.length > 0 && (
-              <ul className="text-xs text-emerald-950 space-y-1">
-                {activeHold.hold.items.map((it) => (
-                  <li
-                    key={`${it.drug_code}-${it.salt_key}`}
-                    className="flex items-center justify-between gap-2"
-                  >
-                    <span className="font-medium truncate">
-                      • {it.generic_name} × {it.qty_packs}
-                    </span>
-                    {it.mrp != null && (
-                      <span className="font-semibold shrink-0">₹{it.mrp}</span>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            )}
-
-            <div className="flex items-center gap-2 pt-1">
-              <a
-                href={activeHold.hold.store.directions_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex-1 text-center rounded-xl bg-emerald-700 text-white py-2.5 px-3 text-sm font-bold active:scale-[0.99]"
-              >
-                📍 {hi ? "दुकान का रास्ता देखें" : "Open Directions"}
-              </a>
-              <button
-                type="button"
-                disabled={cancelling}
-                onClick={handleCancelHold}
-                className="rounded-xl border border-emerald-300 bg-white px-3 py-2.5 text-xs font-semibold text-slate-700 disabled:opacity-50"
-              >
-                {cancelling
-                  ? "..."
-                  : hi
-                    ? "रद्द करें"
-                    : "Cancel"}
-              </button>
-            </div>
-          </section>
+          </Card>
         )}
 
+        {/* Live search: waiting for a store to answer */}
         {activeHold?.status === "waiting" && (
-          <section
-            aria-label={hi ? "दुकान से पुष्टि हो रही है" : "Checking nearby stores"}
-            className="rounded-2xl border-2 border-amber-500 bg-amber-50 p-4 space-y-2.5"
-          >
-            <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-2 text-sm font-bold text-amber-950">
-                <span className="w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse" />
-                {hi
-                  ? "पास की दुकान से दवा की जाँच हो रही है…"
-                  : "Checking stock at nearby stores…"}
+          <Card tone="warn" aria-live="polite" aria-label={hi ? "दुकान से पूछ रहे हैं" : "Asking nearby stores"}>
+            <div className="flex items-start gap-3">
+              <span className="relative mt-1.5 flex h-3 w-3 shrink-0">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-warn-500 opacity-70" />
+                <span className="relative inline-flex h-3 w-3 rounded-full bg-warn-500" />
               </span>
-              <button
-                type="button"
-                disabled={cancelling}
-                onClick={handleCancelHold}
-                className="text-xs font-semibold text-amber-900 underline"
-              >
-                {hi ? "रोकें" : "Cancel"}
-              </button>
+              <div className="min-w-0 flex-1">
+                <div className="font-bold text-warn-800">
+                  {hi ? "पास की दुकान से पूछ रहे हैं…" : "Asking nearby stores…"}
+                </div>
+                {currentOffering && (
+                  <p className="text-[15px] text-warn-800">
+                    {hi
+                      ? `अभी: ${currentOffering.name}${currentOffering.seconds_left != null ? ` (${currentOffering.seconds_left} सेकंड)` : ""}`
+                      : `Now: ${currentOffering.name}${currentOffering.seconds_left != null ? ` (${currentOffering.seconds_left}s)` : ""}`}
+                  </p>
+                )}
+              </div>
+              <Button variant="ghost" size="sm" loading={cancelling} onClick={handleCancelHold} className="-mr-2 -mt-1.5 text-warn-800 hover:bg-warn-100">
+                {hi ? "रोकें" : "Stop"}
+              </Button>
             </div>
-            {currentOffering && (
-              <p className="text-xs text-amber-900">
-                {hi
-                  ? `अभी पूछ रहे हैं: ${currentOffering.name}${currentOffering.seconds_left != null ? ` (${currentOffering.seconds_left} सेकंड)` : ""}`
-                  : `Asking now: ${currentOffering.name}${currentOffering.seconds_left != null ? ` (${currentOffering.seconds_left}s left)` : ""}`}
-              </p>
-            )}
-          </section>
+          </Card>
         )}
 
-        {activeHold && cancelError && <p role="alert" className="text-sm text-rose-900">{cancelError}</p>}
+        {activeHold && cancelError && <Notice tone="danger">{cancelError}</Notice>}
 
-        {/* Simple, Human Headline */}
-        <section className="space-y-2 pt-1">
-          <h1 className="text-2xl font-extrabold leading-snug text-slate-900">
-            {hi ? (
-              <>
-                पर्ची की फ़ोटो लें।
-                <br />
-                हम बताएँगे दवा कहाँ मुफ़्त या सस्ती मिलेगी।
-              </>
-            ) : (
-              <>
-                Take a photo of your prescription.
-                <br />
-                We&apos;ll show where it&apos;s free or cheaper.
-              </>
-            )}
+        {/* Headline */}
+        <section className="space-y-2 px-1 pt-1">
+          <h1 className="text-[28px] font-extrabold leading-[1.2] tracking-tight text-ink-900">
+            {hi ? "दवा मुफ़्त या सस्ती कहाँ मिलेगी?" : "Where can you get your medicine free or cheaper?"}
           </h1>
-          <p className="text-sm text-slate-600">
+          <p className="text-ink-600">
             {hi
-              ? "उत्तर प्रदेश के सरकारी अस्पतालों (मुफ़्त) और जन औषधि केंद्रों में सही दवा खोजें।"
-              : "Check free Uttar Pradesh government hospital medicines and affordable Jan Aushadhi Kendras near you."}
+              ? "पर्ची की फ़ोटो लें। हम सरकारी अस्पताल और जन औषधि केंद्र में वही दवा खोजेंगे।"
+              : "Take a photo of your prescription. We find the same medicine at government hospitals and Jan Aushadhi Kendras."}
           </p>
         </section>
 
-        {/* Primary Action Cards — Big, Thumb-Friendly */}
-        <section className="grid gap-3.5" aria-label={hi ? "शुरू करें" : "Get started"}>
-          <Link
-            href="/scan"
-            className="group relative flex flex-col items-center justify-center text-center gap-2 rounded-3xl bg-teal-700 hover:bg-teal-800 text-white px-6 py-8 shadow-sm transition active:scale-[0.99]"
-          >
-            <span
-              aria-hidden="true"
-              className="w-16 h-16 rounded-2xl bg-white/15 grid place-items-center text-3xl"
-            >
-              📷
+        {/* The one main action */}
+        <Link
+          href="/scan"
+          className="group flex items-center gap-4 rounded-card bg-brand-700 p-5 text-white shadow-raised transition hover:bg-brand-800 active:scale-[0.99]"
+        >
+          <IconTile icon={Camera} tone="inverse" size="lg" />
+          <span className="min-w-0 flex-1">
+            <span className="block text-xl font-extrabold leading-tight">
+              {hi ? "पर्ची की फ़ोटो लें" : "Take a photo"}
             </span>
-            <span className="text-xl font-extrabold tracking-tight">
-              {hi ? "पर्ची या दवा की फ़ोटो लें" : "Take Photo of Prescription"}
+            <span className="mt-0.5 block text-[15px] text-brand-100">
+              {hi ? "डॉक्टर की पर्ची या दवा का पत्ता" : "Prescription or medicine strip"}
             </span>
-            <span className="text-xs text-teal-100 max-w-xs">
-              {hi
-                ? "डॉक्टर की पर्ची या दवा का पत्ता स्कैन करें — नाम छुपाने का पर्दा साथ है"
-                : "Scan a prescription or medicine strip — built-in privacy cover hides your name"}
-            </span>
-          </Link>
+          </span>
+          <ChevronRight size={26} aria-hidden="true" className="shrink-0 opacity-80 transition group-hover:translate-x-0.5" />
+        </Link>
 
-          <Link
-            href="/voice"
-            className="flex items-center justify-between gap-3 rounded-2xl bg-white border-2 border-slate-900 hover:bg-slate-50 text-slate-900 px-5 py-4 shadow-2xs transition active:scale-[0.99]"
-          >
-            <div className="flex items-center gap-3.5 min-w-0">
-              <span
-                aria-hidden="true"
-                className="w-12 h-12 rounded-xl bg-teal-50 text-teal-800 grid place-items-center text-2xl shrink-0"
-              >
-                🎤
-              </span>
-              <div className="min-w-0">
-                <div className="text-base font-bold leading-tight">
-                  {hi ? "बोलकर या लिखकर बताएँ" : "Speak or Type Medicine"}
-                </div>
-                <div className="text-xs text-slate-600 mt-0.5">
-                  {hi
-                    ? "हिंदी, भोजपुरी, अवधी या अंग्रेज़ी में बोलें"
-                    : "Speak or type in Hindi, Hinglish, or English"}
-                </div>
-              </div>
-            </div>
-            <span aria-hidden="true" className="text-xl font-bold text-slate-400">
-              →
+        <Link
+          href="/voice"
+          className="group flex items-center gap-4 rounded-card border border-line bg-white p-4 shadow-card transition hover:border-brand-200 active:scale-[0.99]"
+        >
+          <IconTile icon={Mic} tone="brand" />
+          <span className="min-w-0 flex-1">
+            <span className="block text-lg font-bold leading-tight text-ink-900">
+              {hi ? "बोलकर या लिखकर बताएँ" : "Speak or type the name"}
             </span>
-          </Link>
-        </section>
+            <span className="mt-0.5 block text-[15px] text-ink-600">
+              {hi ? "हिंदी या अंग्रेज़ी में" : "In Hindi or English"}
+            </span>
+          </span>
+          <ChevronRight size={22} aria-hidden="true" className="shrink-0 text-ink-500" />
+        </Link>
 
-        {/* Secondary Quick Links: My Token */}
-        <div className="flex flex-wrap items-center justify-between gap-3 text-sm pt-1">
+        {/* Smaller ways back in */}
+        <div className="grid grid-cols-2 gap-3">
           <Link
-            href="/scan"
-            className="text-teal-800 font-semibold underline underline-offset-4"
+            href="/pickup"
+            className="flex min-h-14 items-center gap-2.5 rounded-2xl border border-line bg-white px-3.5 py-3 font-semibold text-ink-900 shadow-card hover:border-brand-200"
           >
-            {hi ? "फ़ोन से फ़ोटो चुनें" : "Choose photo from phone"}
-          </Link>
-          <Link href="/pickup" className="text-teal-800 font-semibold underline underline-offset-4">
-            {hi ? "मेरी दवा की खोजें" : "My pharmacy pickups"}
+            <History size={20} className="shrink-0 text-brand-700" aria-hidden="true" />
+            <span className="leading-tight">{hi ? "मेरी खोजें" : "My searches"}</span>
           </Link>
           <button
             type="button"
+            aria-expanded={showTokenLookup}
             onClick={() => {
               setShowTokenLookup((v) => !v);
               setLookupError(null);
             }}
-            className="text-slate-700 font-semibold underline underline-offset-4"
+            className={cx(
+              "flex min-h-14 items-center gap-2.5 rounded-2xl border bg-white px-3.5 py-3 text-left font-semibold text-ink-900 shadow-card hover:border-brand-200",
+              showTokenLookup ? "border-brand-300" : "border-line"
+            )}
           >
-            {hi ? "पुराना टोकन देखें" : "Check a legacy token"}
+            <Ticket size={20} className="shrink-0 text-brand-700" aria-hidden="true" />
+            <span className="leading-tight">{hi ? "टोकन से खोजें" : "Find my token"}</span>
           </button>
         </div>
 
-        {/* Optional Token Lookup Drawer */}
         {showTokenLookup && (
-          <section className="rounded-2xl bg-white border border-slate-200 p-4 space-y-3 shadow-2xs">
+          <Card className="space-y-3">
             <form onSubmit={handleLookupToken} className="flex gap-2">
+              <label className="sr-only" htmlFor="token-q">
+                {hi ? "टोकन" : "Token"}
+              </label>
               <input
+                id="token-q"
                 type="text"
+                inputMode="text"
+                autoCapitalize="characters"
+                autoComplete="off"
                 value={tokenQuery}
                 onChange={(e) => setTokenQuery(e.target.value)}
-                placeholder={hi ? "जैसे: DK-7K3P" : "e.g. DK-7K3P"}
-                className="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono uppercase focus:outline-none focus:border-teal-700"
+                placeholder="DK-7K3P"
+                className="min-h-12 min-w-0 flex-1 rounded-control border-2 border-line-strong bg-white px-3.5 font-mono text-lg uppercase tracking-wider placeholder:text-ink-500 focus:border-brand-600 focus:outline-none"
               />
-              <button
-                type="submit"
-                disabled={lookupLoading}
-                className="rounded-xl bg-slate-900 text-white px-4 py-2 text-sm font-bold disabled:opacity-50"
-              >
-                {lookupLoading ? "..." : hi ? "खोजें" : "Find"}
-              </button>
+              <Button type="submit" icon={Search} loading={lookupLoading}>
+                {hi ? "खोजें" : "Find"}
+              </Button>
             </form>
 
-            {lookupError && (
-              <p className="text-xs font-medium text-red-700">{lookupError}</p>
-            )}
+            {lookupError && <Notice tone="danger">{lookupError}</Notice>}
 
             {lookedUpHold && (
-              <div className="rounded-xl border border-emerald-300 bg-emerald-50 p-3 space-y-2 text-xs">
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-base font-extrabold text-emerald-900">
+              <div className="space-y-2 rounded-2xl border border-free-200 bg-free-50 p-3.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-xl font-extrabold tracking-wider text-ink-900">
                     {lookedUpHold.token}
                   </span>
-                  <span className="rounded-full bg-white px-2 py-0.5 font-semibold text-emerald-800 border border-emerald-200">
-                    {lookedUpHold.status}
-                  </span>
+                  <Badge tone="free">{lookedUpHold.status}</Badge>
                 </div>
-                <div className="font-semibold text-slate-900">
-                  {lookedUpHold.store.name}
-                </div>
-                <a
+                <div className="font-semibold text-ink-900">{lookedUpHold.store.name}</div>
+                <ButtonLink
                   href={lookedUpHold.store.directions_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-block font-semibold text-teal-800 underline"
+                  external
+                  variant="secondary"
+                  size="sm"
+                  icon={Navigation}
                 >
-                  📍 {hi ? "रास्ता देखें" : "Open in Google Maps"}
-                </a>
+                  {hi ? "रास्ता देखें" : "Directions"}
+                </ButtonLink>
               </div>
             )}
-          </section>
+          </Card>
         )}
 
-        {/* Plain-Language Trust Strip (Zero Jargon) */}
-        <section
-          aria-label={hi ? "दवा-कवच कैसे मदद करता है" : "How DavaKavach helps"}
-          className="rounded-2xl bg-white border border-slate-200 p-4 space-y-3"
-        >
-          <div className="grid grid-cols-3 gap-2 text-center">
-            <div className="rounded-xl bg-emerald-50 p-2.5 space-y-1">
-              <div className="text-lg" aria-hidden="true">
-                🏥
-              </div>
-              <div className="text-xs font-bold text-emerald-950">
-                {hi ? "मुफ़्त सरकारी दवा" : "Free Govt Stock"}
-              </div>
-              <div className="text-[11px] text-emerald-800 leading-tight">
-                {hi ? "सरकारी अस्पताल जाँच" : "UP hospital list"}
-              </div>
-            </div>
-
-            <div className="rounded-xl bg-teal-50 p-2.5 space-y-1">
-              <div className="text-lg" aria-hidden="true">
-                💊
-              </div>
-              <div className="text-xs font-bold text-teal-950">
-                {hi ? "जन औषधि बचत" : "Jan Aushadhi"}
-              </div>
-              <div className="text-[11px] text-teal-800 leading-tight">
-                {hi ? "80% तक कम दाम" : "Up to 80% cheaper"}
-              </div>
-            </div>
-
-            <div className="rounded-xl bg-slate-100 p-2.5 space-y-1">
-              <div className="text-lg" aria-hidden="true">
-                🔒
-              </div>
-              <div className="text-xs font-bold text-slate-900">
-                {hi ? "पूरी सुरक्षा" : "Private & Safe"}
-              </div>
-              <div className="text-[11px] text-slate-600 leading-tight">
-                {hi ? "फ़ोटो सेव नहीं होती" : "No photo saved"}
-              </div>
-            </div>
-          </div>
-
-          <p className="text-[11px] text-slate-500 text-center leading-relaxed">
-            {hi
-              ? "खास दवाओं (जैसे थायरॉइड, दिल या मिर्गी की दवा) का ब्रांड हम कभी नहीं बदलते — सीधे डॉक्टर से पूछने की सलाह देते हैं।"
-              : "Sensitive medicines (like thyroid, heart, or seizure drugs) are locked — we never suggest switching brands without your doctor."}
-          </p>
+        {/* How we save money: the three levels, in order */}
+        <section className="space-y-2.5 pt-2" aria-labelledby="levels-h">
+          <SectionTitle>
+            <span id="levels-h">{hi ? "हम ऐसे पैसे बचाते हैं" : "How we save you money"}</span>
+          </SectionTitle>
+          <ol className="divide-y divide-line overflow-hidden rounded-card border border-line bg-white shadow-card">
+            {[
+              {
+                icon: Hospital,
+                tone: "free" as const,
+                title: hi ? "सरकारी अस्पताल" : "Government hospital",
+                sub: hi ? "दवा मुफ़्त" : "Medicine is free",
+                tag: hi ? "₹0" : "₹0",
+              },
+              {
+                icon: Pill,
+                tone: "brand" as const,
+                title: hi ? "जन औषधि केंद्र" : "Jan Aushadhi Kendra",
+                sub: hi ? "वही दवा, 80% तक सस्ती" : "Same medicine, up to 80% less",
+                tag: null,
+              },
+              {
+                icon: Tablets,
+                tone: "neutral" as const,
+                title: hi ? "सस्ता ब्रांड" : "Cheaper brand",
+                sub: hi ? "वही दवा, वही ताक़त" : "Same medicine, same strength",
+                tag: null,
+              },
+            ].map((row, i) => (
+              <li key={row.title} className="flex items-center gap-3.5 px-4 py-3.5">
+                <IconTile icon={row.icon} tone={row.tone} />
+                <div className="min-w-0 flex-1">
+                  <div className="font-bold leading-tight text-ink-900">
+                    <span className="sr-only">{i + 1}. </span>
+                    {row.title}
+                  </div>
+                  <div className="text-[15px] text-ink-600">{row.sub}</div>
+                </div>
+                {row.tag && <Badge tone="free-solid">{row.tag}</Badge>}
+              </li>
+            ))}
+          </ol>
         </section>
-      </div>
 
-      {/* Subtle Footer for Pharmacy Staff */}
-      <footer className="mx-auto w-full max-w-md px-4 py-4 border-t border-slate-200/70 flex items-center justify-between text-xs text-slate-500">
+        <Notice tone="neutral" icon={ShieldCheck}>
+          {hi
+            ? "दिल, थायरॉइड, मिर्गी या खून पतला करने की दवा हम कभी नहीं बदलते। आपकी फ़ोटो सेव नहीं होती।"
+            : "We never switch heart, thyroid, seizure or blood-thinner medicines. Your photo is never saved."}
+        </Notice>
+      </Content>
+
+      <footer className="mx-auto flex w-full max-w-md items-center justify-between gap-3 border-t border-line px-4 py-5 text-[15px] text-ink-500">
         <span>{hi ? "दवा-कवच · उत्तर प्रदेश" : "DavaKavach · Uttar Pradesh"}</span>
-        <Link
-          href="/store"
-          className="hover:text-slate-800 underline underline-offset-2"
-        >
-          {hi ? "दुकानदार काउंटर →" : "Pharmacy Counter →"}
+        <Link href="/store" className="inline-flex min-h-11 items-center gap-1 font-semibold text-brand-700 hover:underline">
+          {hi ? "दुकानदार काउंटर" : "Store counter"}
+          <ChevronRight size={18} aria-hidden="true" />
         </Link>
       </footer>
-    </main>
+    </Screen>
   );
 }

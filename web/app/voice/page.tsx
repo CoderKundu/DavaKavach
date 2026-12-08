@@ -1,28 +1,18 @@
-import Link from "next/link";
 import VoiceIngestionCard from "@/components/VoiceIngestionCard";
+import { AppBar, Screen } from "@/components/ui";
 
 export default function VoicePage() {
   return (
-    <main className="min-h-dvh px-4 py-6 flex flex-col items-center justify-start gap-4">
-      <div className="w-full max-w-md flex items-center justify-between text-xs text-slate-500">
-        <Link href="/" className="font-semibold text-teal-800 hover:underline">
-          ← DavaKavach (दवा-कवच)
-        </Link>
-        <Link
-          href="/scan"
-          className="font-semibold text-teal-700 hover:underline"
-        >
-          📷 Scan Rx →
-        </Link>
-      </div>
-
+    <Screen>
+      <AppBar
+        back="/"
+        title={{ hi: "बोलकर बताएँ", en: "Speak or type" }}
+        listen={{
+          hi: "बड़ा नीला बटन दबाएँ और दवा का नाम बोलें। या नीचे दवा का नाम लिखें।",
+          en: "Press the big blue button and say the medicine name. Or type the name below.",
+        }}
+      />
       <VoiceIngestionCard />
-
-      <p className="max-w-md text-center text-[11px] text-slate-500 px-2">
-        Zero PII: audio clips stay in memory only and are discarded right after
-        transcription. Switch <code>VOICE_TIER=paid</code> in Vercel env for
-        demo-day limits.
-      </p>
-    </main>
+    </Screen>
   );
 }

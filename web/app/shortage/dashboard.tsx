@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { GeoJSON as GeoJSONLayer, Map as LeafletMap } from "leaflet";
+import { ArrowLeft, Download, LogOut, TrendingUp, Volume2 } from "lucide-react";
+import { Logo } from "@/components/ui";
 import { useLang, type Lang } from "@/lib/useLang";
 type Trend = "rising" | "falling" | "steady";
 interface Row {
@@ -20,9 +22,15 @@ const T = {
   sub: { hi: "Jan Aushadhi Kendras के \"स्टॉक में नहीं\" जवाबों से, ज़िला और दवा के अनुसार", en: "From Jan Aushadhi Kendra \"not in stock\" answers, by district and medicine" },
   days: { hi: "दिन", en: "days" },
   allMeds: { hi: "सभी दवाएँ", en: "All medicines" },
-  listen: { hi: "🔊 सारांश सुनें", en: "🔊 Listen to summary" },
-  export: { hi: "⬇ CSV", en: "⬇ CSV" },
-  sim: { hi: "इसमें डेमो (simulated) डेटा भी है", en: "Includes simulated demo data" },
+  listen: { hi: "सारांश सुनें", en: "Listen to summary" },
+  export: { hi: "CSV", en: "CSV" },
+  sim: { hi: "नमूना डेटा", en: "Simulated data" },
+  kicker: { hi: "दवा-कवच · सरकारी डैशबोर्ड", en: "DavaKavach · Government dashboard" },
+  kChecks: { hi: "स्टॉक जाँच", en: "Stock checks" },
+  kNot: { hi: "दवा नहीं मिली", en: "Not in stock" },
+  kRate: { hi: "कमी दर", en: "Shortage rate" },
+  kRising: { hi: "बढ़ती कमी", en: "Rising shortages" },
+  kDistricts: { hi: "ज़िलों में", en: "districts" },
   upto: { hi: "तक का डेटा", en: "data up to" },
   checks: { hi: "स्टॉक जाँच", en: "stock checks" },
   notIn: { hi: "बार दवा नहीं मिली", en: "times not in stock" },
@@ -40,7 +48,7 @@ const T = {
   essential: { hi: "मुफ़्त सूची", en: "Free list" },
   highRisk: { hi: "बदल नहीं सकते", en: "Can't switch" },
   kendras: { hi: "सबसे ज़्यादा कमी वाले Kendra", en: "Kendras reporting most shortages" },
-  back: { hi: "← ज़ूम आउट: पूरा उत्तर प्रदेश", en: "← Zoom out: all of Uttar Pradesh" },
+  back: { hi: "ज़ूम आउट: पूरा उत्तर प्रदेश", en: "Zoom out: all of Uttar Pradesh" },
   distRank: { hi: "ज़िले, सबसे ज़्यादा कमी पहले", en: "Districts, most shortage first" },
   distRankSub: { hi: "ज़िले पर क्लिक करें, नक्शा वहाँ ज़ूम होगा", en: "click a district to zoom the map in" },
   worst: { hi: "सबसे ज़्यादा कमी वाली दवा", en: "Worst medicine" },
@@ -142,10 +150,14 @@ export default function ShortageDashboard() {
   return (
     <main>
       <header className="top">
-        <div>
+        <div className="titleblock">
+          <span className="logo-wrap"><Logo size={36} /></span>
+          <div>
+          <span className="kicker">{t("kicker")}</span>
           <h1>{detail ? `${detail.district} · ${days} ${t("days")}` : t("title")}</h1>
           {detail && distPos > 0 && <p><b>#{distPos}</b> {lang === "hi" ? `(${districts.length} ज़िलों ${t("of")}, सबसे ज़्यादा कमी के अनुसार)` : `of ${districts.length} districts by shortage`}</p>}
           <p>{t("sub")}</p>
+          </div>
         </div>
         <div className="controls">
           <div className="seg" role="group" aria-label="days">
@@ -157,26 +169,35 @@ export default function ShortageDashboard() {
             <option value="">{t("allMeds")}</option>
             {(summary?.medicines ?? []).map((m) => <option key={m.salt_key} value={m.salt_key}>{m.name}</option>)}
           </select>
-          <button className="btn" onClick={speak}>{t("listen")}</button>
-          <a className="btn ghost" href={exportUrl}>{t("export")}</a>
-          <div className="seg" role="group" aria-label="language">
-            <button aria-pressed={lang === "hi"} onClick={() => setLang("hi")}>हिं</button>
+          <button className="btn" onClick={speak}><Volume2 size={18} aria-hidden="true" />{t("listen")}</button>
+          <a className="btn ghost" href={exportUrl}><Download size={18} aria-hidden="true" />{t("export")}</a>
+          <div className="seg" role="group" aria-label="भाषा / Language">
+            <button aria-pressed={lang === "hi"} onClick={() => setLang("hi")}>हिंदी</button>
             <button aria-pressed={lang === "en"} onClick={() => setLang("en")}>EN</button>
           </div>
         </div>
       </header>
 
       <div className="strip">
-        {totals?.includes_simulated && <span className="chip sim">{t("sim")} ({pct(totals.simulated_share)})</span>}
+        {totals?.includes_simulated && <span className="chip sim">{T.sim.hi} · {T.sim.en} ({pct(totals.simulated_share)})</span>}
         {summary && <span>{new Date(summary.generated_at).toLocaleString(lang === "hi" ? "hi-IN" : "en-IN", { dateStyle: "medium", timeStyle: "short" })} {t("upto")}</span>}
-        {totals && <span>· <b>{totals.asked}</b> {t("checks")} · <b>{totals.not_in_stock}</b> {t("notIn")}</span>}
         {error && <span className="err">{t("failed")}</span>}
         {!summary && !error && <span>{t("loading")}</span>}
       </div>
 
+      {totals && (
+        <div className="kpis">
+          <div className="kpi"><span className="label">{t("kChecks")}</span><span className="value">{totals.asked.toLocaleString("en-IN")}</span></div>
+          <div className="kpi"><span className="label">{t("kNot")}</span><span className="value bad">{totals.not_in_stock.toLocaleString("en-IN")}</span></div>
+          <div className="kpi"><span className="label">{t("kRate")}</span><span className="value">{totals.asked ? pct(totals.not_in_stock / totals.asked) : "-"}</span>
+            {!detail && <span className="note">{districts.length} {t("kDistricts")}</span>}</div>
+          <div className="kpi"><span className="label">{t("kRising")}</span><span className="value">{detail ? detail.medicines.filter((m) => m.trend === "rising").length : summary?.rising.length ?? 0}</span></div>
+        </div>
+      )}
+
       <div className="grid">
         <section className="card">
-          {district && <button className="back" onClick={() => setDistrict(null)}>{t("back")}</button>}
+          {district && <button className="back" onClick={() => setDistrict(null)}><ArrowLeft size={18} aria-hidden="true" />{t("back")}</button>}
           <h2>{t("map")}<small>{t("mapSub")}</small></h2>
           <DistrictMap cells={districts} selected={district} onPick={setDistrict} lang={lang} />
           <div className="legend">
@@ -239,9 +260,10 @@ export default function ShortageDashboard() {
               <h2>{t("rising")}<small>{lang === "hi" ? "पिछले 7 दिन बनाम उससे पहले के 28 दिन" : "last 7 days vs the 28 days before"}</small></h2>
               {(summary?.rising ?? []).length === 0 ? <p className="empty">{t("risingNone")}</p> :
                 summary!.rising.slice(0, 4).map((r) => (
-                  <div key={`${r.district}|${r.salt_key}`} className="alert" onClick={() => setDistrict(r.district)}>
-                    <b>{r.name}</b> · {r.district} — {pct(r.rate_prev)} → <b className="tr-rising">{pct(r.rate_7d)}</b>
-                  </div>
+                  <button type="button" key={`${r.district}|${r.salt_key}`} className="alert" onClick={() => setDistrict(r.district)}>
+                    <TrendingUp size={20} aria-hidden="true" />
+                    <span><b>{r.name}</b> · {r.district} — {pct(r.rate_prev)} → <b className="tr-rising">{pct(r.rate_7d)}</b></span>
+                  </button>
                 ))}
             </section>
           ) : (
@@ -250,7 +272,7 @@ export default function ShortageDashboard() {
               {detail.kendras.length === 0 ? <p className="empty">{t("none")}</p> : (
                 <table><tbody>
                   {detail.kendras.map((k) => (
-                    <tr key={k.code}><td><div className="med">{k.name}</div>{(k.code !== k.name.split(" ").at(-1) || k.is_demo) && <div className="sub">{k.code}{k.is_demo ? " · simulated" : ""}</div>}</td>
+                    <tr key={k.code}><td><div className="med">{k.name}</div>{(k.code !== k.name.split(" ").at(-1) || k.is_demo) && <div className="sub">{k.code}{k.is_demo ? (lang === "hi" ? " · नमूना" : " · simulated") : ""}</div>}</td>
                       <td className="num">{k.not_in_stock}/{k.asked}</td></tr>
                   ))}
                 </tbody></table>
@@ -268,7 +290,7 @@ export default function ShortageDashboard() {
         ) : (
           <p>For each district and medicine: <code>shortage rate = (not in stock + 10 × state average) ÷ (checks + 10)</code>, so 2 answers out of 3 never show as 67%. <code>priority = shortage rate × (1 + ln(1 + demand)) × importance</code>. Demand = how many patients looked for it; importance = 1, +0.5 if the medicine is on the NHM free list, +0.5 if a patient cannot switch it (e.g. thyroid). "Rising" = a clear jump in the last 7 days vs the 28 days before (z-test, z ≥ 2) with at least 3 "not in stock" answers. Fewer than 5 checks are hidden. No personal data.</p>
         )}
-        <button className="btn dark" onClick={async () => { await fetch("/api/shortage/logout", { method: "POST" }); setAuth("needed"); }}>{t("signOut")}</button>
+        <button className="btn dark" onClick={async () => { await fetch("/api/shortage/logout", { method: "POST" }); setAuth("needed"); }}><LogOut size={18} aria-hidden="true" />{t("signOut")}</button>
       </section>
     </main>
   );
@@ -380,9 +402,12 @@ function Login({ lang, setLang, onDone }: { lang: Lang; setLang: (l: Lang) => vo
   return (
     <main>
       <form className="card login" onSubmit={submit}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <h2>{T.login[lang]}</h2>
-          <button type="button" className="btn dark" onClick={() => setLang(lang === "hi" ? "en" : "hi")}>{lang === "hi" ? "EN" : "हिं"}</button>
+        <div className="login-head">
+          <span style={{ display: "flex", alignItems: "center", gap: ".6rem" }}><Logo size={36} /><h2>{T.login[lang]}</h2></span>
+          <div className="seg" role="group" aria-label="भाषा / Language">
+            <button type="button" aria-pressed={lang === "hi"} onClick={() => setLang("hi")}>हिंदी</button>
+            <button type="button" aria-pressed={lang === "en"} onClick={() => setLang("en")}>EN</button>
+          </div>
         </div>
         <p className="sub">{T.title[lang]}</p>
         <label>{T.key[lang]}<input type="password" autoComplete="current-password" value={key} onChange={(e) => setKey(e.target.value)} /></label>

@@ -7,6 +7,8 @@ import { savePlanSession } from "@/lib/plan-session";
 import LineDecisionCard from "./LineDecisionCard";
 import RequestProgressChecklist from "./RequestProgressChecklist";
 import { useLang } from "@/lib/useLang";
+import { Camera, ClipboardCopy, Check, ChevronRight, EyeOff, Images, RefreshCw, ScanLine, Stethoscope } from "lucide-react";
+import { BottomBar, Button, ButtonLink, Card, Content, IconTile, ListenButton, Notice } from "./ui";
 
 interface ESanjeevaniBlock {
   show: boolean;
@@ -489,43 +491,36 @@ export default function RxPhotoCapture() {
     }
   };
 
-  return (
-    <div className="w-full max-w-md bg-white rounded-3xl border border-slate-200 shadow-sm p-5 space-y-4">
-      {/* Header + language toggle */}
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <h1 className="text-lg font-bold text-slate-900">
-            {lang === "hi" ? "पर्चा या दवा स्कैन करें" : "Scan Prescription / Strip"}
-          </h1>
-          <p className="text-xs text-slate-500">
-            {lang === "hi"
-              ? "मरीज़ का नाम यहीं फ़ोन पर काले पर्दे से ढकें"
-              : "Cover patient name with blackout curtain before upload"}
-          </p>
-        </div>
-        <div className="flex rounded-full bg-slate-100 p-0.5 text-xs font-semibold shrink-0">
-          <button
-            type="button"
-            onClick={() => setLang("hi")}
-            className={`px-2.5 py-1 rounded-full ${
-              lang === "hi" ? "bg-teal-700 text-white" : "text-slate-600"
-            }`}
-          >
-            हिंदी
-          </button>
-          <button
-            type="button"
-            onClick={() => setLang("en")}
-            className={`px-2.5 py-1 rounded-full ${
-              lang === "en" ? "bg-teal-700 text-white" : "text-slate-600"
-            }`}
-          >
-            EN
-          </button>
-        </div>
-      </div>
+  const hi = lang === "hi";
+  const pendingCount = result ? result.lines.filter((l) => l.status === "confirm_by_symptom" || l.status === "ambiguous").length : 0;
+  const matchedCount = result ? result.lines.filter((l) => l.status === "matched").length : 0;
+  const goToPlan = () => {
+    if (!result) return;
+    savePlanSession({
+      read_id: result.read_id,
+      source: "scan",
+      lines: result.lines,
+      schemes: result.schemes,
+      esanjeevani: result.esanjeevani.show
+        ? {
+            show: true,
+            title_en: result.esanjeevani.title_en || "Free Govt Doctor Consult (e-Sanjeevani)",
+            title_hi: result.esanjeevani.title_hi || "निःशुल्क सरकारी डॉक्टर सलाह (e-Sanjeevani)",
+            summary_en: result.esanjeevani.summary_en || result.esanjeevani.copy_text_en || result.esanjeevani.reason_en || "",
+            summary_hi: result.esanjeevani.summary_hi || result.esanjeevani.copy_text_hi || result.esanjeevani.reason_hi || "",
+            url: result.esanjeevani.url,
+          }
+        : null,
+      savedAt: Date.now(),
+    });
+    router.push("/plan");
+  };
+  const showPlanBar = !!result && result.image_check.verdict === "ok" && pendingCount === 0 && matchedCount > 0;
 
+  return (
+    <Content bottomBar={!!previewUrl}>
       {/* Hidden file inputs */}
+
       <input
         ref={cameraInputRef}
         type="file"
@@ -542,283 +537,161 @@ export default function RxPhotoCapture() {
         onChange={(e) => handleSelectFile(e.target.files?.[0] || null)}
       />
 
-      {/* Step 1: Picker when no image selected */}
       {!previewUrl && (
-        <div className="space-y-3 pt-1">
+        <>
+          <section className="space-y-2 px-1 pt-1">
+            <h2 className="text-2xl font-extrabold leading-tight text-ink-900">
+              {hi ? "पर्ची की साफ़ फ़ोटो लें" : "Take a clear photo"}
+            </h2>
+            <p className="text-ink-600">
+              {hi ? "पूरी पर्ची या दवा का पत्ता फ़्रेम में रखें। रोशनी में फ़ोटो लें।" : "Fit the whole prescription or strip in the frame, in good light."}
+            </p>
+          </section>
           <button
             type="button"
             onClick={() => cameraInputRef.current?.click()}
-            className="w-full rounded-2xl bg-teal-700 text-white py-4 px-4 font-semibold flex items-center justify-center gap-2 shadow-xs active:scale-[0.99]"
+            className="flex w-full flex-col items-center gap-3 rounded-card bg-brand-700 px-6 py-10 text-white shadow-raised transition hover:bg-brand-800 active:scale-[0.99]"
           >
-            <span className="text-xl">📷</span>
-            <span>
-              {lang === "hi" ? "कैमरे से पर्चा खींचें" : "Take Prescription Photo"}
-            </span>
+            <IconTile icon={Camera} tone="inverse" size="lg" />
+            <span className="text-xl font-extrabold">{hi ? "कैमरा खोलें" : "Open camera"}</span>
           </button>
-
-          <button
-            type="button"
-            onClick={() => galleryInputRef.current?.click()}
-            className="w-full rounded-2xl bg-slate-100 text-slate-800 py-3 px-4 text-sm font-semibold flex items-center justify-center gap-2 hover:bg-slate-200/70"
-          >
-            <span>🖼️</span>
-            <span>
-              {lang === "hi" ? "गैलरी से फोटो चुनें" : "Upload from Gallery"}
-            </span>
-          </button>
-
-          <div className="rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-2 text-[11px] text-emerald-900">
-            🔒{" "}
-            {lang === "hi"
-              ? "जीरो-PII सुरक्षा: अपलोड से पहले आप काला पर्दा खींचकर मरीज़ का नाम मिटा सकते हैं। फोटो सर्वर पर सेव नहीं होती।"
-              : "Zero-PII privacy: drag the blackout curtain to permanently erase patient details before upload. Photos are never saved."}
-          </div>
-        </div>
+          <Button variant="secondary" size="lg" full icon={Images} onClick={() => galleryInputRef.current?.click()}>
+            {hi ? "फ़ोन से फ़ोटो चुनें" : "Choose from phone"}
+          </Button>
+          <Notice tone="free" icon={EyeOff}>
+            {hi
+              ? "अगले कदम में आप काली पट्टी से मरीज़ का नाम ढक सकते हैं। फ़ोटो कहीं सेव नहीं होती।"
+              : "Next, you can cover the patient's name with a black strip. The photo is never saved."}
+          </Notice>
+        </>
       )}
 
-      {/* Step 2: Interactive High-Res Preview + Draggable Blackout Curtain */}
       {previewUrl && (
         <div className="space-y-3">
-          <div className="flex items-center justify-between text-xs">
-            <span className="font-semibold text-slate-700">
-              🔒{" "}
-              {lang === "hi"
-                ? `काला पर्दा: ऊपर से ${curtainPct}% ढका`
-                : `Blackout curtain: top ${curtainPct}% covered`}
+          <div className="flex items-center justify-between gap-2 px-1">
+            <span className="flex items-center gap-2 text-[15px] font-semibold text-ink-700">
+              <EyeOff size={18} aria-hidden="true" />
+              {hi ? "नाम ढकने के लिए पट्टी नीचे खींचें" : "Drag the strip down to hide the name"}
             </span>
-            <button
-              type="button"
-              onClick={handleReset}
-              disabled={scanning}
-              className="text-teal-700 font-semibold hover:underline disabled:opacity-50"
-            >
-              {lang === "hi" ? "दूसरी फोटो" : "Change photo"}
-            </button>
+            <Button variant="ghost" size="sm" icon={RefreshCw} onClick={handleReset} disabled={scanning} className="-mr-2">
+              {hi ? "दूसरी" : "Change"}
+            </Button>
           </div>
 
           <div
             ref={containerRef}
-            className="relative w-full overflow-hidden rounded-2xl border border-slate-300 bg-slate-900 select-none touch-none"
+            className="relative w-full touch-none select-none overflow-hidden rounded-card border border-line bg-ink-900"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={previewUrl}
-              alt="Prescription preview"
-              className="w-full max-h-[420px] object-contain block mx-auto"
+              alt={hi ? "पर्ची की फ़ोटो" : "Prescription photo"}
+              className="mx-auto block max-h-[440px] w-full object-contain"
               draggable={false}
             />
-
-            {/* Solid Blackout Curtain */}
             <div
               style={{ height: `${curtainPct}%` }}
-              className="absolute top-0 left-0 right-0 bg-black flex flex-col items-center justify-center transition-[height] duration-75"
+              className="absolute left-0 right-0 top-0 flex flex-col items-center justify-center bg-black transition-[height] duration-75"
             >
               {curtainPct >= 8 && (
-                <span className="text-[11px] font-semibold text-white/90 px-2 text-center">
-                  🔒{" "}
-                  {lang === "hi"
-                    ? "मरीज़ का नाम ढका गया (अपलोड नहीं होगा)"
-                    : "Patient info blacked out (erased before upload)"}
+                <span className="px-2 text-center text-sm font-semibold text-white/90">
+                  {hi ? "यह हिस्सा भेजा नहीं जाएगा" : "This part is not sent"}
                 </span>
               )}
-
-              {/* Draggable bottom handle */}
               <div
                 onPointerDown={handlePointerDown}
                 onPointerMove={handlePointerMove}
                 onPointerUp={handlePointerUp}
                 onPointerCancel={handlePointerUp}
-                className="absolute -bottom-3.5 left-1/2 -translate-x-1/2 cursor-ns-resize bg-amber-400 text-slate-950 text-[11px] font-bold px-3 py-1 rounded-full shadow-md border border-amber-500 whitespace-nowrap"
+                className="absolute -bottom-5 left-1/2 flex min-h-10 -translate-x-1/2 cursor-ns-resize items-center gap-1 whitespace-nowrap rounded-full border-2 border-white bg-saffron-400 px-4 text-sm font-bold text-ink-900 shadow-raised"
               >
-                ↕{" "}
-                {lang === "hi"
-                  ? "खींचकर नाम ढकें"
-                  : "Drag to cover name"}
+                ↕ {hi ? "खींचें" : "Drag"}
               </div>
             </div>
           </div>
 
-          {/* Accessible slider fallback for one-handed thumb adjustment */}
-          <div className="flex items-center gap-3 px-1">
-            <span className="text-[11px] text-slate-500 shrink-0">0%</span>
+          <div className="flex items-center gap-3 px-1 pt-2">
+            <span className="text-sm text-ink-500">0%</span>
             <input
               type="range"
               min={0}
               max={60}
               value={curtainPct}
               onChange={(e) => setCurtainPct(Number(e.target.value))}
-              aria-label="Blackout curtain percentage"
-              className="w-full accent-teal-700"
+              aria-label={hi ? "काली पट्टी कितनी ढके" : "How much the black strip covers"}
+              className="h-11 w-full accent-brand-700"
             />
-            <span className="text-[11px] text-slate-500 shrink-0">60%</span>
+            <span className="text-sm text-ink-500">60%</span>
           </div>
 
-          {/* On-device blur check warning (0 tokens) */}
           {blurWarning && (
-            <div className="rounded-xl bg-amber-50 border border-amber-300 px-3 py-2 text-xs text-amber-950 flex items-start justify-between gap-2">
-              <span>
-                ⚠️{" "}
-                {lang === "hi"
-                  ? "फोटो थोड़ी धुंधली लग रही है। बेहतर परिणाम के लिए रोशनी में दोबारा लें, या फिर भी आगे बढ़ें।"
-                  : "Photo looks slightly blurry. Retake in bright light for best accuracy, or scan anyway."}
-              </span>
-              <button
-                type="button"
-                onClick={() => cameraInputRef.current?.click()}
-                className="shrink-0 font-bold text-amber-900 underline"
-              >
-                {lang === "hi" ? "दोबारा लें" : "Retake"}
-              </button>
-            </div>
+            <Notice
+              tone="warn"
+              title={hi ? "फ़ोटो धुंधली लग रही है" : "Photo looks blurry"}
+              action={
+                <Button variant="secondary" size="sm" icon={Camera} onClick={() => cameraInputRef.current?.click()}>
+                  {hi ? "दोबारा लें" : "Retake"}
+                </Button>
+              }
+            >
+              {hi ? "रोशनी में दोबारा लें, या फिर भी आगे बढ़ें।" : "Retake in good light, or continue anyway."}
+            </Notice>
           )}
-
-          {/* Submit scan button */}
-          <button
-            type="button"
-            onClick={handleScan}
-            disabled={scanning}
-            className="w-full rounded-2xl bg-teal-700 text-white py-3.5 px-4 font-semibold shadow-xs active:scale-[0.99] disabled:opacity-60 flex items-center justify-center gap-2"
-          >
-            {scanning ? (
-              <>
-                <span className="inline-block h-4 w-4 rounded-full border-2 border-white border-t-transparent animate-spin" />
-                <span>
-                  {lang === "hi"
-                    ? "पर्चा पढ़ा जा रहा है..."
-                    : "Reading prescription..."}
-                </span>
-              </>
-            ) : (
-              <span>
-                ✨{" "}
-                {lang === "hi"
-                  ? "पर्चा पढ़ें और सस्ती दवा खोजें"
-                  : "Scan Prescription & Find Options"}
-              </span>
-            )}
-          </button>
 
           {scanning && (
             <RequestProgressChecklist
-              title={
-                lang === "hi"
-                  ? "पर्चा जाँच प्रगति"
-                  : "Prescription Scan Progress"
-              }
+              title={hi ? "पर्ची पढ़ रहे हैं…" : "Reading your prescription…"}
               steps={[
-                {
-                  id: "pii",
-                  label:
-                    lang === "hi"
-                      ? "मरीज़ का नाम फ़ोन पर ही मिटाया गया (Zero-PII)"
-                      : "Erasing patient info on-device (Zero-PII)",
-                  status: scanStage > 1 ? "done" : "in_progress",
-                },
-                {
-                  id: "ai",
-                  label:
-                    lang === "hi"
-                      ? "लिखावट की दो बार स्वतंत्र जाँच (AI Double-Read)"
-                      : "Double-reading handwriting (2 parallel AI reads)",
-                  status:
-                    scanStage > 2
-                      ? "done"
-                      : scanStage === 2
-                      ? "in_progress"
-                      : "pending",
-                },
-                {
-                  id: "db",
-                  label:
-                    lang === "hi"
-                      ? "सरकारी डेटाबेस, सुरक्षा लॉक और सस्ते दाम जाँच रहे हैं"
-                      : "Matching Neon DB safety locks & L1/L2/L3 prices",
-                  status: scanStage === 3 ? "in_progress" : "pending",
-                },
+                { id: "pii", label: hi ? "नाम फ़ोन पर ही मिटाया" : "Name erased on your phone", status: scanStage > 1 ? "done" : "in_progress" },
+                { id: "ai", label: hi ? "लिखावट दो बार पढ़ी जा रही है" : "Reading the handwriting twice", status: scanStage > 2 ? "done" : scanStage === 2 ? "in_progress" : "pending" },
+                { id: "db", label: hi ? "सुरक्षा और सस्ते दाम जाँच रहे हैं" : "Checking safety and lower prices", status: scanStage === 3 ? "in_progress" : "pending" },
               ]}
             />
           )}
         </div>
       )}
 
-      {/* Error banner */}
-      {errorMsg && (
-        <div className="rounded-2xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs text-rose-800">
-          {errorMsg}
-        </div>
-      )}
+      {errorMsg && <Notice tone="danger">{errorMsg}</Notice>}
 
-      {/* Results */}
       {result && (
-        <div className="space-y-3 pt-1">
-          {/* Image check failed verdict (blurry/dark/not_medical/selfie) */}
+        <div className="space-y-4 pt-1">
           {result.image_check.verdict !== "ok" ? (
-            <div className="rounded-2xl bg-amber-50 border border-amber-300 p-4 space-y-2">
-              <div className="text-sm font-bold text-amber-950">
-                {lang === "hi"
-                  ? result.image_check.message_hi
-                  : result.image_check.message_en}
-              </div>
-              <button
-                type="button"
-                onClick={() => cameraInputRef.current?.click()}
-                className="rounded-xl bg-amber-700 text-white px-3.5 py-2 text-xs font-semibold"
-              >
-                📷 {lang === "hi" ? "दोबारा फोटो लें" : "Retake Photo"}
-              </button>
-            </div>
+            <Notice
+              tone="warn"
+              title={hi ? result.image_check.message_hi : result.image_check.message_en}
+              action={
+                <Button icon={Camera} onClick={() => cameraInputRef.current?.click()}>
+                  {hi ? "दोबारा फ़ोटो लें" : "Retake photo"}
+                </Button>
+              }
+            />
           ) : (
             <>
-              {/* Summary header + Hindi speech button */}
-              <div className="rounded-2xl bg-teal-50/70 border border-teal-200 p-3 flex items-center justify-between gap-2">
-                <div>
-                  <div className="text-[11px] font-bold uppercase tracking-wide text-teal-800">
-                    {lang === "hi"
-                      ? `${result.lines.length} दवाएँ मिलीं`
-                      : `${result.lines.length} medicine(s) detected`}
-                  </div>
-                  <div className="text-[11px] text-slate-600">
-                    {result.meta.double_read === "agreed"
-                      ? lang === "hi"
-                        ? "✓ दोनों रीडिंग मेल खाईं"
-                        : "✓ Double-read verified"
-                      : lang === "hi"
-                      ? "⚠️ कुछ लाइनों पर पुष्टि ज़रूरी है"
-                      : "⚠️ Verification needed on unclear lines"}
+              <Card tone="brand" className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <IconTile icon={ScanLine} tone="brand" size="sm" className="bg-white" />
+                  <div>
+                    <div className="text-lg font-extrabold text-brand-900">
+                      {hi ? `${result.lines.length} दवाएँ मिलीं` : `${result.lines.length} medicine(s) found`}
+                    </div>
+                    <div className="text-[15px] text-brand-800">
+                      {result.meta.double_read === "agreed"
+                        ? hi ? "दोनों बार एक जैसा पढ़ा गया" : "Read the same way twice"
+                        : hi ? "कुछ दवाओं पर आपकी पुष्टि चाहिए" : "Some medicines need your check"}
+                    </div>
                   </div>
                 </div>
-                {result.voice_hi && (
-                  <button
-                    type="button"
-                    onClick={() => speakText(result.voice_hi)}
-                    className="rounded-full bg-white border border-teal-200 px-3 py-1 text-xs font-semibold text-teal-800 hover:bg-teal-50 shrink-0"
-                  >
-                    🔊 {lang === "hi" ? "सुनें" : "Listen"}
-                  </button>
-                )}
-              </div>
+                {result.voice_hi && <ListenButton text={result.voice_hi} lang="hi" variant="pill" label={{ hi: "सुनें", en: "Listen" }} />}
+              </Card>
 
-              {/* Strip MRP info if scanned a strip/box */}
-              {result.strip &&
-                (result.strip.mrp_text || result.strip.expiry_text) && (
-                  <div className="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2 text-xs text-slate-700 space-y-0.5">
-                    <div className="font-semibold text-slate-900">
-                      💊 {lang === "hi" ? "दवा के पत्ते का विवरण" : "Strip / Pack Details"}
-                    </div>
-                    {result.strip.mrp_text && (
-                      <div>
-                        MRP: <span className="font-medium">{result.strip.mrp_text}</span>
-                      </div>
-                    )}
-                    {result.strip.expiry_text && (
-                      <div>
-                        Expiry: <span className="font-medium">{result.strip.expiry_text}</span>
-                      </div>
-                    )}
-                  </div>
-                )}
+              {result.strip && (result.strip.mrp_text || result.strip.expiry_text) && (
+                <Card className="space-y-1 text-[15px] text-ink-700">
+                  <div className="font-bold text-ink-900">{hi ? "दवा के पत्ते पर लिखा" : "On the strip"}</div>
+                  {result.strip.mrp_text && <div>{hi ? "दाम (MRP)" : "MRP"}: <span className="font-semibold">{result.strip.mrp_text}</span></div>}
+                  {result.strip.expiry_text && <div>{hi ? "एक्सपायरी" : "Expiry"}: <span className="font-semibold">{result.strip.expiry_text}</span></div>}
+                </Card>
+              )}
 
-              {/* Medicine Line Cards */}
               {result.lines.map((line) => (
                 <LineDecisionCard
                   key={`${result.read_id}-${line.line_no}`}
@@ -831,151 +704,72 @@ export default function RxPhotoCapture() {
                 />
               ))}
 
-              {/* Gate: Require all pending medicine choices before proceeding to /plan */}
-              {result.lines.length > 0 &&
-                (() => {
-                  const pendingCount = result.lines.filter(
-                    (l) =>
-                      l.status === "confirm_by_symptom" ||
-                      l.status === "ambiguous"
-                  ).length;
-                  const matchedCount = result.lines.filter(
-                    (l) => l.status === "matched"
-                  ).length;
+              {pendingCount > 0 && (
+                <Notice tone="warn" title={hi ? `${pendingCount} दवा पर आपकी पुष्टि बाकी है` : `${pendingCount} medicine${pendingCount > 1 ? "s" : ""} still need your check`}>
+                  {hi ? "ऊपर हर दवा का सही विकल्प चुनें। फिर बचत प्लान खुलेगा।" : "Pick the right option for each medicine above to see your savings plan."}
+                </Notice>
+              )}
 
-                  if (pendingCount > 0) {
-                    return (
-                      <div className="rounded-2xl bg-amber-50 border-2 border-amber-300 p-4 text-xs text-amber-950 space-y-1">
-                        <div className="font-bold">
-                          ⏳{" "}
-                          {lang === "hi"
-                            ? `${pendingCount} दवा की पुष्टि अभी बाकी है`
-                            : `${pendingCount} medicine${pendingCount > 1 ? "s" : ""} still need confirmation`}
-                        </div>
-                        <p className="text-amber-900">
-                          {lang === "hi"
-                            ? "ऊपर सभी दवाओं के सही विकल्प चुनें — उसके बाद आपका बचत प्लान और टोकन पेज खुलेगा।"
-                            : "Select the options for every medicine above to unlock your Savings Plan and Hold Token page."}
-                        </p>
-                      </div>
-                    );
-                  }
-
-                  if (matchedCount > 0) {
-                    return (
-                      <div className="rounded-2xl bg-teal-50 border-2 border-teal-700 p-4 space-y-2.5">
-                        <div className="text-xs font-bold text-teal-950">
-                          ✅{" "}
-                          {lang === "hi"
-                            ? `${result.lines.length} में से ${matchedCount} दवाओं की पहचान हुई`
-                            : `${matchedCount} of ${result.lines.length} medicines matched`}
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            savePlanSession({
-                              read_id: result.read_id,
-                              source: "scan",
-                              lines: result.lines,
-                              schemes: result.schemes,
-                              esanjeevani: result.esanjeevani.show
-                                ? {
-                                    show: true,
-                                    title_en:
-                                      result.esanjeevani.title_en ||
-                                      "Free Govt Doctor Consult (e-Sanjeevani)",
-                                    title_hi:
-                                      result.esanjeevani.title_hi ||
-                                      "निःशुल्क सरकारी डॉक्टर सलाह (e-Sanjeevani)",
-                                    summary_en:
-                                      result.esanjeevani.summary_en ||
-                                      result.esanjeevani.copy_text_en ||
-                                      result.esanjeevani.reason_en ||
-                                      "",
-                                    summary_hi:
-                                      result.esanjeevani.summary_hi ||
-                                      result.esanjeevani.copy_text_hi ||
-                                      result.esanjeevani.reason_hi ||
-                                      "",
-                                    url: result.esanjeevani.url,
-                                  }
-                                : null,
-                              savedAt: Date.now(),
-                            });
-                            router.push("/plan");
-                          }}
-                          className="w-full rounded-xl bg-teal-700 hover:bg-teal-800 text-white py-3.5 px-4 text-sm font-extrabold shadow-sm active:scale-[0.99]"
-                        >
-                          {lang === "hi"
-                            ? "बचत प्लान देखें →"
-                            : "View savings plan →"}
-                        </button>
-                      </div>
-                    );
-                  }
-                  return null;
-                })()}
-
-              {/* e-Sanjeevani handoff */}
               {result.esanjeevani.show && (
-                <div className="rounded-2xl bg-amber-50 border border-amber-300 p-3.5 space-y-2">
-                  <div className="text-xs font-bold text-amber-950">
-                    🩺{" "}
-                    {lang === "hi"
-                      ? "निःशुल्क सरकारी डॉक्टर सलाह (e-Sanjeevani)"
-                      : "Free Govt Doctor Consult (e-Sanjeevani)"}
+                <Card tone="warn" className="space-y-3">
+                  <div className="flex items-start gap-3">
+                    <IconTile icon={Stethoscope} tone="warn" size="sm" />
+                    <div>
+                      <div className="font-bold text-warn-800">{hi ? "मुफ़्त सरकारी डॉक्टर से पूछें" : "Ask a free government doctor"}</div>
+                      <p className="text-[15px] text-warn-800">
+                        {hi ? result.esanjeevani.summary_hi || result.esanjeevani.reason_hi : result.esanjeevani.summary_en || result.esanjeevani.reason_en}
+                      </p>
+                    </div>
                   </div>
-                  <p className="text-xs text-amber-900">
-                    {lang === "hi"
-                      ? result.esanjeevani.summary_hi || result.esanjeevani.reason_hi
-                      : result.esanjeevani.summary_en || result.esanjeevani.reason_en}
-                  </p>
                   <div className="flex flex-wrap gap-2">
-                    <button
-                      type="button"
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      icon={copiedSummary ? Check : ClipboardCopy}
                       onClick={() =>
                         handleCopyESanjeevani(
-                          (lang === "hi"
-                            ? result.esanjeevani.summary_hi || result.esanjeevani.copy_text_hi
-                            : result.esanjeevani.summary_en || result.esanjeevani.copy_text_en) || ""
+                          (hi ? result.esanjeevani.summary_hi || result.esanjeevani.copy_text_hi : result.esanjeevani.summary_en || result.esanjeevani.copy_text_en) || ""
                         )
                       }
-                      className="rounded-xl bg-white border border-amber-300 px-3 py-1.5 text-xs font-semibold text-amber-950"
                     >
-                      {copiedSummary
-                        ? lang === "hi"
-                          ? "✓ कॉपी हो गया"
-                          : "✓ Copied"
-                        : lang === "hi"
-                        ? "📋 सारांश कॉपी करें"
-                        : "📋 Copy Summary"}
-                    </button>
-                    <a
-                      href={result.esanjeevani.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="rounded-xl bg-amber-700 text-white px-3 py-1.5 text-xs font-semibold"
-                    >
-                      {lang === "hi" ? "e-Sanjeevani खोलें →" : "Open e-Sanjeevani →"}
-                    </a>
+                      {copiedSummary ? (hi ? "कॉपी हो गया" : "Copied") : hi ? "डॉक्टर के लिए नोट कॉपी करें" : "Copy note for doctor"}
+                    </Button>
+                    <ButtonLink href={result.esanjeevani.url} external size="sm" iconRight={ChevronRight}>
+                      {hi ? "ई-संजीवनी खोलें" : "Open e-Sanjeevani"}
+                    </ButtonLink>
                   </div>
-                </div>
+                </Card>
               )}
             </>
           )}
 
-          {/* Meta footer */}
-          <div className="flex flex-wrap items-center justify-between gap-1 text-[10px] font-mono text-slate-400 px-1 pt-1">
-            <span>
-              {result.meta.provider}/{result.meta.model} · {result.meta.double_read}
-            </span>
-            <span>
-              AI {result.timing_ms.ai_ms}ms · DB {result.timing_ms.db_ms}ms
+          <details className="px-1 text-[13px] text-ink-500">
+            <summary className="min-h-11 py-2 font-semibold">{hi ? "तकनीकी जानकारी" : "Technical details"}</summary>
+            <div className="font-mono">
+              {result.meta.provider}/{result.meta.model} · {result.meta.double_read} · AI {result.timing_ms.ai_ms}ms · DB {result.timing_ms.db_ms}ms
               {uploadStats ? ` · ${uploadStats}` : ""}
-            </span>
-          </div>
+            </div>
+          </details>
         </div>
       )}
-    </div>
+
+      {previewUrl && (
+        <BottomBar>
+          {showPlanBar ? (
+            <Button size="lg" full iconRight={ChevronRight} onClick={goToPlan}>
+              {hi ? "बचत प्लान देखें" : "See savings plan"}
+            </Button>
+          ) : !result || result.image_check.verdict !== "ok" ? (
+            <Button size="lg" full icon={ScanLine} loading={scanning} onClick={handleScan}>
+              {scanning ? (hi ? "पढ़ रहे हैं…" : "Reading…") : hi ? "दवा खोजें" : "Find my medicines"}
+            </Button>
+          ) : (
+            <Button size="lg" full disabled>
+              {hi ? "ऊपर विकल्प चुनें" : "Pick options above"}
+            </Button>
+          )}
+        </BottomBar>
+      )}
+    </Content>
   );
 }

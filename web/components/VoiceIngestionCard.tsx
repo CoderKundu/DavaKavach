@@ -5,9 +5,31 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { LineResult, SchemeCard } from "@/lib/levels";
 import { savePlanSession } from "@/lib/plan-session";
 import type { ESanjeevaniCard } from "@/lib/rules";
+import {
+  ArrowRight,
+  Clock,
+  Copy,
+  ExternalLink,
+  Mic,
+  Search,
+  Square,
+  Stethoscope,
+  Volume2,
+} from "lucide-react";
 import LineDecisionCard from "./LineDecisionCard";
 import RequestProgressChecklist from "./RequestProgressChecklist";
 import { useLang } from "@/lib/useLang";
+import {
+  BottomBar,
+  Button,
+  ButtonLink,
+  Card,
+  Content,
+  IconTile,
+  Notice,
+  OrDivider,
+  cx,
+} from "@/components/ui";
 
 type InputMode = "server" | "browser";
 
@@ -106,7 +128,8 @@ function dedupeSchemes(all: SchemeCard[]): SchemeCard[] {
 
 export default function VoiceIngestionCard() {
   const router = useRouter();
-  const [lang, setLang] = useLang("hi");
+  const [lang] = useLang("hi");
+  const [copied, setCopied] = useState(false);
   const [mode, setMode] = useState<InputMode>("server");
   const [status, setStatus] = useState<QuotaStatus | null>(null);
   const [recording, setRecording] = useState(false);
@@ -567,182 +590,150 @@ export default function VoiceIngestionCard() {
 
   const remainingSec = Math.max(0, Math.ceil(maxSeconds - elapsedMs / 1000));
 
+  const hi = lang === "hi";
+  const pendingCount = session
+    ? session.lines.filter((l) => l.status === "confirm_by_symptom" || l.status === "ambiguous").length
+    : 0;
+  const matchedCount = session ? session.lines.filter((l) => l.status === "matched").length : 0;
+  const showPlanBar = !!session && session.lines.length > 0 && pendingCount === 0 && matchedCount > 0;
+
+  const statusLine = recording
+    ? mode === "server"
+      ? hi
+        ? `सुन रहे हैं… ${remainingSec} सेकंड बाकी`
+        : `Listening… ${remainingSec}s left`
+      : hi
+        ? "सुन रहे हैं…"
+        : "Listening…"
+    : busy
+      ? hi
+        ? "आवाज़ समझकर दवा खोज रहे हैं…"
+        : "Understanding and finding your medicine…"
+      : retryCountdown > 0
+        ? hi
+          ? `${retryCountdown} सेकंड बाद फिर बोलें`
+          : `Try again in ${retryCountdown}s`
+        : hi
+          ? "जैसे: “मुझे Pan D और Paracetamol चाहिए”"
+          : "For example: “Pan D and Paracetamol”";
+
+  const copyText = (text: string) => {
+    void navigator.clipboard?.writeText(text).then(
+      () => {
+        setCopied(true);
+        window.setTimeout(() => setCopied(false), 2000);
+      },
+      () => undefined
+    );
+  };
+
   return (
-    <div className="w-full max-w-md mx-auto space-y-4">
-      {/* Main Voice Capture Card */}
-      <div className="bg-white rounded-3xl shadow-sm border border-slate-200 p-5 space-y-4">
-        <div className="flex items-center justify-between gap-2">
-          <div>
-            <h1 className="text-lg font-bold text-slate-900">
-              {lang === "hi" ? "दवा बोलकर खोजें" : "Voice Medicine Input"}
-            </h1>
-            <p className="text-xs text-slate-500">
-              {lang === "hi"
-                ? "एक साथ 1 से 5 दवाओं के नाम बोलें"
-                : "Speak 1 to 5 medicines in Hindi, Hinglish, or English"}
-            </p>
-          </div>
-          <div className="inline-flex rounded-full bg-slate-100 p-1 text-xs font-medium">
-            <button
-              type="button"
-              onClick={() => setLang("hi")}
-              className={`px-3 py-1 rounded-full transition ${
-                lang === "hi"
-                  ? "bg-teal-700 text-white shadow-xs"
-                  : "text-slate-600"
-              }`}
-            >
-              हिंदी
-            </button>
-            <button
-              type="button"
-              onClick={() => setLang("en")}
-              className={`px-3 py-1 rounded-full transition ${
-                lang === "en"
-                  ? "bg-teal-700 text-white shadow-xs"
-                  : "text-slate-600"
-              }`}
-            >
-              EN
-            </button>
-          </div>
-        </div>
+    <Content bottomBar={showPlanBar}>
+      {/* Speak: the main action */}
+      <section className="flex flex-col items-center px-2 pt-2 text-center" aria-labelledby="voice-h">
+        <h2 id="voice-h" className="text-2xl font-extrabold leading-tight text-ink-900">
+          {hi ? "दवा का नाम बोलें" : "Say the medicine name"}
+        </h2>
+        <p className="mt-1 text-ink-600">
+          {hi ? "एक बार में 1 से 5 दवाएँ, हिंदी या अंग्रेज़ी में" : "1 to 5 medicines at a time, in Hindi or English"}
+        </p>
 
-        <div className="grid grid-cols-2 gap-2 bg-slate-50 p-1.5 rounded-2xl border border-slate-200/80 text-xs">
-          <button
-            type="button"
-            onClick={() => setMode("server")}
-            className={`py-2 px-3 rounded-xl font-semibold transition ${
-              mode === "server"
-                ? "bg-white text-teal-800 shadow-xs border border-teal-200"
-                : "text-slate-600"
-            }`}
-          >
-            {lang === "hi" ? "AI वॉइस (सटीक)" : "AI Voice (Indic)"}
-          </button>
-          <button
-            type="button"
-            onClick={() => setMode("browser")}
-            className={`py-2 px-3 rounded-xl font-semibold transition ${
-              mode === "browser"
-                ? "bg-white text-teal-800 shadow-xs border border-teal-200"
-                : "text-slate-600"
-            }`}
-          >
-            {lang === "hi" ? "ब्राउज़र माइक (0 टोकन)" : "Browser Mic (0 tokens)"}
-          </button>
-        </div>
-
-        {status && (
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-slate-50 px-3.5 py-2 text-[11px] text-slate-600 border border-slate-200/70">
-            <div className="flex items-center gap-1.5">
-              <span
-                className={`inline-block h-2 w-2 rounded-full ${
-                  status.tier === "paid" ? "bg-emerald-500" : "bg-amber-500"
-                }`}
-              />
-              <span className="font-semibold uppercase text-slate-800">
-                {status.mock_mode ? "MOCK (0 TOKENS)" : `${status.tier} tier`}
-              </span>
-              <span>· {status.model}</span>
-            </div>
-            <div className="font-mono text-slate-700">
-              {status.usage.rpd_used}/{status.limits.max_rpd} · {status.limits.max_rpm} RPM · ≤
-              {status.limits.max_seconds}s
-            </div>
-          </div>
-        )}
-
-        <div className="flex flex-col items-center py-2 space-y-2.5">
+        <div className="relative my-7">
+          {recording && (
+            <span className="absolute inset-0 animate-ping rounded-full bg-danger-200 opacity-70" aria-hidden="true" />
+          )}
           <button
             type="button"
             onClick={toggleMic}
             disabled={busy || retryCountdown > 0}
-            aria-label={recording ? "Stop recording" : "Start recording"}
-            className={`h-24 w-24 rounded-full flex items-center justify-center text-white font-semibold shadow-lg transition active:scale-95 disabled:opacity-50 ${
+            aria-pressed={recording}
+            aria-label={recording ? (hi ? "रिकॉर्डिंग रोकें" : "Stop recording") : hi ? "बोलना शुरू करें" : "Start speaking"}
+            className={cx(
+              "relative grid h-32 w-32 place-items-center rounded-full text-white shadow-raised transition active:scale-95 disabled:opacity-50",
               recording
-                ? "bg-rose-600 ring-8 ring-rose-100 animate-pulse"
-                : "bg-teal-700 hover:bg-teal-800 ring-8 ring-teal-50"
-            }`}
+                ? "bg-danger-700 ring-8 ring-danger-100"
+                : "bg-brand-700 ring-8 ring-brand-100 hover:bg-brand-800"
+            )}
           >
-            <span className="text-3xl">{recording ? "⏹" : "🎤"}</span>
+            {recording ? (
+              <Square size={44} fill="currentColor" aria-hidden="true" />
+            ) : (
+              <Mic size={52} aria-hidden="true" />
+            )}
           </button>
-
-          <p className="text-xs text-center font-medium text-slate-600 min-h-[1.5rem]">
-            {recording
-              ? mode === "server"
-                ? lang === "hi"
-                  ? `सुन रहे हैं... (${remainingSec}s बाकी) — रोकने के लिए टैप करें`
-                  : `Listening... (${remainingSec}s left) — tap to stop`
-                : lang === "hi"
-                  ? "सुन रहे हैं... रोकने के लिए टैप करें"
-                  : "Listening... tap to stop"
-              : busy
-                ? lang === "hi"
-                  ? "आवाज़ समझकर डेटाबेस में जाँच रहे हैं..."
-                  : "Transcribing & checking Neon database..."
-                : retryCountdown > 0
-                  ? lang === "hi"
-                    ? `${retryCountdown} सेकंड बाद दोबारा प्रयास करें`
-                    : `Cooldown: retry in ${retryCountdown}s`
-                  : lang === "hi"
-                    ? 'उदाहरण: "मुझे Pan D और Paracetamol की गोली चाहिए"'
-                    : 'Try: "Pan D and Paracetamol"'}
-          </p>
         </div>
 
-        {/* Typed fallback (0 AI tokens, direct Neon lookup) */}
-        <form onSubmit={handleManualSubmit} className="flex items-center gap-2 pt-1">
+        <div className="text-xl font-bold text-ink-900" aria-hidden="true">
+          {recording ? (hi ? "रोकें" : "Stop") : hi ? "बोलें" : "Speak"}
+        </div>
+
+        {recording && mode === "server" && (
+          <div className="mt-3 h-2 w-48 overflow-hidden rounded-full bg-line" aria-hidden="true">
+            <div
+              className="h-full rounded-full bg-danger-700 transition-[width] duration-100"
+              style={{ width: `${Math.min(100, (elapsedMs / (maxSeconds * 1000)) * 100)}%` }}
+            />
+          </div>
+        )}
+
+        <p aria-live="polite" className="mt-2 min-h-12 text-[15px] font-medium text-ink-600">
+          {statusLine}
+        </p>
+      </section>
+
+      {/* Type: the secondary path */}
+      <OrDivider lang={lang} />
+      <form onSubmit={handleManualSubmit} className="space-y-2">
+        <label htmlFor="voice-typed" className="block px-1 text-[15px] font-semibold text-ink-700">
+          {hi ? "दवा का नाम लिखें" : "Type the medicine name"}
+        </label>
+        <div className="flex gap-2">
           <input
+            id="voice-typed"
             type="text"
             value={typedQuery}
             onChange={(e) => setTypedQuery(e.target.value)}
-            placeholder={
-              lang === "hi"
-                ? "या दवा का नाम लिखें (जैसे Pan D, Paracetamol)"
-                : "Or type medicine names (e.g. Pan D, Paracetamol)"
-            }
-            className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500"
+            placeholder={hi ? "जैसे Pan D, Paracetamol" : "e.g. Pan D, Paracetamol"}
+            className="min-h-12 min-w-0 flex-1 rounded-control border-2 border-line-strong bg-white px-3.5 text-[17px] text-ink-900 placeholder:text-ink-500 focus:border-brand-600 focus:outline-none"
           />
-          <button
-            type="submit"
-            disabled={busy || !typedQuery.trim()}
-            className="rounded-xl bg-slate-900 text-white px-3.5 py-2 text-xs font-semibold disabled:opacity-40"
-          >
-            {lang === "hi" ? "खोजें" : "Go"}
-          </button>
-        </form>
+          <Button type="submit" icon={Search} disabled={busy || !typedQuery.trim()}>
+            {hi ? "खोजें" : "Find"}
+          </Button>
+        </div>
+      </form>
 
-        {errorMsg && (
-          <div className="rounded-2xl bg-rose-50 border border-rose-200 px-4 py-3 text-xs text-rose-800 space-y-1.5">
-            <p className="font-medium">{errorMsg}</p>
-            {mode === "server" && (
-              <button
-                type="button"
+      {errorMsg && (
+        <Notice
+          tone="danger"
+          action={
+            mode === "server" && (
+              <Button
+                variant="danger-outline"
+                size="sm"
+                icon={Mic}
                 onClick={() => {
                   setMode("browser");
                   setErrorMsg(null);
                 }}
-                className="underline font-semibold text-rose-900"
               >
-                {lang === "hi"
-                  ? "ब्राउज़र माइक (0 टोकन) आज़माएँ →"
-                  : "Switch to Browser Mic (0 tokens) →"}
-              </button>
-            )}
-          </div>
-        )}
-      </div>
+                {hi ? "फ़ोन की आवाज़ पहचान आज़माएँ" : "Try the phone's own voice typing"}
+              </Button>
+            )
+          }
+        >
+          {errorMsg}
+        </Notice>
+      )}
 
-      {/* Live Step-by-Step Progress Checklist while processing voice or text */}
+      {/* Live progress while we work */}
       {busy && progressStage > 0 && (
         <RequestProgressChecklist
           title={
             progressKind === "voice"
-              ? lang === "hi"
-                ? "आपकी आवाज़ समझकर दवाएँ खोजी जा रही हैं"
-                : "Processing your voice request"
-              : lang === "hi"
+              ? hi
+                ? "आपकी आवाज़ से दवा खोज रहे हैं"
+                : "Finding medicines from your voice"
+              : hi
                 ? "आपकी दवाओं की जाँच हो रही है"
                 : "Checking your medicines"
           }
@@ -751,62 +742,38 @@ export default function VoiceIngestionCard() {
               ? [
                   {
                     id: "audio",
-                    label:
-                      lang === "hi"
-                        ? "आवाज़ सुरक्षित रूप से प्राप्त हुई"
-                        : "Voice audio captured (24 kbps)",
+                    label: hi ? "आवाज़ मिल गई" : "Got your voice",
                     status: progressStage > 1 ? "done" : "in_progress",
                   },
                   {
                     id: "stt",
-                    label:
-                      lang === "hi"
-                        ? "हिंदी/अंग्रेज़ी बोली से दवाओं के नाम निकालना"
-                        : "Transcribing speech & extracting medicine names",
-                    status:
-                      progressStage > 2
-                        ? "done"
-                        : progressStage === 2
-                          ? "in_progress"
-                          : "pending",
+                    label: hi ? "दवा के नाम समझ रहे हैं" : "Understanding the medicine names",
+                    status: progressStage > 2 ? "done" : progressStage === 2 ? "in_progress" : "pending",
                   },
                   {
                     id: "match",
-                    label:
-                      lang === "hi"
-                        ? "मुफ़्त सरकारी दवा, जन औषधि, सुरक्षा लॉक और 2 प्लान बनाना"
-                        : "Checking L1 Govt Free, L2 Jan Aushadhi, safety locks & 2 plans",
+                    label: hi
+                      ? "मुफ़्त सरकारी दवा, जन औषधि और सुरक्षा जाँच"
+                      : "Checking free government medicine, Jan Aushadhi and safety",
                     status: progressStage >= 3 ? "in_progress" : "pending",
                   },
                 ]
               : [
                   {
                     id: "norm",
-                    label:
-                      lang === "hi"
-                        ? "हिंदी/अंग्रेज़ी दवा के नाम समझना"
-                        : "Normalizing Hindi/Hinglish/English medicine names",
+                    label: hi ? "दवा के नाम समझ रहे हैं" : "Understanding the medicine names",
                     status: progressStage > 1 ? "done" : "in_progress",
                   },
                   {
                     id: "match",
-                    label:
-                      lang === "hi"
-                        ? "सरकारी मुफ़्त सूची (L1), जन औषधि (L2) और सुरक्षा लॉक जाँचना"
-                        : "Checking UP Govt Free (L1), Jan Aushadhi (L2) & safety locks",
-                    status:
-                      progressStage > 2
-                        ? "done"
-                        : progressStage === 2
-                          ? "in_progress"
-                          : "pending",
+                    label: hi
+                      ? "मुफ़्त सरकारी दवा, जन औषधि और सुरक्षा जाँच"
+                      : "Checking free government medicine, Jan Aushadhi and safety",
+                    status: progressStage > 2 ? "done" : progressStage === 2 ? "in_progress" : "pending",
                   },
                   {
                     id: "plans",
-                    label:
-                      lang === "hi"
-                        ? "सबसे सस्ता और पक्का प्लान तैयार करना"
-                        : "Building Cheapest & Confirmed Pickup plans",
+                    label: hi ? "सबसे सस्ता रास्ता बना रहे हैं" : "Building your cheapest plan",
                     status: progressStage >= 3 ? "in_progress" : "pending",
                   },
                 ]
@@ -814,63 +781,54 @@ export default function VoiceIngestionCard() {
         />
       )}
 
-      {/* Transcript + Live Resolved Medicine Cards */}
+      {/* Results */}
       {session && (
-        <div className="space-y-3">
-          {/* Transcript bar */}
-          <div className="rounded-2xl bg-slate-900 text-white px-4 py-3 space-y-1.5">
-            <div className="flex items-center justify-between gap-2 text-[11px] text-slate-300">
-              <span>
-                {lang === "hi" ? "सुना गया" : "Heard"} ({session.language_detected})
-              </span>
-              <button
-                type="button"
-                onClick={() => speakHindi(session.voice_hi)}
-                className="rounded-full bg-white/15 hover:bg-white/25 px-2.5 py-0.5 text-[11px] font-semibold text-white"
-              >
-                🔊 {lang === "hi" ? "पूरा सुनें" : "Play all"}
-              </button>
-            </div>
-            <p className="text-sm font-semibold">
-              {session.transcript || (lang === "hi" ? "आवाज़ साफ़ नहीं थी" : "Unclear audio")}
-            </p>
-            <div className="flex items-center justify-between text-[10px] font-mono text-slate-400">
-              <span>
-                {session.meta.provider}/{session.meta.model}
-                {session.meta.cached ? " (CACHED)" : ""}
-              </span>
-              <span>
-                {session.meta.latency_ms}ms · in:{session.meta.tokens_in} out:
-                {session.meta.tokens_out}
-              </span>
-            </div>
-          </div>
-
-          {/* Empty / symptom-only guidance */}
-          {session.lines.length === 0 && (
-            <div className="rounded-2xl bg-amber-50 border border-amber-200 p-4 text-xs text-amber-950 space-y-1">
-              <div className="font-bold">
-                {session.symptom_only
-                  ? lang === "hi"
-                    ? "🩺 हम लक्षणों के आधार पर दवा का सुझाव नहीं देते"
-                    : "🩺 We do not prescribe medicines for symptoms"
-                  : lang === "hi"
-                    ? "कोई दवा का नाम नहीं मिला"
-                    : "No medicine name detected"}
+        <div className="space-y-4 pt-1">
+          <Card tone="brand">
+            <div className="flex items-start gap-3">
+              <div className="min-w-0 flex-1">
+                <div className="text-[15px] font-semibold text-brand-800">{hi ? "हमने सुना" : "We heard"}</div>
+                <p className="mt-0.5 text-lg font-bold leading-snug text-ink-900">
+                  {session.transcript || (hi ? "आवाज़ साफ़ नहीं थी" : "The audio was not clear")}
+                </p>
               </div>
-              <p>
-                {session.symptom_only
-                  ? lang === "hi"
-                    ? "कृपया डॉक्टर की पर्ची या दवा का नाम लिखें, या नीचे ई-संजीवनी पर मुफ़्त सरकारी डॉक्टर से सलाह लें।"
-                    : "Please enter a prescribed medicine name above, or consult a free government doctor on e-Sanjeevani below."
-                  : lang === "hi"
-                    ? "कोई दवा का नाम नहीं सुनाई दिया। कृपया दोबारा बोलें या ऊपर बॉक्स में नाम लिखें।"
-                    : "No medicine name detected. Please speak again or type the name above."}
-              </p>
+              {session.voice_hi && (
+                <button
+                  type="button"
+                  onClick={() => speakHindi(session.voice_hi)}
+                  className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border border-brand-200 bg-white px-3.5 text-[15px] font-bold text-brand-800 hover:bg-brand-50"
+                >
+                  <Volume2 size={18} aria-hidden="true" />
+                  {hi ? "सब सुनें" : "Hear all"}
+                </button>
+              )}
             </div>
+          </Card>
+
+          {session.lines.length === 0 && (
+            <Notice
+              tone="warn"
+              icon={session.symptom_only ? Stethoscope : undefined}
+              title={
+                session.symptom_only
+                  ? hi
+                    ? "हम लक्षण सुनकर दवा नहीं बताते"
+                    : "We do not suggest medicines for symptoms"
+                  : hi
+                    ? "कोई दवा का नाम नहीं मिला"
+                    : "No medicine name found"
+              }
+            >
+              {session.symptom_only
+                ? hi
+                  ? "डॉक्टर की लिखी दवा का नाम बोलें या लिखें, या नीचे सरकारी डॉक्टर से मुफ़्त सलाह लें।"
+                  : "Say or type a prescribed medicine name, or ask a free government doctor below."
+                : hi
+                  ? "कृपया फिर से बोलें या ऊपर नाम लिखें।"
+                  : "Please speak again or type the name above."}
+            </Notice>
           )}
 
-          {/* Individual Decision Cards */}
           {session.lines.map((ln) => (
             <LineDecisionCard
               key={`${session.read_id}-${ln.line_no}`}
@@ -883,110 +841,138 @@ export default function VoiceIngestionCard() {
             />
           ))}
 
-          {/* Gate: Require all pending medicine choices before proceeding to /plan */}
-          {session.lines.length > 0 &&
-            (() => {
-              const pendingCount = session.lines.filter(
-                (l) =>
-                  l.status === "confirm_by_symptom" || l.status === "ambiguous"
-              ).length;
-              const matchedCount = session.lines.filter(
-                (l) => l.status === "matched"
-              ).length;
-
-              if (pendingCount > 0) {
-                return (
-                  <div className="rounded-2xl bg-amber-50 border-2 border-amber-300 p-4 text-xs text-amber-950 space-y-1">
-                    <div className="font-bold">
-                      ⏳{" "}
-                      {lang === "hi"
-                        ? `${pendingCount} दवा की पुष्टि अभी बाकी है`
-                        : `${pendingCount} medicine${pendingCount > 1 ? "s" : ""} still need confirmation`}
-                    </div>
-                    <p className="text-amber-900">
-                      {lang === "hi"
-                        ? "ऊपर सभी दवाओं के सही विकल्प चुनें — उसके बाद आपका बचत प्लान और टोकन पेज खुलेगा।"
-                        : "Select the options for every medicine above to unlock your Savings Plan and Hold Token page."}
-                    </p>
-                  </div>
-                );
+          {session.lines.length > 0 && pendingCount > 0 && (
+            <Notice
+              tone="warn"
+              icon={Clock}
+              title={
+                hi
+                  ? `${pendingCount} दवा की पुष्टि बाकी है`
+                  : `${pendingCount} medicine${pendingCount > 1 ? "s" : ""} still to confirm`
               }
+            >
+              {hi
+                ? "ऊपर हर दवा का सही विकल्प चुनें। फिर आपका बचत प्लान खुलेगा।"
+                : "Pick the right option for each medicine above. Then your savings plan opens."}
+            </Notice>
+          )}
 
-              if (matchedCount > 0) {
-                return (
-                  <div className="rounded-2xl bg-teal-50 border-2 border-teal-700 p-4 space-y-2.5">
-                    <div className="text-xs font-bold text-teal-950">
-                      ✅{" "}
-                      {lang === "hi"
-                        ? `${session.lines.length} में से ${matchedCount} दवाओं की पहचान हुई`
-                        : `${matchedCount} of ${session.lines.length} medicines matched`}
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        savePlanSession({
-                          read_id: session.read_id,
-                          source: "voice",
-                          lines: session.lines,
-                          schemes: session.schemes,
-                          esanjeevani: session.esanjeevani,
-                          savedAt: Date.now(),
-                        });
-                        router.push("/plan");
-                      }}
-                      className="w-full rounded-xl bg-teal-700 hover:bg-teal-800 text-white py-3.5 px-4 text-sm font-extrabold shadow-sm active:scale-[0.99]"
-                    >
-                      {lang === "hi"
-                        ? "बचत प्लान देखें →"
-                        : "View savings plan →"}
-                    </button>
-                  </div>
-                );
-              }
-              return null;
-            })()}
-
-          {/* e-Sanjeevani Free Tele-Consult Card (shown for locked/banned/unsure/not_found) */}
+          {/* Free government doctor (shown for locked / unsure / not found) */}
           {session.esanjeevani.show && (
-            <div className="rounded-2xl bg-sky-50 border border-sky-200 p-4 space-y-2 text-xs text-sky-950">
-              <div className="font-bold text-sm">
-                🩺{" "}
-                {lang === "hi"
-                  ? session.esanjeevani.title_hi
-                  : session.esanjeevani.title_en}
+            <Card tone="brand" className="space-y-3">
+              <div className="flex items-start gap-3">
+                <IconTile icon={Stethoscope} tone="brand" />
+                <div className="min-w-0 flex-1 font-bold leading-snug text-ink-900">
+                  {hi ? session.esanjeevani.title_hi : session.esanjeevani.title_en}
+                </div>
               </div>
-              <p className="bg-white rounded-xl p-2.5 border border-sky-200/80 text-[11px] text-slate-800">
-                {lang === "hi"
-                  ? session.esanjeevani.summary_hi
-                  : session.esanjeevani.summary_en}
+              <p className="rounded-2xl border border-brand-100 bg-white p-3 text-[15px] leading-snug text-ink-700">
+                {hi ? session.esanjeevani.summary_hi : session.esanjeevani.summary_en}
               </p>
-              <div className="flex items-center gap-2">
-                <a
-                  href={session.esanjeevani.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-xl bg-sky-700 text-white px-3.5 py-2 font-semibold text-xs"
-                >
-                  {lang === "hi" ? "ई-संजीवनी खोलें ↗" : "Open e-Sanjeevani ↗"}
-                </a>
-                <button
-                  type="button"
+              <div className="flex flex-wrap gap-2">
+                <ButtonLink href={session.esanjeevani.url} external icon={ExternalLink} className="flex-1">
+                  {hi ? "ई-संजीवनी खोलें" : "Open e-Sanjeevani"}
+                </ButtonLink>
+                <Button
+                  variant="secondary"
+                  icon={Copy}
                   onClick={() =>
-                    navigator.clipboard?.writeText(
-                      lang === "hi"
-                        ? session.esanjeevani.summary_hi
-                        : session.esanjeevani.summary_en
-                    )
+                    copyText(hi ? session.esanjeevani.summary_hi : session.esanjeevani.summary_en)
                   }
-                  className="rounded-xl bg-white border border-sky-300 px-3 py-2 font-semibold text-xs text-sky-900"
                 >
-                  {lang === "hi" ? "सारांश कॉपी करें" : "Copy summary"}
-                </button>
+                  {copied ? (hi ? "कॉपी हो गया" : "Copied") : hi ? "कॉपी करें" : "Copy"}
+                </Button>
               </div>
-            </div>
+            </Card>
           )}
         </div>
       )}
-    </div>
+
+      {/* Voice recognition choice (kept for when the main one fails) */}
+      <div className="space-y-2 pt-2">
+        <div className="px-1 text-[15px] font-semibold text-ink-600" id="voice-mode-label">
+          {hi ? "आवाज़ पहचानने का तरीका" : "How we recognise your voice"}
+        </div>
+        <div role="group" aria-labelledby="voice-mode-label" className="grid grid-cols-2 gap-1 rounded-2xl bg-ink-900/[0.06] p-1">
+          {(
+            [
+              ["server", hi ? "सबसे सटीक" : "Most accurate"],
+              ["browser", hi ? "फ़ोन से" : "Phone's own"],
+            ] as const
+          ).map(([m, label]) => (
+            <button
+              key={m}
+              type="button"
+              aria-pressed={mode === m}
+              onClick={() => setMode(m)}
+              className={cx(
+                "min-h-11 rounded-xl px-3 text-[15px] font-bold transition",
+                mode === m ? "bg-white text-brand-800 shadow-card" : "text-ink-600 hover:text-ink-900"
+              )}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <p className="px-1 text-center text-[15px] text-ink-500">
+        {hi ? "आपकी आवाज़ सेव नहीं होती।" : "Your voice is never saved."}
+      </p>
+
+      {/* Technical details for the team, folded away */}
+      {(status || session) && (
+        <details className="rounded-2xl border border-line bg-white px-4 text-[13px] text-ink-500">
+          <summary className="flex min-h-11 items-center font-semibold">
+            {hi ? "तकनीकी जानकारी" : "Technical details"}
+          </summary>
+          <div className="space-y-1 pb-3 font-mono">
+            {status && (
+              <div>
+                {status.mock_mode ? "MOCK (0 tokens)" : `${status.tier} tier`} · {status.model} ·{" "}
+                {status.usage.rpd_used}/{status.limits.max_rpd} · {status.limits.max_rpm} RPM · ≤
+                {status.limits.max_seconds}s
+              </div>
+            )}
+            {session && (
+              <div>
+                {session.language_detected} · {session.meta.provider}/{session.meta.model}
+                {session.meta.cached ? " (cached)" : ""} · {session.meta.latency_ms}ms · in:
+                {session.meta.tokens_in} out:{session.meta.tokens_out}
+              </div>
+            )}
+          </div>
+        </details>
+      )}
+
+      {/* The one main action once medicines are found */}
+      {showPlanBar && session && (
+        <BottomBar>
+          <div className="text-center text-[15px] font-semibold text-ink-700" aria-live="polite">
+            {hi
+              ? `${session.lines.length} में से ${matchedCount} दवाएँ मिलीं`
+              : `${matchedCount} of ${session.lines.length} medicines found`}
+          </div>
+          <Button
+            size="lg"
+            full
+            iconRight={ArrowRight}
+            onClick={() => {
+              savePlanSession({
+                read_id: session.read_id,
+                source: "voice",
+                lines: session.lines,
+                schemes: session.schemes,
+                esanjeevani: session.esanjeevani,
+                savedAt: Date.now(),
+              });
+              router.push("/plan");
+            }}
+          >
+            {hi ? "बचत प्लान देखें" : "See savings plan"}
+          </Button>
+        </BottomBar>
+      )}
+    </Content>
   );
 }

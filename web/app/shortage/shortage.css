@@ -1,62 +1,167 @@
-.sh { font-family: system-ui, "Noto Sans Devanagari", sans-serif; color: #14211f; background: #f3f6f5; min-height: 100dvh; color-scheme: light; }
+/*
+ * /shortage officer dashboard, on the shared DavaKavach tokens (app/globals.css).
+ * Map heat colours (SCALE in dashboard.tsx) are data colours and stay as they are.
+ */
+.sh {
+  font-family: var(--font-sans); color: var(--color-ink-900); background: var(--color-surface);
+  min-height: 100dvh; color-scheme: light; font-size: 1rem; line-height: 1.5;
+}
 .sh * { box-sizing: border-box; }
-.sh main { max-width: 88rem; margin: 0 auto; padding: clamp(.75rem, 2.5vw, 1.75rem); }
-.sh header.top { background: #134e4a; color: #fff; border-radius: 1rem; padding: 1rem 1.25rem; display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: center; justify-content: space-between; }
-.sh header.top h1 { margin: 0; font-size: clamp(1.35rem, 3vw, 1.9rem); }
-.sh header.top p { margin: .2rem 0 0; color: #cfe3e0; font-size: .95rem; }
+.sh main { max-width: 88rem; margin: 0 auto; padding: clamp(.75rem, 2.5vw, 1.75rem); padding-bottom: 3rem; }
+
+/* Header bar */
+.sh header.top {
+  background: var(--color-brand-700); color: #fff; border-radius: var(--radius-card); padding: 1rem 1.25rem;
+  display: flex; flex-wrap: wrap; gap: .9rem 1.25rem; align-items: center; justify-content: space-between;
+  box-shadow: var(--shadow-raised); position: relative; overflow: hidden;
+}
+.sh header.top::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--color-saffron-500); }
+.sh .titleblock { display: flex; gap: .85rem; align-items: flex-start; min-width: 0; }
+.sh .titleblock .logo-wrap { background: #fff; border-radius: .85rem; padding: .3rem; display: grid; place-items: center; flex-shrink: 0; }
+.sh .kicker { display: block; font-size: .85rem; font-weight: 700; letter-spacing: .02em; color: var(--color-saffron-300); margin-bottom: .1rem; }
+.sh header.top h1 { margin: 0; font-size: clamp(1.3rem, 3vw, 1.85rem); font-weight: 800; line-height: 1.2; letter-spacing: -.01em; }
+.sh header.top p { margin: .25rem 0 0; color: var(--color-brand-100); font-size: .95rem; }
+.sh header.top p b { color: #fff; }
+
+/* Controls */
 .sh .controls { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
-.sh .seg { display: inline-flex; border: 1.5px solid #9cc7c0; border-radius: .6rem; overflow: hidden; }
-.sh .seg button { background: transparent; color: #fff; border: 0; padding: .45rem .8rem; font: inherit; font-weight: 650; cursor: pointer; min-height: 2.5rem; }
-.sh .seg button[aria-pressed="true"] { background: #fff; color: #134e4a; }
-.sh select { font: inherit; min-height: 2.5rem; border-radius: .6rem; border: 1.5px solid #9cc7c0; padding: .3rem .5rem; max-width: 18rem; }
-.sh .btn { background: #fff; color: #134e4a; border: 1.5px solid #fff; border-radius: .6rem; min-height: 2.5rem; padding: .45rem .8rem; font: inherit; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: .35rem; }
-.sh .btn.ghost { background: transparent; color: #fff; border-color: #9cc7c0; }
-.sh .btn.dark { background: #134e4a; color: #fff; border-color: #134e4a; }
-.sh .strip { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .9rem 0; font-size: .92rem; color: #46605b; }
-.sh .chip { display: inline-flex; align-items: center; gap: .3rem; border-radius: 999px; padding: .2rem .7rem; font-weight: 700; font-size: .85rem; border: 1.5px solid; }
-.sh .chip.sim { background: #fdf0d5; color: #7a4f00; border-color: #f0c76b; }
-.sh .chip.hi { background: #fde4e4; color: #9b1c1c; border-color: #f2a3a3; }
-.sh .chip.md { background: #fff3d6; color: #7a4f00; border-color: #f0c76b; }
-.sh .chip.lo { background: #dcefe3; color: #1b5e20; border-color: #9fd1ae; }
-.sh .chip.tag { background: #eef2ff; color: #1e3a8a; border-color: #c7d2fe; font-size: .75rem; padding: .05rem .5rem; }
-.sh .grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1rem; }
-.sh .card { min-width: 0; overflow-x: auto; background: #fff; border: 1.5px solid #d3e0dc; border-radius: .9rem; padding: 1rem; }
-.sh .card h2 { font-size: 1.1rem; margin: 0 0 .6rem; }
-.sh .card h2 small { font-weight: 500; color: #5f7772; font-size: .82rem; margin-left: .4rem; }
-.sh #map { height: 34rem; border-radius: .7rem; background: #e8eeec; }
-.sh .legend { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .6rem; font-size: .85rem; color: #46605b; align-items: center; }
-.sh .legend i { display: inline-block; width: 1rem; height: 1rem; border-radius: .2rem; margin-right: .25rem; vertical-align: -.15rem; border: 1px solid #0002; }
-.sh table { width: 100%; border-collapse: collapse; font-size: .92rem; }
-.sh th { text-align: left; font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; color: #5f7772; padding: .3rem .35rem; border-bottom: 1.5px solid #d3e0dc; }
-.sh td { padding: .45rem .35rem; border-bottom: 1px solid #e6eeeb; vertical-align: middle; }
+.sh .seg { display: inline-flex; padding: .2rem; border-radius: 999px; background: rgb(255 255 255 / .14); }
+.sh .seg button {
+  background: transparent; color: #fff; border: 0; border-radius: 999px; padding: .35rem .85rem; font: inherit;
+  font-weight: 700; cursor: pointer; min-height: 2.5rem; min-width: 2.75rem;
+}
+.sh .seg button[aria-pressed="true"] { background: #fff; color: var(--color-brand-800); box-shadow: var(--shadow-card); }
+.sh select {
+  font: inherit; font-weight: 600; min-height: 2.75rem; border-radius: var(--radius-control); border: 0;
+  padding: .3rem 2rem .3rem .75rem; max-width: 18rem; color: var(--color-ink-900); background-color: #fff;
+}
+.sh .btn {
+  background: #fff; color: var(--color-brand-800); border: 2px solid #fff; border-radius: var(--radius-control);
+  min-height: 2.75rem; padding: .4rem .9rem; font: inherit; font-weight: 700; cursor: pointer; text-decoration: none;
+  display: inline-flex; align-items: center; gap: .4rem; transition: background-color .15s;
+}
+.sh .btn:hover { background: var(--color-brand-50); }
+.sh .btn.ghost { background: transparent; color: #fff; border-color: rgb(255 255 255 / .45); }
+.sh .btn.ghost:hover { background: rgb(255 255 255 / .1); }
+.sh .btn.dark { background: var(--color-brand-700); color: #fff; border-color: var(--color-brand-700); }
+.sh .btn.dark:hover { background: var(--color-brand-800); }
+.sh .btn:disabled { opacity: .5; cursor: default; }
+.sh button:focus-visible, .sh a:focus-visible, .sh select:focus-visible, .sh input:focus-visible, .sh tr.click:focus-visible {
+  outline: 3px solid var(--color-saffron-400); outline-offset: 2px;
+}
+.sh .card button:focus-visible, .sh .card a:focus-visible, .sh .card input:focus-visible, .sh tr.click:focus-visible { outline-color: var(--color-brand-600); }
+
+/* Status strip */
+.sh .strip { display: flex; flex-wrap: wrap; gap: .5rem .75rem; align-items: center; margin: 1rem 0; font-size: .95rem; color: var(--color-ink-600); }
+.sh .chip {
+  display: inline-flex; align-items: center; gap: .35rem; border-radius: 999px; padding: .2rem .75rem;
+  font-weight: 700; font-size: .88rem; border: 1px solid; white-space: nowrap;
+}
+.sh .chip.sim { background: var(--color-warn-100); color: var(--color-warn-800); border-color: var(--color-warn-200); }
+.sh .chip.hi { background: var(--color-danger-100); color: var(--color-danger-800); border-color: var(--color-danger-200); }
+.sh .chip.md { background: var(--color-warn-100); color: var(--color-warn-800); border-color: var(--color-warn-200); }
+.sh .chip.lo { background: var(--color-free-100); color: var(--color-free-800); border-color: var(--color-free-200); }
+.sh .chip.tag { background: var(--color-brand-50); color: var(--color-brand-800); border-color: var(--color-brand-200); font-size: .78rem; padding: .05rem .5rem; }
+
+/* KPI tiles */
+.sh .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; margin-bottom: 1rem; }
+.sh .kpi {
+  background: var(--color-card); border: 1px solid var(--color-line); border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card); padding: .85rem 1rem;
+}
+.sh .kpi .label { display: block; font-size: .88rem; font-weight: 600; color: var(--color-ink-600); }
+.sh .kpi .value { display: block; font-size: 1.75rem; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; margin-top: .15rem; }
+.sh .kpi .value.bad { color: var(--color-danger-700); }
+.sh .kpi .note { display: block; font-size: .85rem; color: var(--color-ink-500); margin-top: .1rem; }
+
+/* Cards and grid */
+.sh .grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+.sh .card {
+  min-width: 0; overflow-x: auto; background: var(--color-card); border: 1px solid var(--color-line);
+  border-radius: var(--radius-card); box-shadow: var(--shadow-card); padding: 1.1rem;
+}
+.sh .card h2 { font-size: 1.1rem; font-weight: 800; margin: 0 0 .75rem; line-height: 1.3; }
+.sh .card h2 small { display: block; font-weight: 500; color: var(--color-ink-500); font-size: .88rem; margin: .1rem 0 0; }
+.sh #map { height: 34rem; border-radius: 1rem; background: #e9edf3; border: 1px solid var(--color-line); z-index: 0; }
+.sh .legend { display: flex; flex-wrap: wrap; gap: .4rem .9rem; margin-top: .7rem; font-size: .88rem; color: var(--color-ink-600); align-items: center; }
+.sh .legend i { display: inline-block; width: 1rem; height: 1rem; border-radius: .25rem; margin-right: .3rem; vertical-align: -.18rem; border: 1px solid rgb(14 23 38 / .18); }
+
+/* Tables */
+.sh table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.sh th {
+  text-align: left; font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+  color: var(--color-ink-600); padding: .45rem .5rem; border-bottom: 2px solid var(--color-line); background: var(--color-card);
+}
+.sh td { padding: .6rem .5rem; border-bottom: 1px solid var(--color-line); vertical-align: middle; }
+.sh tbody tr:last-child td { border-bottom: 0; }
 .sh tr.click { cursor: pointer; }
-.sh tr.click:hover td { background: #f3f8f6; }
-.sh .rank { font-weight: 800; color: #9b1c1c; width: 1.8rem; }
-.sh .bar { height: .55rem; border-radius: 999px; background: #e6eeeb; overflow: hidden; min-width: 4rem; }
-.sh .bar span { display: block; height: 100%; background: #c2410c; }
+.sh tr.click:hover td { background: var(--color-brand-50); }
+.sh tr.sel td { background: var(--color-brand-100); }
+.sh .rank { font-weight: 800; color: var(--color-ink-500); width: 2rem; font-variant-numeric: tabular-nums; }
+.sh tbody tr:nth-child(-n+3) .rank { color: var(--color-danger-700); }
+.sh .bar { height: .55rem; border-radius: 999px; background: var(--color-line); overflow: hidden; min-width: 4rem; }
+.sh .bar span { display: block; height: 100%; background: var(--color-saffron-500); border-radius: 999px; }
 .sh .num { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
-.sh .tr-rising { color: #b42318; font-weight: 800; }
-.sh .tr-falling { color: #1b7a3a; font-weight: 800; }
-.sh .tr-steady { color: #6b7b78; }
-.sh .med { font-weight: 650; }
-.sh .sub { color: #5f7772; font-size: .82rem; }
-.sh .chart { display: flex; align-items: flex-end; gap: 3px; height: 7rem; padding-top: .5rem; }
-.sh .chart div { flex: 1; background: #c2410c; border-radius: 3px 3px 0 0; min-height: 2px; position: relative; }
-.sh .chart div.ok { background: #d3e0dc; }
-.sh .axis { display: flex; justify-content: space-between; font-size: .75rem; color: #6b7b78; margin-top: .25rem; }
-.sh .alert { border-left: 5px solid #b42318; background: #fff5f4; border-radius: .5rem; padding: .55rem .7rem; margin-bottom: .5rem; cursor: pointer; }
+.sh .tr-rising { color: var(--color-danger-700); font-weight: 800; }
+.sh .tr-falling { color: var(--color-free-700); font-weight: 800; }
+.sh .tr-steady { color: var(--color-ink-500); font-weight: 600; }
+.sh .med { font-weight: 700; }
+.sh .sub { color: var(--color-ink-500); font-size: .85rem; }
+
+/* Daily chart */
+.sh .chart { display: flex; align-items: flex-end; gap: 3px; height: 7rem; padding-top: .5rem; border-bottom: 1px solid var(--color-line); }
+.sh .chart div { flex: 1; background: var(--color-saffron-500); border-radius: 4px 4px 0 0; min-height: 2px; position: relative; }
+.sh .chart div.ok { background: var(--color-line-strong); }
+.sh .axis { display: flex; justify-content: space-between; font-size: .8rem; color: var(--color-ink-500); margin-top: .3rem; font-variant-numeric: tabular-nums; }
+
+/* Rising alerts */
+.sh .alert {
+  display: flex; align-items: center; gap: .6rem; border: 1px solid var(--color-danger-200); border-left: 5px solid var(--color-danger-700);
+  background: var(--color-danger-50); border-radius: .85rem; padding: .65rem .8rem; margin-bottom: .5rem; cursor: pointer;
+  width: 100%; text-align: left; font: inherit; color: var(--color-ink-900); min-height: 2.75rem;
+}
+.sh .alert:hover { background: var(--color-danger-100); }
+.sh .alert svg { color: var(--color-danger-700); flex-shrink: 0; }
 .sh .stack { display: grid; gap: 1rem; }
-.sh .how { font-size: .88rem; color: #46605b; line-height: 1.55; }
-.sh .how code { background: #eef3f1; border-radius: .3rem; padding: 0 .3rem; }
-.sh .login { max-width: 26rem; margin: 3rem auto; }
-.sh .login input { width: 100%; min-height: 2.75rem; font: inherit; padding: .5rem; border: 1.5px solid #819b93; border-radius: .5rem; margin: .5rem 0 .75rem; }
-.sh .err { color: #9b1c1c; font-weight: 600; }
-.sh .back { background: none; border: 0; font: inherit; font-weight: 700; color: #134e4a; cursor: pointer; padding: 0; margin-bottom: .4rem; }
+
+/* How it works */
+.sh .how { font-size: .95rem; color: var(--color-ink-700); line-height: 1.6; }
+.sh .how code { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: .35rem; padding: 0 .35rem; font-size: .88em; }
+
+/* Login */
+.sh .login { max-width: 26rem; margin: 3rem auto; padding: 1.5rem; overflow: visible; }
+.sh .login .login-head { display: flex; justify-content: space-between; align-items: center; gap: .75rem; margin-bottom: .25rem; }
+.sh .login .login-head h2 { margin: 0; }
+.sh .login .seg { background: rgb(14 23 38 / .06); }
+.sh .login .seg button { color: var(--color-ink-600); }
+.sh .login .seg button[aria-pressed="true"] { color: var(--color-brand-800); }
+.sh .login label { display: block; font-weight: 600; color: var(--color-ink-700); margin-top: 1rem; }
+.sh .login input {
+  width: 100%; min-height: 3rem; font: inherit; padding: .5rem .85rem; border: 2px solid var(--color-line-strong);
+  border-radius: var(--radius-control); margin: .4rem 0 .9rem; background: #fff;
+}
+.sh .login input:focus { border-color: var(--color-brand-600); outline: none; }
+.sh .login .btn.dark { width: 100%; justify-content: center; min-height: 3.25rem; font-size: 1.05rem; }
+.sh .err { color: var(--color-danger-700); font-weight: 600; }
+.sh .back {
+  display: inline-flex; align-items: center; gap: .35rem; background: var(--color-brand-50); border: 0; border-radius: 999px;
+  font: inherit; font-weight: 700; color: var(--color-brand-800); cursor: pointer; padding: .35rem .85rem; margin-bottom: .6rem; min-height: 2.5rem;
+}
+.sh .back:hover { background: var(--color-brand-100); }
 .sh .dlist { max-height: 22rem; overflow-y: auto; }
-.sh .dlist thead th { position: sticky; top: 0; background: #fff; }
-.sh tr.sel td { background: #e3f1ee; }
-.sh .dot { display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; margin-right: .4rem; border: 1px solid #0003; }
-.sh .empty { color: #5f7772; padding: 1rem 0; }
-.sh .leaflet-tooltip.dt { font: 600 13px system-ui, sans-serif; }
+.sh .dlist thead th { position: sticky; top: 0; z-index: 1; }
+.sh .dot { display: inline-block; width: .75rem; height: .75rem; border-radius: 50%; margin-right: .45rem; border: 1px solid rgb(14 23 38 / .25); vertical-align: -.05rem; }
+.sh .empty { color: var(--color-ink-500); padding: 1rem 0; }
+.sh .leaflet-tooltip.dt { font: 600 13px var(--font-sans); border-radius: .5rem; }
+.sh .leaflet-container { font-family: var(--font-sans); }
+
+@media (max-width: 1000px) { .sh .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 900px) { .sh .grid { grid-template-columns: 1fr; } .sh #map { height: 24rem; } }
-@media (max-width: 600px) { .sh .pcol { display: none; } .sh td, .sh th { padding: .4rem .25rem; } }
+@media (max-width: 600px) {
+  .sh .pcol { display: none; }
+  .sh td, .sh th { padding: .5rem .3rem; }
+  .sh header.top { padding: 1rem; }
+  .sh .controls { width: 100%; }
+  .sh select { max-width: 100%; flex: 1 1 10rem; }
+  .sh .kpi .value { font-size: 1.45rem; }
+}

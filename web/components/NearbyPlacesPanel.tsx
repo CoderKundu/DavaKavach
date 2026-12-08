@@ -3,6 +3,8 @@
 import { useEffect, useMemo, useState } from "react";
 import type { LineResult } from "@/lib/levels";
 import type { NearbyResult } from "@/lib/places";
+import { Hospital, LocateFixed, MapPin, Navigation, Phone, Pill, Search } from "lucide-react";
+import { Badge, Button, ButtonLink, IconTile, Notice, cx } from "@/components/ui";
 type Lang = "hi" | "en";
 
 export default function NearbyPlacesPanel({
@@ -148,227 +150,199 @@ export default function NearbyPlacesPanel({
     void fetchNearby({ pincode: clean });
   };
 
+  const hi = lang === "hi";
+  const originText =
+    nearby?.origin_label === "Current GPS location"
+      ? hi
+        ? "आपकी अभी की जगह"
+        : "Your current location"
+      : nearby?.origin_label;
+  const distance = (km: number, approx: boolean) =>
+    `${approx ? "~" : ""}${km.toFixed(1)} ${hi ? "किमी" : "km"}`;
+
+  const tabCls = (on: boolean) =>
+    cx(
+      "flex min-h-11 items-center justify-center gap-1.5 rounded-xl px-2 text-[15px] font-bold transition",
+      on ? "bg-white text-brand-800 shadow-card" : "text-ink-600 hover:text-ink-900"
+    );
+
   return (
-    <div
+    <section
       id="nearby-stores-section"
-      className="rounded-2xl bg-emerald-50/60 border border-emerald-200 p-4 space-y-3 scroll-mt-16"
+      aria-labelledby="nearby-h"
+      className="scroll-mt-20 space-y-4 rounded-card border border-line bg-card p-4 shadow-card"
     >
-      <div>
-        <h3 className="text-sm font-bold text-emerald-950">
-          📍{" "}
-          {lang === "hi"
-            ? "पास के जन औषधि केंद्र और सरकारी अस्पताल"
-            : "Nearby Jan Aushadhi Kendras & Govt Hospitals"}
-        </h3>
-        <p className="text-[11px] text-emerald-900/80 mt-0.5">
-          {lang === "hi"
-            ? "पास के केंद्र देखें और रास्ता पाएँ"
-            : "Browse nearby centres and get directions"}
-        </p>
+      <div className="flex items-start gap-3">
+        <IconTile icon={MapPin} tone="free" />
+        <div className="min-w-0">
+          <h2 id="nearby-h" className="text-lg font-bold leading-tight text-ink-900">
+            {hi ? "पास की दुकान और अस्पताल" : "Nearby stores and hospitals"}
+          </h2>
+          <p className="text-[15px] text-ink-600">
+            {hi ? "जन औषधि केंद्र और सरकारी अस्पताल का रास्ता" : "Directions to Jan Aushadhi Kendras and govt hospitals"}
+          </p>
+        </div>
       </div>
 
-      {/* Location controls: GPS + Pincode */}
-      <div className="space-y-2">
-        <button
-          type="button"
+      {/* Where are you: location or PIN code */}
+      <div className="space-y-2.5">
+        <Button
+          variant="secondary"
+          full
+          icon={LocateFixed}
+          loading={loading}
           onClick={handleUseGps}
-          disabled={loading}
-          className="w-full rounded-xl bg-teal-700 text-white py-2.5 px-3 text-xs font-semibold shadow-2xs active:scale-[0.99] disabled:opacity-60"
         >
           {loading
-            ? lang === "hi"
-              ? "पास के केंद्र खोजे जा रहे हैं..."
-              : "Finding nearest centres..."
-            : lang === "hi"
-            ? "📍 मेरी लोकेशन (GPS) से खोजें"
-            : "📍 Find Near My Location (GPS)"}
-        </button>
+            ? hi
+              ? "खोज रहे हैं…"
+              : "Finding…"
+            : hi
+              ? "मेरी जगह से खोजें"
+              : "Use my location"}
+        </Button>
 
         <form onSubmit={handlePincodeSubmit} className="flex gap-2">
+          <label htmlFor="nearby-pin" className="sr-only">
+            {hi ? "पिन कोड" : "PIN code"}
+          </label>
           <input
+            id="nearby-pin"
             type="text"
             inputMode="numeric"
+            autoComplete="postal-code"
             maxLength={6}
             value={pincode}
             onChange={(e) => setPincode(e.target.value.replace(/\D/g, ""))}
-            placeholder={
-              lang === "hi"
-                ? "या पिनकोड लिखें (226002)"
-                : "Or enter UP pincode (226002)"
-            }
-            className="flex-1 rounded-xl bg-white border border-emerald-200 px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-teal-600"
+            placeholder={hi ? "या पिन कोड लिखें" : "Or type PIN code"}
+            className="tabular min-h-12 min-w-0 flex-1 rounded-control border-2 border-line-strong bg-white px-3.5 text-[17px] text-ink-900 placeholder:text-ink-500 focus:border-brand-600 focus:outline-none"
           />
-          <button
-            type="submit"
-            disabled={loading}
-            className="rounded-xl bg-white border border-emerald-300 text-emerald-900 px-3 py-2 text-xs font-semibold hover:bg-emerald-50 disabled:opacity-60 shrink-0"
-          >
-            {lang === "hi" ? "खोजें" : "Search"}
-          </button>
+          <Button type="submit" variant="secondary" icon={Search} disabled={loading}>
+            {hi ? "खोजें" : "Search"}
+          </Button>
         </form>
       </div>
 
-      {errorMsg && (
-        <div className="rounded-xl bg-rose-50 border border-rose-200 px-3 py-2 text-xs text-rose-800">
-          {errorMsg}
-        </div>
-      )}
+      {errorMsg && <Notice tone="danger">{errorMsg}</Notice>}
 
-      {/* Nearby Distance Cards (GPS / Pincode results) */}
       {nearby && (
-        <div className="space-y-2.5 pt-1">
-          <div className="flex items-center justify-between text-[11px] text-emerald-900/80">
-            <span>
-              {nearby.origin_label} · ≤ {nearby.radius_used_km} km
-            </span>
-            <span className="font-mono text-[10px]">{nearby.db_ms}ms</span>
-          </div>
+        <div className="space-y-3" aria-live="polite">
+          <p className="flex items-center gap-1.5 text-sm text-ink-500">
+            <MapPin size={15} aria-hidden="true" />
+            {originText} · {hi ? `${nearby.radius_used_km} किमी तक` : `within ${nearby.radius_used_km} km`}
+          </p>
 
-          <div className="grid grid-cols-2 gap-1.5 rounded-xl bg-white p-1 border border-emerald-200 text-xs font-semibold">
+          <div role="tablist" aria-label={hi ? "जगह का प्रकार" : "Type of place"} className="grid grid-cols-2 gap-1 rounded-2xl bg-ink-900/[0.06] p-1">
             <button
               type="button"
+              role="tab"
+              aria-selected={activeTab === "ja_kendra"}
               onClick={() => setActiveTab("ja_kendra")}
-              className={`rounded-lg py-1.5 px-2 ${
-                activeTab === "ja_kendra"
-                  ? "bg-teal-700 text-white"
-                  : "text-slate-700"
-              }`}
+              className={tabCls(activeTab === "ja_kendra")}
             >
-              🏪{" "}
-              {lang === "hi"
-                ? `जन औषधि (${Math.min(nearby.ja_kendra.length, 4)})`
-                : `Jan Aushadhi (${Math.min(nearby.ja_kendra.length, 4)})`}
+              <Pill size={18} aria-hidden="true" />
+              {hi ? "जन औषधि" : "Jan Aushadhi"}
+              <span className="tabular text-ink-500">({Math.min(nearby.ja_kendra.length, 4)})</span>
             </button>
             <button
               type="button"
+              role="tab"
+              aria-selected={activeTab === "govt"}
               onClick={() => setActiveTab("govt")}
-              className={`rounded-lg py-1.5 px-2 ${
-                activeTab === "govt"
-                  ? "bg-teal-700 text-white"
-                  : "text-slate-700"
-              }`}
+              className={tabCls(activeTab === "govt")}
             >
-              🏥{" "}
-              {lang === "hi"
-                ? `सरकारी अस्पताल (${Math.min(nearby.govt.length, 4)})`
-                : `Govt Free (${Math.min(nearby.govt.length, 4)})`}
+              <Hospital size={18} aria-hidden="true" />
+              {hi ? "मुफ़्त अस्पताल" : "Free hospital"}
+              <span className="tabular text-ink-500">({Math.min(nearby.govt.length, 4)})</span>
             </button>
           </div>
 
           {activeTab === "ja_kendra" && (
-            <div className="space-y-2">
+            <ul className="space-y-2.5" role="tabpanel">
               {nearby.ja_kendra.length === 0 ? (
-                <p className="text-xs text-slate-600 bg-white rounded-xl p-3 border border-slate-200">
-                  {lang === "hi"
-                    ? "इस क्षेत्र में जन औषधि केंद्र नहीं मिला। दूसरा पिनकोड आज़माएँ।"
-                    : "No Jan Aushadhi Kendra found within range. Try another pincode."}
-                </p>
+                <li>
+                  <Notice tone="neutral">
+                    {hi
+                      ? "यहाँ पास में जन औषधि केंद्र नहीं मिला। दूसरा पिन कोड आज़माएँ।"
+                      : "No Jan Aushadhi Kendra found nearby. Try another PIN code."}
+                  </Notice>
+                </li>
               ) : (
                 nearby.ja_kendra.slice(0, 4).map((k, idx) => (
-                  <div
-                    key={k.place_id}
-                    className="rounded-xl bg-white border border-slate-200 p-3 space-y-1.5"
-                  >
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-1.5 flex-wrap">
-                          <span className="text-[10px] font-bold bg-teal-100 text-teal-900 px-1.5 py-0.5 rounded-full">
-                            #{idx + 1}
-                          </span>
-                          {k.is_demo && (
-                            <span className="text-[10px] font-bold bg-amber-100 text-amber-900 px-1.5 py-0.5 rounded-full">
-                              Simulated
-                            </span>
-                          )}
-                          {k.code && (
-                            <span className="text-[10px] font-mono text-slate-500">
-                              {k.code}
-                            </span>
-                          )}
-                        </div>
-                        <div className="text-xs font-bold text-slate-900 mt-0.5">
-                          {k.name}
+                  <li key={k.place_id} className="space-y-3 rounded-2xl border border-line bg-white p-3.5">
+                    <div className="flex items-start gap-3">
+                      <span
+                        aria-hidden="true"
+                        className="tabular grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-100 text-[15px] font-bold text-brand-800"
+                      >
+                        {idx + 1}
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <div className="font-bold leading-snug text-ink-900">{k.name}</div>
+                        <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                          <Badge tone="brand">{hi ? "जन औषधि" : "Jan Aushadhi"}</Badge>
+                          {k.is_demo && <Badge tone="warn">{hi ? "डेमो दुकान" : "Demo store"}</Badge>}
+                          {k.code && <span className="text-sm text-ink-500">{hi ? "कोड" : "Code"} {k.code}</span>}
                         </div>
                       </div>
-                      <span className="shrink-0 text-xs font-bold text-teal-800 bg-teal-50 px-2 py-0.5 rounded-lg border border-teal-200">
-                        {k.distance_approx ? "~" : ""}
-                        {k.distance_km.toFixed(1)} km
+                      <span className="tabular shrink-0 text-[15px] font-bold text-ink-900">
+                        {distance(k.distance_km, k.distance_approx)}
                       </span>
                     </div>
-
-                    {k.address && (
-                      <p className="text-[11px] text-slate-600 leading-snug">
-                        {k.address}
-                      </p>
-                    )}
-
-                    <div className="flex items-center justify-between gap-2 pt-1">
-                      <a
-                        href={k.directions_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 rounded-lg bg-slate-900 text-white px-3 py-1.5 text-[11px] font-semibold hover:bg-slate-800"
-                      >
-                        🗺️ {lang === "hi" ? "गूगल मैप्स रास्ता" : "Google Maps"} ↗
-                      </a>
+                    {k.address && <p className="text-[15px] leading-snug text-ink-600">{k.address}</p>}
+                    <div className="flex flex-wrap items-center gap-2">
+                      <ButtonLink href={k.directions_url} external variant="secondary" size="sm" icon={Navigation}>
+                        {hi ? "रास्ता" : "Directions"}
+                      </ButtonLink>
                       {k.phone && (
-                        <a
-                          href={`tel:${k.phone}`}
-                          className="text-[11px] font-semibold text-teal-800 hover:underline"
-                        >
-                          📞 {k.phone}
-                        </a>
+                        <ButtonLink href={`tel:${k.phone}`} variant="ghost" size="sm" icon={Phone}>
+                          <span className="tabular">{k.phone}</span>
+                        </ButtonLink>
                       )}
                     </div>
-                  </div>
+                  </li>
                 ))
               )}
-            </div>
+            </ul>
           )}
 
           {activeTab === "govt" && (
-            <div className="space-y-2">
+            <ul className="space-y-2.5" role="tabpanel">
               {nearby.govt.length === 0 ? (
-                <p className="text-xs text-slate-600 bg-white rounded-xl p-3 border border-slate-200">
-                  {lang === "hi"
-                    ? "इन दवाओं के लिए पास का सरकारी अस्पताल सूचीबद्ध नहीं है।"
-                    : "No matching free govt facility found for these medicines within range."}
-                </p>
+                <li>
+                  <Notice tone="neutral">
+                    {hi
+                      ? "इन दवाओं के लिए पास का सरकारी अस्पताल नहीं मिला।"
+                      : "No nearby govt hospital lists these medicines as free."}
+                  </Notice>
+                </li>
               ) : (
                 nearby.govt.slice(0, 4).map((g) => (
-                  <div
-                    key={g.place_id}
-                    className="rounded-xl bg-white border border-slate-200 p-3 space-y-1.5"
-                  >
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="min-w-0">
-                        <span className="text-[10px] font-bold bg-emerald-100 text-emerald-900 px-1.5 py-0.5 rounded-full">
-                          {g.facility_level}
-                        </span>
-                        <div className="text-xs font-bold text-slate-900 mt-0.5">
-                          {g.name}
-                        </div>
+                  <li key={g.place_id} className="space-y-3 rounded-2xl border border-line bg-white p-3.5">
+                    <div className="flex items-start gap-3">
+                      <IconTile icon={Hospital} tone="free" size="sm" />
+                      <div className="min-w-0 flex-1">
+                        <div className="font-bold leading-snug text-ink-900">{g.name}</div>
+                        <div className="text-sm text-ink-500">{facilityName(g.facility_level, hi)}</div>
                       </div>
-                      <span className="shrink-0 text-xs font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-lg border border-emerald-200">
-                        {g.distance_approx ? "~" : ""}
-                        {g.distance_km.toFixed(1)} km
+                      <span className="tabular shrink-0 text-[15px] font-bold text-ink-900">
+                        {distance(g.distance_km, g.distance_approx)}
                       </span>
                     </div>
 
                     {g.free_for.length > 0 && (
-                      <div className="flex flex-wrap gap-1">
+                      <div className="flex flex-wrap gap-1.5">
                         {g.free_for.map((sk) => {
                           const isExact = g.free_kind[sk] === "exact";
                           return (
                             <span
                               key={sk}
-                              className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border ${
-                                isExact
-                                  ? "bg-emerald-50 text-emerald-900 border-emerald-200"
-                                  : "bg-amber-50 text-amber-900 border-amber-200"
-                              }`}
+                              className={cx(
+                                "inline-flex items-center rounded-full px-2.5 py-0.5 text-sm font-bold",
+                                isExact ? "bg-free-100 text-free-800" : "bg-warn-100 text-warn-800"
+                              )}
                             >
-                              {isExact ? "₹0 " : "~ "}
+                              {isExact ? (hi ? "मुफ़्त: " : "Free: ") : hi ? "शायद: " : "Maybe: "}
                               {labelBySalt.get(sk) || sk}
                             </span>
                           );
@@ -376,28 +350,39 @@ export default function NearbyPlacesPanel({
                       </div>
                     )}
 
-                    <div className="flex items-center justify-between gap-2 pt-1">
-                      <a
-                        href={g.directions_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 rounded-lg bg-slate-900 text-white px-3 py-1.5 text-[11px] font-semibold hover:bg-slate-800"
-                      >
-                        🗺️ {lang === "hi" ? "गूगल मैप्स रास्ता" : "Google Maps"} ↗
-                      </a>
-                      <span className="text-[10px] text-slate-500">
-                        {lang === "hi"
-                          ? "पर्ची लेकर सीधे जाएँ"
-                          : "Walk in with prescription"}
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <ButtonLink href={g.directions_url} external variant="secondary" size="sm" icon={Navigation}>
+                        {hi ? "रास्ता" : "Directions"}
+                      </ButtonLink>
+                      <span className="text-sm text-ink-500">
+                        {hi ? "पर्ची लेकर सीधे जाएँ" : "Walk in with your prescription"}
                       </span>
                     </div>
-                  </div>
+                  </li>
                 ))
               )}
-            </div>
+            </ul>
           )}
         </div>
       )}
-    </div>
+    </section>
   );
+}
+
+/** Plain names for facility codes (no DH / CHC / PHC jargon). */
+function facilityName(level: string, hi: boolean): string {
+  const lv = (level || "").toUpperCase();
+  const names: Record<string, [string, string]> = {
+    DH: ["ज़िला अस्पताल", "District hospital"],
+    SDH: ["उप-ज़िला अस्पताल", "Sub-district hospital"],
+    CHC: ["सामुदायिक स्वास्थ्य केंद्र", "Community health centre"],
+    PHC: ["प्राथमिक स्वास्थ्य केंद्र", "Primary health centre"],
+    UPHC: ["शहरी स्वास्थ्य केंद्र", "Urban health centre"],
+    SC: ["उप स्वास्थ्य केंद्र", "Health sub-centre"],
+    SHC: ["उप स्वास्थ्य केंद्र", "Health sub-centre"],
+    HSC: ["उप स्वास्थ्य केंद्र", "Health sub-centre"],
+  };
+  const hit = names[lv];
+  if (hit) return hi ? hit[0] : hit[1];
+  return hi ? "सरकारी अस्पताल" : "Government hospital";
 }

@@ -19,11 +19,13 @@ export function useLang(defaultLang: Lang = "hi"): [Lang, (next: Lang) => void] 
     const saved = window.localStorage.getItem(LANG_STORAGE_KEY);
     if (saved === "hi" || saved === "en") {
       setLangState(saved);
+      document.documentElement.lang = saved;
     }
 
     const onStorage = (e: StorageEvent) => {
       if (e.key === LANG_STORAGE_KEY && (e.newValue === "hi" || e.newValue === "en")) {
         setLangState(e.newValue);
+        document.documentElement.lang = e.newValue;
       }
     };
     const onCustom = (e: Event) => {
@@ -43,6 +45,8 @@ export function useLang(defaultLang: Lang = "hi"): [Lang, (next: Lang) => void] 
     setLangState(next);
     if (typeof window !== "undefined") {
       window.localStorage.setItem(LANG_STORAGE_KEY, next);
+      // Screen readers pick their voice from <html lang>.
+      document.documentElement.lang = next;
       window.dispatchEvent(new CustomEvent<Lang>(LANG_EVENT, { detail: next }));
     }
   }, []);

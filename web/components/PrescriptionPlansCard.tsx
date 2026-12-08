@@ -3,6 +3,20 @@
 import type { LineResult } from "@/lib/levels";
 import { formatPackPriceComparison, parsePackUnit } from "@/lib/unit-format";
 import type { Lang } from "@/lib/useLang";
+import {
+  ArrowDown,
+  Check,
+  Clock,
+  Footprints,
+  Hospital,
+  Info,
+  Lock,
+  PiggyBank,
+  Pill,
+  Tablets,
+  Ticket,
+} from "lucide-react";
+import { Badge, Button, Notice, cx } from "@/components/ui";
 
 interface PlanItem {
   name: string;
@@ -299,286 +313,337 @@ export default function PrescriptionPlansCard({
     }
   };
 
+  const isConfirmed = selectedPlan === "confirmed" || plansAreIdentical;
+  const isCheapest = !plansAreIdentical && selectedPlan === "cheapest";
+  const packNotes = confirmedItems.filter((it) => it.packNote);
+
+  const selectOnKey = (plan: SelectedPlanKind) => (e: React.KeyboardEvent) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      onSelectPlan?.(plan);
+    }
+  };
+
+  const optionCls = (selected: boolean, tone: "free" | "brand") =>
+    cx(
+      "relative block w-full rounded-2xl border-2 p-4 text-left transition",
+      onSelectPlan && "cursor-pointer",
+      selected
+        ? tone === "free"
+          ? "border-free-700 bg-free-50"
+          : "border-brand-700 bg-brand-50"
+        : "border-line bg-white hover:border-line-strong"
+    );
+
+  const Radio = ({ on, tone }: { on: boolean; tone: "free" | "brand" }) => (
+    <span
+      aria-hidden="true"
+      className={cx(
+        "grid h-6 w-6 shrink-0 place-items-center rounded-full border-2",
+        on
+          ? tone === "free"
+            ? "border-free-700 bg-free-700 text-white"
+            : "border-brand-700 bg-brand-700 text-white"
+          : "border-line-strong bg-white"
+      )}
+    >
+      {on && <Check size={14} strokeWidth={3.5} />}
+    </span>
+  );
+
+  const PriceBlock = ({
+    total,
+    comparable,
+    savings,
+    pct,
+    tone,
+  }: {
+    total: number;
+    comparable: number;
+    savings: number;
+    pct: number;
+    tone: "free" | "brand";
+  }) => (
+    <div className="shrink-0 text-right">
+      <div className="flex items-baseline justify-end gap-1.5">
+        {retailKnownCount > 0 && comparable > total && (
+          <span className="tabular text-sm text-ink-500 line-through">
+            ₹{roundMoney(comparable)}
+          </span>
+        )}
+        <span
+          className={cx(
+            "tabular text-2xl font-extrabold",
+            tone === "free" ? "text-free-800" : "text-brand-800"
+          )}
+        >
+          ₹{roundMoney(total)}
+        </span>
+      </div>
+      {savings > 0 && (
+        <div className="text-sm font-bold text-free-700">
+          {pct > 0
+            ? hi
+              ? `${pct}% कम`
+              : `${pct}% less`
+            : hi
+              ? `₹${savings} बचत`
+              : `Save ₹${savings}`}
+        </div>
+      )}
+    </div>
+  );
+
   return (
     <section
-      aria-label={hi ? "आपकी बचत और 2 प्लान" : "Your savings and 2 plans"}
-      className="rounded-3xl bg-white border-2 border-teal-700/20 shadow-sm p-4 space-y-3.5"
+      aria-label={hi ? "आपकी बचत" : "Your savings"}
+      className="space-y-4 overflow-hidden rounded-card border border-line bg-card pb-4 shadow-card"
     >
-      {/* Header Summary */}
-      <div className="flex items-start justify-between gap-2">
-        <div>
-          <span className="inline-block rounded-full bg-teal-50 text-teal-800 px-2.5 py-0.5 text-[11px] font-bold">
-            {plansAreIdentical
-              ? hi
-                ? "आपकी पर्ची का सबसे सस्ता और पक्का प्लान"
-                : "Your Best & Confirmed Prescription Plan"
-              : hi
-                ? "आपकी पर्ची का सारांश · 2 प्लान"
-                : "Prescription Summary · 2 Plans"}
-          </span>
-          <h2 className="text-base font-extrabold text-slate-900 mt-1">
-            {p1Savings > 0
-              ? hi
-                ? `आप ₹${p1Savings} तक बचा सकते हैं`
-                : `You can save up to ₹${p1Savings}`
-              : hi
-                ? `${matchedSwitchable.length} दवाओं के लिए सस्ते विकल्प मिले`
-                : `Affordable options found for ${matchedSwitchable.length} medicine${matchedSwitchable.length > 1 ? "s" : ""}`}
-          </h2>
-          {retailKnownCount > 0 && (
-            <p className="text-[11px] text-slate-500">
-              {hasDifferentOrUnknownPackSizes
-                ? hi
-                  ? `अनुमानित बाज़ार दाम: ₹${roundMoney(retailBaseline)} (${retailKnownCount} दवाओं का · पैक दाम और प्रति-यूनिट तुलना नीचे)`
-                  : `Estimated retail pack MRP: ₹${roundMoney(retailBaseline)} (${retailKnownCount} priced item${retailKnownCount > 1 ? "s" : ""} · pack prices & per-unit comparison below)`
-                : hi
-                  ? `अनुमानित बाज़ार दाम: ₹${roundMoney(retailBaseline)} (${retailKnownCount} दवाओं का · बराबर मात्रा पर तुलना)`
-                  : `Estimated retail MRP: ₹${roundMoney(retailBaseline)} (${retailKnownCount} priced item${retailKnownCount > 1 ? "s" : ""} · matched to same quantity)`}
-            </p>
-          )}
-          {confirmedItems.some((it) => it.packNote) && (
-            <div className="mt-1.5 space-y-0.5 text-[11px] text-slate-600">
-              {confirmedItems
-                .filter((it) => it.packNote)
-                .map((it, idx) => (
-                  <div key={`pack-note-${idx}`}>
-                    <span className="font-semibold text-slate-800">{it.name}:</span>{" "}
-                    {it.packNote}
-                  </div>
-                ))}
-            </div>
-          )}
+      {/* Savings hero */}
+      <div className="space-y-1 bg-free-50 px-4 pb-4 pt-4 border-b border-free-100">
+        <div className="flex items-center gap-2 text-[15px] font-semibold text-free-800">
+          <PiggyBank size={20} aria-hidden="true" />
+          {p1Savings > 0
+            ? hi
+              ? "आप इतना बचा सकते हैं"
+              : "You can save up to"
+            : hi
+              ? "सस्ते विकल्प मिले"
+              : "Cheaper options found"}
         </div>
-      </div>
-
-      {/* 2 Side-by-side / Stacked Plans (collapses to 1 unified card if identical) */}
-      <div className="grid gap-3">
-        {/* PLAN 1: CHEAPEST POSSIBLE (hidden if identical to Confirmed Plan) */}
-        {!plansAreIdentical && (
-        <div
-          onClick={() => onSelectPlan?.("cheapest")}
-          className={`rounded-2xl p-3.5 space-y-2 transition ${
-            onSelectPlan ? "cursor-pointer" : ""
-          } ${
-            selectedPlan === "cheapest"
-              ? "border-2 border-emerald-700 bg-emerald-50 shadow-xs"
-              : "border border-emerald-300 bg-emerald-50/60 hover:border-emerald-500"
-          }`}
-        >
-          <div className="flex items-start justify-between gap-2">
-            <div>
-              {selectedPlan === "cheapest" && (
-                <span className="inline-block rounded-full bg-emerald-700 text-white px-2 py-0.5 text-[10px] font-bold mb-1">
-                  ✓ {hi ? "चुना गया प्लान" : "Selected Plan"}
-                </span>
-              )}
-              <div className="text-xs font-extrabold text-emerald-950">
-                💰 {hi ? "प्लान 1: सबसे सस्ता प्लान" : "Plan 1: Cheapest Possible"}
-              </div>
-              <p className="text-[11px] text-emerald-900 mt-0.5">
-                {p1GovtCount > 0
-                  ? hi
-                    ? "सरकारी अस्पताल (मुफ़्त) + जन औषधि / सस्ता ब्रांड"
-                    : "Govt Hospital (Free) + Jan Aushadhi / Cheaper Brand"
-                  : p1ChemistCount > 0
-                    ? hi
-                      ? "स्थानीय केमिस्ट पर सबसे सस्ता समान ब्रांड (2024 अनुमानित दाम)"
-                      : "Cheapest identical private brand at chemist (2024 est. MRP)"
-                    : hi
-                      ? "सरकारी अस्पताल (मुफ़्त) + जन औषधि"
-                      : "Govt Hospital (Free) + Jan Aushadhi"}
-              </p>
-            </div>
-            <div className="text-right shrink-0">
-              <div className="flex items-baseline justify-end gap-1.5">
-                {retailKnownCount > 0 && cheapestRetailComparable > cheapestTotal && (
-                  <span className="font-mono text-xs text-slate-500 line-through">
-                    ₹{roundMoney(cheapestRetailComparable)}
-                  </span>
-                )}
-                <span className="font-mono text-lg font-extrabold text-emerald-900">
-                  ₹{roundMoney(cheapestTotal)}
-                </span>
-              </div>
-              {p1Savings > 0 && (
-                <div className="text-[11px] font-bold text-emerald-700">
-                  {p1SavingsPct > 0
-                    ? hi
-                      ? `${p1SavingsPct}% कम · ₹${p1Savings} बचत`
-                      : `${p1SavingsPct}% off · Save ₹${p1Savings}`
-                    : hi
-                      ? `₹${p1Savings} बचत`
-                      : `Save ₹${p1Savings}`}
-                </div>
-              )}
-            </div>
+        {p1Savings > 0 ? (
+          <div className="tabular text-[40px] font-extrabold leading-none tracking-tight text-free-800">
+            ₹{p1Savings}
           </div>
-
-          <ul className="text-[11px] text-emerald-950 space-y-1 bg-white/80 rounded-xl p-2.5 border border-emerald-200/80">
-            {p1GovtCount > 0 && (
-              <li>
-                🏥{" "}
-                {hi
-                  ? `${p1GovtCount} दवा सरकारी अस्पताल में मुफ़्त (₹0)`
-                  : `${p1GovtCount} medicine${p1GovtCount > 1 ? "s" : ""} FREE (₹0) at UP Govt Hospital`}
-              </li>
-            )}
-            {p1JaCount > 0 && (
-              <li>
-                🏛{" "}
-                {hi
-                  ? `${p1JaCount} दवा जन औषधि केंद्र से`
-                  : `${p1JaCount} medicine${p1JaCount > 1 ? "s" : ""} at Jan Aushadhi Kendra`}
-              </li>
-            )}
-            {p1ChemistCount > 0 && (
-              <li>
-                💊{" "}
-                {hi
-                  ? `${p1ChemistCount} दवा पास की केमिस्ट दुकान से (सस्ता ब्रांड — उपलब्धता पूछनी होगी)`
-                  : `${p1ChemistCount} medicine${p1ChemistCount > 1 ? "s" : ""} at local chemist (cheaper brand — check availability)`}
-              </li>
-            )}
-          </ul>
-
-          <p className="text-[11px] text-emerald-900/90 leading-snug">
-            {p1GovtCount > 0
-              ? hi
-                ? "⚠️ ध्यान दें: सरकारी अस्पताल में दवा पहले से बुक नहीं होती — सीधे जाकर उपलब्धता देखनी होगी।"
-                : "⚠️ Note: Govt hospital stock is walk-in only and cannot be reserved online."
-              : p1ChemistCount > 0
-                ? hi
-                  ? "⚠️ ध्यान दें: छोटे निजी ब्रांड हर दुकान पर नहीं मिलते और पहले से बुक नहीं होते।"
-                  : "⚠️ Note: Smaller private brands vary by shop and cannot be pre-reserved."
-                : hi
-                  ? "यह आपकी पर्ची का सबसे कम खर्च वाला तरीका है।"
-                  : "Lowest out-of-pocket cost for your prescription."}
-          </p>
-        </div>
+        ) : (
+          <div className="text-xl font-extrabold text-ink-900">
+            {hi
+              ? `${matchedSwitchable.length} दवाओं के लिए`
+              : `For ${matchedSwitchable.length} medicine${matchedSwitchable.length > 1 ? "s" : ""}`}
+          </div>
         )}
-
-        {/* PLAN 2: CONFIRMED PICKUP PLAN */}
-        <div
-          onClick={() => onSelectPlan?.("confirmed")}
-          className={`rounded-2xl p-3.5 space-y-2.5 transition ${
-            onSelectPlan ? "cursor-pointer" : ""
-          } ${
-            selectedPlan === "confirmed" || plansAreIdentical
-              ? "border-2 border-teal-700 bg-teal-50/70 shadow-xs"
-              : "border border-teal-300 bg-teal-50/40 hover:border-teal-500"
-          }`}
-        >
-          <div className="flex items-start justify-between gap-2">
-            <div>
-              <span className="inline-block rounded-full bg-teal-700 text-white px-2 py-0.5 text-[10px] font-bold mb-1">
-                ✓{" "}
-                {selectedPlan === "confirmed" || plansAreIdentical
-                  ? hi
-                    ? "चुना गया · स्टॉक की जाँच"
-                    : "Selected · Stock Check"
-                  : hi
-                    ? "सुझाया गया · स्टॉक की जाँच"
-                    : "Recommended · Stock Check"}
+        {retailKnownCount > 0 && (
+          <p className="text-[15px] text-ink-600">
+            {hi
+              ? `बाज़ार में लगभग ₹${roundMoney(retailBaseline)} (${retailKnownCount} दवाएँ)`
+              : `About ₹${roundMoney(retailBaseline)} at a regular shop (${retailKnownCount} item${retailKnownCount > 1 ? "s" : ""})`}
+            {hasDifferentOrUnknownPackSizes && (
+              <span className="block text-sm text-ink-500">
+                {hi
+                  ? "कुछ पैक का साइज़ अलग है, तुलना नीचे है।"
+                  : "Some pack sizes differ; see the comparison below."}
               </span>
-              <div className="text-xs font-extrabold text-teal-950">
-                🎟️{" "}
-                {plansAreIdentical
-                  ? hi
-                    ? "सबसे सस्ता और पक्का प्लान (DK टोकन)"
-                    : "Best & Confirmed Pickup Plan (DK Token)"
-                  : hi
-                    ? "प्लान 2: पक्का प्लान (DK टोकन)"
-                    : "Plan 2: Confirmed Pickup Plan"}
-              </div>
-              <p className="text-[11px] text-teal-900 mt-0.5">
-                {hi
-                  ? "पास की जन औषधि दुकानों में स्टॉक जाँचें। ज़रूरत पड़ने पर दवाएँ अलग-अलग दुकानों से लें।"
-                  : "Check nearby Jan Aushadhi pharmacies. You may get pickup tokens for more than one pharmacy."}
-              </p>
-            </div>
-            <div className="text-right shrink-0">
-              <div className="flex items-baseline justify-end gap-1.5">
-                {retailKnownCount > 0 && confirmedRetailComparable > confirmedTotal && (
-                  <span className="font-mono text-xs text-slate-500 line-through">
-                    ₹{roundMoney(confirmedRetailComparable)}
-                  </span>
-                )}
-                <span className="font-mono text-lg font-extrabold text-teal-950">
-                  ₹{roundMoney(confirmedTotal)}
-                </span>
-              </div>
-              {p2Savings > 0 && (
-                <div className="text-[11px] font-bold text-teal-800">
-                  {p2SavingsPct > 0
-                    ? hi
-                      ? `${p2SavingsPct}% कम · ₹${p2Savings} बचत`
-                      : `${p2SavingsPct}% off · Save ₹${p2Savings}`
-                    : hi
-                      ? `₹${p2Savings} बचत`
-                      : `Save ₹${p2Savings}`}
-                </div>
-              )}
-            </div>
-          </div>
-
-          <ul className="text-[11px] text-teal-950 space-y-1 bg-white/90 rounded-xl p-2.5 border border-teal-200">
-            {p2ReservedCount > 0 && (
-              <li>
-                ✅{" "}
-                {hi
-                  ? `${p2ReservedCount} दवाएँ खोजने के लिए उपलब्ध हैं। दुकान की पुष्टि के बाद टोकन मिलेगा।`
-                  : `${p2ReservedCount} medicine${p2ReservedCount > 1 ? "s" : ""} eligible for a stock check. You’ll get a token when a pharmacy confirms a hold.`}
-              </li>
             )}
-            {p2OtherCount > 0 && (
-              <li>
-                ℹ️{" "}
-                {hi
-                  ? `${p2OtherCount} अन्य दवा सीधे दुकान/अस्पताल से लेनी होगी`
-                  : `${p2OtherCount} other medicine${p2OtherCount > 1 ? "s" : ""} walk-in only`}
+          </p>
+        )}
+        {packNotes.length > 0 && (
+          <ul className="mt-2 space-y-1 rounded-xl bg-white/80 p-3 text-sm text-ink-600">
+            {packNotes.map((it, idx) => (
+              <li key={`pack-note-${idx}`}>
+                <span className="font-semibold text-ink-900">{it.name}:</span> {it.packNote}
               </li>
-            )}
-            <li className="text-slate-600 pt-0.5">
-              {confirmedItems
-                .slice(0, 4)
-                .map((it) => `${it.name}${it.cost != null ? ` (₹${roundMoney(it.cost)})` : ""}`)
-                .join(" · ")}
-              {confirmedItems.length > 4 ? " …" : ""}
-            </li>
+            ))}
           </ul>
-
-          {p2ReservedCount > 0 && (
-            <button
-              type="button"
-              onClick={handleBookClick}
-              className="w-full rounded-xl bg-teal-700 hover:bg-teal-800 text-white py-2.5 px-4 text-xs font-extrabold shadow-xs active:scale-[0.99]"
-            >
-              {hi
-                ? `🎟️ पक्का प्लान बुक करें (${p2ReservedCount} दवाएँ) ↓`
-                : `🎟️ Reserve Confirmed Plan (${p2ReservedCount} medicine${p2ReservedCount > 1 ? "s" : ""}) ↓`}
-            </button>
-          )}
-        </div>
+        )}
       </div>
 
-      {/* Excluded Locked / Pending Disclaimer */}
+      <div className="space-y-3 px-4">
+        <h2 className="text-lg font-bold text-ink-900">
+          {plansAreIdentical
+            ? hi
+              ? "आपके लिए सबसे अच्छा तरीका"
+              : "The best way for you"
+            : hi
+              ? "दवा कैसे लें, चुनें"
+              : "Choose how to get your medicine"}
+        </h2>
+
+        <div
+          role="radiogroup"
+          aria-label={hi ? "दवा लेने का तरीका" : "How to get your medicine"}
+          className="grid gap-3"
+        >
+          {/* Cheapest: walk in yourself */}
+          {!plansAreIdentical && (
+            <div
+              role="radio"
+              aria-checked={isCheapest}
+              tabIndex={0}
+              onClick={() => onSelectPlan?.("cheapest")}
+              onKeyDown={selectOnKey("cheapest")}
+              className={optionCls(isCheapest, "free")}
+            >
+              <div className="flex items-start gap-3">
+                <Radio on={isCheapest} tone="free" />
+                <div className="min-w-0 flex-1">
+                  <div className="text-[17px] font-extrabold leading-tight text-ink-900">
+                    {hi ? "सबसे सस्ता" : "Cheapest"}
+                  </div>
+                  <p className="mt-0.5 text-[15px] text-ink-600">
+                    {p1GovtCount > 0
+                      ? hi
+                        ? "सरकारी अस्पताल (मुफ़्त) + जन औषधि"
+                        : "Govt hospital (free) + Jan Aushadhi"
+                      : p1ChemistCount > 0
+                        ? hi
+                          ? "पास की दुकान पर सस्ता ब्रांड"
+                          : "Cheaper brand at a nearby chemist"
+                        : hi
+                          ? "सरकारी अस्पताल (मुफ़्त) + जन औषधि"
+                          : "Govt hospital (free) + Jan Aushadhi"}
+                  </p>
+                </div>
+                <PriceBlock
+                  total={cheapestTotal}
+                  comparable={cheapestRetailComparable}
+                  savings={p1Savings}
+                  pct={p1SavingsPct}
+                  tone="free"
+                />
+              </div>
+
+              <ul className="mt-3 space-y-2 text-[15px] text-ink-700">
+                {p1GovtCount > 0 && (
+                  <li className="flex items-center gap-2">
+                    <Hospital size={18} className="shrink-0 text-free-700" aria-hidden="true" />
+                    {hi
+                      ? `${p1GovtCount} दवा सरकारी अस्पताल में मुफ़्त`
+                      : `${p1GovtCount} free at a govt hospital`}
+                  </li>
+                )}
+                {p1JaCount > 0 && (
+                  <li className="flex items-center gap-2">
+                    <Pill size={18} className="shrink-0 text-brand-700" aria-hidden="true" />
+                    {hi
+                      ? `${p1JaCount} दवा जन औषधि केंद्र से`
+                      : `${p1JaCount} from a Jan Aushadhi Kendra`}
+                  </li>
+                )}
+                {p1ChemistCount > 0 && (
+                  <li className="flex items-center gap-2">
+                    <Tablets size={18} className="shrink-0 text-ink-600" aria-hidden="true" />
+                    {hi
+                      ? `${p1ChemistCount} दवा पास की केमिस्ट दुकान से`
+                      : `${p1ChemistCount} from a nearby chemist`}
+                  </li>
+                )}
+              </ul>
+
+              <p className="mt-3 flex items-start gap-2 text-sm text-ink-600">
+                <Info size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
+                <span>
+                  {p1GovtCount > 0
+                    ? hi
+                      ? "अस्पताल में दवा पहले से नहीं रखवाई जा सकती। सीधे जाकर पूछें।"
+                      : "Hospitals can't keep medicine for you. Walk in and ask."
+                    : p1ChemistCount > 0
+                      ? hi
+                        ? "सस्ता ब्रांड हर दुकान पर नहीं मिलता। दाम 2024 के अनुमान हैं।"
+                        : "Cheaper brands vary by shop. Prices are 2024 estimates."
+                      : hi
+                        ? "यह सबसे कम खर्च वाला तरीका है।"
+                        : "This is the lowest cost for your prescription."}
+                </span>
+              </p>
+            </div>
+          )}
+
+          {/* Kept for you: store confirms, you get a token */}
+          <div
+            role="radio"
+            aria-checked={isConfirmed}
+            tabIndex={0}
+            onClick={() => onSelectPlan?.("confirmed")}
+            onKeyDown={selectOnKey("confirmed")}
+            className={optionCls(isConfirmed, "brand")}
+          >
+            <div className="flex items-start gap-3">
+              <Radio on={isConfirmed} tone="brand" />
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="text-[17px] font-extrabold leading-tight text-ink-900">
+                    {plansAreIdentical
+                      ? hi
+                        ? "सस्ता और पक्का"
+                        : "Cheapest and sure"
+                      : hi
+                        ? "पक्का, दुकान दवा रखेगी"
+                        : "Sure: the store keeps it"}
+                  </span>
+                  {!plansAreIdentical && !isConfirmed && (
+                    <Badge tone="brand">{hi ? "सुझाव" : "Suggested"}</Badge>
+                  )}
+                </div>
+                <p className="mt-0.5 text-[15px] text-ink-600">
+                  {hi
+                    ? "पास की जन औषधि दुकान से पूछेंगे। हाँ कहने पर आपको टोकन मिलेगा।"
+                    : "We ask nearby Jan Aushadhi stores. When one says yes, you get a token."}
+                </p>
+              </div>
+              <PriceBlock
+                total={confirmedTotal}
+                comparable={confirmedRetailComparable}
+                savings={p2Savings}
+                pct={p2SavingsPct}
+                tone="brand"
+              />
+            </div>
+
+            <ul className="mt-3 space-y-2 text-[15px] text-ink-700">
+              {p2ReservedCount > 0 && (
+                <li className="flex items-center gap-2">
+                  <Ticket size={18} className="shrink-0 text-brand-700" aria-hidden="true" />
+                  {hi
+                    ? `${p2ReservedCount} दवा रखवाई जा सकती है`
+                    : `${p2ReservedCount} can be kept for you`}
+                </li>
+              )}
+              {p2OtherCount > 0 && (
+                <li className="flex items-center gap-2">
+                  <Footprints size={18} className="shrink-0 text-ink-600" aria-hidden="true" />
+                  {hi
+                    ? `${p2OtherCount} दवा सीधे जाकर लेनी होगी`
+                    : `${p2OtherCount} walk-in only`}
+                </li>
+              )}
+            </ul>
+            {confirmedItems.length > 0 && (
+              <p className="mt-2 text-sm text-ink-500">
+                {confirmedItems
+                  .slice(0, 4)
+                  .map((it) => `${it.name}${it.cost != null ? ` ₹${roundMoney(it.cost)}` : ""}`)
+                  .join(" · ")}
+                {confirmedItems.length > 4 ? " …" : ""}
+              </p>
+            )}
+          </div>
+        </div>
+
+        {p2ReservedCount > 0 && (
+          <Button variant="secondary" full icon={Ticket} iconRight={ArrowDown} onClick={handleBookClick}>
+            {hi
+              ? `दवा रखवाएँ (${p2ReservedCount})`
+              : `Keep medicine for me (${p2ReservedCount})`}
+          </Button>
+        )}
+      </div>
+
+      {/* Left out of the plan */}
       {(lockedLines.length > 0 || pendingLines.length > 0) && (
-        <div className="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2 text-[11px] text-slate-700 space-y-1">
+        <div className="space-y-2 px-4">
           {lockedLines.length > 0 && (
-            <p>
-              🔒{" "}
+            <Notice tone="neutral" icon={Lock}>
               {hi
-                ? `${lockedLines.length} खास/बंद दवा इस प्लान में शामिल नहीं है — डॉक्टर का लिखा ब्रांड ही लें या डॉक्टर से पूछें।`
-                : `${lockedLines.length} locked/restricted medicine${lockedLines.length > 1 ? "s are" : " is"} excluded from savings — keep the prescribed brand or consult your doctor.`}
-            </p>
+                ? `${lockedLines.length} दवा इसमें शामिल नहीं है। डॉक्टर का लिखा ब्रांड ही लें या डॉक्टर से पूछें।`
+                : `${lockedLines.length} medicine${lockedLines.length > 1 ? "s are" : " is"} left out. Keep the brand your doctor wrote, or ask your doctor.`}
+            </Notice>
           )}
           {pendingLines.length > 0 && (
-            <p>
-              ⏳{" "}
+            <Notice tone="warn" icon={Clock}>
               {hi
-                ? `${pendingLines.length} दवा की पुष्टि अभी बाकी है — नीचे चुनने पर प्लान अपने-आप अपडेट हो जाएगा।`
-                : `${pendingLines.length} medicine${pendingLines.length > 1 ? "s need" : " needs"} confirmation below — plans will update automatically.`}
-            </p>
+                ? `${pendingLines.length} दवा की पुष्टि बाकी है। चुनने पर यह अपने-आप बदल जाएगा।`
+                : `${pendingLines.length} medicine${pendingLines.length > 1 ? "s need" : " needs"} confirming. This updates by itself.`}
+            </Notice>
           )}
         </div>
       )}

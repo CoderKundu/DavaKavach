@@ -2,6 +2,20 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { LineResult } from "@/lib/levels";
+import {
+  CircleCheck,
+  Clock,
+  FileText,
+  LocateFixed,
+  Minus,
+  Navigation,
+  Plus,
+  RotateCcw,
+  Store,
+  Ticket,
+  X,
+} from "lucide-react";
+import { Badge, Button, ButtonLink, IconTile, Notice, cx } from "@/components/ui";
 
 type Lang = "hi" | "en";
 type SearchItem = { drug_code: number; generic_name: string; unit_size: string | null; qty_packs: number; prescription_required: boolean };
@@ -15,9 +29,7 @@ type Action = "stop" | "retry";
 
 const keyStorage = "davakavach.pickup-key";
 const historyStorage = "davakavach.pickup-history";
-const inputClass = "rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900";
-const secondary = "rounded-lg border border-teal-300 bg-white px-3 py-2 text-sm font-semibold text-teal-900 disabled:opacity-50";
-const primary = "rounded-lg bg-teal-700 px-3 py-2 text-sm font-semibold text-white disabled:opacity-50";
+const inputClass = "min-h-12 w-full rounded-control border-2 border-line-strong bg-white px-3.5 text-[17px] text-ink-900 placeholder:text-ink-500 focus:border-brand-600 focus:outline-none disabled:opacity-60";
 
 function key() {
   const existing = localStorage.getItem(keyStorage);
@@ -57,6 +69,7 @@ export default function PrescriptionPickup({ lines = [], lang = "en" }: { lines?
   const [excluded, setExcluded] = useState<number[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [confirmStop, setConfirmStop] = useState(false);
   const pendingCreate = useRef<string | null>(null);
   const requestVersion = useRef(0);
   const reviewLines = lines.map((line) => {
@@ -74,10 +87,10 @@ export default function PrescriptionPickup({ lines = [], lang = "en" }: { lines?
     if (line.status !== "matched") return tr("Confirm the medicine above.", "ऊपर दवा की पुष्टि करें।");
     const product = line.levels?.L2_jan_aushadhi;
     if (line.flags.locked || line.levels?.locked || product?.hold_allowed === false) {
-      return tr("Pickup reservations are unavailable for this medicine.", "इस दवा के लिए होल्ड उपलब्ध नहीं है।");
+      return tr("This medicine can't be kept at a store.", "यह दवा दुकान पर रखवाई नहीं जा सकती।");
     }
     if (!product) return tr("No Jan Aushadhi pickup option is listed.", "जन औषधि से यह दवा लेने का विकल्प सूची में नहीं है।");
-    return tr("Check this medicine again before requesting a hold.", "होल्ड माँगने से पहले इस दवा को फिर से जाँचें।");
+    return tr("Check this medicine again first.", "पहले इस दवा को फिर से जाँचें।");
   }
 
   useEffect(() => {
@@ -182,27 +195,45 @@ export default function PrescriptionPickup({ lines = [], lang = "en" }: { lines?
   });
   const itemNames = (codes: number[]) => codes.map((code) => items.get(code)?.generic_name).filter(Boolean).join(", ");
 
+  const packCount = (number: number) => Math.min(5, Math.max(1, Number(packs[number] ?? 1) || 1));
+  const setPackCount = (number: number, next: number) =>
+    setPacks({ ...packs, [number]: String(Math.min(5, Math.max(1, next))) });
+  const directions = (hold: Pickup) =>
+    `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([hold.name, hold.address].filter(Boolean).join(", "))}`;
+  const total = search?.items.length ?? 0;
+
   return <section id="pharmacy-pickup" aria-labelledby="pharmacy-pickup-heading" tabIndex={-1}
-    className="scroll-mt-16 space-y-4 rounded-2xl border border-teal-200 bg-teal-50 p-4 text-slate-900">
-    <h2 id="pharmacy-pickup-heading" className="text-base font-bold">{tr("Pharmacy pickup", "फ़ार्मेसी से दवा लें")}</h2>
-    {ids.length > 0 && <label className="grid gap-1 text-sm font-medium">
-      {tr("Recent searches", "हाल की खोजें")}
+    className="scroll-mt-20 space-y-4 rounded-card border border-line bg-card p-4 text-ink-900 shadow-card">
+    <div className="flex items-start gap-3">
+      <IconTile icon={Ticket} tone="brand" />
+      <div className="min-w-0">
+        <h2 id="pharmacy-pickup-heading" className="text-lg font-bold leading-tight">{tr("Keep medicine for me", "दवा रखवाएँ")}</h2>
+        <p className="text-[15px] text-ink-600">{tr("We ask nearby Jan Aushadhi stores. When one says yes, you get a token.",
+          "पास की जन औषधि दुकानों से पूछेंगे। हाँ कहने पर आपको टोकन मिलेगा।")}</p>
+      </div>
+    </div>
+
+    {ids.length > 0 && <label className="block space-y-1.5">
+      <span className="block text-[15px] font-semibold text-ink-700">{tr("Your searches", "आपकी खोजें")}</span>
       <select className={inputClass} disabled={busy} value={id ?? ""} onChange={(event) => {
         setSearch(null);
         setError("");
+        setConfirmStop(false);
         setId(event.target.value || undefined);
       }}>
-        <option value="">{lines.length ? tr("Review current prescription", "मौजूदा पर्चा जाँचें") : tr("Choose a search", "खोज चुनें")}</option>
-        {ids.map((saved, index) => <option key={saved} value={saved}>{index === 0 ? tr("Most recent", "सबसे हाल की") :
+        <option value="">{lines.length ? tr("This prescription", "यह पर्ची") : tr("Choose a search", "खोज चुनें")}</option>
+        {ids.map((saved, index) => <option key={saved} value={saved}>{index === 0 ? tr("Latest search", "सबसे नई खोज") :
           tr(`Earlier search ${index}`, `पहले की खोज ${index}`)} · {saved.slice(0, 6)}</option>)}
       </select>
     </label>}
-    {error && <p role="alert" className="text-sm text-rose-900">{error}</p>}
+
+    {error && <Notice tone="danger">{error}</Notice>}
+
     {!id && lines.length > 0 && <form className="space-y-4" onSubmit={start}>
-      <fieldset className="space-y-2">
-        <legend className="text-sm font-semibold">{tr("Review all prescription lines", "पर्चे की सभी दवाएँ जाँचें")}</legend>
-        <p role="status" className="text-sm font-medium">
-          {tr(`${selected.length} of ${lines.length} lines selected for pharmacy search`, `${lines.length} में से ${selected.length} दवाएँ खोज के लिए चुनी गईं`)}
+      <fieldset className="space-y-2.5">
+        <legend className="mb-1 text-[15px] font-bold text-ink-900">{tr("Which medicines?", "कौन-सी दवा रखवानी है?")}</legend>
+        <p role="status" className="text-sm text-ink-500">
+          {tr(`${selected.length} of ${lines.length} selected`, `${lines.length} में से ${selected.length} चुनी गईं`)}
         </p>
         <ul className="space-y-2">
           {reviewLines.map(({ line, choice }) => {
@@ -212,119 +243,170 @@ export default function PrescriptionPickup({ lines = [], lang = "en" }: { lines?
               (line.status === "matched" && (lang === "hi" ? line.medicine?.display_hi : line.medicine?.display_en)) ||
               tr("Medicine name needs review", "दवा का नाम जाँचें");
             const pickupDetails = product && [product.generic_name !== medicineName && product.generic_name, product.unit_size].filter(Boolean).join(" · ");
-            const title = tr(`Line ${number} · ${medicineName}`, `पंक्ति ${number} · ${medicineName}`);
             const checked = Boolean(choice && !excluded.includes(number));
-            return <li key={number} className="flex flex-wrap items-start justify-between gap-3 rounded-xl border border-teal-100 bg-white px-3 py-2 text-sm">
-              <div className="min-w-0 flex-1 space-y-1 break-words">
-                {choice ? <label className="flex items-start gap-2 font-semibold">
-                  <input className="mt-1" type="checkbox" checked={checked} disabled={busy} onChange={(event) =>
-                    setExcluded(event.target.checked ? excluded.filter((value) => value !== number) : [...excluded, number])} />
-                  <span>{title}</span>
-                </label> : <p className="font-semibold">{title}</p>}
-                {pickupDetails && <p className="text-xs text-slate-700">{pickupDetails}</p>}
-                <p className={`text-xs ${checked ? "text-teal-800" : "text-slate-700"}`}>
-                  {checked ? tr("Included in search", "खोज में शामिल") : tr("Left out of search", "खोज में शामिल नहीं")}
-                  {!choice && ` · ${cannotSendReason(line)}`}
-                </p>
+            const checkId = `pickup-line-${number}`;
+            return <li key={number} className={cx("rounded-2xl border-2 p-3.5 transition",
+              checked ? "border-brand-200 bg-brand-50" : "border-line bg-white")}>
+              <div className="flex items-start gap-3">
+                {choice ? <input id={checkId} className="mt-0.5 h-6 w-6 shrink-0 accent-brand-700" type="checkbox" checked={checked} disabled={busy}
+                  onChange={(event) => setExcluded(event.target.checked ? excluded.filter((value) => value !== number) : [...excluded, number])} />
+                  : <span aria-hidden="true" className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-md bg-ink-900/[0.06] text-ink-500"><X size={14} strokeWidth={3} /></span>}
+                <div className="min-w-0 flex-1 space-y-0.5 break-words">
+                  {choice ? <label htmlFor={checkId} className="block font-bold leading-snug">{medicineName}</label>
+                    : <p className="font-bold leading-snug">{medicineName}</p>}
+                  {pickupDetails && <p className="text-sm text-ink-600">{pickupDetails}</p>}
+                  <p className={cx("text-sm", checked ? "font-semibold text-brand-700" : "text-ink-500")}>
+                    {checked ? tr("Will ask stores", "दुकान से पूछेंगे") : choice ? tr("Not included", "शामिल नहीं") : cannotSendReason(line)}
+                  </p>
+                </div>
               </div>
-              {choice && <label className="grid gap-1 text-xs text-slate-700">
-                {tr("Packs", "पैक")}
-                <input className={`${inputClass} w-17`} aria-label={tr(`Packs for line ${number}`, `पंक्ति ${number} के पैक`)}
-                  type="number" min="1" max="5" disabled={!checked || busy} required value={packs[number] ?? "1"}
-                  onChange={(event) => setPacks({ ...packs, [number]: event.target.value })} />
-              </label>}
+              {choice && <div className="mt-3 flex items-center justify-between gap-3 pl-9">
+                <span className="text-[15px] font-semibold text-ink-700">{tr("Packs", "पैक")}</span>
+                <div className="flex items-center gap-1.5">
+                  <button type="button" aria-label={tr("One pack less", "एक पैक कम")} disabled={!checked || busy || packCount(number) <= 1}
+                    onClick={() => setPackCount(number, packCount(number) - 1)}
+                    className="grid h-11 w-11 place-items-center rounded-full border-2 border-line-strong bg-white text-ink-900 disabled:opacity-40">
+                    <Minus size={18} aria-hidden="true" />
+                  </button>
+                  <input className="tabular h-11 w-14 rounded-control border-2 border-line-strong bg-white text-center text-lg font-bold text-ink-900 focus:border-brand-600 focus:outline-none disabled:opacity-60"
+                    aria-label={tr(`Packs of ${medicineName}`, `${medicineName} के पैक`)}
+                    type="number" inputMode="numeric" min="1" max="5" disabled={!checked || busy} required value={packs[number] ?? "1"}
+                    onChange={(event) => setPacks({ ...packs, [number]: event.target.value })} />
+                  <button type="button" aria-label={tr("One pack more", "एक पैक ज़्यादा")} disabled={!checked || busy || packCount(number) >= 5}
+                    onClick={() => setPackCount(number, packCount(number) + 1)}
+                    className="grid h-11 w-11 place-items-center rounded-full border-2 border-line-strong bg-white text-ink-900 disabled:opacity-40">
+                    <Plus size={18} aria-hidden="true" />
+                  </button>
+                </div>
+              </div>}
             </li>;
           })}
         </ul>
-        {duplicates && <p className="text-sm text-rose-900">{tr("Select each medicine once and combine its packs on one line.", "एक दवा एक बार चुनें और उसके पैक एक पंक्ति में रखें।")}</p>}
-        {selected.length > 5 && <p className="text-sm text-rose-900">{tr("Choose up to five medicines per search.", "एक बार में पाँच दवाएँ चुनें।")}</p>}
+        {duplicates && <Notice tone="danger">{tr("Select each medicine once and combine its packs on one line.", "एक दवा एक बार चुनें और उसके पैक एक जगह रखें।")}</Notice>}
+        {selected.length > 5 && <Notice tone="danger">{tr("Choose up to five medicines per search.", "एक बार में पाँच दवाएँ चुनें।")}</Notice>}
       </fieldset>
       {hasEligibleLines && <>
-        <div className="space-y-2">
-          <div className="flex flex-wrap items-end gap-2">
-            <label className="grid gap-1 text-sm">{tr("Your PIN code", "आपका पिन कोड")}
-              <input className={inputClass} inputMode="numeric" maxLength={6} pattern="[1-9][0-9]{5}" value={pincode}
-                placeholder={location ? tr("Using GPS location", "GPS स्थान चुना गया") : "226002"}
-                required={!location} onChange={(event) => { setLocation(null); setPincode(event.target.value); }} />
-            </label>
-            <button type="button" className={secondary} disabled={locating} onClick={gps}>
-              {locating
-                ? tr("Finding GPS…", "GPS खोज रहे हैं…")
-                : location
-                  ? tr("✓ Refresh GPS", "✓ GPS अपडेट करें")
-                  : tr("📍 Use my location", "📍 मेरा स्थान चुनें")}
-            </button>
-          </div>
-          {location && "lat" in location && (
-            <div className="flex items-center justify-between gap-2 rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-1.5 text-xs text-emerald-900">
-              <span>
-                📍{" "}
-                {tr(
-                  `Using current GPS (${location.lat.toFixed(3)}°N, ${location.lon.toFixed(3)}°E)`,
-                  `वर्तमान GPS स्थान चुना गया (${location.lat.toFixed(3)}°N, ${location.lon.toFixed(3)}°E)`
-                )}
+        <div className="space-y-2.5">
+          <p className="text-[15px] font-bold text-ink-900">{tr("Where are you?", "आप कहाँ हैं?")}</p>
+          {location && "lat" in location ? (
+            <div className="flex items-center justify-between gap-2 rounded-2xl border border-free-200 bg-free-50 px-3.5 py-2.5 text-[15px] text-free-800">
+              <span className="flex items-center gap-2 font-semibold">
+                <CircleCheck size={18} aria-hidden="true" />
+                {tr("Using your current location", "आपकी अभी की जगह चुनी गई")}
               </span>
-              <button
-                type="button"
-                className="underline font-semibold text-emerald-800"
-                onClick={() => setLocation(null)}
-              >
-                {tr("Use PIN instead", "पिन कोड लिखें")}
+              <button type="button" className="min-h-11 shrink-0 px-1 font-semibold underline underline-offset-2" onClick={() => setLocation(null)}>
+                {tr("Type PIN", "पिन कोड लिखें")}
               </button>
             </div>
+          ) : (
+            <Button variant="secondary" full icon={LocateFixed} loading={locating} onClick={gps}>
+              {locating ? tr("Finding you…", "जगह खोज रहे हैं…") : tr("Use my location", "मेरी जगह चुनें")}
+            </Button>
           )}
+          <label className="block space-y-1.5">
+            <span className="block text-sm text-ink-600">{location ? tr("Or type your PIN code", "या पिन कोड लिखें") : tr("Or type your PIN code", "या अपना पिन कोड लिखें")}</span>
+            <input className={cx(inputClass, "tabular tracking-wider")} inputMode="numeric" autoComplete="postal-code" maxLength={6} pattern="[1-9][0-9]{5}" value={pincode}
+              placeholder="226002"
+              required={!location} onChange={(event) => { setLocation(null); setPincode(event.target.value); }} />
+          </label>
         </div>
-        <button className={primary} disabled={busy || locating || !selected.length || selected.length > 5 || duplicates}>
-          {busy ? tr("Starting…", "शुरू हो रही है…") : tr("Ask nearby pharmacies", "पास की फ़ार्मेसी से पूछें")}
-        </button>
+        <Button type="submit" size="lg" full icon={Store} loading={busy} disabled={locating || !selected.length || selected.length > 5 || duplicates}>
+          {busy ? tr("Starting…", "शुरू हो रहा है…") : tr("Ask nearby stores", "पास की दुकानों से पूछें")}
+        </Button>
       </>}
     </form>}
-    {id && !search && !error && <p role="status" className="text-sm">{tr("Loading pickup plan…", "योजना लोड हो रही है…")}</p>}
+
+    {id && !search && !error && <p role="status" className="flex items-center gap-2 text-[15px] text-ink-600">
+      <Clock size={18} aria-hidden="true" />{tr("Loading…", "खुल रहा है…")}
+    </p>}
+
     {search && <>
-      <div role="status" className="space-y-1 text-sm">
-        <p className="font-semibold">{tr(`${filled.size} of ${search.items.length} medicines reserved or collected`, `${search.items.length} में से ${filled.size} दवाएँ रखी गईं या मिल गईं`)}</p>
-        {open && activeRecovery.length > 0 && <p>{tr(`Looking within ${search.radius_km} km for a replacement hold for ${itemNames(activeRecovery)}.`,
-          `${search.radius_km} किमी के भीतर ${itemNames(activeRecovery)} के लिए नया होल्ड खोज रहे हैं।`)}</p>}
-        {open && activeRecovery.length === 0 && <p>{tr(`Checking pharmacies within ${search.radius_km} km${search.approximate_location ? " of your PIN code area" : ""}${filled.size ? " for the remaining medicines" : ""}.`,
-          filled.size ? `बाकी दवाओं के लिए ${search.radius_km} किमी के अंदर फ़ार्मेसी खोज रहे हैं।` : `${search.radius_km} किमी के अंदर फ़ार्मेसी खोज रहे हैं।`)}</p>}
-        {queuedRecovery.length > 0 && <p>{tr(`We’ll look for a replacement hold for ${itemNames(queuedRecovery)} after the current search.`,
-          `मौजूदा खोज के बाद ${itemNames(queuedRecovery)} के लिए नया होल्ड खोजेंगे।`)}</p>}
-        {search.status === "cancelled" && <p>{tr("Search stopped. Your existing holds are still available.", "खोज रुक गई। पहले से रखी गई दवाएँ उपलब्ध हैं।")}</p>}
-        {search.status === "not_in_stock" && !missingAfterRelease && <p>{tr("The pharmacies we contacted couldn’t fill your request.", "जिन फ़ार्मेसी से पूछा गया, वे दवाएँ नहीं दे सकीं।")}</p>}
-        {!open && search.status !== "cancelled" && missingAfterRelease && <p>{tr("We couldn’t confirm a replacement hold for the released medicines within 10 km.",
-          "हटाई गई दवाओं के लिए 10 किमी के भीतर नया होल्ड नहीं मिला।")}</p>}
+      <div role="status" className="space-y-2 rounded-2xl bg-surface p-3.5 text-[15px] text-ink-700">
+        <div className="flex items-center justify-between gap-2">
+          <p className="font-bold text-ink-900">{tr(`${filled.size} of ${total} medicines kept or collected`, `${total} में से ${filled.size} दवाएँ रखी गईं या मिल गईं`)}</p>
+          {open && <span className="relative flex h-3 w-3 shrink-0" aria-hidden="true">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-warn-500 opacity-70" />
+            <span className="relative inline-flex h-3 w-3 rounded-full bg-warn-500" />
+          </span>}
+        </div>
+        <div className="h-2 overflow-hidden rounded-full bg-line" aria-hidden="true">
+          <div className="h-full rounded-full bg-free-600 transition-all" style={{ width: `${total ? Math.round((filled.size / total) * 100) : 0}%` }} />
+        </div>
+        {open && activeRecovery.length > 0 && <p>{tr(`Looking within ${search.radius_km} km for another store for ${itemNames(activeRecovery)}.`,
+          `${search.radius_km} किमी के भीतर ${itemNames(activeRecovery)} के लिए दूसरी दुकान खोज रहे हैं।`)}</p>}
+        {open && activeRecovery.length === 0 && <p>{tr(`Asking stores within ${search.radius_km} km${search.approximate_location ? " of your PIN code area" : ""}${filled.size ? " for the remaining medicines" : ""}.`,
+          filled.size ? `बाकी दवाओं के लिए ${search.radius_km} किमी के अंदर दुकानों से पूछ रहे हैं।` : `${search.radius_km} किमी के अंदर दुकानों से पूछ रहे हैं।`)}</p>}
+        {queuedRecovery.length > 0 && <p>{tr(`Next, we'll look for another store for ${itemNames(queuedRecovery)}.`,
+          `इसके बाद ${itemNames(queuedRecovery)} के लिए दूसरी दुकान खोजेंगे।`)}</p>}
+        {search.status === "cancelled" && <p>{tr("Search stopped. Medicines already kept for you are still there.", "खोज रुक गई। पहले से रखी गई दवाएँ आपके लिए हैं।")}</p>}
+        {search.status === "not_in_stock" && !missingAfterRelease && <p>{tr("The stores we asked don't have these medicines.", "जिन दुकानों से पूछा, उनके पास ये दवाएँ नहीं हैं।")}</p>}
+        {!open && search.status !== "cancelled" && missingAfterRelease && <p>{tr("We couldn't find another store within 10 km for the medicines a store gave up.",
+          "दुकान ने जो दवाएँ छोड़ीं, उनके लिए 10 किमी में दूसरी दुकान नहीं मिली।")}</p>}
         {(["held", "no_answer"].includes(search.status) && missing.length > 0 && !hasReleased) &&
-          <p>{tr("We couldn’t confirm a hold for the remaining medicines within 10 km.", "बाकी दवाओं के लिए 10 किमी के भीतर होल्ड की पुष्टि नहीं हुई।")}</p>}
+          <p>{tr("No store within 10 km confirmed the remaining medicines.", "बाकी दवाओं के लिए 10 किमी में किसी दुकान ने हाँ नहीं कहा।")}</p>}
       </div>
-      {search.holds.map((hold) => <article key={hold.token} className="space-y-1 rounded-xl border border-teal-200 bg-white p-3 text-sm">
-        <h3 className="font-bold">{hold.name}{hold.is_demo ? ` · ${tr("Simulated", "सिम्युलेटेड")}` : ""}</h3>
-        {hold.address && <p>{hold.address}</p>}
-        {hold.status === "active" && <>
-          <p>{tr("Pickup token", "दवा लेने का टोकन")} <strong className="font-mono">{hold.token}</strong> · {tr("Pick up by", "इस समय तक लें")} {clock(hold.expires_at)}</p>
-          <a className="font-semibold text-teal-800 underline" target="_blank" rel="noreferrer"
-            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([hold.name, hold.address].filter(Boolean).join(", "))}`}>
-            {tr("Directions", "रास्ता देखें")}
-          </a>
-        </>}
-        {hold.status === "collected" && <p>{tr("Collected", "दवा मिल गई")}</p>}
-        {hold.status === "expired" && <p>{tr("Hold expired", "होल्ड की अवधि समाप्त हुई")}</p>}
-        {hold.codes.length > 0 && <ul className="list-disc pl-5">{hold.codes.map((code) => {
+
+      {search.holds.map((hold) => <article key={hold.token} className={cx("overflow-hidden rounded-2xl border-2",
+        hold.status === "active" ? "border-free-200 bg-free-50" : "border-line bg-white")}>
+        <div className="flex items-start gap-3 p-3.5">
+          <IconTile icon={Store} tone={hold.status === "active" ? "free" : "neutral"} size="sm" />
+          <div className="min-w-0 flex-1">
+            <h3 className="font-bold leading-snug">{hold.name}</h3>
+            {hold.address && <p className="text-sm text-ink-600">{hold.address}</p>}
+            <div className="mt-1 flex flex-wrap gap-1.5">
+              {hold.is_demo && <Badge tone="warn">{tr("Demo store", "डेमो दुकान")}</Badge>}
+              {hold.status === "collected" && <Badge tone="free" icon={CircleCheck}>{tr("Collected", "दवा मिल गई")}</Badge>}
+              {hold.status === "expired" && <Badge tone="neutral" icon={Clock}>{tr("Time over", "समय खत्म")}</Badge>}
+              {hold.status === "unfulfilled" && <Badge tone="danger">{tr("Not given", "नहीं मिली")}</Badge>}
+            </div>
+          </div>
+        </div>
+        {hold.status === "active" && <div className="mx-3.5 mb-3.5 rounded-2xl border-2 border-dashed border-free-200 bg-white px-4 py-3 text-center">
+          <div className="text-[15px] text-ink-600">{tr("Show this token at the counter", "काउंटर पर यह टोकन दिखाएँ")}</div>
+          <div className="font-mono text-3xl font-extrabold tracking-[0.12em] text-ink-900">{hold.token}</div>
+          <div className="mt-1 inline-flex items-center gap-1.5 text-[15px] font-semibold text-free-800">
+            <Clock size={16} aria-hidden="true" />{tr(`Pick up by ${clock(hold.expires_at)}`, `${clock(hold.expires_at)} तक लें`)}
+          </div>
+        </div>}
+        {hold.codes.length > 0 && <ul className="mx-3.5 mb-3.5 divide-y divide-line rounded-2xl bg-white px-3.5 text-[15px]">{hold.codes.map((code) => {
           const item = items.get(code);
-          return item && <li key={code}>{item.generic_name} · {item.qty_packs} {tr("pack(s)", "पैक")}</li>;
+          return item && <li key={code} className="flex items-center justify-between gap-3 py-2.5">
+            <span className="min-w-0 truncate font-medium">{item.generic_name}</span>
+            <span className="tabular shrink-0 text-ink-600">{item.qty_packs} {tr("pack", "पैक")}</span>
+          </li>;
         })}</ul>}
-        {hold.released_codes.length > 0 && <p>{tr("Store released", "फ़ार्मेसी ने होल्ड हटाया")} · {itemNames(hold.released_codes)}</p>}
-        {hold.status === "active" && hold.codes.some((code) => items.get(code)?.prescription_required) &&
-          <p className="text-amber-900">{tr("Bring the original prescription.", "मूल पर्चा साथ लाएँ।")}</p>}
+        {hold.released_codes.length > 0 && <p className="mx-3.5 mb-3.5 text-sm text-ink-600">{tr("The store gave up", "दुकान ने छोड़ा")}: {itemNames(hold.released_codes)}</p>}
+        {hold.status === "active" && <div className="space-y-2.5 px-3.5 pb-3.5">
+          {hold.codes.some((code) => items.get(code)?.prescription_required) &&
+            <Notice tone="warn" icon={FileText}>{tr("Bring the original prescription.", "असली पर्ची साथ लाएँ।")}</Notice>}
+          <ButtonLink href={directions(hold)} external variant="success" full icon={Navigation}>
+            {tr("Directions", "रास्ता देखें")}
+          </ButtonLink>
+        </div>}
       </article>)}
-      {missing.length > 0 && <div className="text-sm"><strong>{open ? tr("Awaiting a hold", "होल्ड की प्रतीक्षा") : tr("Still missing", "अब भी बाकी")}</strong>
-        <ul className="list-disc pl-5">{missing.map((item) => <li key={item.drug_code}>{item.generic_name}</li>)}</ul></div>}
-      <div className="flex flex-wrap gap-2">
-        {open && <button disabled={busy} className={secondary} onClick={() => void act("stop")}>
-          {tr("Stop searching, keep holds", "खोज रोकें, होल्ड रखें")}
-        </button>}
-        {!open && search.can_retry && missing.length > 0 && <button disabled={busy} className={primary} onClick={() => void act("retry")}>
-          {tr("Search again for missing medicines", "बाकी दवाएँ फिर खोजें")}
-        </button>}
+
+      {missing.length > 0 && <div className="rounded-2xl border border-line bg-white p-3.5 text-[15px]">
+        <p className="font-bold">{open ? tr("Still asking for", "अभी पूछ रहे हैं") : tr("Still missing", "अब भी बाकी")}</p>
+        <ul className="mt-1 space-y-1 text-ink-700">{missing.map((item) => <li key={item.drug_code} className="flex items-center gap-2">
+          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-ink-500" aria-hidden="true" />{item.generic_name}
+        </li>)}</ul>
+      </div>}
+
+      <div className="space-y-2">
+        {open && (confirmStop ? <div className="space-y-2 rounded-2xl border border-line bg-white p-3.5">
+          <p className="text-[15px] font-semibold">{tr("Stop asking stores? Medicines already kept stay kept.", "दुकानों से पूछना रोकें? जो दवा रखी जा चुकी है, वह रहेगी।")}</p>
+          <div className="flex gap-2">
+            <Button variant="danger" className="flex-1" loading={busy} onClick={() => { setConfirmStop(false); void act("stop"); }}>
+              {tr("Yes, stop", "हाँ, रोकें")}
+            </Button>
+            <Button variant="secondary" className="flex-1" onClick={() => setConfirmStop(false)}>{tr("No", "नहीं")}</Button>
+          </div>
+        </div> : <Button variant="secondary" full disabled={busy} onClick={() => setConfirmStop(true)}>
+          {tr("Stop asking stores", "दुकानों से पूछना रोकें")}
+        </Button>)}
+        {!open && search.can_retry && missing.length > 0 && <Button full size="lg" icon={RotateCcw} loading={busy} onClick={() => void act("retry")}>
+          {tr("Ask again for missing medicines", "बाकी दवाएँ फिर से पूछें")}
+        </Button>}
       </div>
     </>}
   </section>;

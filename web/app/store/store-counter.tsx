@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import { BellRing, CircleCheck, ClipboardList, Inbox, LogOut, PackageCheck, Ticket, Volume2, VolumeX, Zap } from "lucide-react";
+import { Logo } from "@/components/ui";
 import { useLang } from "@/lib/useLang";
 import { playStoreAlert } from "./alert-sound";
 import PushToggle, { disableStorePush } from "./push-toggle";
@@ -44,9 +46,26 @@ function clock(value: string) {
 }
 
 function Items({ items }: { items: Item[] }) {
-  return <ul>{items.map((item, index) => (
-    <li key={index}>{item.generic_name} · {item.qty_packs} pack(s)</li>
+  return <ul className="items">{items.map((item, index) => (
+    <li key={index}><span>{item.generic_name}</span><span className="qty">{item.qty_packs} pack{item.qty_packs === 1 ? "" : "s"} · पैक</span></li>
   ))}</ul>;
+}
+
+function Countdown({ seconds }: { seconds: number }) {
+  return <span className={`countdown${seconds <= 15 ? " urgent" : ""}`} role="timer" aria-label={`${seconds} seconds left to reply`}>
+    {seconds}<small>s</small>
+  </span>;
+}
+
+function AlertHead({ seconds }: { seconds: number }) {
+  return <div className="alert-head">
+    <span className="alert-title"><BellRing size={24} aria-hidden="true" />New request · नया अनुरोध</span>
+    <Countdown seconds={seconds} />
+  </div>;
+}
+
+function RxNote({ children }: { children: React.ReactNode }) {
+  return <p className="rx-note"><ClipboardList size={18} aria-hidden="true" />{children}</p>;
 }
 
 function RequestCard({ request, send, busy, seconds }: {
@@ -54,13 +73,13 @@ function RequestCard({ request, send, busy, seconds }: {
 }) {
   const [missing, setMissing] = useState<string[]>([]);
   return (
-    <article className="card">
-      <p><strong>{seconds}s left to reply · जवाब देने का समय</strong></p>
+    <article className="card alert-card">
+      <AlertHead seconds={seconds} />
       <Items items={request.items} />
-      {request.prescription_required && <p>Check the original prescription at pickup.</p>}
+      {request.prescription_required && <RxNote>Check the original prescription at pickup. · पर्चा ज़रूर देखें।</RxNote>}
       {request.items.length > 1 && (
         <fieldset>
-          <legend>Unavailable items</legend>
+          <legend>Unavailable items · जो दवा नहीं है</legend>
           {[...new Map(request.items.map((item) => [item.salt_key, item])).values()].map((item) => (
             <label className="check" key={item.salt_key}>
               <input type="checkbox" checked={missing.includes(item.salt_key)}
@@ -72,8 +91,10 @@ function RequestCard({ request, send, busy, seconds }: {
         </fieldset>
       )}
       <div className="actions">
-        <button disabled={busy} onClick={() => send({ answer: "yes" })}>Hold all items · हाँ</button>
-        <button className="secondary" disabled={busy || (request.items.length > 1 && !missing.length)}
+        <button className="yes big" disabled={busy} onClick={() => send({ answer: "yes" })}>
+          <CircleCheck size={22} aria-hidden="true" />Yes, hold all · हाँ, रखें
+        </button>
+        <button className="secondary danger big" disabled={busy || (request.items.length > 1 && !missing.length)}
           onClick={() => send({ answer: "not_in_stock", ...(missing.length ? { missing_salt_keys: missing } : {}) })}>
           Out of stock · नहीं है
         </button>
@@ -97,7 +118,7 @@ function AvailabilityCard({ request, busy, seconds, send }: {
     return false;
   });
 
-  return <form className="card" onSubmit={(event) => {
+  return <form className="card alert-card" onSubmit={(event) => {
     event.preventDefault();
     if (!allDecided) return;
     send({ offer_id: request.offer_id, items: request.items.map((item) => ({
@@ -105,7 +126,7 @@ function AvailabilityCard({ request, busy, seconds, send }: {
       on_hand_packs: statusByCode[item.drug_code] === "in_stock" ? Number(packs[item.drug_code]) : 0,
     })) });
   }}>
-    <p><strong>{seconds}s left to reply · जवाब देने का समय</strong></p>
+    <AlertHead seconds={seconds} />
     <fieldset>
       <legend>Medicines you can supply · उपलब्ध दवाएँ</legend>
       <div className="actions" style={{ marginBottom: "0.5rem" }}>
@@ -126,25 +147,25 @@ function AvailabilityCard({ request, busy, seconds, send }: {
             setPacks(nextPacks);
           }}
         >
-          ⚡ Mark all In Stock · सभी उपलब्ध चुनें
+          <Zap size={18} aria-hidden="true" />Mark all in stock · सभी उपलब्ध
         </button>
       </div>
-      <p>Tap <strong>In Stock</strong> (pre-fills 5+ packs; edit if low stock) or <strong>Out of Stock</strong> for each medicine.</p>
+      <p className="hint">Tap <strong>In stock</strong> (fills 5+ packs; change it if stock is low) or <strong>Out of stock</strong> for each medicine.</p>
       {request.items.map((item) => {
         const st = statusByCode[item.drug_code] ?? "unchecked";
         const previouslyOut = st !== "in_stock" && request.cached_out_of_stock_keys?.includes(item.salt_key);
         const hintId = `${request.offer_id}-${item.drug_code}-prior-stock`;
         const defaultQty = String(Math.max(item.qty_packs, 5));
-        return <div key={item.drug_code} style={{ marginBottom: "0.75rem", paddingBottom: "0.5rem", borderBottom: "1px solid #e2e8f0" }}>
+        return <div key={item.drug_code} className="med-row">
           <div>
-            <strong>{previouslyOut ? <s>{item.generic_name}</s> : item.generic_name}</strong> · {item.qty_packs} pack(s) requested
+            <span className="name">{previouslyOut ? <s>{item.generic_name}</s> : item.generic_name}</span> · {item.qty_packs} pack{item.qty_packs === 1 ? "" : "s"} requested
           </div>
-          <small>{item.salt_key} · Code {item.drug_code}</small>
+          <small className="meta">{item.salt_key} · Code {item.drug_code}</small>
           {previouslyOut && <p id={hintId}><small>Previously out of stock. Choose In Stock if restocked. · पहले स्टॉक में नहीं थी।</small></p>}
           <div className="actions" style={{ marginTop: "0.4rem" }}>
             <button
               type="button"
-              className={st === "in_stock" ? "" : "secondary"}
+              className={st === "in_stock" ? "yes" : "secondary"}
               aria-pressed={st === "in_stock"}
               onClick={() => {
                 setStatusByCode({ ...statusByCode, [item.drug_code]: "in_stock" });
@@ -153,7 +174,7 @@ function AvailabilityCard({ request, busy, seconds, send }: {
                 }
               }}
             >
-              ✅ In Stock · उपलब्ध
+              <CircleCheck size={18} aria-hidden="true" />In stock · उपलब्ध
             </button>
             <button
               type="button"
@@ -161,11 +182,11 @@ function AvailabilityCard({ request, busy, seconds, send }: {
               aria-pressed={st === "out_of_stock"}
               onClick={() => setStatusByCode({ ...statusByCode, [item.drug_code]: "out_of_stock" })}
             >
-              ❌ Out of Stock · नहीं है
+              Out of stock · नहीं है
             </button>
           </div>
-          {st === "in_stock" && <div style={{ marginTop: "0.35rem" }}>
-            <label>Total packs on hand (including reserved)
+          {st === "in_stock" && <div style={{ marginTop: "0.6rem" }}>
+            <label>Total packs on hand (including reserved) · कुल पैक
               <input type="number" min="1" max="100000" step="1" inputMode="numeric" required
                 value={packs[item.drug_code] ?? defaultQty}
                 onChange={(event) => setPacks({ ...packs, [item.drug_code]: event.target.value })} />
@@ -175,8 +196,7 @@ function AvailabilityCard({ request, busy, seconds, send }: {
                 <button
                   key={preset}
                   type="button"
-                  className="secondary"
-                  style={{ padding: "0.25rem 0.6rem", fontSize: "0.8rem" }}
+                  className="secondary small"
                   onClick={() => setPacks({ ...packs, [item.drug_code]: String(preset) })}
                 >
                   {preset} packs
@@ -187,8 +207,8 @@ function AvailabilityCard({ request, busy, seconds, send }: {
         </div>;
       })}
     </fieldset>
-    {request.prescription_required && <p>Check the original prescription at pickup.</p>}
-    <button disabled={busy || !allDecided}>
+    {request.prescription_required && <RxNote>Check the original prescription at pickup. · पर्चा ज़रूर देखें।</RxNote>}
+    <button className="big full" disabled={busy || !allDecided}>
       {allDecided ? "Send availability · उपलब्धता भेजें" : "Mark all items above · सभी दवाएँ चुनें"}
     </button>
   </form>;
@@ -318,17 +338,20 @@ export default function StoreCounter({ operatorToken }: { operatorToken?: string
     const active = !hold.status || hold.status === "active";
     return (
       <article className="card hold-card" key={hold.token}>
-        <strong className="token">{hold.token}</strong> · {active ? `until ${clock(hold.expires_at)}` : hold.status}
+        <div className="hold-head">
+          <strong className="token">{hold.token}</strong>
+          <span className={`chip ${active ? "live" : "off"}`}>{active ? `until ${clock(hold.expires_at)} · तक` : hold.status}</span>
+        </div>
         <Items items={hold.items} />
-        {hold.prescription_required && <p>Check the original prescription before collection.</p>}
+        {hold.prescription_required && <RxNote>Check the original prescription before collection. · पर्चा ज़रूर देखें।</RxNote>}
         {active && <div className="actions">
-          <button disabled={busy} onClick={() => void run(async () => {
+          <button className="yes" disabled={busy} onClick={() => void run(async () => {
             await call(`holds/${hold.token}/collect`, {});
             setLookup(null);
             setIssuedToken(null);
             setNotice(`${hold.token} marked collected. दवा दे दी गई है।`);
             await refresh();
-          })}>Mark collected · दवा दे दी</button>
+          })}><PackageCheck size={20} aria-hidden="true" />Mark collected · दवा दे दी</button>
           <button className="secondary danger" disabled={busy} onClick={() => {
             setConfirmRelease(hold.token);
             setReleaseCodes(hold.items.map((item) => item.drug_code));
@@ -357,7 +380,7 @@ export default function StoreCounter({ operatorToken }: { operatorToken?: string
               setNotice(`Released selected medicines from ${hold.token}. चुनी हुई दवाएँ हटा दी गईं।`);
               await refresh();
             })}>Confirm · पुष्टि करें</button>
-            <button className="secondary" disabled={busy} onClick={() => setConfirmRelease(null)}>Keep hold</button>
+            <button className="secondary" disabled={busy} onClick={() => setConfirmRelease(null)}>Keep hold · रहने दें</button>
           </div>
         </div>}
       </article>
@@ -366,27 +389,31 @@ export default function StoreCounter({ operatorToken }: { operatorToken?: string
 
   return (
     <main>
-      <header>
-        <div>
-          <span className="brand">DavaKavach</span>
-          <h1>{tr("Store counter", "दुकान काउंटर")}</h1>
-          {alerts && <p>{alerts.name} · {alerts.store_uid}</p>}
+      <header className="topbar">
+        <div className="brandline">
+          <Logo size={40} />
+          <div>
+            <span className="kicker">{hi ? "दवा-कवच" : "DavaKavach"}</span>
+            <h1>{tr("Store counter", "दुकान काउंटर")}</h1>
+            {alerts && <p className="storename">{alerts.name} · {alerts.store_uid}</p>}
+          </div>
         </div>
-        <div className="actions">
-          <button
-            type="button"
-            className="secondary"
-            onClick={() => setLang(hi ? "en" : "hi")}
-          >
-            {hi ? "EN" : "हिंदी"}
-          </button>
-          {alerts && <button className="secondary" disabled={busy} onClick={() => void run(async () => {
+        <div className="topbar-actions">
+          <span className="chip demo">{tr("Demo store · simulated data", "डेमो दुकान · नमूना डेटा")}</span>
+          {alerts && <span className={`chip ${acceptingSearches ? "live" : "off"}`}>
+            {acceptingSearches ? tr("On shift", "शिफ्ट चालू") : tr("Off shift", "शिफ्ट बंद")}
+          </span>}
+          <div className="seg" role="group" aria-label="भाषा / Language">
+            <button type="button" aria-pressed={hi} onClick={() => setLang("hi")}>हिंदी</button>
+            <button type="button" aria-pressed={!hi} onClick={() => setLang("en")}>EN</button>
+          </div>
+          {alerts && <button className="secondary small" disabled={busy} onClick={() => void run(async () => {
             setShift(false);
             await call("shift", { accepting: false });
             await disableStorePush().catch(() => undefined);
             await call("logout", {});
             window.location.replace("/store");
-          })}>{tr("Sign out", "लॉग आउट")}</button>}
+          })}><LogOut size={18} aria-hidden="true" />{tr("Sign out", "लॉग आउट")}</button>}
         </div>
       </header>
       {notice && <p className="notice" role="status">{notice}</p>}
@@ -395,19 +422,20 @@ export default function StoreCounter({ operatorToken }: { operatorToken?: string
       </p>}
       {!alerts && (operatorToken ? (
         <form className="card login" onSubmit={submitLogin}>
-          <label>Store ID<input name="store_uid" autoComplete="username" required maxLength={32} /></label>
-          <label>4-digit PIN<input name="pin" type="password" inputMode="numeric" pattern="[0-9]{4}"
+          <h2>{tr("Sign in to your store", "दुकान में लॉग इन करें")}</h2>
+          <label>Store ID · दुकान ID<input name="store_uid" autoComplete="username" required maxLength={32} /></label>
+          <label>4-digit PIN · 4 अंकों का PIN<input name="pin" type="password" inputMode="numeric" pattern="[0-9]{4}"
             autoComplete="current-password" required /></label>
           <div className="actions">
-            <button disabled={busy}>Sign in</button>
+            <button className="big" disabled={busy}>Sign in · लॉग इन</button>
             <button className="secondary" value="setup" disabled={busy}>Set first-time PIN</button>
           </div>
         </form>
-      ) : <p>Open your private store link to sign in.</p>)}
+      ) : <p className="empty">{tr("Open your private store link to sign in.", "लॉग इन के लिए अपनी दुकान का निजी लिंक खोलें।")}</p>)}
       {alerts && <>
-        {alerts.is_demo && <p className="notice">Simulated store</p>}
-        <div className="actions toolbar">
-          <button disabled={busy} onClick={() => {
+        {alerts.is_demo && <p className="notice info">{tr("This is a simulated store for the demo.", "यह डेमो के लिए नमूना दुकान है।")}</p>}
+        <div className="toolbar">
+          <button className={acceptingSearches ? "secondary danger" : "yes"} disabled={busy} onClick={() => {
             if (!acceptingSearches) void enableSound(false);
             void run(async () => {
               await call("shift", { accepting: !acceptingSearches });
@@ -415,18 +443,18 @@ export default function StoreCounter({ operatorToken }: { operatorToken?: string
               await refresh();
             });
           }}>{acceptingSearches ? tr("End shift", "शिफ्ट बंद करें") : tr("Start shift", "शिफ्ट शुरू करें")}</button>
-          <button className="secondary" onClick={() => void enableSound(true)}>{tr("Test sound", "आवाज़ जाँचें")}</button>
-          {shift && <button className="secondary" onClick={() => setMuted(!muted)}>
+          <button className="secondary" onClick={() => void enableSound(true)}><Volume2 size={18} aria-hidden="true" />{tr("Test sound", "आवाज़ जाँचें")}</button>
+          {shift && <button className="secondary" aria-pressed={muted} onClick={() => setMuted(!muted)}><VolumeX size={18} aria-hidden="true" />
             {muted ? tr("Unmute", "आवाज़ चालू करें") : tr("Mute for 1 minute", "1 मिनट शांत करें")}
           </button>}
           <PushToggle />
         </div>
-        {audioStatus && <p role="status">{audioStatus}</p>}
-        {shift && <p>{tr("Keep this screen open for sound alerts.", "आवाज़ अलर्ट के लिए यह स्क्रीन खुली रखें।")}</p>}
+        {audioStatus && <p className="hint" role="status">{audioStatus}</p>}
+        {shift && <p className="hint">{tr("Keep this screen open for sound alerts.", "आवाज़ अलर्ट के लिए यह स्क्रीन खुली रखें।")}</p>}
         <div className="columns">
           <section>
-            <h2>{tr("Incoming requests", "नए अनुरोध")}</h2>
-            {!pending.length && <p>{tr("No pending requests.", "अभी कोई अनुरोध नहीं है।")}</p>}
+            <h2><Inbox size={22} aria-hidden="true" />{tr("Incoming requests", "नए अनुरोध")}{pending.length > 0 && <span className="count">{pending.length}</span>}</h2>
+            {!pending.length && <p className="empty">{tr("No pending requests.", "अभी कोई अनुरोध नहीं है।")}</p>}
             {pending.map((request) => {
               const Card = request.offer_id ? AvailabilityCard : RequestCard;
               return <Card key={request.offer_id || request.request_id} request={request}
@@ -442,26 +470,26 @@ export default function StoreCounter({ operatorToken }: { operatorToken?: string
               })} />;
             })}
             {alerts.provisional_offers.map((offer) => <article className="card" key={offer.offer_id}>
-              <p><strong>Awaiting confirmation · पुष्टि की प्रतीक्षा</strong></p>
+              <p><span className="chip demo">Awaiting confirmation · पुष्टि की प्रतीक्षा</span></p>
               <p>Keep these packs available until the hold is confirmed or the offer closes at {clock(offer.expires_at)}.</p>
               <Items items={offer.items} />
             </article>)}
           </section>
           <section>
-            <h2>{tr("Pickup", "टोकन जाँचें")}</h2>
-            {issuedToken && <p className="issued" role="status">{tr("Hold created", "होल्ड बना")} <strong>{issuedToken}</strong></p>}
+            <h2><Ticket size={22} aria-hidden="true" />{tr("Pickup", "टोकन जाँचें")}</h2>
+            {issuedToken && <p className="issued" role="status">{tr("Hold created", "दवा रखी गई")} <strong>{issuedToken}</strong></p>}
             <form className="lookup" onSubmit={(event) => {
               event.preventDefault();
               const token = String(new FormData(event.currentTarget).get("token")).trim().toUpperCase();
               setLookup(null);
               void run(async () => setLookup(await call<Hold>("holds/" + encodeURIComponent(token))));
             }}>
-              <label>{tr("Pickup token", "पिकअप टोकन")}<input name="token" placeholder="DK-XXXX" maxLength={7} required /></label>
-              <button className="secondary" disabled={busy}>{tr("Find", "खोजें")}</button>
+              <label>{tr("Pickup token", "पिकअप टोकन")}<input name="token" placeholder="DK-XXXX" maxLength={7} required autoCapitalize="characters" autoComplete="off" /></label>
+              <button disabled={busy}>{tr("Find", "खोजें")}</button>
             </form>
             {lookup && holdCard(lookup)}
-            <h3>{tr("Active holds", "सक्रिय होल्ड")} ({alerts.active_holds.length})</h3>
-            {!alerts.active_holds.length && <p>{tr("No active holds.", "कोई सक्रिय होल्ड नहीं है।")}</p>}
+            <h3>{tr("Active holds", "रखी हुई दवाएँ")} ({alerts.active_holds.length})</h3>
+            {!alerts.active_holds.length && <p className="empty">{tr("No active holds.", "अभी कोई दवा रखी नहीं है।")}</p>}
             {alerts.active_holds.filter((hold) => hold.token !== lookup?.token).map(holdCard)}
           </section>
         </div>

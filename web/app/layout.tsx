@@ -1,17 +1,27 @@
 import type { Metadata, Viewport } from "next";
+import { Mukta } from "next/font/google";
 import "./globals.css";
+
+// One family for both scripts so Hindi and English sit on the same baseline
+// and weight. Self-hosted by Next at build time (no runtime Google request).
+const mukta = Mukta({
+  subsets: ["devanagari", "latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-mukta",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "DavaKavach (दवा-कवच) — Affordable Medicine Discovery",
   description: "AI reads, code decides. Affordable medicine discovery for Uttar Pradesh.",
 };
 
+// Pinch-zoom stays on (WCAG 1.4.4): many of our users read with low vision.
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
-  themeColor: "#0f766e",
+  viewportFit: "cover",
+  themeColor: "#0b3d91",
 };
 
 export default function RootLayout({
@@ -20,7 +30,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="hi">
+    <html lang="hi" className={mukta.variable}>
       <body className="min-h-dvh antialiased">{children}</body>
     </html>
   );
