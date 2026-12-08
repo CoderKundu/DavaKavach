@@ -12,6 +12,7 @@ import { openTicket, sealTicket } from "../ticket";
 import { rankShortlistAdvisoryOnly } from "./rank-shortlist";
 import {
   canonicalizeSaltPhrase,
+  detectReleaseClass,
   editDistance,
   isSymptomOrNonMedicineQuery,
   matchesRouteAndForm,
@@ -19,6 +20,11 @@ import {
   parsePrescriptionLine,
   phoneticDrugSkeleton,
 } from "./clinical-invariants";
+import {
+  damerauLevenshtein,
+  lookupComboSaltInMemory,
+  lookupSingleSaltInMemory,
+} from "./generalized-index";
 
 export interface RawSpokenLine {
   line_no: number;
@@ -88,8 +94,8 @@ export function extractStrengthHint(
       .replace(/\s+/g, "")
       .replace(/\bgm\b/g, "g");
   }
-  // Match standard single strengths (e.g. "500mcg", "2.5mg", "0.3%")
-  const m = name.match(/\b(\d+(?:\.\d+)?\s*(?:mg|mcg|gm|g|ml|iu|%))\b/i);
+  // Match standard single strengths (e.g. "500mcg", "2.5mg", "0.3%") — note "%" is \W so never use \b after "%"
+  const m = name.match(/\b(\d+(?:\.\d+)?\s*(?:(?:mg|mcg|gm|g|ml|iu)\b|%))/i);
   if (m) return m[1].toLowerCase().replace(/\s+/g, "").replace(/\bgm\b/g, "g");
   const bareNum = name.match(/\b(\d+(?:\.\d+)?)\b/);
   return bareNum ? bareNum[1] : null;
@@ -198,25 +204,63 @@ interface ParsedComboComponent {
  * - "SaltA 500 + SaltB 125"
  */
 function parseComboComponents(cleanedText: string): ParsedComboComponent[] | null {
-  // Pattern 1: Trailing slash-strength 2-salt format ("A + B 500mg/125mg" or "A/B 500/125")
+  // Pattern 1: N-salt trailing slash-strength format (2, 3, or 4 salts!):
+  //   "A + B 500mg/125mg", "Trime-Sulfa 40/200 tab", "Telmi + Chlor + Bened 40mg/6.25mg/4mg tablet"
   // Exclude liquid concentrations where denominator unit is ml or l.
-  const slashCombo = cleanedText.match(
-    /^([a-z][a-z\s-]+?)\s*(?:\+|\/|\band\b|\bwith\b)\s*([a-z][a-z\s-]+?)\s+(\d+(?:\.\d+)?)\s*(mg|mcg|g|iu|%)?\s*\/\s*(\d+(?:\.\d+)?)\s*(mg|mcg|g|iu|%)?(?:\s+.*)?$/i
+  const nSlashMatch = cleanedText.match(
+    /^([a-z][a-z\s+\/-]+?)\s+(\d+(?:\.\d+)?(?:\s*(?:mg|mcg|g|iu|%))?(?:\s*\/\s*\d+(?:\.\d+)?(?:\s*(?:mg|mcg|g|iu|%))?)+)(?:\s+.*)?$/i
   );
-  if (slashCombo) {
-    const s1 = canonicalizeSaltPhrase(slashCombo[1]);
-    const s2 = canonicalizeSaltPhrase(slashCombo[2]);
-    if (s1.length >= 3 && s2.length >= 3) {
-      const u1 = (slashCombo[4] || slashCombo[6] || "").toLowerCase();
-      const u2 = (slashCombo[6] || slashCombo[4] || "").toLowerCase();
-      return [
-        { salt: s1, strength: u1 ? `${slashCombo[3]}${u1}` : slashCombo[3] },
-        { salt: s2, strength: u2 ? `${slashCombo[5]}${u2}` : slashCombo[5] },
-      ];
+  if (nSlashMatch && !/\b(?:ml|l)\b/i.test(nSlashMatch[2])) {
+    const rawSalts = nSlashMatch[1]
+      .split(/\s*(?:\+|\/|-|\band\b|\bwith\b)\s*/i)
+      .map((x) => canonicalizeSaltPhrase(x))
+      .filter((x) => x.length >= 3 && /[a-z]{3,}/.test(x));
+    const rawDoses = nSlashMatch[2]
+      .split("/")
+      .map((x) => x.trim().toLowerCase())
+      .filter(Boolean);
+    if (rawSalts.length >= 2 && rawSalts.length === rawDoses.length) {
+      // Propagate shared unit if any dose has explicit unit and others are bare numbers
+      const sharedUnit =
+        rawDoses.map((d) => d.match(/(mg|mcg|g|iu|%)$/)?.[1] || "").find(Boolean) || "";
+      return rawSalts.map((salt, i) => {
+        const d = rawDoses[i];
+        const hasUnit = /(mg|mcg|g|iu|%)$/.test(d);
+        return { salt, strength: hasUnit ? d : sharedUnit ? `${d}${sharedUnit}` : d };
+      });
     }
   }
 
-  // Pattern 2: Standard "+", "and", "with", or multi-salt comma separators
+  // Pattern 2: Slash-separated inline-dose combo ("Montel 10mg / Fexofe 120mg capsule")
+  // Distinguish from liquid concentration ("10mg/5ml") by requiring alpha salt word (>= 3 chars) after "/"
+  if (/\d+(?:\.\d+)?\s*(?:mg|mcg|g|iu|%)\s*\/\s*[a-z]{3,}/i.test(cleanedText)) {
+    const slashParts = cleanedText.split(/\s*\/\s*(?=[a-z]{3,})/i).map((p) => p.trim()).filter(Boolean);
+    if (slashParts.length >= 2) {
+      const parsedSlash: ParsedComboComponent[] = [];
+      for (const part of slashParts) {
+        const mUnit = part.match(/\b(\d+(?:\.\d+)?)\s*(mg|mcg|g|ml|iu|%)\b/i);
+        let strength: string | null = null;
+        let namePart = part;
+        if (mUnit) {
+          strength = `${mUnit[1]}${mUnit[2].toLowerCase()}`;
+          namePart = part.replace(mUnit[0], " ");
+        } else {
+          const mBare = part.match(/\b(\d+(?:\.\d+)?)\b/);
+          if (mBare) {
+            strength = mBare[1];
+            namePart = part.replace(mBare[0], " ");
+          }
+        }
+        const salt = canonicalizeSaltPhrase(namePart);
+        if (salt.length >= 3 && /[a-z]{3,}/.test(salt)) {
+          parsedSlash.push({ salt, strength });
+        }
+      }
+      if (parsedSlash.length >= 2) return parsedSlash;
+    }
+  }
+
+  // Pattern 3: Standard "+", "and", "with", or multi-salt comma separators
   if (!/\+|,|\band\b|\bwith\b/i.test(cleanedText)) return null;
   const rawParts = cleanedText
     .split(/\s*(?:\+|,|\band\b|\bwith\b)\s*/i)
@@ -264,10 +308,16 @@ function comboSaltComponentMatches(saltKeyComp: string, parsedComp: ParsedComboC
   const parsedWords = normParsedSalt.replace(/[^a-z ]+/g, " ").split(/\s+/).filter((w) => w.length >= 3);
   if (parsedWords.length === 0) return false;
 
-  // Every significant word in parsed salt must match a word/stem in the catalog component
+  // Every significant word in parsed salt must match a catalog component word via exact prefix stem (>= 4 chars)
+  // or full-word match (handles both full INN names and natural doctor prefix stems like "amox", "trime", "montel").
   const saltOk = parsedWords.every((pw) => {
     const stem = pw.slice(0, Math.min(6, pw.length));
-    return keyWords.some((kw) => kw.includes(stem) || pw.includes(kw.slice(0, Math.min(6, kw.length))));
+    return keyWords.some(
+      (kw) =>
+        (pw.length >= 4 && kw.startsWith(pw)) ||
+        kw.startsWith(stem) ||
+        pw.startsWith(kw.slice(0, Math.min(6, kw.length)))
+    );
   });
   if (!saltOk) return false;
 
@@ -309,35 +359,155 @@ function matchesComboBijection(saltKey: string, parsedComps: ParsedComboComponen
 }
 
 /**
- * Generates deterministic OCR visual homoglyph repairs ONLY for alphabetic tokens
- * containing embedded lookalike digits/digraphs (0->o, 1->l/i, rn->m).
+ * Generates deterministic OCR visual homoglyph & split-word repairs ONLY for alphabetic tokens
+ * (0->o, 1->l/i, 5->s, rn->m, cl->d, vv->w, and split adjacent brand words like "Telm isat 20" -> "telmisat 20").
  * Never mutates numeric strength tokens.
  */
 function generateOcrHomoglyphRepairs(text: string): string[] {
   const tokens = text.split(/\s+/).filter(Boolean);
-  const hasHomoglyph = tokens.some(
-    (t) =>
-      (/^[a-z0-9]+$/i.test(t) && /[a-z]/i.test(t) && /[01]/.test(t) && !/^\d+(?:\.\d+)?(?:mg|mcg|g|ml|iu)$/.test(t)) ||
-      /[a-z]rn[a-z]/i.test(t)
-  );
-  if (!hasHomoglyph) return [];
-
-  const repairToken = (t: string, oneAs: "l" | "i", fixRn: boolean) => {
-    if (/^\d+(?:\.\d+)?(?:mg|mcg|g|ml|iu|%)?$/i.test(t)) return t;
-    if (!/[a-z]/i.test(t)) return t;
-    let r = t.replace(/0/g, "o").replace(/1/g, oneAs);
-    if (fixRn) r = r.replace(/rn/g, "m");
-    return r;
-  };
-
   const set = new Set<string>();
-  for (const oneAs of ["l", "i"] as const) {
-    for (const fixRn of [true, false]) {
-      const candidate = tokens.map((t) => repairToken(t, oneAs, fixRn)).join(" ");
-      if (candidate !== text) set.add(candidate);
+
+  // 1) Split-word joiner: if two adjacent alphabetic words appear before a strength (e.g. "telm isat 20" -> "telmisat 20")
+  if (tokens.length >= 2) {
+    for (let i = 0; i < tokens.length - 1; i++) {
+      if (/^[a-z]{2,}$/.test(tokens[i]) && /^[a-z]{2,}$/.test(tokens[i + 1])) {
+        const joined = [
+          ...tokens.slice(0, i),
+          tokens[i] + tokens[i + 1],
+          ...tokens.slice(i + 2),
+        ].join(" ");
+        if (joined !== text) set.add(joined);
+      }
     }
   }
+
+  // 2) Visual OCR homoglyphs inside alphabetic words (never touches pure numeric strengths)
+  const hasHomoglyph = tokens.some(
+    (t) =>
+      (/^[a-z0-9]+$/i.test(t) &&
+        /[a-z]/i.test(t) &&
+        /[015]/.test(t) &&
+        !/^\d+(?:\.\d+)?(?:mg|mcg|g|ml|iu)$/.test(t)) ||
+      /[a-z](?:rn|cl|vv)[a-z]/i.test(t) ||
+      /[a-z](?:rn|cl)$/i.test(t)
+  );
+  if (hasHomoglyph) {
+    const repairToken = (t: string, oneAs: "l" | "i", fixDigraphs: boolean) => {
+      if (/^\d+(?:\.\d+)?(?:mg|mcg|g|ml|iu|%)?$/i.test(t)) return t;
+      if (!/[a-z]/i.test(t)) return t;
+      let r = t.replace(/0/g, "o").replace(/1/g, oneAs).replace(/5/g, "s");
+      if (fixDigraphs) r = r.replace(/rn/g, "m").replace(/cl/g, "d").replace(/vv/g, "w");
+      return r;
+    };
+    for (const oneAs of ["l", "i"] as const) {
+      for (const fixDigraphs of [true, false]) {
+        const candidate = tokens.map((t) => repairToken(t, oneAs, fixDigraphs)).join(" ");
+        if (candidate !== text) set.add(candidate);
+      }
+    }
+  }
+
   return Array.from(set);
+}
+
+/**
+ * Generates equivalent SI-converted brand name_norm lookup strings when user wrote e.g.
+ * "Brand 0.5g" (equivalent to "brand 500" / "brand 500mg"), "Brand 1g" ("brand 1gm" / "brand 1000"),
+ * or "Brand 0.05mg" ("brand 50mcg" / "brand 50"). Always strictly verified against salt_key!
+ */
+function generateCrossUnitBrandVariants(normText: string): string[] {
+  const out = new Set<string>();
+  const addWithNoMg = (v: string) => {
+    out.add(v);
+    const noMg = v.replace(/\b(\d+(?:\.\d+)?)\s*mg\b/g, "$1").replace(/\s+/g, " ").trim();
+    if (noMg !== v) out.add(noMg);
+  };
+  // Replace ALL g -> mg / gm / bare (handles both "Brand 0.5g" and "Brand 100mg 0.5g")
+  if (/\b\d+(?:\.\d+)?g\b/.test(normText)) {
+    const asMg = normText.replace(/\b(\d+(?:\.\d+)?)g\b/g, (_, num: string) => {
+      const mg = Math.round(Number(num) * 1000 * 1000) / 1000;
+      return `${mg}mg`;
+    });
+    const asGm = normText.replace(/\b(\d+(?:\.\d+)?)g\b/g, "$1gm");
+    addWithNoMg(asMg);
+    out.add(asGm);
+    // Also dot->space variant for decimal gm like "1.4gm" -> "1 4gm"
+    out.add(asGm.replace(/(\d)\.(\d)/g, "$1 $2"));
+  }
+  // fractional mg -> mcg (e.g. "0.05mg" -> "50mcg", "50")
+  if (/\b0\.\d+mg\b/.test(normText)) {
+    const asMcg = normText.replace(/\b(0\.\d+)mg\b/g, (_, num: string) => {
+      const mcg = Math.round(Number(num) * 1000 * 1000) / 1000;
+      return `${mcg}mcg`;
+    });
+    const asBare = normText.replace(/\b(0\.\d+)mg\b/g, (_, num: string) => {
+      const mcg = Math.round(Number(num) * 1000 * 1000) / 1000;
+      return `${mcg}`;
+    });
+    addWithNoMg(asMcg);
+    addWithNoMg(asBare);
+  }
+  // mcg -> mg / bare
+  if (/\b\d+(?:\.\d+)?mcg\b/.test(normText)) {
+    const asBare = normText.replace(/\b(\d+(?:\.\d+)?)mcg\b/g, "$1");
+    const asMg = normText.replace(/\b(\d+(?:\.\d+)?)mcg\b/g, (_, num: string) => {
+      const mg = Math.round((Number(num) / 1000) * 10000) / 10000;
+      return `${mg}mg`;
+    });
+    out.add(asBare);
+    addWithNoMg(asMg);
+  }
+  // Normalize dot-decimals to space ("12.5mg 0.5mg" -> "12 5mg 0 5mg") to match PostgreSQL brands.name_norm!
+  const dotSpaced = Array.from(out).map((v) => v.replace(/(\d)\.(\d)/g, "$1 $2"));
+  for (const ds of dotSpaced) out.add(ds);
+  if (/\d\.\d/.test(normText)) {
+    addWithNoMg(normText.replace(/(\d)\.(\d)/g, "$1 $2"));
+  }
+  out.delete(normText);
+  return Array.from(out);
+}
+
+/**
+ * Strips dosage-form and release-class descriptors ONLY for building `brands.name_norm` lookup keys
+ * (because the catalog's `brands.name_norm` column already strips SR/ER/DT/Tablet/Capsule/Eye Drops
+ * and normalizes hyphens, slashes, and decimal dots into spaces!).
+ * Actual release-class & route parity is ALWAYS enforced strictly by `matchesWrittenForm` on full input!
+ */
+function toBrandNameNormKey(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(
+      /\b(extended[\s-]*release|sustained[\s-]*release|controlled[\s-]*release|prolonged[\s-]*release|modified[\s-]*release|mouth[\s-]*dissolving|orally[\s-]*disintegrating|dispersible|chewable|eye\s+drops?|ear\s+drops?|nasal\s+drops?|nasal\s+spray|oral\s+drops?|oral\s+solution|oral\s+liquid|oral\s+suspension|oral\s+syrup|tablets?|capsules?|syrups?|suspensions?|solutions?|injections?|drops?|creams?|ointments?|gels?|lotions?|powders?|sprays?|inhalers?|sr|er|xr|cr|mr|pr|xl|tr|dt|md|odt|tab|cap)\b/g,
+      " "
+    )
+    .replace(/[\/.%-]/g, " ")
+    .replace(/[^a-z0-9+ ]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/**
+ * Extracts the primary alphabetic brand stem (excluding numeric strengths & form/release words)
+ * for joint phonetic + Damerau-Levenshtein scoring on OCR / Voice ASR candidates.
+ */
+function extractPrimaryBrandWord(text: string): string {
+  const tokens = toBrandNameNormKey(text)
+    .replace(/\b\d+(?:\.\d+)?(?:mg|mcg|g|gm|ml|iu|%)?\b/g, " ")
+    .replace(/[^a-z ]+/g, " ")
+    .split(/\s+/)
+    .filter((w) => w.length >= 2);
+  if (tokens.length === 0) return "";
+  return tokens.sort((a, b) => b.length - a.length)[0];
+}
+
+function firstCharCompatible(a: string, b: string): boolean {
+  if (!a || !b) return false;
+  if (a[0] === b[0]) return true;
+  const pairs = new Set([
+    "ck", "kc", "cs", "sc", "fp", "pf", "vw", "wv", "vb", "bv", "wb", "bw",
+    "jz", "zj", "zs", "sz", "iy", "yi", "dt", "td", "kg", "gk",
+  ]);
+  return pairs.has(a[0] + b[0]);
 }
 
 /**
@@ -519,111 +689,34 @@ export async function decideInputLine(params: {
       candidateName: name,
     });
 
-  // 1) Check generic salt match first (supports single-salt, pharmacopoeial esters, concentrations,
-  //    order-independent multi-salt combinations, and universal zero-dictionary Devanagari phonetics)
+  // 1) Check generic salt match first using the O(1) in-memory 12,708-salt catalog index
+  //    (supports single-salt, pharmacopoeial esters, concentrations, order-independent & prefix-stem
+  //    multi-salt combinations, and universal zero-dictionary 9-script Indian Brahmi phonetics!)
   const parsedCombo = parseComboComponents(effectiveCleaned);
   const isComboInput = Boolean(parsedCombo && parsedCombo.length >= 2);
   let genericMatches: Array<{ salt_key: string; n: number }> = [];
   if (isComboInput && parsedCombo) {
-    // Pick the 2 longest salt stems for fast indexed ILIKE candidate retrieval (order-independent)
-    const searchStems = parsedCombo
-      .map((c) => c.salt.split(" ").sort((a, b) => b.length - a.length)[0] || c.salt)
-      .sort((a, b) => b.length - a.length);
-    const s1 = searchStems[0].slice(0, Math.min(7, searchStems[0].length));
-    const s2 = searchStems[1].slice(0, Math.min(7, searchStems[1].length));
-    const rawCombos = (await sql`
-      SELECT salt_key, n_brands::int AS n
-      FROM medicine_options
-      WHERE salt_key LIKE '%+%'
-        AND salt_key ILIKE ${"%" + s1 + "%"}
-        AND salt_key ILIKE ${"%" + s2 + "%"}
-      ORDER BY n_brands::int DESC
-      LIMIT 40
-    `) as Array<{ salt_key: string; n: number }>;
-    // Enforce exact 1-to-1 component bijection (component count + salt + strength parity, order-independent!)
-    genericMatches = rawCombos.filter((r) => matchesComboBijection(r.salt_key, parsedCombo));
+    genericMatches = await lookupComboSaltInMemory({
+      parsedCombo,
+      bijectionCheck: matchesComboBijection,
+    });
   } else {
-    // Strip strength, counter-ions (hydrochloride/sodium/besylate...), and release/form tokens from SQL prefix ONLY
+    // Strip strength, counter-ions (hydrochloride/sodium/besylate...), and release/form tokens from lookup stem ONLY
     // (release/route/form are strictly verified via matchesWrittenForm on full normalizedRawInput!)
     const nameWithoutStrength = effectiveCleaned
       .replace(CONC_PATTERN, " ")
-      .replace(/\b\d+(?:\.\d+)?\s*(?:mg|mcg|g|ml|iu|%)\b/gi, " ")
+      .replace(/\b\d+(?:\.\d+)?\s*(?:(?:mg|mcg|g|ml|iu)\b|%)/gi, " ")
       .replace(/\b\d+(?:\.\d+)?\b/g, " ");
     const canonicalSalt = canonicalizeSaltPhrase(nameWithoutStrength);
     if (canonicalSalt.length >= 3) {
-      const needsBroadPrefix =
-        !strengthHint ||
-        strengthHint.includes("/") ||
-        /\b(g|mcg)\b/i.test(strengthHint) ||
-        /\b(sr|xr|er|cr|mr|pr|dt|md|odt|dispersible|sustained|extended|prolonged|controlled|chewable)\b/i.test(
-          normalizedRawInput
-        );
-      const genericSearch = needsBroadPrefix
-        ? `${canonicalSalt} `
-        : /[^\d.]/.test(strengthHint)
-          ? `${canonicalSalt} ${strengthHint} | `
-          : `${canonicalSalt} ${strengthHint}`;
-      genericMatches = (await sql`
-        SELECT salt_key, n_brands::int AS n
-        FROM medicine_options
-        WHERE starts_with(salt_key, ${genericSearch})
-          AND salt_key NOT LIKE '%+%'
-        ORDER BY n_brands::int DESC
-        LIMIT 40
-      `) as Array<{ salt_key: string; n: number }>;
-      // Fallback: if strict prefix missed (e.g. SI unit scaling or ester retained in salt_key), try base salt prefix
-      if (genericMatches.length === 0 && !needsBroadPrefix) {
-        genericMatches = (await sql`
-          SELECT salt_key, n_brands::int AS n
-          FROM medicine_options
-          WHERE starts_with(salt_key, ${canonicalSalt + " "})
-            AND salt_key NOT LIKE '%+%'
-          ORDER BY n_brands::int DESC
-          LIMIT 40
-        `) as Array<{ salt_key: string; n: number }>;
-      }
-    }
-
-    // 1b) Universal zero-dictionary Devanagari phonetic skeleton match (only when input had Devanagari script!)
-    // Handles ANY unseen medicine in Hindi script without ever auto-matching English typos.
-    if (genericMatches.length === 0 && parsedRx.has_devanagari && strengthHint && canonicalSalt.length >= 4) {
-      const targetWord = canonicalSalt.replace(/[^a-z]/g, "");
-      const targetSkel = phoneticDrugSkeleton(targetWord);
-      if (targetSkel.length >= 4 && targetWord.length >= 6) {
-        const strengthToken = /[^\d.]/.test(strengthHint) ? strengthHint : `${strengthHint}mg`;
-        const poolRows = (await sql`
-          SELECT salt_key, n_brands::int AS n
-          FROM medicine_options
-          WHERE salt_key NOT LIKE '%+%'
-            AND salt_key ILIKE ${"% " + strengthToken + " | %"}
-          ORDER BY n_brands::int DESC
-          LIMIT 300
-        `) as Array<{ salt_key: string; n: number }>;
-        const filteredPool = poolRows.filter(
-          (r) => matchesWrittenForm(r) && matchesStrengthHint(r.salt_key, strengthHint)
-        );
-        const scored = filteredPool
-          .map((r) => {
-            const saltWord = (r.salt_key.split(" | ")[0] || "")
-              .replace(/\b\d+(?:\.\d+)?\s*(?:mg|mcg|g|ml|iu|%)\b/gi, "")
-              .replace(/[^a-z]/gi, "");
-            const skel = phoneticDrugSkeleton(saltWord);
-            const dist = skel ? editDistance(targetSkel, skel) : 99;
-            return { row: r, dist, skelLen: skel.length };
-          })
-          .filter((x) => x.dist <= 1 && Math.abs(x.skelLen - targetSkel.length) <= 1)
-          .sort((a, b) => a.dist - b.dist || b.row.n - a.row.n);
-
-        const exactHits = scored.filter((x) => x.dist === 0);
-        if (exactHits.length > 0) {
-          genericMatches = exactHits.map((x) => x.row);
-        } else if (scored.length === 1 && targetSkel.length >= 6) {
-          genericMatches = [scored[0].row];
-        } else if (scored.length > 1) {
-          // Multiple close phonetic matches -> surface them in picker (never auto-guess)
-          genericMatches = scored.slice(0, 6).map((x) => x.row);
-        }
-      }
+      genericMatches = await lookupSingleSaltInMemory({
+        canonicalSalt,
+        strengthHint,
+        hasIndicScript: parsedRx.has_indic_script,
+        inputForm,
+        inputRawText: normalizedRawInput,
+        matchesStrength: matchesStrengthHint,
+      });
     }
   }
   let genericRows = genericMatches.filter(
@@ -665,6 +758,15 @@ export async function decideInputLine(params: {
       if (nonGr.length >= 1 && nonGr.length < genericRows.length) genericRows = nonGr;
     }
 
+    // Exact topical sub-form tie-break (cream vs gel vs ointment vs lotion when explicitly stated)
+    if (genericRows.length > 1) {
+      const topSub = normalizedRawInput.match(/\b(cream|ointment|gel|lotion)\b/i)?.[1]?.toLowerCase();
+      if (topSub) {
+        const subOnly = genericRows.filter((r) => (r.salt_key.split(" | ")[1] || "").trim() === topSub);
+        if (subOnly.length >= 1 && subOnly.length < genericRows.length) genericRows = subOnly;
+      }
+    }
+
     // Exact un-stripped salt name tie-break (when counter-ion stripping matched both base and ester salt)
     if (genericRows.length > 1) {
       const cleanedNoDose = effectiveCleaned
@@ -702,7 +804,20 @@ export async function decideInputLine(params: {
             candSalts.every((cs, idx) => normalizeSaltTokenCompare(cs) === normalizeSaltTokenCompare(inputSalts[idx]))
           );
         });
-        if (exactComboSaltHits.length === 1) genericRows = exactComboSaltHits;
+        if (exactComboSaltHits.length === 1) {
+          genericRows = exactComboSaltHits;
+        } else {
+          // Stereoisomer tie-break: when user did NOT specify "s-" / "levo" / "dex" enantiomer,
+          // prefer base racemic salt over stereoisomer-prefixed salt (e.g. "amlodipine" over "s amlodipine").
+          if (!/\b(s[\s-]|levo|dex|es|r[\s-])/.test(normalizedRawInput)) {
+            const nonEnantiomer = genericRows.filter(
+              (r) => !/(?:^|\+\s*)s\s+[a-z]{4,}/.test(r.salt_key.split(" | ")[0] || "")
+            );
+            if (nonEnantiomer.length >= 1 && nonEnantiomer.length < genericRows.length) {
+              genericRows = nonEnantiomer;
+            }
+          }
+        }
       }
     }
   }
@@ -799,13 +914,43 @@ export async function decideInputLine(params: {
     };
   }
 
-  // 2) Exact or prefix brand lookup in brands
-  // Check LOWER(name) first to preserve release/concentration tokens (XR, SR, 10mg/40mg) stripped from name_norm.
-  const qNoForm = qNorm
-    .replace(/\b(tablet|tablets|capsule|capsules|syrup|suspension|solution|injection|drop|drops|cream|ointment|gel|lotion)\b/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
-  const qNormNoMg = qNoForm.replace(/\b(\d+(?:\.\d+)?)\s*mg\b/g, "$1").trim();
+  // Safety invariant: if the input is an explicit multi-salt generic combo with multiple dosed salts
+  // (either explicit "+" OR hyphenated/slashed where every stem is >= 5 chars, excluding brand suffixes like -CLV/-SP)
+  // that failed combo bijection, NEVER drop a component by falling through into single-salt brand fuzzy matching!
+  if (
+    isComboInput &&
+    parsedCombo &&
+    parsedCombo.every((c) => Boolean(c.strength)) &&
+    (/\+/.test(effectiveCleaned) || parsedCombo.every((c) => c.salt.length >= 5))
+  ) {
+    return unmatchedLine(line.line_no, queryText, false);
+  }
+
+  // 2) Fast GIN-indexed brand lookup in `brands` via `name_norm` (brands_name_trgm index: ~2ms vs ~1500ms seq scan!)
+  //    Strips form & release descriptors ONLY from the `name_norm` lookup key (because catalog `name_norm`
+  //    strips SR/ER/DT/Tablet/Capsule/Eye Drops and dots), while `matchesWrittenForm` strictly enforces release & route
+  //    parity on the full input vs candidate `name` + `salt_key`!
+  const qBrandKey = toBrandNameNormKey(parsedRx.cleaned);
+  const qNoForm = toBrandNameNormKey(qNorm);
+  const qKeyBase = qBrandKey || qNoForm;
+  const qNormNoMg = qKeyBase.replace(/\b(\d+(?:\.\d+)?)\s*mg\b/g, "$1").trim();
+  // Spaced-unit variant ("500mg 60mg" -> "500 mg 60 mg") matches catalog name_norm rows built from "500 mg/60 mg"!
+  const qSpacedUnits = qKeyBase.replace(/(\d)(mg|mcg|gm|g|ml|iu)\b/g, "$1 $2").trim();
+  // Run cross-unit conversion BEFORE stripping decimal dots so "0.5g" / "0.05mg" / "1.4gm" convert cleanly!
+  const crossUnitRaw = generateCrossUnitBrandVariants(
+    parsedRx.cleaned
+      .toLowerCase()
+      .replace(/\b(tablets?|capsules?|syrups?|suspensions?|injections?|drops?|creams?|ointments?|gels?|lotions?|sr|er|xr|cr|mr|dt|md|tab|cap)\b/g, " ")
+      .replace(/[\/-]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim()
+  );
+  const crossUnitKeys = crossUnitRaw.flatMap((k) => {
+    const norm = toBrandNameNormKey(k);
+    const spaced = norm.replace(/(\d)(mg|mcg|gm|g|ml|iu)\b/g, "$1 $2").trim();
+    return spaced !== norm ? [norm, spaced] : [norm];
+  }).filter((k) => k.length >= 2);
+
   const rawCleanLower = parsedRx.cleaned.toLowerCase();
   const rawCleanNoForm = rawCleanLower
     .replace(/\b(tablet|tablets|capsule|capsules|syrup|suspension|solution|injection|drop|drops|cream|ointment|gel|lotion)\b/g, "")
@@ -814,61 +959,101 @@ export async function decideInputLine(params: {
     .trim();
   const rawLowerFull = normalizedRawInput.toLowerCase();
   const fullBrandLabels: string[] = [];
-  if (/\b(?:tablets?|capsules?|injection|syrup|drops?|cream|ointment|gel)$/.test(typedLabel)) {
+  if (/\d/.test(typedLabel) && /\b(?:tablets?|capsules?|injection|syrup|drops?|cream|ointment|gel)$/.test(typedLabel)) {
     fullBrandLabels.push(typedLabel);
-    // A separator before a written strength may be a hyphen on the
-    // prescription and a space in the catalog. Preserve all digits and units.
     const spaced = typedLabel.replace(/([a-z])-(?=\d+(?:\.\d+)?\s*(?:mg|mcg|g|iu)\b)/g, "$1 ");
     if (spaced !== typedLabel) fullBrandLabels.push(spaced);
   }
-  let exactPrefixMatches = (await sql`
-    SELECT id, name, name_norm, manufacturer, mrp, pack_size, mrp_per_unit, salt_key, banned_fdc
-    FROM brands
-    WHERE LOWER(name) = ANY(${fullBrandLabels}::text[]) OR (salt_key IS NOT NULL
-      AND (
-        LOWER(name) = ${rawLowerFull}
-        OR LOWER(name) = ${rawCleanLower}
-        OR LOWER(name) LIKE ${rawCleanNoForm + " %"}
-        OR LOWER(name) LIKE ${qNoForm + " %"}
-        OR name_norm = ${qNoForm}
-        OR name_norm LIKE ${qNoForm + " %"}
-        OR name_norm LIKE ${qNoForm + "mg%"}
-        OR name_norm LIKE ${qNoForm + "mcg%"}
-        OR name_norm LIKE ${qNoForm + "gm%"}
-        OR name_norm LIKE ${qNoForm + "g %"}
-        OR name_norm LIKE ${qNoForm + "ml%"}
-        OR name_norm LIKE ${qNoForm + "iu%"}
-        OR name_norm LIKE ${qNoForm + "miu%"}
-        OR (${qNormNoMg !== qNoForm} AND (name_norm = ${qNormNoMg} OR name_norm LIKE ${qNormNoMg + " %"}))
-      ))
-    ORDER BY (CASE WHEN LOWER(name) = ANY(${fullBrandLabels}::text[]) THEN -1 WHEN LOWER(name) = ${rawLowerFull} OR LOWER(name) = ${rawCleanLower} OR LOWER(name) LIKE ${rawCleanNoForm + " %"} OR name_norm = ${qNoForm} OR name_norm = ${qNormNoMg} THEN 0 WHEN LOWER(name) LIKE ${qNoForm + " %"} THEN 1 ELSE 2 END), length(name) ASC
-    LIMIT 25
-  `) as BrandHitRow[];
-  const fullLabelRows = exactPrefixMatches.filter(row => fullBrandLabels.includes(row.name.toLowerCase()));
+
+  const lookupKeys = Array.from(
+    new Set([qKeyBase, qSpacedUnits, qNormNoMg, qNoForm, ...crossUnitKeys].filter((k) => k.length >= 2))
+  );
+  const k0 = lookupKeys[0] || "";
+  const k1 = lookupKeys[1] || k0;
+  const k2 = lookupKeys[2] || k0;
+  const k3 = lookupKeys[3] || k0;
+  const k4 = lookupKeys[4] || k0;
+  const k5 = lookupKeys[5] || k0;
+  const k6 = lookupKeys[6] || k0;
+  const k7 = lookupKeys[7] || k0;
+
+  // Query via GIN-indexed `name_norm LIKE` (Bitmap Index Scan on brands_name_trgm: ~2ms!)
+  let exactPrefixMatches: BrandHitRow[] = [];
+  if (k0.length >= 2) {
+    exactPrefixMatches = (await sql`
+      SELECT id, name, name_norm, manufacturer, mrp, pack_size, mrp_per_unit, salt_key, banned_fdc
+      FROM brands
+      WHERE name_norm LIKE ${k0 + "%"}
+         OR (${k1 !== k0} AND name_norm LIKE ${k1 + "%"})
+         OR (${k2 !== k0} AND name_norm LIKE ${k2 + "%"})
+         OR (${k3 !== k0} AND name_norm LIKE ${k3 + "%"})
+         OR (${k4 !== k0} AND name_norm LIKE ${k4 + "%"})
+         OR (${k5 !== k0} AND name_norm LIKE ${k5 + "%"})
+         OR (${k6 !== k0} AND name_norm LIKE ${k6 + "%"})
+         OR (${k7 !== k0} AND name_norm LIKE ${k7 + "%"})
+      ORDER BY length(name) ASC
+      LIMIT 60
+    `) as BrandHitRow[];
+  }
+
+  // Preserve strict boundary semantics in JS: prefix must match exact name_norm or word/unit boundary
+  const keyBoundaryOk = (nameNorm: string) =>
+    lookupKeys.some((k) => {
+      if (nameNorm === k) return true;
+      if (!nameNorm.startsWith(k)) return false;
+      const rest = nameNorm.slice(k.length);
+      return /^(\s|mg|mcg|gm|g\b|ml|iu|miu)/.test(rest);
+    });
+  exactPrefixMatches = exactPrefixMatches.filter(
+    (r) =>
+      fullBrandLabels.includes(r.name.toLowerCase()) ||
+      (r.salt_key !== null && keyBoundaryOk(r.name_norm))
+  );
+
+  const fullLabelRows = exactPrefixMatches.filter((row) =>
+    fullBrandLabels.includes(row.name.toLowerCase())
+  );
   if (fullLabelRows.length) {
-    // Include unparsed and duplicate full labels when checking uniqueness.
-    // Never fall through to a different prefix product on an unusable exact hit.
-    if (fullLabelRows.length !== 1 || !fullLabelRows[0].salt_key) return unmatchedLine(line.line_no, queryText);
+    if (fullLabelRows.length !== 1 || !fullLabelRows[0].salt_key) {
+      return unmatchedLine(line.line_no, queryText);
+    }
     exactPrefixMatches = fullLabelRows;
   }
 
-  // 2b) Safe OCR visual homoglyph repair (only embedded 0/1/rn inside alphabetic tokens, never touches doses!)
+  // 2b) Safe OCR visual homoglyph & split-word repair (0->o, 1->l/i, 5->s, rn->m, cl->d, vv->w, split-word join)
   let matchedByHomoglyph = false;
-  if (exactPrefixMatches.length === 0) {
-    const repairs = generateOcrHomoglyphRepairs(qNoForm);
-    const repairsNoMg = qNormNoMg !== qNoForm ? generateOcrHomoglyphRepairs(qNormNoMg) : [];
-    const allRepairs = Array.from(new Set([...repairs, ...repairsNoMg]));
+  if (exactPrefixMatches.length === 0 && k0.length >= 3) {
+    const repairs = generateOcrHomoglyphRepairs(qKeyBase);
+    const repairsNoMg = qNormNoMg !== qKeyBase ? generateOcrHomoglyphRepairs(qNormNoMg) : [];
+    const repairsSpaced = qSpacedUnits !== qKeyBase ? generateOcrHomoglyphRepairs(qSpacedUnits) : [];
+    const allRepairs = Array.from(new Set([...repairs, ...repairsNoMg, ...repairsSpaced])).slice(0, 6);
     if (allRepairs.length > 0) {
+      const r0 = allRepairs[0];
+      const r1 = allRepairs[1] || r0;
+      const r2 = allRepairs[2] || r0;
+      const r3 = allRepairs[3] || r0;
+      const r4 = allRepairs[4] || r0;
+      const r5 = allRepairs[5] || r0;
       const homoglyphHits = (await sql`
         SELECT id, name, name_norm, manufacturer, mrp, pack_size, mrp_per_unit, salt_key, banned_fdc
         FROM brands
         WHERE salt_key IS NOT NULL
-          AND name_norm = ANY(${allRepairs})
+          AND (
+            name_norm LIKE ${r0 + "%"}
+            OR (${r1 !== r0} AND name_norm LIKE ${r1 + "%"})
+            OR (${r2 !== r0} AND name_norm LIKE ${r2 + "%"})
+            OR (${r3 !== r0} AND name_norm LIKE ${r3 + "%"})
+            OR (${r4 !== r0} AND name_norm LIKE ${r4 + "%"})
+            OR (${r5 !== r0} AND name_norm LIKE ${r5 + "%"})
+          )
         ORDER BY length(name) ASC
-        LIMIT 12
+        LIMIT 25
       `) as BrandHitRow[];
-      if (homoglyphHits.length > 0) {
-        exactPrefixMatches = homoglyphHits;
+      const exactRepHits = homoglyphHits.filter((h) =>
+        allRepairs.some((rep) => h.name_norm === rep || h.name_norm.startsWith(rep + " ") || h.name_norm === rep + "mg")
+      );
+      if (exactRepHits.length > 0) {
+        exactPrefixMatches = exactRepHits;
         matchedByHomoglyph = true;
       }
     }
@@ -883,11 +1068,9 @@ export async function decideInputLine(params: {
   );
 
   if (exactPrefixRows.length > 0) {
-    // Prioritize exact base-brand matches over prefix-extended variants ONLY when the user provided a strength
-    // (or matched via homoglyph repair). Bare brand names without strength (e.g. "Pantocid", "Sumo") MUST stay
-    // ambiguous whenever multiple variants/strengths share the prefix!
     const isStrictExactBrand = (r: BrandHitRow) => {
       const rLower = r.name.toLowerCase().trim();
+      const rBrandNorm = toBrandNameNormKey(rLower);
       const rNoForm = rLower
         .replace(/\s+(tablet|tablets|capsule|capsules|syrup|suspension|solution|injection|drop|drops|cream|ointment|gel|lotion)$/i, "")
         .replace(/[^a-z0-9.+ ]+/g, " ")
@@ -903,8 +1086,8 @@ export async function decideInputLine(params: {
         rLower === rawLowerFull ||
         rLower === rawCleanLower ||
         rSlashNoForm === rawCleanNoForm ||
-        r.name_norm === qNoForm ||
-        r.name_norm === qNormNoMg ||
+        lookupKeys.includes(r.name_norm) ||
+        lookupKeys.includes(rBrandNorm) ||
         rNoForm === qNoForm ||
         rNoForm === qNormNoMg
       );
@@ -915,7 +1098,6 @@ export async function decideInputLine(params: {
         ? strictExactRows
         : exactPrefixRows;
 
-    // Group by distinct salt_key
     const bySalt = new Map<string, BrandHitRow>();
     for (const r of candidateBrandPool) {
       if (!bySalt.has(r.salt_key)) bySalt.set(r.salt_key, r);
@@ -923,7 +1105,6 @@ export async function decideInputLine(params: {
 
     if (bySalt.size === 1) {
       const winner = Array.from(bySalt.values())[0];
-      // Low-confidence voice/photo reads require explicit visual confirmation (never silent symptom-only authorization!)
       if (
         requireLabelCheck ||
         ((source === "voice" || source === "photo") && line.confidence < 0.78)
@@ -972,7 +1153,6 @@ export async function decideInputLine(params: {
       });
     }
 
-    // Multiple distinct salt_keys share this brand prefix (e.g. "Pantocid" -> 20, 40, D, DSR, L...)
     const choicesArr = Array.from(bySalt.values()).slice(0, 6);
     const ticket = sealTicket({
       read_id: readId,
@@ -1019,190 +1199,259 @@ export async function decideInputLine(params: {
     };
   }
 
+  // 2c) Dual strip-label composition fallback: e.g. "Brand (Amoxicillin 500mg + Clavulanic Acid 125mg)"
+  if (parsedRx.inner_composition) {
+    const innerCleaned = parsePrescriptionLine(parsedRx.inner_composition).cleaned;
+    const innerCombo = parseComboComponents(innerCleaned);
+    let innerHits: Array<{ salt_key: string; n: number }> = [];
+    if (innerCombo && innerCombo.length >= 2) {
+      innerHits = await lookupComboSaltInMemory({
+        parsedCombo: innerCombo,
+        bijectionCheck: matchesComboBijection,
+      });
+    } else {
+      const innerStr = extractStrengthHint(innerCleaned, null, parsedRx.inner_composition);
+      const innerName = innerCleaned
+        .replace(CONC_PATTERN, " ")
+        .replace(/\b\d+(?:\.\d+)?\s*(?:mg|mcg|g|ml|iu|%)\b/gi, " ")
+        .replace(/\b\d+(?:\.\d+)?\b/g, " ");
+      const innerSalt = canonicalizeSaltPhrase(innerName);
+      if (innerSalt.length >= 3) {
+        innerHits = await lookupSingleSaltInMemory({
+          canonicalSalt: innerSalt,
+          strengthHint: innerStr,
+          hasIndicScript: false,
+          inputForm,
+          inputRawText: normalizedRawInput,
+          matchesStrength: matchesStrengthHint,
+        });
+      }
+    }
+    const validInner = innerHits.filter((r) => matchesWrittenForm(r));
+    if (validInner.length === 1) {
+      return await buildMatchedLine({
+        lineNo: line.line_no,
+        readAs: queryText,
+        saltKey: validInner[0].salt_key,
+        clinicalVerified: { readId, sourceLabel: fullRawInput },
+      });
+    }
+  }
+
   if ((genericMatches.length && !genericRows.length) || exactPrefixMatches.length) {
     return unmatchedLine(line.line_no, queryText, true);
   }
 
-  // 3) Fuzzy pg_trgm search -> ALWAYS gated by 12-icon symptom check (candidate name hidden!)
-  // Uses word_similarity so "Ecoret 40" matches "ecorest 40 tablet" despite the form suffix.
-  // If multiple distinct strengths/variants match (e.g. misspelled + no strength like "Pentosid"
-  // or "Thironorm", or invalid strength like "Pantocid 50"), seal ALL close candidates so
-  // passing the symptom check transitions to a strength/variant clarification picker.
-  const fuzzyRows = (await sql`
+  // 3) Generalized Hybrid Structural + Phonetic Fuzzy Brand Retriever (pg_trgm GIN index)
+  //    Generates phonetic ASR query variants (ph<->f, v<->w, z<->j, k<->c) so voice & OCR
+  //    corruptions are retrieved accurately, then enforces HARD clinical parity + strict LASA margin gate!
+  const fuzzySearchBase = qKeyBase || qNorm;
+  const ocrFixedBase = generateOcrHomoglyphRepairs(fuzzySearchBase)[0] || fuzzySearchBase;
+  const phoneticQueryAlt = ocrFixedBase
+    .replace(/ph/g, "f")
+    .replace(/w/g, "v")
+    .replace(/j/g, "z")
+    .replace(/ks/g, "x")
+    .replace(/k/g, "c");
+  const phoneticQueryAlt2 = ocrFixedBase
+    .replace(/f/g, "ph")
+    .replace(/v/g, "w")
+    .replace(/c/g, "k")
+    .replace(/z/g, "j");
+  const trgmQueries = Array.from(
+    new Set([fuzzySearchBase, ocrFixedBase, qNormNoMg, phoneticQueryAlt, phoneticQueryAlt2].filter((x) => x.length >= 3))
+  );
+  const tq0 = trgmQueries[0] || qNorm;
+  const tq1 = trgmQueries[1] || tq0;
+  const tq2 = trgmQueries[2] || tq0;
+  const tq3 = trgmQueries[3] || tq0;
+
+  let fuzzyRows = (await sql`
     SELECT id, name, name_norm, manufacturer, mrp, pack_size, mrp_per_unit, salt_key, banned_fdc,
-           GREATEST(similarity(name_norm, ${qNorm}), word_similarity(${qNorm}, name_norm)) AS sim
+           GREATEST(
+             similarity(name_norm, ${tq0}),
+             word_similarity(${tq0}, name_norm),
+             CASE WHEN ${tq1 !== tq0} THEN similarity(name_norm, ${tq1}) ELSE 0 END,
+             CASE WHEN ${tq2 !== tq0} THEN similarity(name_norm, ${tq2}) ELSE 0 END,
+             CASE WHEN ${tq3 !== tq0} THEN similarity(name_norm, ${tq3}) ELSE 0 END
+           ) AS sim
     FROM brands
     WHERE salt_key IS NOT NULL
-      AND (name_norm % ${qNorm} OR ${qNorm} <% name_norm)
+      AND (
+        name_norm % ${tq0}
+        OR (${tq1 !== tq0} AND name_norm % ${tq1})
+        OR (${tq2 !== tq0} AND name_norm % ${tq2})
+        OR (${tq3 !== tq0} AND name_norm % ${tq3})
+      )
     ORDER BY sim DESC, length(name_norm) ASC
-    LIMIT 25
+    LIMIT 45
   ` as BrandHitRow[]).filter(matchesWrittenForm);
 
-  const best = fuzzyRows[0];
-  if (best && Number(best.sim || 0) >= 0.5) {
-    const topSim = Number(best.sim || 0);
-    const minSim = Math.max(0.5, topSim - 0.14);
-
-    // Group close hits by distinct salt_key (up to 6)
-    const bySalt = new Map<string, BrandHitRow>();
-    for (const r of fuzzyRows) {
-      if (Number(r.sim || 0) < minSim) continue;
-      if (!bySalt.has(r.salt_key)) bySalt.set(r.salt_key, r);
-      if (bySalt.size >= 6) break;
+  // Secondary recall path for severe 2-edit OCR typos (e.g. dropped vowel + transposition where full-string
+  // trigram similarity falls below 0.3): query by first 2 chars + exact numeric strength via GIN index (~5ms)!
+  const inputBrandWordForFallback = extractPrimaryBrandWord(ocrFixedBase);
+  const strengthNumOnly = strengthHint?.match(/^(\d+(?:\.\d+)?)/)?.[1] || null;
+  if (
+    strengthNumOnly &&
+    inputBrandWordForFallback.length >= 5 &&
+    !fuzzyRows.some(
+      (r) =>
+        matchesStrengthHint(r.salt_key, strengthHint) ||
+        matchesBrandNameStrength(r.name_norm, strengthHint)
+    )
+  ) {
+    const pfx2 = inputBrandWordForFallback.slice(0, 2);
+    const numPattern = strengthNumOnly.replace(".", " ");
+    const prefixStrRows = (await sql`
+      SELECT id, name, name_norm, manufacturer, mrp, pack_size, mrp_per_unit, salt_key, banned_fdc,
+             similarity(name_norm, ${tq0}) AS sim
+      FROM brands
+      WHERE salt_key IS NOT NULL
+        AND name_norm LIKE ${pfx2 + "%" + numPattern + "%"}
+      ORDER BY sim DESC, length(name_norm) ASC
+      LIMIT 40
+    ` as BrandHitRow[]).filter(matchesWrittenForm);
+    if (prefixStrRows.length > 0) {
+      fuzzyRows = prefixStrRows;
     }
-
-    let candidateRows = Array.from(bySalt.values());
-
-    // If user specified a strength/concentration, enforce exact unit & concentration match.
-    // Never seal wrong-strength/wrong-unit candidates into a symptom ticket that could mint a hold.
-    if (strengthHint) {
-      const exactStrengthMatches = candidateRows.filter(
-        (r) =>
-          matchesStrengthHint(r.salt_key, strengthHint) ||
-          matchesBrandNameStrength(r.name_norm, strengthHint)
-      );
-      if (exactStrengthMatches.length === 0) {
-        return unmatchedLine(line.line_no, queryText, false);
-      }
-      candidateRows = exactStrengthMatches;
-    }
-
-    // Fuzzy hits NEVER auto-authorize via symptom icon (which can confuse same-symptom drugs like Famocid vs Pantocid).
-    // Instead, optionally use advisory AI to rank the existing shortlist and return an explicit visual confirmation picker.
-    const rankedOrder = await rankShortlistAdvisoryOnly(qNorm,
-      candidateRows.map((r) => ({ brand_name: r.name, salt_key: r.salt_key })),
-    );
-    const orderedRows = rankedOrder ? rankedOrder.map((i) => candidateRows[i]) : candidateRows;
-
-    const options = orderedRows.map((r) => ({
-      salt_key: r.salt_key,
-      brand_id: r.id,
-      brand_name: r.name,
-    }));
-
-    const ticket = sealTicket({
-      read_id: readId,
-      line_no: line.line_no,
-      kind: "ambiguous",
-      options,
-    });
-
-    return {
-      line: {
-        line_no: line.line_no,
-        status: "ambiguous",
-        requires_label_check: true,
-        read_as: queryText,
-        input_text: queryText,
-        medicine: null,
-        flags: { locked: false, lock_reasons: [], rx_schedule: null, banned_fdc: false },
-        switch_allowed: false,
-        display: {
-          badge: "amber",
-          text_en: "Check the spelling against the printed label.",
-          text_hi: "पर्ची से दवा का पूरा नाम पढ़कर लिखें।",
-        },
-        levels: null,
-        ticket,
-        symptom_check: null,
-        choices: options.map((o, idx) => {
-          const d = formatSaltKeyDisplay(o.salt_key);
-          return {
-            index: idx,
-            display_en: d.display_en,
-            display_hi: d.display_hi,
-            example_brand: o.brand_name,
-          };
-        }),
-        voice_hi: `${queryText} का नाम पूरी तरह मेल नहीं खाया। लेबल से पूरा नाम लिखें।`,
-      },
-      schemes: [],
-      esanjeevaniTriggers: [],
-      lockReasonSummary: [],
-    };
   }
 
-  // 3b) Fuzzy pg_trgm fallback on generic salt_key in medicine_options
-  // Catches misspelled generics whose brands don't contain the salt word (e.g. "Pantoprazol", "Levothyroxin")
-  const fuzzySaltRows = (await sql`
-    SELECT salt_key, n_brands::int AS n,
-           GREATEST(similarity(salt_key, ${qNorm}), word_similarity(${qNorm}, salt_key)) AS sim
-    FROM medicine_options
-    WHERE salt_key NOT LIKE '%+%'
-      AND (salt_key % ${qNorm} OR ${qNorm} <% salt_key)
-    ORDER BY sim DESC, n_brands::int DESC
-    LIMIT 10
-  ` as Array<{ salt_key: string; n: number; sim: number }>).filter(matchesWrittenForm);
+  const best = fuzzyRows[0];
+  if (best && Number(best.sim || 0) >= 0.22) {
+    const inputBrandWord = extractPrimaryBrandWord(ocrFixedBase);
+    const inputSkel = phoneticDrugSkeleton(inputBrandWord);
 
-  const bestSalt = fuzzySaltRows[0];
-  if (bestSalt && Number(bestSalt.sim || 0) >= 0.48) {
-    const topSim = Number(bestSalt.sim || 0);
-    const minSim = Math.max(0.48, topSim - 0.14);
-    let chosenSalts = fuzzySaltRows
-      .filter((r) => Number(r.sim || 0) >= minSim)
-      .slice(0, 6);
-
+    // Filter strictly by strength FIRST when strengthHint is provided (never allow wrong strength!)
+    let poolRows = fuzzyRows;
     if (strengthHint) {
-      const exactStrengthMatches = chosenSalts.filter((r) =>
-        matchesStrengthHint(r.salt_key, strengthHint)
+      poolRows = fuzzyRows.filter(
+        (r) =>
+          matchesStrengthHint(r.salt_key, strengthHint) ||
+          matchesBrandNameStrength(r.name_norm, strengthHint) ||
+          matchesBrandNameStrength(r.name.toLowerCase(), strengthHint)
       );
-      if (exactStrengthMatches.length === 0) {
+      if (poolRows.length === 0) {
         return unmatchedLine(line.line_no, queryText, false);
       }
-      chosenSalts = exactStrengthMatches;
     }
 
-    const rankedOrder = await rankShortlistAdvisoryOnly(qNorm,
-      chosenSalts.map((r) => ({ brand_name: null, salt_key: r.salt_key })),
-    );
-    const orderedSalts = rankedOrder ? rankedOrder.map((i) => chosenSalts[i]) : chosenSalts;
+    // Score each candidate by joint Damerau-Levenshtein + Phonetic Consonant Skeleton on primary brand word
+    const scoredAll = poolRows
+      .map((r) => {
+        const candWord = extractPrimaryBrandWord(r.name_norm || r.name);
+        const candSkel = phoneticDrugSkeleton(candWord);
+        const dlDist =
+          inputBrandWord && candWord ? damerauLevenshtein(inputBrandWord, candWord) : 99;
+        const phDist =
+          inputSkel && candSkel ? damerauLevenshtein(inputSkel, candSkel) : 99;
+        const firstOk = firstCharCompatible(inputBrandWord, candWord);
+        const penalty = phDist * 2 + dlDist - (firstOk ? 0.5 : -2.5);
+        return { row: r, candWord, dlDist, phDist, firstOk, penalty, sim: Number(r.sim || 0) };
+      })
+      .sort((a, b) => a.penalty - b.penalty || b.sim - a.sim || a.row.name.length - b.row.name.length);
 
-    const options = orderedSalts.map((r) => ({
-      salt_key: r.salt_key,
-      brand_id: null,
-      brand_name: null,
-    }));
+    // Group best scoring candidate per distinct salt_key
+    const bySaltScored = new Map<string, (typeof scoredAll)[number]>();
+    for (const s of scoredAll) {
+      if (!bySaltScored.has(s.row.salt_key)) bySaltScored.set(s.row.salt_key, s);
+    }
+    const distinctScored = Array.from(bySaltScored.values());
+    const top = distinctScored[0];
+    const runnerUp = distinctScored[1];
 
-    const ticket = sealTicket({
-      read_id: readId,
-      line_no: line.line_no,
-      kind: "ambiguous",
-      options,
-    });
+    // STRICT LASA ZERO-UNSAFE AUTO-RESOLVE GATE (ONLY for photo OCR / voice ASR with exact strength + form/route/release!)
+    // Manually typed spellings (source === "typed") with spelling typos ALWAYS surface in the explicit picker.
+    const canAutoResolveOcrAsr =
+      source !== "typed" &&
+      Boolean(strengthHint) &&
+      !requireLabelCheck &&
+      Boolean(top) &&
+      inputBrandWord.length >= 5 &&
+      top.candWord.length >= 5 &&
+      top.firstOk &&
+      Math.abs(inputBrandWord.length - top.candWord.length) <= 2 &&
+      ((top.phDist === 0 && top.dlDist <= 3) ||
+        (top.dlDist <= 2 && top.phDist <= 1 && inputBrandWord.length >= 5)) &&
+      (!runnerUp ||
+        (top.phDist === 0 && runnerUp.phDist >= 1 && runnerUp.dlDist >= top.dlDist + 1) ||
+        (top.dlDist <= 2 && runnerUp.dlDist >= top.dlDist + 2) ||
+        runnerUp.penalty >= top.penalty + 2.5);
 
-    return {
-      line: {
-        line_no: line.line_no,
-        status: "ambiguous",
-        requires_label_check: true,
-        read_as: queryText,
-        input_text: queryText,
-        medicine: null,
-        flags: { locked: false, lock_reasons: [], rx_schedule: null, banned_fdc: false },
-        switch_allowed: false,
-        display: {
-          badge: "amber",
-          text_en: "Check the spelling against the printed label.",
-          text_hi: "पर्ची से दवा का पूरा नाम पढ़कर लिखें।",
-        },
-        levels: null,
-        ticket,
-        symptom_check: null,
-        choices: options.map((o, idx) => {
-          const d = formatSaltKeyDisplay(o.salt_key);
-          return {
-            index: idx,
-            display_en: d.display_en,
-            display_hi: d.display_hi,
-            example_brand: null,
-          };
-        }),
-        voice_hi: `${queryText} का नाम पूरी तरह मेल नहीं खाया। लेबल से पूरा नाम लिखें।`,
-      },
-      schemes: [],
-      esanjeevaniTriggers: [],
-      lockReasonSummary: [],
-    };
+    if (canAutoResolveOcrAsr && top) {
+      return await buildMatchedLine({
+        lineNo: line.line_no,
+        readAs: top.row.name,
+        saltKey: top.row.salt_key,
+        prescribedBrand: toPrescribedBrand(top.row),
+        bannedFdc: top.row.banned_fdc,
+        clinicalVerified: { readId, sourceLabel: `${top.row.name} ${fullRawInput}`.trim() },
+      });
+    }
+
+    // Otherwise surface high-similarity shortlist in explicit visual picker (never guess on LASA/ambiguous!)
+    const topSim = Number(poolRows[0]?.sim || 0);
+    if (topSim >= 0.48) {
+      const minSim = Math.max(0.48, topSim - 0.14);
+      const candidateRows = distinctScored
+        .filter((s) => s.sim >= minSim || s.phDist <= 1)
+        .slice(0, 6)
+        .map((s) => s.row);
+
+      if (candidateRows.length > 0) {
+        const rankedOrder = await rankShortlistAdvisoryOnly(
+          qNorm,
+          candidateRows.map((r) => ({ brand_name: r.name, salt_key: r.salt_key }))
+        );
+        const orderedRows = rankedOrder ? rankedOrder.map((i) => candidateRows[i]) : candidateRows;
+
+        const options = orderedRows.map((r) => ({
+          salt_key: r.salt_key,
+          brand_id: r.id,
+          brand_name: r.name,
+        }));
+
+        const ticket = sealTicket({
+          read_id: readId,
+          line_no: line.line_no,
+          kind: "ambiguous",
+          options,
+        });
+
+        return {
+          line: {
+            line_no: line.line_no,
+            status: "ambiguous",
+            requires_label_check: true,
+            read_as: queryText,
+            input_text: queryText,
+            medicine: null,
+            flags: { locked: false, lock_reasons: [], rx_schedule: null, banned_fdc: false },
+            switch_allowed: false,
+            display: {
+              badge: "amber",
+              text_en: "Check the spelling against the printed label.",
+              text_hi: "पर्ची से दवा का पूरा नाम पढ़कर लिखें।",
+            },
+            levels: null,
+            ticket,
+            symptom_check: null,
+            choices: options.map((o, idx) => {
+              const d = formatSaltKeyDisplay(o.salt_key);
+              return {
+                index: idx,
+                display_en: d.display_en,
+                display_hi: d.display_hi,
+                example_brand: o.brand_name,
+              };
+            }),
+            voice_hi: `${queryText} का नाम पूरी तरह मेल नहीं खाया। लेबल से पूरा नाम लिखें।`,
+          },
+          schemes: [],
+          esanjeevaniTriggers: [],
+          lockReasonSummary: [],
+        };
+      }
+    }
   }
 
   return unmatchedLine(line.line_no, queryText);

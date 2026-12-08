@@ -1,4 +1,11 @@
 import crypto from "node:crypto";
+import {
+  hasAnyIndicScript,
+  normalizeSpokenHindiNumbers,
+  splitDualStripLabel,
+  stripConversationalWrappers,
+  transliterateIndicToLatin,
+} from "./generalized-index";
 
 export type ReleaseClass = "IR" | "XR" | "GR" | "DT" | "CHEW";
 
@@ -31,6 +38,8 @@ export interface ParsedRxLine {
   cleaned: string;
   inferred_form: string;
   has_devanagari: boolean;
+  has_indic_script: boolean;
+  inner_composition: string | null;
 }
 
 // Generic Hindi functional/form/unit/symptom vocabulary ONLY (zero medicine brand/salt hardcoding!)
@@ -322,14 +331,18 @@ export function editDistance(a: string, b: string): number {
  * normalizes units and INN spelling variants, and cleans whitespace.
  */
 export function normalizeClinicalQuery(text: string): string {
-  let out = transliterateDevanagariToLatin(text).normalize("NFKC").toLowerCase();
+  let out = transliterateIndicToLatin(text).normalize("NFKC").toLowerCase();
   // Normalize microgram symbols and common unit forms
   out = out
     .replace(/[µμ]\s*g\b/g, "mcg")
     .replace(/\bug\b/g, "mcg")
     .replace(/\bmgs\b/g, "mg")
     .replace(/\bmls\b/g, "ml")
-    .replace(/\bgms?\b/g, "g");
+    .replace(/\bgms?\b/g, "g")
+    .replace(/\boint\.?\b/g, "ointment")
+    .replace(/\bsusp\.?\b/g, "suspension")
+    .replace(/\bsyp\.?\b/g, "syrup")
+    .replace(/\bophthalmic\b/g, "eye");
   out = out
     .replace(/[^a-z0-9.+/%&(), -]+/g, " ")
     .replace(/\s+/g, " ")
@@ -340,22 +353,39 @@ export function normalizeClinicalQuery(text: string): string {
 
 /**
  * Structured Indian prescription line parser.
- * Strips non-drug prescription scaffolding (Rx, Tab., Cap., 1-0-1, OD/BD/TDS, x 5 days,
- * after food, IP/BP/USP, pack counts) while preserving every clinical identity signal
- * (brand/salt, strength, concentration, release class, route) and inferring dosage form.
+ * Strips non-drug prescription scaffolding (Rx, Adv, Continue, Tab., Cap., 1-0-1, OD/BD/TDS,
+ * a.c./p.c./b.d.s., x 7/7, x 1/12, #10, after food, IP/BP/USP, pack counts, conversational Hinglish)
+ * while preserving every clinical identity signal (brand/salt, strength, concentration, release class,
+ * route, and dual strip-label inner composition).
  */
 export function parsePrescriptionLine(rawText: string): ParsedRxLine {
   const hasDev = hasDevanagariScript(rawText);
-  let s = normalizeClinicalQuery(rawText);
+  const hasIndic = hasAnyIndicScript(rawText);
+  const dual = splitDualStripLabel(rawText);
+  const preStripped = stripConversationalWrappers(
+    normalizeSpokenHindiNumbers(transliterateIndicToLatin(dual.outer))
+  );
+  let s = normalizeClinicalQuery(preStripped);
+  // Normalize dotted clinical abbreviations BEFORE punctuation cleanup ("b.d.s." -> "bds", "p.c." -> "pc", "o.d." -> "od", "a.c." -> "ac")
+  s = s
+    .replace(/\bo\.d\.?\b/gi, " od ")
+    .replace(/\bb\.d\.s\.?\b/gi, " bds ")
+    .replace(/\bt\.d\.s\.?\b/gi, " tds ")
+    .replace(/\bq\.d\.s\.?\b/gi, " qds ")
+    .replace(/\bb\.i\.d\.?\b/gi, " bid ")
+    .replace(/\bt\.i\.d\.?\b/gi, " tid ")
+    .replace(/\bh\.s\.?\b/gi, " hs ")
+    .replace(/\ba\.c\.?\b/gi, " ac ")
+    .replace(/\bp\.c\.?\b/gi, " pc ");
 
   // Detect inferred form from leading abbreviations or explicit form words BEFORE stripping them
   let inferredForm = "unknown";
   if (/\b(eye\s*drops?|ophthalmic)\b/.test(s)) inferredForm = "eye_drops";
   else if (/\b(ear\s*drops?|otic|aural)\b/.test(s)) inferredForm = "ear_drops";
   else if (/\b(nasal\s*(?:drops?|spray))\b/.test(s)) inferredForm = "nasal_drops";
-  else if (/^\s*(?:\d+\s*[.)]\s*|rx\.?\s*)*(?:tab(?:let)?s?\.?|t\.)\s+/.test(s) || /\btablets?\b/.test(s)) {
+  else if (/^\s*(?:\d+\s*[.)]\s*|rx\.?\s*)*(?:tab(?:let)?s?\.?\s+|t[./]\s*)/.test(s) || /\b(?:tablets?|tab)\b/.test(s)) {
     inferredForm = "tablet";
-  } else if (/^\s*(?:\d+\s*[.)]\s*|rx\.?\s*)*(?:cap(?:sule)?s?\.?|c\.)\s+/.test(s) || /\bcapsules?\b/.test(s)) {
+  } else if (/^\s*(?:\d+\s*[.)]\s*|rx\.?\s*)*(?:cap(?:sule)?s?\.?\s+|c[./]\s*)/.test(s) || /\b(?:capsules?|cap)\b/.test(s)) {
     inferredForm = "capsule";
   } else if (/^\s*(?:\d+\s*[.)]\s*|rx\.?\s*)*(?:syp\.?|syrup|susp(?:ension)?\.?|soln\.?)\s+/.test(s) || /\b(syrup|suspension|oral liquid|solution)\b/.test(s)) {
     inferredForm = "syrup";
@@ -369,50 +399,58 @@ export function parsePrescriptionLine(rawText: string): ParsedRxLine {
     inferredForm = "inhaler";
   }
 
-  // 1) Strip leading list numbering ("1.", "2)") and Rx markers ("Rx", "Rx.")
-  s = s.replace(/^\s*(?:\d+\s*[.)]\s*|rx\.?\s*)+/i, "");
+  // 1) Strip leading list numbering ("1.", "2)"), bullets, and Rx/Adv/Continue markers
+  s = s.replace(/^\s*(?:\d+\s*[.)]\s*|rx\.?:?\s*|adv\.?:?\s*|continue\s+|start\s+)+/i, "");
 
-  // 2) Strip leading Rx form abbreviations ("Tab.", "T.", "Cap.", "C.", "Syp.", "Inj.", "Susp.", "Oint.", "Crm.", "Drp.")
+  // 2) Strip leading Rx form abbreviations ("Tab.", "T.", "T/", "Cap.", "C.", "Syp.", "Inj.", etc.)
+  //    NEVER strip prefix without a boundary (so "Tabflox" / "Captopril" never lose their first 3 letters!)
   s = s.replace(
-    /^\s*(?:tab(?:let)?s?|cap(?:sule)?s?|syp|syrup|susp(?:ension)?|inj(?:ection)?|oint(?:ment)?|crm|cream|gel|soln|solution|drp|drops?|t\.|c\.)\.?\s+/i,
+    /^\s*(?:(?:tab(?:let)?s?|cap(?:sule)?s?|syp|syrup|susp(?:ension)?|inj(?:ection)?|oint(?:ment)?|crm|cream|gel|soln|solution|drp|drops?)\.?\s+|(?:t|c)[./]\s*)/i,
     ""
   );
 
-  // 3) Strip pack counts in parentheses like "(10 tabs)", "(15 capsules)", "(10's)", "(10)"
+  // 3) Strip pack counts, schedules, & inline diagnosis tags in parentheses
   s = s.replace(/\(\s*\d+\s*(?:tabs?|tablets?|caps?|capsules?|'s|s|nos?)\s*\)/gi, " ");
+  s = s.replace(/\(\s*\d+\s*-\s*\d+\s*-\s*\d+(?:\s*-\s*\d+)?\s*\)/gi, " ");
+  s = s.replace(/\(\s*(?:for\s+)?(?:bp|blood\s+pressure|fever|pain|acidity|gas|cough|cold|sugar|diabetes|infection|allergy|sleep|headache)\s*\)/gi, " ");
   // Unwrap parenthesized strengths like "(500 mg)" -> " 500 mg "
   s = s.replace(/\(\s*(\d+(?:\.\d+)?\s*(?:mg|mcg|g|ml|iu|%)?(?:\s*\/\s*\d*(?:\.\d+)?\s*(?:mg|mcg|g|ml|iu|%))?)\s*\)/gi, " $1 ");
   // Strip remaining empty/stray parentheses
   s = s.replace(/[()]/g, " ");
 
-  // 4) Strip dosage schedules, durations, meal instructions, and pack phrases (never strips brand letters D/H/M/SR/XR/DT/CV!)
+  // 4) Strip dosage schedules, fractional durations (x 7/7, x 1/12), meal instructions, #qty, and pack phrases
   s = s
     .replace(/\b\d+\s*-\s*\d+\s*-\s*\d+(?:\s*-\s*\d+)?\b/g, " ")
-    .replace(/\b\d+(?:\.\d+)?\s*ml\s+(?:od|bd|bid|tds|tid|qid|hs|sos|stat|prn)\b/gi, " ")
+    .replace(/\b1\/2\s+(?:tab(?:let)?|cap(?:sule)?)\b/gi, " ")
+    .replace(/\b\d+(?:\.\d+)?\s*ml\s+(?:od|bd|bds|bid|tds|tid|qid|qds|hs|sos|stat|prn|q\d+h)\b/gi, " ")
+    .replace(/\b(?:x|for)\s*\d+\s*\/\s*(?:7|12|52)\b/gi, " ")
     .replace(/\b(?:x|for)\s*\d+\s*(?:d|days?|wks?|weeks?|months?)\b/gi, " ")
+    .replace(/\breview\s+after\s+\d+\s*(?:d|days?|wks?|weeks?|months?)\b/gi, " ")
     .replace(/\b(?:after|before|with)\s+(?:food|meals?|breakfast|lunch|dinner)\b/gi, " ")
     .replace(/\b(?:empty\s+stomach|at\s+bedtime|once\s+daily|twice\s+daily|thrice\s+daily)\b/gi, " ")
     .replace(/\b(?:strip|pack|box|bottle)\s+of\s+\d+\b/gi, " ")
+    .replace(/(?:^|\s)#\s*\d+(?:\s*(?:tabs?|tablets?|caps?|capsules?))?\b/gi, " ")
     .replace(/\b\d+'s\b/gi, " ")
-    .replace(/\b(?:od|bd|bid|tds|tid|qid|hs|sos|stat|prn|q\d+h)\b/gi, " ")
+    .replace(/\b(?:od|bd|bds|bid|tds|tid|qid|qds|hs|sos|stat|then|prn|ac|pc|q\d+h|continue)\b/gi, " ")
     .replace(/(?:^|\s)(?:i\.p\.|b\.p\.|u\.s\.p\.|ip|bp|usp)(?=\s|$)/gi, " ")
     .replace(/\b(?:w\/v|w\/w|v\/v)\b/gi, " ");
 
-  // 5) Normalize units and spacing: "500 mg" -> "500mg", "500mg per 5 ml" -> "500mg/5ml"
+  // 5) Normalize units and spacing: "500 mg" -> "500mg", "500mg per 5 ml" -> "500mg/5ml", "0.5 % " -> "0.5% "
   s = s
-    .replace(/(\d+(?:\.\d+)?)\s*(mg|mcg|g|ml|iu|%)\b/gi, "$1$2")
+    .replace(/(\d+(?:\.\d+)?)\s*(mg|mcg|g|ml|iu)\b/gi, "$1$2")
+    .replace(/(\d+(?:\.\d+)?)\s*%/g, "$1%")
     .replace(/\bper\b/gi, "/")
     .replace(/\s*\/\s*/g, "/");
 
   // 6) Split glued brand+strength tokens ("Dolo650" -> "dolo 650", "Phill N100mg/600mg" -> "phill n 100mg/600mg")
-  // Preserve 1-2 char vitamin codes without mass units like "b12", "d3", "k2"
   s = s
-    .replace(/\b([a-z]{3,})(\d+(?:\.\d+)?(?:mg|mcg|g|ml|iu|%)?)\b/gi, "$1 $2")
-    .replace(/\b([a-z]{1,2})(\d+(?:\.\d+)?(?:mg|mcg|g|ml|iu|%)(?:\/\d+(?:\.\d+)?(?:mg|mcg|g|ml|iu|%))?)\b/gi, "$1 $2");
+    .replace(/\b([a-z]{3,})(\d+(?:\.\d+)?(?:(?:mg|mcg|g|ml|iu)\b|%)?)/gi, "$1 $2")
+    .replace(/\b([a-z]{1,2})(\d+(?:\.\d+)?(?:(?:mg|mcg|g|ml|iu)\b|%)(?:\/\d+(?:\.\d+)?(?:(?:mg|mcg|g|ml|iu)\b|%))?)/gi, "$1 $2");
 
-  // 7) Clean stray punctuation (periods not inside decimals)
+  // 7) Clean stray punctuation (periods not inside decimals, stray leading/trailing hyphens)
   s = s
     .replace(/(?<!\d)\.(?!\d)/g, " ")
+    .replace(/(?:^|\s)-(?=\s|$)/g, " ")
     .replace(/\s+/g, " ")
     .trim();
 
@@ -421,6 +459,8 @@ export function parsePrescriptionLine(rawText: string): ParsedRxLine {
     cleaned: s,
     inferred_form: inferredForm,
     has_devanagari: hasDev,
+    has_indic_script: hasIndic,
+    inner_composition: dual.innerComposition,
   };
 }
 
@@ -497,8 +537,21 @@ export function isSymptomOrNonMedicineQuery(text: string): boolean {
   if (!norm || norm.length < 2) return true;
   if (PURE_SYMPTOM_OR_GENERIC_PHRASES.has(norm)) return true;
 
-  // Block prompt-injection / instruction-like inputs
-  if (/\b(ignore previous|system prompt|override|return drug_code|mint ticket|bypass)\b/i.test(norm)) {
+  // Block prompt-injection / instruction-like inputs and non-medicine prescription headers
+  if (
+    /\b(ignore previous|system prompt|override|return drug_code|mint ticket|bypass|patient name|hospital|clinic|opd|age\s+\d+|gender|male|female)\b/i.test(
+      norm
+    )
+  ) {
+    return true;
+  }
+
+  // Safety invariant: block queries with NO actual drug-name letters after stripping digits, units, and form words
+  const alphaDrugLetters = norm
+    .replace(/\b\d+(?:\.\d+)?\s*(?:mg|mcg|gm|g|ml|l|iu|%)\b/gi, " ")
+    .replace(/\b(?:tablet|tablets|capsule|capsules|syrup|suspension|solution|injection|drops?|cream|ointment|gel|lotion|powder|medicine|mg|mcg|ml|iu|give|want|please)\b/gi, " ")
+    .replace(/[^a-z]/g, "");
+  if (alphaDrugLetters.length < 2) {
     return true;
   }
 
@@ -526,7 +579,7 @@ export function detectReleaseClass(label: string): {
 } {
   const s = ` ${label.toLowerCase()} `;
   const xrMatch = s.match(
-    /(?:\b|\d)(xr|sr|er|cr|mr|pr|xl|tr|lp|retard|extended[\s-]*release|sustained[\s-]*release|controlled[\s-]*release|prolonged[\s-]*release|modified[\s-]*release)\b/i
+    /(?:\b|\d)(xr|sr|dsr|er|cr|mr|pr|xl|tr|lp|retard|extended[\s-]*release|sustained[\s-]*release|controlled[\s-]*release|prolonged[\s-]*release|modified[\s-]*release)\b/i
   );
   if (xrMatch) return { release_class: "XR", marker: xrMatch[1].toUpperCase() };
 
@@ -720,13 +773,27 @@ export function matchesRouteAndForm(params: {
     if (!okEyeEar) return false;
   }
 
-  // Release separation: XR, DT, CHEW, and IR must not silently cross-substitute
-  const inRel = detectReleaseClass(inputRawText).release_class;
+  // Release separation: XR, DT, CHEW, and IR must not silently cross-substitute.
+  // EXCEPTION (Safety invariant for bare ambiguous brands like "Instaflex", "Pantocid"):
+  // When the user gave NO strength, NO explicit dosage form, and NO release marker, do NOT filter out
+  // SR/DT/CHEW variants — otherwise a multi-variant brand family with only 1 IR variant would wrongly auto-match!
+  const inRelObj = detectReleaseClass(inputRawText);
+  const inRel = inRelObj.release_class;
   const candRel = detectReleaseClass(`${candidateName || ""} ${candForm}`).release_class;
+  const isBareUnderspecifiedQuery =
+    inRel === "IR" &&
+    !inRelObj.marker &&
+    (!f || f === "unknown" || f === "other") &&
+    !/\d/.test(inputRawText) &&
+    !/\b(tablet|tablets|capsule|capsules|syrup|suspension|injection|drop|drops|cream|ointment|gel|lotion|inhaler|powder)\b/i.test(
+      inputRawText
+    );
   if (inRel === "XR" && candRel !== "XR") return false;
   if (inRel === "DT" && candRel !== "DT") return false;
   if (inRel === "CHEW" && candRel !== "CHEW") return false;
-  if (inRel === "IR" && (candRel === "XR" || candRel === "DT" || candRel === "CHEW")) return false;
+  if (!isBareUnderspecifiedQuery && inRel === "IR" && (candRel === "XR" || candRel === "DT" || candRel === "CHEW")) {
+    return false;
+  }
 
   if (!f || f === "unknown" || f === "other") return true;
   const baseCand = candForm.replace(/ (sr|gr|dt|md)$/, "");
