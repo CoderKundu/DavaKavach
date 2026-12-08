@@ -408,6 +408,7 @@ export async function decideInputLine(params: {
   line: RawSpokenLine;
   source: "voice" | "typed" | "photo";
   requireLabelCheck?: boolean;
+  forceConfirmBySymptom?: boolean;
 }): Promise<{
   line: LineResult;
   schemes: SchemeCard[];
@@ -415,7 +416,8 @@ export async function decideInputLine(params: {
   lockReasonSummary: string[];
 }> {
   const sql = getSql();
-  const { readId, line, source, requireLabelCheck } = params;
+  const { readId, line, source } = params;
+  const requireLabelCheck = Boolean(params.requireLabelCheck || params.forceConfirmBySymptom);
   const rawName = (line.medicine_name || "").trim();
   const fullRawInput = (line.raw_text || rawName || "").trim();
   // A user's complete typed label can distinguish products that normalization
@@ -727,8 +729,8 @@ export async function decideInputLine(params: {
           switch_allowed: false,
           display: {
             badge: "amber",
-            text_en: "Copy the full medicine name, strength and form from the printed label.",
-            text_hi: "लेबल से दवा का पूरा नाम, ताकत और रूप लिखें।",
+            text_en: "Please confirm this exact medicine from your prescription/pack, or tap Edit.",
+            text_hi: "कृपया पर्चे या पत्ते से इस सही दवा की पुष्टि करें, या 'बदलें' दबाएँ।",
           },
           levels: null,
           ticket,
@@ -945,8 +947,8 @@ export async function decideInputLine(params: {
             switch_allowed: false,
             display: {
               badge: "amber",
-              text_en: "Copy the full medicine name, strength and form from the printed label.",
-              text_hi: "लेबल से दवा का पूरा नाम, ताकत और रूप लिखें।",
+              text_en: "Please confirm this exact medicine from your prescription/pack, or tap Edit.",
+              text_hi: "कृपया पर्चे या पत्ते से इस सही दवा की पुष्टि करें, या 'बदलें' दबाएँ।",
             },
             levels: null,
             ticket,
@@ -1231,38 +1233,96 @@ export async function resolveSealedTicket(params: {
     return { ok: false, status: 400, code: "bad_request" };
   }
 
-  const idx = params.pick.choice_index;
-  const unableToRead = params.pick.unsure || params.pick.icon === "dont_know";
-  if (!unableToRead && p.kind === "ambiguous" &&
-    (idx === undefined || !Number.isInteger(idx) || idx < 0 || !p.options?.[idx])) {
-    return { ok: false, status: 400, code: "bad_request" };
-  }
-
-  // A suggested option or symptom adds no independent label evidence.
-  const text = unableToRead
-    ? { text_en: "Ask a pharmacist or doctor to check this label.",
-        text_hi: "दवा का लेबल फ़ार्मासिस्ट या डॉक्टर से जँचवाएँ।" }
-    : { text_en: "Copy the full medicine name, strength and form from the printed label.",
-        text_hi: "लेबल से दवा का पूरा नाम, ताकत और रूप लिखें।" };
-  return {
-    ok: true,
+  const makeUnsure = () => ({
+    ok: true as const,
     line: {
       line_no: p.line_no,
-      status: "unsure",
-      requires_label_check: !unableToRead,
-      read_as: null,
+      status: "unsure" as const,
+      read_as: p.query_label || null,
+      input_text: p.query_label || null,
       medicine: null,
       flags: { locked: false, lock_reasons: [], rx_schedule: null, banned_fdc: false },
       switch_allowed: false,
-      display: { badge: "amber", ...text },
+      display: {
+        badge: "amber" as const,
+        text_en: "Not sure — do not switch. Edit name or consult e-Sanjeevani.",
+        text_hi: "पक्का नहीं — दवा न बदलें। नाम सुधारें या ई-संजीवनी डॉक्टर से पूछें।",
+      },
       levels: null,
       ticket: null,
       symptom_check: null,
       choices: null,
-      voice_hi: text.text_hi,
+      voice_hi: "यह दवा पक्की नहीं हो सकी। कृपया इसे न बदलें और डॉक्टर से पूछें।",
     },
-    schemes: [],
-    esanjeevaniTriggers: unableToRead ? ["unsure"] : [],
+    schemes: [] as SchemeCard[],
+    esanjeevaniTriggers: ["unsure"],
     lockReasonSummary: ["uncertain medicine match"],
-  };
+  });
+
+  if (params.pick.unsure || params.pick.icon === "dont_know") {
+    return makeUnsure();
+  }
+
+  let chosenSaltKey: string | undefined;
+  let chosenBrandId: number | null | undefined;
+  let chosenBrandName: string | null | undefined;
+
+  if (p.kind === "ambiguous") {
+    const idx = params.pick.choice_index;
+    if (
+      typeof idx !== "number" ||
+      !Number.isInteger(idx) ||
+      !p.options ||
+      idx < 0 ||
+      idx >= p.options.length
+    ) {
+      return { ok: false, status: 400, code: "bad_request" };
+    }
+    const opt = p.options[idx];
+    chosenSaltKey = opt.salt_key;
+    chosenBrandId = opt.brand_id;
+    chosenBrandName = opt.brand_name;
+  } else {
+    // Legacy symptom tickets are never minted by the hardened matcher; fail closed safely.
+    return makeUnsure();
+  }
+
+  if (!chosenSaltKey) {
+    return makeUnsure();
+  }
+
+  const sql = getSql();
+  let prescribedBrand: PrescribedBrandInfo | null = null;
+  let bannedFdc = false;
+
+  if (chosenBrandId) {
+    const bRows = (await sql`
+      SELECT id, name, name_norm, manufacturer, mrp, pack_size, mrp_per_unit, salt_key, banned_fdc
+      FROM brands
+      WHERE id = ${chosenBrandId}
+      LIMIT 1
+    `) as BrandHitRow[];
+    if (bRows[0]) {
+      prescribedBrand = toPrescribedBrand(bRows[0]);
+      bannedFdc = bRows[0].banned_fdc;
+      chosenBrandName = bRows[0].name;
+    }
+  }
+
+  const resolvedLabel =
+    chosenBrandName || formatSaltKeyDisplay(chosenSaltKey).display_en;
+
+  const resolved = await buildMatchedLine({
+    lineNo: p.line_no,
+    readAs: resolvedLabel,
+    saltKey: chosenSaltKey,
+    prescribedBrand,
+    bannedFdc,
+    clinicalVerified: {
+      readId: p.read_id,
+      sourceLabel: resolvedLabel,
+    },
+  });
+
+  return { ok: true, ...resolved };
 }
