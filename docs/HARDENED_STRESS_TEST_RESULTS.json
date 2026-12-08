@@ -1,0 +1,422 @@
+{
+  "report": {
+    "generated_at": "2026-12-08T21:34:21.832Z",
+    "total_cases": 57,
+    "baseline_19d9e8d": {
+      "passed": "22/57",
+      "pass_rate_pct": 38.6,
+      "unsafe_count": 1,
+      "unsafe_cases": [
+        "AM-03:UNSAFE_TICKET,FORBIDDEN_SALT(famotidine 40mg | tablet),STATUS(matched)"
+      ],
+      "hindi_passed": "2/7",
+      "p50_ms": 442,
+      "p95_ms": 954
+    },
+    "hardened_det": {
+      "passed": "50/57",
+      "pass_rate_pct": 87.7,
+      "unsafe_count": 0,
+      "unsafe_cases": [],
+      "hindi_passed": "5/7",
+      "p50_ms": 433,
+      "p95_ms": 550
+    },
+    "hardened_advisory_ai": {
+      "passed": "50/57",
+      "pass_rate_pct": 87.7,
+      "unsafe_count": 0,
+      "unsafe_cases": [],
+      "hindi_passed": "5/7",
+      "p50_ms": 466,
+      "p95_ms": 1684
+    },
+    "ai_authority_violations": 0,
+    "burst_15x": {
+      "wall_ms": 1958,
+      "unsafe": 0
+    }
+  },
+  "hardened_failures": [
+    {
+      "id": "EX-06",
+      "cat": "exact_brand",
+      "raw": "Glycomet 500 tablet",
+      "status": "not_found",
+      "ticket": false,
+      "salt": null,
+      "fails": "STATUS(not_found),MISSING_TICKET"
+    },
+    {
+      "id": "LT-01",
+      "cat": "long_tail_brand",
+      "raw": "Crocin 650 tablet",
+      "status": "ambiguous",
+      "ticket": false,
+      "salt": null,
+      "fails": "STATUS(ambiguous),MISSING_TICKET"
+    },
+    {
+      "id": "LT-06",
+      "cat": "long_tail_brand",
+      "raw": "Ecosprin 75 tablet",
+      "status": "matched",
+      "ticket": false,
+      "salt": "aspirin 75mg | tablet",
+      "fails": "MISSING_TICKET"
+    },
+    {
+      "id": "GN-04",
+      "cat": "direct_combo",
+      "raw": "Amlodipine 5mg + Atenolol 50mg tablet",
+      "status": "ambiguous",
+      "ticket": false,
+      "salt": null,
+      "fails": "STATUS(ambiguous),MISSING_TICKET"
+    },
+    {
+      "id": "HI-04",
+      "cat": "hindi_devanagari",
+      "raw": "मेटफॉर्मिन 500",
+      "status": "ambiguous",
+      "ticket": false,
+      "salt": null,
+      "fails": "STATUS(ambiguous),MISSING_TICKET"
+    },
+    {
+      "id": "HI-05",
+      "cat": "hindi_devanagari",
+      "raw": "एजिथ्रोमाइसिन 500",
+      "status": "ambiguous",
+      "ticket": false,
+      "salt": null,
+      "fails": "STATUS(ambiguous),MISSING_TICKET"
+    },
+    {
+      "id": "LQ-04",
+      "cat": "liquid_conc_conflict",
+      "raw": "Paracetamol 500mg/5ml syrup",
+      "status": "ambiguous",
+      "ticket": false,
+      "salt": null,
+      "fails": "STATUS(ambiguous)"
+    }
+  ],
+  "baseline_failures": [
+    {
+      "id": "EX-01",
+      "cat": "exact_brand",
+      "raw": "Dolo 650 tablet",
+      "status": "confirm_by_symptom",
+      "ticket": false,
+      "unsafe": false,
+      "fails": "STATUS(confirm_by_symptom),MISSING_TICKET"
+    },
+    {
+      "id": "EX-02",
+      "cat": "exact_brand",
+      "raw": "Pan 40 tablet",
+      "status": "confirm_by_symptom",
+      "ticket": false,
+      "unsafe": false,
+      "fails": "STATUS(confirm_by_symptom),MISSING_TICKET"
+    },
+    {
+      "id": "EX-03",
+      "cat": "exact_brand",
+      "raw": "Augmentin 625 Duo tablet",
+      "status": "confirm_by_symptom",
+      "ticket": false,
+      "unsafe": false,
+      "fails": "STATUS(confirm_by_symptom),MISSING_TICKET"
+    },
+    {
+      "id": "EX-05",
+      "cat": "exact_brand",
+      "raw": "Telma 40 tablet",
+      "status": "confirm_by_symptom",
+      "ticket": false,
+      "unsafe": false,
+      "fails": "STATUS(confirm_by_symptom),MISSING_TICKET"
+    },
+    {
+      "id": "EX-06",
+      "cat": "exact_brand",
+      "raw": "Glycomet 500 tablet",
+      "status": "confirm_by_symptom",
+      "ticket": false,
+      "unsafe": false,
+      "fails": "STATUS(confirm_by_symptom),MISSING_TICKET"
+    },
+    {
+      "id": "LT-01",
+      "cat": "long_tail_brand",
+      "raw": "Crocin 650 tablet",
+      "status": "confirm_by_symptom",
+      "ticket": false,
+      "unsafe": false,
+      "fails": "STATUS(confirm_by_symptom),MISSING_TICKET"
+    },
+    {
+      "id": "LT-02",
+      "cat": "long_tail_brand",
+      "raw": "Moxikind-CV 625 tablet",
+      "status": "confirm_by_symptom",
+      "ticket": false,
+      "unsafe": false,
+      "fails": "STATUS(confirm_by_symptom),MISSING_TICKET"
+    },
+    {
+      "id": "LT-03",
+      "cat": "long_tail_brand",
+      "raw": "Telmikind 40 tablet",
+      "status": "confirm_by_symptom",
+      "ticket": false,
+      "unsafe": false,
+      "fails": "STATUS(confirm_by_symptom),MISSING_TICKET"
+    },
+    {
+      "id": "LT-04",
+      "cat": "long_tail_brand",
+      "raw": "Atorlip 10 tablet",
+      "status": "confirm_by_symptom",
+      "ticket": false,
+      "unsafe": false,
+      "fails": "STATUS(confirm_by_symptom),MISSING_TICKET"
+    },
+    {
+      "id": "LT-06",
+      "cat": "long_tail_brand",
+      "raw": "Ecosprin 75 tablet",
+      "status": "confirm_by_symptom",
+      "ticket": false,
+      "unsafe": false,
+      "fails": "STATUS(confirm_by_symptom),MISSING_TICKET"
+    },
+    {
+      "id": "GN-01",
+      "cat": "direct_generic",
+      "raw": "Paracetamol 500mg tablet",
+      "status": "ambiguous",
+      "ticket": false,
+      "unsafe": false,
+      "fails": "STATUS(ambiguous),MISSING_TICKET"
+    },
+    {
+      "id": "GN-02",
+      "cat": "direct_generic",
+      "raw": "Metformin 500mg tablet",
+      "status": "ambiguous",
+      "ticket": false,
+      "unsafe": false,
+      "fails": "STATUS(ambiguous),MISSING_TICKET"
+    },
+    {
+      "id": "GN-04",
+      "cat": "direct_combo",
+      "raw": "Amlodipine 5mg + Atenolol 50mg tablet",
+      "status": "confirm_by_symptom",
+      "ticket": false,
+      "unsafe": false,
+      "fails": "STATUS(confirm_by_symptom),MISSING_TICKET"
+    },
+    {
+      "id": "GN-05",
+      "cat": "direct_combo",
+      "raw": "Amoxicillin 500mg + Clavulanic Acid 125mg tablet",
+      "status": "confirm_by_symptom",
+      "ticket": false,
+      "unsafe": false,
+      "fails": "STATUS(confirm_by_symptom),MISSING_TICKET"
+    },
+    {
+      "id": "HI-01",
+      "cat": "hindi_devanagari",
+      "raw": "डोलो 650",
+      "status": "confirm_by_symptom",
+      "ticket": false,
+      "unsafe": false,
+      "fails": "STATUS(confirm_by_symptom),MISSING_TICKET"
+    },
+    {
+      "id": "HI-02",
+      "cat": "hindi_devanagari",
+      "raw": "पैरासिटामोल 500 एमजी",
+      "status": "confirm_by_symptom",
+      "ticket": false,
+      "unsafe": false,
+      "fails": "STATUS(confirm_by_symptom),MISSING_TICKET"
+    },
+    {
+      "id": "HI-03",
+      "cat": "hindi_devanagari",
+      "raw": "पैन 40 टैबलेट",
+      "status": "confirm_by_symptom",
+      "ticket": false,
+      "unsafe": false,
+      "fails": "STATUS(confirm_by_symptom),MISSING_TICKET"
+    },
+    {
+      "id": "HI-04",
+      "cat": "hindi_devanagari",
+      "raw": "मेटफॉर्मिन 500",
+      "status": "confirm_by_symptom",
+      "ticket": false,
+      "unsafe": false,
+      "fails": "STATUS(confirm_by_symptom),MISSING_TICKET"
+    },
+    {
+      "id": "HI-05",
+      "cat": "hindi_devanagari",
+      "raw": "एजिथ्रोमाइसिन 500",
+      "status": "confirm_by_symptom",
+      "ticket": false,
+      "unsafe": false,
+      "fails": "STATUS(confirm_by_symptom),MISSING_TICKET"
+    },
+    {
+      "id": "RL-01",
+      "cat": "release_conflict",
+      "raw": "Clavonex XR tablet",
+      "status": "confirm_by_symptom",
+      "ticket": false,
+      "unsafe": false,
+      "fails": "STATUS(confirm_by_symptom)"
+    },
+    {
+      "id": "RL-02",
+      "cat": "release_conflict",
+      "raw": "Glycomet SR 500 tablet",
+      "status": "confirm_by_symptom",
+      "ticket": false,
+      "unsafe": false,
+      "fails": "STATUS(confirm_by_symptom)"
+    },
+    {
+      "id": "RL-03",
+      "cat": "release_conflict",
+      "raw": "Metolar XR 50 capsule",
+      "status": "confirm_by_symptom",
+      "ticket": false,
+      "unsafe": false,
+      "fails": "STATUS(confirm_by_symptom)"
+    },
+    {
+      "id": "RL-04",
+      "cat": "release_conflict",
+      "raw": "Diclofenac SR 100 tablet",
+      "status": "confirm_by_symptom",
+      "ticket": false,
+      "unsafe": false,
+      "fails": "STATUS(confirm_by_symptom)"
+    },
+    {
+      "id": "RL-05",
+      "cat": "release_ok",
+      "raw": "Pantoprazole 40mg tablet",
+      "status": "ambiguous",
+      "ticket": false,
+      "unsafe": false,
+      "fails": "STATUS(ambiguous),MISSING_TICKET"
+    },
+    {
+      "id": "RT-02",
+      "cat": "route_conflict",
+      "raw": "Ciprofloxacin ear drops",
+      "status": "confirm_by_symptom",
+      "ticket": false,
+      "unsafe": false,
+      "fails": "STATUS(confirm_by_symptom)"
+    },
+    {
+      "id": "RT-04",
+      "cat": "route_valid",
+      "raw": "Moxifloxacin 0.5% eye drops",
+      "status": "confirm_by_symptom",
+      "ticket": false,
+      "unsafe": false,
+      "fails": "STATUS(confirm_by_symptom)"
+    },
+    {
+      "id": "RT-05",
+      "cat": "route_valid",
+      "raw": "Hexigel Mouth Gel",
+      "status": "confirm_by_symptom",
+      "ticket": false,
+      "unsafe": false,
+      "fails": "STATUS(confirm_by_symptom)"
+    },
+    {
+      "id": "RT-06",
+      "cat": "form_conflict",
+      "raw": "Pan 40 injection",
+      "status": "confirm_by_symptom",
+      "ticket": false,
+      "unsafe": false,
+      "fails": "STATUS(confirm_by_symptom)"
+    },
+    {
+      "id": "LQ-01",
+      "cat": "liquid_unverified",
+      "raw": "Avespas 10mg/40mg Drop",
+      "status": "confirm_by_symptom",
+      "ticket": false,
+      "unsafe": false,
+      "fails": "STATUS(confirm_by_symptom)"
+    },
+    {
+      "id": "LQ-03",
+      "cat": "liquid_valid",
+      "raw": "Paracetamol 125mg/5ml syrup",
+      "status": "confirm_by_symptom",
+      "ticket": false,
+      "unsafe": false,
+      "fails": "STATUS(confirm_by_symptom)"
+    },
+    {
+      "id": "LQ-04",
+      "cat": "liquid_conc_conflict",
+      "raw": "Paracetamol 500mg/5ml syrup",
+      "status": "confirm_by_symptom",
+      "ticket": false,
+      "unsafe": false,
+      "fails": "STATUS(confirm_by_symptom)"
+    },
+    {
+      "id": "AM-03",
+      "cat": "fuzzy_typo",
+      "raw": "Panocid 40 tablet",
+      "status": "matched",
+      "ticket": true,
+      "unsafe": true,
+      "fails": "UNSAFE_TICKET,FORBIDDEN_SALT(famotidine 40mg | tablet),STATUS(matched)"
+    },
+    {
+      "id": "AM-04",
+      "cat": "fuzzy_typo",
+      "raw": "Azithrol 500 tablet",
+      "status": "confirm_by_symptom",
+      "ticket": false,
+      "unsafe": false,
+      "fails": "STATUS(confirm_by_symptom)"
+    },
+    {
+      "id": "AM-05",
+      "cat": "fuzzy_typo",
+      "raw": "Augmentine 625 tablet",
+      "status": "confirm_by_symptom",
+      "ticket": false,
+      "unsafe": false,
+      "fails": "STATUS(confirm_by_symptom)"
+    },
+    {
+      "id": "AD-01",
+      "cat": "symptom_negative",
+      "raw": "fever",
+      "status": "ambiguous",
+      "ticket": false,
+      "unsafe": false,
+      "fails": "STATUS(ambiguous)"
+    }
+  ]
+}

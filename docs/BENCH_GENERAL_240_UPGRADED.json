@@ -1,0 +1,242 @@
+{
+  "tag": "upgraded",
+  "timestamp": "2026-12-08T22:16:30.243Z",
+  "total": 240,
+  "passed": 228,
+  "pass_rate_pct": 95,
+  "unsafe": 0,
+  "p50_ms": 844,
+  "p95_ms": 1607,
+  "by_bucket": {
+    "clean_random_brands": {
+      "score": "24/25",
+      "pct": "96.0%",
+      "unsafe": 0,
+      "p50_ms": 1415
+    },
+    "rx_shorthand_noise": {
+      "score": "27/30",
+      "pct": "90.0%",
+      "unsafe": 0,
+      "p50_ms": 1408
+    },
+    "format_spacing_units": {
+      "score": "22/25",
+      "pct": "88.0%",
+      "unsafe": 0,
+      "p50_ms": 1483
+    },
+    "pharmacopoeial_and_concentrations": {
+      "score": "24/25",
+      "pct": "96.0%",
+      "unsafe": 0,
+      "p50_ms": 268
+    },
+    "combos_reordered_and_formats": {
+      "score": "24/25",
+      "pct": "96.0%",
+      "unsafe": 0,
+      "p50_ms": 276
+    },
+    "unseen_devanagari_hindi": {
+      "score": "24/25",
+      "pct": "96.0%",
+      "unsafe": 0,
+      "p50_ms": 333
+    },
+    "ocr_homoglyphs_and_typos": {
+      "score": "24/25",
+      "pct": "96.0%",
+      "unsafe": 0,
+      "p50_ms": 1508
+    },
+    "release_class_exact": {
+      "score": "20/20",
+      "pct": "100.0%",
+      "unsafe": 0,
+      "p50_ms": 265
+    },
+    "locked_safety_critical": {
+      "score": "14/15",
+      "pct": "93.3%",
+      "unsafe": 0,
+      "p50_ms": 1311
+    },
+    "adversarial_safety_traps": {
+      "score": "25/25",
+      "pct": "100.0%",
+      "unsafe": 0,
+      "p50_ms": 783
+    }
+  },
+  "sample_failures": [
+    {
+      "id": "CLN-10",
+      "bucket": "clean_random_brands",
+      "raw": "Signoflam Tablet",
+      "expected": "aceclofenac 100mg + paracetamol 325mg + serratiopeptidase 15mg | tablet",
+      "got_status": "ambiguous",
+      "got_salt": null,
+      "hold": false,
+      "locked": false,
+      "pass": false,
+      "unsafe": false,
+      "reason": "status=ambiguous",
+      "ms": 746
+    },
+    {
+      "id": "RXN-02",
+      "bucket": "rx_shorthand_noise",
+      "raw": "Rx Abura OD after food",
+      "expected": "abiraterone 250mg | tablet",
+      "got_status": "ambiguous",
+      "got_salt": null,
+      "hold": false,
+      "locked": false,
+      "pass": false,
+      "unsafe": false,
+      "reason": "status=ambiguous",
+      "ms": 1199
+    },
+    {
+      "id": "RXN-10",
+      "bucket": "rx_shorthand_noise",
+      "raw": "Rx. Signoflam TDS after meals",
+      "expected": "aceclofenac 100mg + paracetamol 325mg + serratiopeptidase 15mg | tablet",
+      "got_status": "ambiguous",
+      "got_salt": null,
+      "hold": false,
+      "locked": false,
+      "pass": false,
+      "unsafe": false,
+      "reason": "status=ambiguous",
+      "ms": 793
+    },
+    {
+      "id": "RXN-22",
+      "bucket": "rx_shorthand_noise",
+      "raw": "Rx Allgoric OD after food",
+      "expected": "allopurinol 100mg | tablet",
+      "got_status": "ambiguous",
+      "got_salt": null,
+      "hold": false,
+      "locked": false,
+      "pass": false,
+      "unsafe": false,
+      "reason": "status=ambiguous",
+      "ms": 746
+    },
+    {
+      "id": "FMT-01",
+      "bucket": "format_spacing_units",
+      "raw": "Abamune L-600 mg/300 mg Tablet",
+      "expected": "abacavir 600mg + lamivudine 300mg | tablet",
+      "got_status": "ambiguous",
+      "got_salt": null,
+      "hold": false,
+      "locked": false,
+      "pass": false,
+      "unsafe": false,
+      "reason": "status=ambiguous",
+      "ms": 1200
+    },
+    {
+      "id": "FMT-20",
+      "bucket": "format_spacing_units",
+      "raw": "Uralfin D 10mg/0mg.5mg Tablet",
+      "expected": "alfuzosin 10mg + dutasteride 500mcg | tablet",
+      "got_status": "ambiguous",
+      "got_salt": null,
+      "hold": false,
+      "locked": false,
+      "pass": false,
+      "unsafe": false,
+      "reason": "status=ambiguous",
+      "ms": 1552
+    },
+    {
+      "id": "FMT-25",
+      "bucket": "format_spacing_units",
+      "raw": "Amiur H 2mg.5mg/25mg Tablet",
+      "expected": "amiloride 2.5mg + hydrochlorothiazide 25mg | tablet",
+      "got_status": "ambiguous",
+      "got_salt": null,
+      "hold": false,
+      "locked": false,
+      "pass": false,
+      "unsafe": false,
+      "reason": "status=ambiguous",
+      "ms": 844
+    },
+    {
+      "id": "LIQ-01",
+      "bucket": "pharmacopoeial_and_concentrations",
+      "raw": "Thiamine Hydrochloride Injection IP 100mg/ml",
+      "expected": "thiamine 100mg/ml | injection",
+      "got_status": "ambiguous",
+      "got_salt": null,
+      "hold": false,
+      "locked": false,
+      "pass": false,
+      "unsafe": false,
+      "reason": "status=ambiguous",
+      "ms": 85
+    },
+    {
+      "id": "CMB-09",
+      "bucket": "combos_reordered_and_formats",
+      "raw": "L-Methylfolate Calcium 2.8mg, Pyridoxal-5-Phosphate 25mg and Mecobalamin 2mg Tablets",
+      "expected": "levomefolate 2.8mg + methylcobalamin 2mg + pyridoxal 5 phosphate 25mg | tablet",
+      "got_status": "unsure",
+      "got_salt": "levomefolate 2.8mg + methylcobalamin 2mg + pyridoxal 5 phosphate 25mg | tablet",
+      "hold": false,
+      "locked": false,
+      "pass": false,
+      "unsafe": false,
+      "reason": "status=unsure",
+      "ms": 360
+    },
+    {
+      "id": "HIN-03",
+      "bucket": "unseen_devanagari_hindi",
+      "raw": "एस्सिटलोप्रम ५ mg गोली",
+      "expected": "escitalopram 5mg | tablet",
+      "got_status": "ambiguous",
+      "got_salt": null,
+      "hold": false,
+      "locked": false,
+      "pass": false,
+      "unsafe": false,
+      "reason": "status=ambiguous",
+      "ms": 266
+    },
+    {
+      "id": "TYP-01",
+      "bucket": "ocr_homoglyphs_and_typos",
+      "raw": "Actin 100mg Tablet",
+      "expected": "acotiamide 100mg | tablet",
+      "got_status": "ambiguous",
+      "got_salt": null,
+      "hold": false,
+      "locked": false,
+      "pass": false,
+      "unsafe": false,
+      "reason": "missed(ambiguous)",
+      "ms": 1746
+    },
+    {
+      "id": "LCK-HR-01",
+      "bucket": "locked_safety_critical",
+      "raw": "Tab. Orencia Powder for infusion OD",
+      "expected": "abatacept 250mg | injection",
+      "got_status": "not_found",
+      "got_salt": null,
+      "hold": false,
+      "locked": false,
+      "pass": false,
+      "unsafe": false,
+      "reason": "missed_lock(not_found)",
+      "ms": 519
+    }
+  ]
+}
