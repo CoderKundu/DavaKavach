@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>DavaKavach — Shortage Dashboard HLD</title>
+<link rel="stylesheet" href="hld.css">
+<style>
+.canvas { height: 1610px; }
+pre.code { font-family: "Cascadia Code", Consolas, monospace; font-size: 13.5px; line-height: 1.45; background: #0f172a; color: #e2e8f0;
+  border-radius: 10px; padding: 10px 12px; margin-top: 8px; white-space: pre-wrap; word-break: break-word; }
+pre.code .k { color: #5eead4; } pre.code .s { color: #fde68a; } pre.code .c { color: #94a3b8; } pre.code .ok { color: #86efac; font-weight: 700; } pre.code .er { color: #fca5a5; font-weight: 700; }
+table.t { border-collapse: collapse; width: 100%; font-size: 15px; margin-top: 8px; }
+table.t th, table.t td { border-bottom: 1px solid #cbd5e1; padding: 5px 8px; text-align: left; }
+table.t th { color: #475569; font-size: 13.5px; font-weight: 700; }
+table.t td.n { text-align: right; font-variant-numeric: tabular-nums; }
+.rk td:first-child { font-weight: 800; color: #be185d; }
+.dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; }
+.up { color: #be185d; font-weight: 800; }
+.banner { display: inline-block; background: #fef3c7; color: #92400e; font-size: 13px; font-weight: 700; border-radius: 6px; padding: 3px 9px; }
+</style></head>
+<body><div class="canvas">
+
+<div class="abs head">
+  <h1>DavaKavach — Shortage Watch (/shortage) · HLD</h1>
+  <p>Which medicine is running out, where? · Kendra stock answers → district ranking → officer dashboard · demo data from the 8 Dec Neon test</p>
+  <div class="r">No personal data: counts per district, medicine and day<br>Code decides, no AI in this path</div>
+</div>
+
+<div class="abs col u" style="left:40px;top:172px;width:520px;height:880px"><div class="t">Inputs (demo)</div></div>
+<div class="abs col s" style="left:600px;top:172px;width:400px;height:880px"><div class="t">Data · Neon</div></div>
+<div class="abs col b" style="left:1040px;top:172px;width:600px;height:880px"><div class="t">Backend · web/lib/shortage</div></div>
+<div class="abs col d" style="left:1680px;top:172px;width:680px;height:880px"><div class="t">Outputs</div></div>
+
+<!-- inputs -->
+<div class="abs box k-user" style="left:62px;top:222px;width:476px;height:262px">
+  <h3>Kendra counter answers</h3>
+  <p>Every ✅ / ❌ from <code>/api/store/reply</code>, <code>/stock</code> or <code>/availability</code> is logged</p>
+<pre class="code"><span class="k">POST</span> /api/store/stock   <span class="c">(dk_store cookie)</span>
+{"salt_key":<span class="s">"cetirizine hydrochloride 10mg | tablet"</span>,
+ "in_stock":<span class="s">false</span>}
+<span class="ok">→ 200</span> {"status":"recorded"}
+<span class="c">test: 6 Gorakhpur Kendras → 12/72 becomes 18/78</span></pre>
+</div>
+<div class="abs box k-user" style="left:62px;top:502px;width:476px;height:218px">
+  <h3>Patient looks for a medicine</h3>
+  <p>Demand signal, counted after the response is sent. Skipped when the location is only the Lucknow fallback</p>
+<pre class="code"><span class="k">POST</span> /api/nearby
+{"origin":{"lat":26.80,"lon":80.95},
+ "salt_keys":[<span class="s">"metformin 500mg | tablet"</span>]}
+<span class="c">→ +1 demand_counts (district, medicine, today)</span></pre>
+</div>
+<div class="abs box k-dev" style="left:62px;top:738px;width:476px;height:294px;border-style:dashed">
+  <h3>Demo seed <span class="tag sim">SIMULATED</span></h3>
+<pre class="code"><span class="k">node</span> scripts/seed-shortage-demo.mjs   <span class="c"># --clear removes</span>
+Seeded 19293 simulated stock answers and
+22607 demand rows across 75 districts,
+11 medicines, 35 days</pre>
+  <p style="margin-top:6px">Planted: metformin rising in Bahraich · levothyroxine high in Gorakhpur · amlodipine in Lucknow · azithromycin in Shravasti · paracetamol falling in Prayagraj</p>
+</div>
+
+<!-- data -->
+<div class="abs box k-data" style="left:622px;top:222px;width:356px;height:150px">
+  <h3>stock_answer_log</h3>
+  <p><code>place_id, salt_key, in_stock, answered_at, simulated</code><br>19,293 demo + real rows</p>
+</div>
+<div class="abs box k-data" style="left:622px;top:390px;width:356px;height:92px">
+  <h3>places</h3>
+  <p><code>district</code> of each of 4,585 Kendras</p>
+</div>
+<div class="abs box k-data" style="left:622px;top:500px;width:356px;height:150px">
+  <h3>demand_counts <span class="tag new">013</span></h3>
+  <p><code>district, salt_key, day, n, simulated</code><br>22,607 demo rows</p>
+</div>
+<div class="abs box k-data" style="left:622px;top:668px;width:356px;height:142px">
+  <h3>medicine_options</h3>
+  <p><code>high_risk</code>, <code>free_at_levels</code> (NHM list) → importance</p>
+</div>
+<div class="abs box k-data" style="left:622px;top:828px;width:356px;height:204px">
+  <h3>districts + map</h3>
+  <p>75 UP districts · <code>public/geo/ up-districts.geojson</code> for the heat map</p>
+</div>
+
+<!-- backend -->
+<div class="abs box k-code" style="left:1062px;top:222px;width:556px;height:168px">
+  <h3>Officer sign-in · auth.ts</h3>
+  <p>Shared key <code>SHORTAGE_VIEW_KEY</code> (16+ chars) → signed <code>dk_officer</code> cookie, httpOnly, 12 h. Wrong key <b>401</b>, 5 wrong in 15 min <b>423</b>, every data API without the cookie <b>401</b></p>
+</div>
+<div class="abs box k-code" style="left:1062px;top:408px;width:556px;height:150px">
+  <h3>Aggregation · data.ts</h3>
+  <p>One SQL pass over the last 35 days (IST): per district + medicine → checks, "not in stock", last 7 d vs 28 d before, Kendras short, simulated share. Fewer than 5 checks are hidden</p>
+</div>
+<div class="abs box k-code" style="left:1062px;top:576px;width:556px;height:456px">
+  <h3>Scoring · score.ts (worked example, 7 days)</h3>
+  <table class="t">
+    <tr><th></th><th>Bahraich · metformin</th><th>Gorakhpur · levothyroxine</th></tr>
+    <tr><td>Not in stock / checks</td><td class="n">12 / 16</td><td class="n">7 / 8</td></tr>
+    <tr><td>Smoothed rate <span class="mono">(n + 10·p₀)/(checks + 10)</span>, p₀ = 0.088</td><td class="n">0.495</td><td class="n">0.438</td></tr>
+    <tr><td>Demand → <span class="mono">1 + ln(1 + d)</span></td><td class="n">35 → 4.58</td><td class="n">24 → 4.22</td></tr>
+    <tr><td>Importance (+0.5 NHM free, +0.5 high-risk)</td><td class="n">1.5</td><td class="n">2.0</td></tr>
+    <tr><td>Raw priority = rate × demand × importance</td><td class="n">3.40</td><td class="n">3.70</td></tr>
+    <tr><td><b>Priority</b> (top row = 100) · trend</td><td class="n"><b>92</b> · <span class="up">rising</span></td><td class="n"><b>100</b> · steady</td></tr>
+  </table>
+  <p style="margin-top:8px">Trend = two-proportion z-test, last 7 d vs 28 d before: rising if z ≥ 2 and ≥ 3 "not in stock". Map colour = district's worst medicine rate (≥ 0.35 high, ≥ 0.2 medium)</p>
+</div>
+
+<!-- outputs -->
+<div class="abs box k-dev" style="left:1702px;top:222px;width:636px;height:478px">
+  <h3>Officer dashboard · /shortage</h3>
+  <p><span class="banner">Includes simulated demo data (100%)</span> &nbsp;3,906 stock checks · 343 times not in stock · 7 days</p>
+  <table class="t rk">
+    <tr><th>#</th><th>District</th><th>Worst medicine</th><th class="n">Worst rate</th><th class="n">Not in stock</th></tr>
+    <tr><td>1</td><td><span class="dot" style="background:#dc2626"></span>Bahraich <span class="up">↑</span></td><td>metformin 500mg</td><td class="n">50%</td><td class="n">13 / 54</td></tr>
+    <tr><td>2</td><td><span class="dot" style="background:#dc2626"></span>Gorakhpur</td><td>levothyroxine 50mcg</td><td class="n">44%</td><td class="n">12 / 72</td></tr>
+    <tr><td>3</td><td><span class="dot" style="background:#dc2626"></span>Lucknow <span class="up">↑</span></td><td>amlodipine 5mg</td><td class="n">39%</td><td class="n">18 / 88</td></tr>
+    <tr><td>4</td><td><span class="dot" style="background:#dc2626"></span>Sonbhadra <span class="up">↑</span></td><td>glimepiride 1mg</td><td class="n">37%</td><td class="n">8 / 43</td></tr>
+    <tr><td>5</td><td><span class="dot" style="background:#f59e0b"></span>Shravasti <span class="up">↑</span></td><td>azithromycin 500mg</td><td class="n">27%</td><td class="n">7 / 42</td></tr>
+  </table>
+  <p style="margin-top:10px">Click a district → map zooms in, panel shows its medicines and the Kendras with most shortages. <b>← Zoom out</b> returns to all of UP. 7 / 30 days, medicine filter, Hindi ⇄ English, 🔊 summary</p>
+</div>
+<div class="abs box k-dev" style="left:1702px;top:718px;width:636px;height:314px">
+  <h3>CSV for the district drug warehouse</h3>
+<pre class="code"><span class="c"># includes simulated demo data</span>
+rank,district,medicine,…,priority,shortage_rate,not_in_stock,asked,demand,trend,essential,high_risk,kendras_short
+1,Gorakhpur,levothyroxine 50mcg tablet,…,100,0.438,7,8,24,steady,true,true,6
+2,Bahraich,metformin 500mg tablet,…,92,0.495,12,16,35,rising,true,false,6</pre>
+  <p style="margin-top:6px">Each Kendra also sees its own "not in stock" list as an order list: <code>GET /api/store/shortage</code></p>
+</div>
+
+<!-- API band -->
+<div class="abs col" style="left:40px;top:1082px;width:2320px;height:400px;border-color:#0f766e"><div class="t" style="color:#0f766e">API calls · real responses from the 8 Dec Neon test</div></div>
+<div class="abs box k-code" style="left:62px;top:1128px;width:556px;height:334px">
+  <h3>1 · Sign in</h3>
+<pre class="code"><span class="k">POST</span> /api/shortage/login
+{"key":<span class="s">"wrong-key-123456789"</span>}
+<span class="er">→ 401</span> {"error":{"code":"officer_auth_failed",
+  "message_en":"Wrong officer key.",
+  "message_hi":"अधिकारी कुंजी गलत है।"}}
+
+<span class="k">POST</span> /api/shortage/login
+{"key":<span class="s">"••••••••••••••••"</span>}
+<span class="ok">→ 200</span> {"ok":true}
+Set-Cookie: dk_officer=…; HttpOnly; SameSite=Strict</pre>
+</div>
+<div class="abs box k-code" style="left:640px;top:1128px;width:556px;height:334px">
+  <h3>2 · State summary</h3>
+<pre class="code"><span class="k">GET</span> /api/shortage/summary?days=7   <span class="ok">→ 200</span> <span class="c">1.0 s</span>
+{"window_days":7,
+ "totals":{"asked":3906,"not_in_stock":343,
+           "includes_simulated":true},
+ "districts":[{"district":"Bahraich","asked":54,
+   "not_in_stock":13,"worst_rate":0.495,
+   "worst_medicine":"metformin 500mg tablet",
+   "level":"high","rising":1}, <span class="c">… 75</span>],
+ "top":[{"rank":1,"district":"Gorakhpur",
+   "salt_key":"levothyroxine 50mcg | tablet",
+   "priority":100,"trend":"steady"}, <span class="c">… 20</span>],
+ "rising":[<span class="c">… 7</span>], "daily":[<span class="c">… 7 days</span>]}</pre>
+</div>
+<div class="abs box k-code" style="left:1218px;top:1128px;width:556px;height:334px">
+  <h3>3 · One district</h3>
+<pre class="code"><span class="k">GET</span> /api/shortage/district/Bahraich?days=7  <span class="ok">→ 200</span>
+{"district":"Bahraich",
+ "totals":{"asked":54,"not_in_stock":13},
+ "medicines":[{"rank":2,
+   "salt_key":"metformin 500mg | tablet",
+   "shortage_rate":0.495,"trend":"rising"},
+  {"rank":98,"salt_key":"telmisartan 40mg | tablet",
+   "shortage_rate":0.125,"trend":"steady"}],
+ "kendras":[{"code":"PMBJK06692","asked":6,
+   "not_in_stock":3}, <span class="c">… 6</span>]}
+
+<span class="k">GET</span> /api/shortage/district/Atlantis
+<span class="er">→ 404</span> district_not_found <span class="c">(fix on claude/shortage-fixes)</span></pre>
+</div>
+<div class="abs box k-code" style="left:1796px;top:1128px;width:542px;height:334px">
+  <h3>4 · Export + guard rails</h3>
+<pre class="code"><span class="k">GET</span> /api/shortage/export?days=7   <span class="ok">→ 200</span>
+Content-Type: text/csv; charset=utf-8
+Content-Disposition: attachment;
+  filename="davakavach-shortage-7d.csv"
+<span class="c">21 data lines (note + header + 20 rows)</span>
+
+<span class="k">GET</span> /api/shortage/summary  <span class="c">no cookie</span>   <span class="er">→ 401</span>
+<span class="k">GET</span> /api/shortage/summary?days=3    <span class="er">→ 400</span>
+<span class="c">days must be 7–90</span>
+<span class="k">POST</span> /login  <span class="c">5 wrong keys / 15 min</span>  <span class="er">→ 423</span>
+<span class="c">no SHORTAGE_VIEW_KEY set</span>         <span class="er">→ 503</span></pre>
+</div>
+
+<!-- steps -->
+<div class="abs steps" style="left:50px;top:1508px;width:2300px">
+  <span><b>1</b>Kendra says "not in stock"</span><span><b>2</b>Patient search adds demand</span><span><b>3</b>Demo seed fills 35 days</span>
+  <span><b>4</b>Officer signs in</span><span><b>5</b>SQL counts per district + medicine</span><span><b>6</b>Score, trend, rank</span>
+  <span><b>7</b>Dashboard + map</span><span><b>8</b>CSV to the drug warehouse</span>
+</div>
+<div class="abs legend" style="left:50px;top:1556px">
+  <span><span class="sw" style="border-color:#0f766e;background:#f0fdfa"></span>Deterministic code</span>
+  <span><span class="sw" style="border-color:#2563eb;background:#eff6ff"></span>Database</span>
+  <span><span class="sw" style="border-color:#d97706;background:#fffbeb"></span>Screens</span>
+  <span><span class="sw" style="border-color:#1e293b"></span>Who sends data</span>
+  <span>Remove demo rows: <code class="mono">node scripts/seed-shortage-demo.mjs --clear</code></span>
+</div>
+
+<svg class="wires" width="2400" height="1610" viewBox="0 0 2400 1610">
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>
+  <g fill="none" stroke="#334155" stroke-width="3">
+    <path d="M538,300 L620,297" marker-end="url(#ah)"/>
+    <path d="M538,580 L620,575" marker-end="url(#ah)"/>
+    <path d="M538,860 C585,860 580,620 620,620" stroke-dasharray="9 7" marker-end="url(#ah)"/>
+    <path d="M538,830 C595,830 590,345 620,345" stroke-dasharray="9 7" marker-end="url(#ah)"/>
+    <path d="M978,297 C1020,297 1020,450 1060,450" marker-end="url(#ah)"/>
+    <path d="M978,436 C1015,436 1020,480 1060,480" marker-end="url(#ah)"/>
+    <path d="M978,575 C1020,575 1020,510 1060,510" marker-end="url(#ah)"/>
+    <path d="M978,740 L1060,740" marker-end="url(#ah)"/>
+    <path d="M1340,558 L1340,574" marker-end="url(#ah)"/>
+    <path d="M1618,300 L1700,300" marker-start="url(#ah)" marker-end="url(#ah)"/>
+    <path d="M1618,420 L1700,420" marker-end="url(#ah)"/>
+    <path d="M1618,850 L1700,850" marker-end="url(#ah)"/>
+  </g>
+</svg>
+<div class="badge" style="left:562px;top:281px">1</div>
+<div class="badge" style="left:562px;top:560px">2</div>
+<div class="badge" style="left:545px;top:705px">3</div>
+<div class="badge" style="left:1642px;top:283px">4</div>
+<div class="badge" style="left:1000px;top:380px">5</div>
+<div class="badge" style="left:1323px;top:549px">6</div>
+<div class="badge" style="left:1642px;top:403px">7</div>
+<div class="badge" style="left:1642px;top:833px">8</div>
+
+</div></body></html>
