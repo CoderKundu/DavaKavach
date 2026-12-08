@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DavaKavach pharmacy simulator</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #eef6f4; color: #13362d; font: 16px/1.5 system-ui, sans-serif; }
+  main { max-width: 1250px; margin: auto; padding: 24px; }
+  h1 { font-size: clamp(1.6rem, 4vw, 2.3rem); margin: 0; }
+  h2 { font-size: 1.05rem; margin: 0 0 8px; }
+  p { margin: 0 0 10px; }
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px; margin-bottom: 18px; }
+  header p { margin: 3px 0 0; }
+  .actions, nav { display: flex; flex-wrap: wrap; gap: 8px; }
+  button, .open-view { font: inherit; font-size: 0.875rem; padding: 8px 12px; border: 1px solid #84a89d; border-radius: 8px; background: white; color: #13362d; cursor: pointer; }
+  button:focus-visible, a:focus-visible { outline: 3px solid #99600a; outline-offset: 2px; }
+  button[aria-pressed="true"] { background: #096659; border-color: #096659; color: white; }
+  button:disabled { opacity: .55; cursor: default; }
+  .guide { border: 1px solid #b7d2c9; background: white; border-radius: 12px; margin-bottom: 16px; padding: 14px 16px; }
+  summary { cursor: pointer; font-weight: 700; }
+  ol { margin: 8px 0 0; padding-left: 25px; }
+  li { margin: 5px 0; }
+  nav { margin: 12px 0; }
+  #status { margin: 8px 0; color: #4b554e; min-height: 1.5em; font-size: .875rem; }
+  .frame-title { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .frame-title h2 { margin: 0; }
+  .open-view { padding: 4px 8px; }
+  iframe { width: 100%; height: max(600px, 72vh); background: white; border: 1px solid #b7d2c9; border-radius: 12px; margin-top: 8px; }
+  @media (max-width: 550px) { main { padding: 14px; } }
+</style>
+<main>
+  <header>
+    <div><h1>DavaKavach pharmacy simulator</h1><p>Practice with a sample prescription and four simulated pharmacies.</p></div>
+    <div class="actions">
+      <button type="button" id="advance">End response window now</button>
+      <button type="button" id="reset">Reset sample</button>
+    </div>
+  </header>
+  <details class="guide" open>
+    <summary>Try a search</summary>
+    <ol>
+      <li>In <strong>Patient</strong>, select <strong>EN</strong>, type <strong>demo</strong> in the medicine text box, and click <strong>Go</strong>. Scroll to <strong>Pharmacy pickup</strong>. You should see five lines, four selected and one awaiting review.</li>
+      <li>Enter PIN code <strong>226001</strong> and click <strong>Ask nearby pharmacies</strong>. Open <strong>Pine</strong> and <strong>Market</strong> to see the same request.</li>
+      <li>To test one pickup, select all four medicines at Pine, enter <strong>1</strong> pack for each, and click <strong>Send availability</strong>. The patient should receive a single pickup token.</li>
+      <li>To test a split, start again after <strong>Reset sample</strong>. Send A and B from Pine and A from Market. <strong>Lake</strong> should see only C and D. Send C from Lake and D from <strong>Hill</strong>. Check the patient’s pickup locations after each reply.</li>
+      <li>To test a silent pharmacy, leave a request unanswered and click <strong>End response window now</strong>. The app will process the timeout. You can also let the normal one-minute window run.</li>
+    </ol>
+  </details>
+  <nav aria-label="Switch between patient and pharmacy views" id="actors"></nav>
+  <p role="status" id="status"></p>
+  <div class="frame-title"><h2 id="active-view"></h2><a class="open-view" id="open-view" target="_blank" rel="noopener">Open in new tab</a></div>
+  <div id="frames"></div>
+</main>
+<script type="module">
+  const actors = __SIMULATION_ACTORS__;
+  const nav = document.querySelector('#actors');
+  const frames = document.querySelector('#frames');
+  const status = document.querySelector('#status');
+  const openView = document.querySelector('#open-view');
+  const heading = document.querySelector('#active-view');
+  const controls = ['advance', 'reset'].map(id => document.getElementById(id));
+  let active = 0;
+
+  for (const [i, actor] of actors.entries()) {
+    actor.button = document.createElement('button');
+    actor.button.type = 'button';
+    actor.button.textContent = actor.distance ? `${actor.name} · ${actor.distance}` : actor.name;
+    actor.button.addEventListener('click', () => show(i));
+    nav.append(actor.button);
+  }
+
+  function show(index) {
+    active = index;
+    for (const [i, actor] of actors.entries()) {
+      actor.button.setAttribute('aria-pressed', String(i === index));
+      if (i === index && !actor.frame) {
+        actor.frame = document.createElement('iframe');
+        actor.frame.title = actor.name;
+        actor.frame.src = actor.url;
+        frames.append(actor.frame);
+      }
+      if (actor.frame) actor.frame.hidden = i !== index;
+    }
+    heading.textContent = actors[index].name;
+    openView.href = actors[index].url;
+  }
+
+  async function control(action, message) {
+    controls.forEach(button => button.disabled = true);
+    status.textContent = '';
+    try {
+      const response = await fetch(`/simulation/${action}`, { method: 'POST' });
+      if (!response.ok) throw new Error();
+      if (action === 'reset') {
+        localStorage.removeItem('davakavach.pickup-history');
+        for (const actor of actors) {
+          actor.frame?.remove();
+          actor.frame = null;
+        }
+        show(0);
+      } else show(active);
+      status.textContent = message;
+    } catch {
+      status.textContent = 'The action could not be completed. Try again.';
+    } finally { controls.forEach(button => button.disabled = false); }
+  }
+
+  controls[0].addEventListener('click', () => control('advance', 'Response window ended. The connected views update automatically.'));
+  controls[1].addEventListener('click', () => {
+    if (confirm('Clear simulated searches and holds and start a fresh sample?')) {
+      void control('reset', 'Sample reset. Start a new search in the Patient view.');
+    }
+  });
+  show(0);
+</script>
+</html>

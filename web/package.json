@@ -10,6 +10,7 @@
     "test:store": "node --env-file-if-exists=.env.local --test tests/store.integration.test.mjs",
     "test:search": "node --env-file-if-exists=.env.local --test tests/prescription-search.integration.test.mjs",
     "store:preview": "node --env-file-if-exists=.env.local scripts/seed-store-preview.mjs",
+    "sim:search": "npm run build && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/simulate-pharmacy-search.mjs",
     "search:worker": "node --env-file-if-exists=.env.local scripts/prescription-search-worker.mjs"
   },
   "dependencies": {
@@ -22,6 +23,9 @@
     "zod": "^3.24.2"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.2",
+    "@electric-sql/pglite-postgis": "^0.3.2",
+    "@electric-sql/pglite-socket": "^0.3.2",
     "@tailwindcss/postcss": "^4.1.0",
     "@types/node": "^22.10.0",
     "@types/pg": "^8.23.1",
