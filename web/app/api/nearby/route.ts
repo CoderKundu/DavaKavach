@@ -1,7 +1,8 @@
-import { NextRequest, NextResponse } from "next/server";
+import { after, NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { apiError } from "@/lib/errors";
 import { findNearbyPlaces } from "@/lib/places";
+import { recordDemand } from "@/lib/shortage/demand";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -63,6 +64,12 @@ export async function POST(req: NextRequest) {
         "Pincode not found in Uttar Pradesh directory. Please check or use GPS.",
         "यह पिनकोड उत्तर प्रदेश सूची में नहीं मिला। कृपया जाँचें या GPS का उपयोग करें।"
       );
+    }
+
+    // Shortage dashboard demand signal: +1 per medicine for the patient's district (no personal data).
+    if (res.data.origin_kind !== "fallback_lucknow" && body.salt_keys.length) {
+      const district = res.data.ja_kendra[0]?.district ?? res.data.govt[0]?.district ?? null;
+      after(() => recordDemand(district, body.salt_keys).catch(() => console.error("Could not record demand")));
     }
 
     return NextResponse.json(res.data);

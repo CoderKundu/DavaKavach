@@ -1,0 +1,62 @@
+.sh { font-family: system-ui, "Noto Sans Devanagari", sans-serif; color: #14211f; background: #f3f6f5; min-height: 100dvh; color-scheme: light; }
+.sh * { box-sizing: border-box; }
+.sh main { max-width: 88rem; margin: 0 auto; padding: clamp(.75rem, 2.5vw, 1.75rem); }
+.sh header.top { background: #134e4a; color: #fff; border-radius: 1rem; padding: 1rem 1.25rem; display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: center; justify-content: space-between; }
+.sh header.top h1 { margin: 0; font-size: clamp(1.35rem, 3vw, 1.9rem); }
+.sh header.top p { margin: .2rem 0 0; color: #cfe3e0; font-size: .95rem; }
+.sh .controls { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.sh .seg { display: inline-flex; border: 1.5px solid #9cc7c0; border-radius: .6rem; overflow: hidden; }
+.sh .seg button { background: transparent; color: #fff; border: 0; padding: .45rem .8rem; font: inherit; font-weight: 650; cursor: pointer; min-height: 2.5rem; }
+.sh .seg button[aria-pressed="true"] { background: #fff; color: #134e4a; }
+.sh select { font: inherit; min-height: 2.5rem; border-radius: .6rem; border: 1.5px solid #9cc7c0; padding: .3rem .5rem; max-width: 18rem; }
+.sh .btn { background: #fff; color: #134e4a; border: 1.5px solid #fff; border-radius: .6rem; min-height: 2.5rem; padding: .45rem .8rem; font: inherit; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: .35rem; }
+.sh .btn.ghost { background: transparent; color: #fff; border-color: #9cc7c0; }
+.sh .btn.dark { background: #134e4a; color: #fff; border-color: #134e4a; }
+.sh .strip { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .9rem 0; font-size: .92rem; color: #46605b; }
+.sh .chip { display: inline-flex; align-items: center; gap: .3rem; border-radius: 999px; padding: .2rem .7rem; font-weight: 700; font-size: .85rem; border: 1.5px solid; }
+.sh .chip.sim { background: #fdf0d5; color: #7a4f00; border-color: #f0c76b; }
+.sh .chip.hi { background: #fde4e4; color: #9b1c1c; border-color: #f2a3a3; }
+.sh .chip.md { background: #fff3d6; color: #7a4f00; border-color: #f0c76b; }
+.sh .chip.lo { background: #dcefe3; color: #1b5e20; border-color: #9fd1ae; }
+.sh .chip.tag { background: #eef2ff; color: #1e3a8a; border-color: #c7d2fe; font-size: .75rem; padding: .05rem .5rem; }
+.sh .grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1rem; }
+.sh .card { min-width: 0; overflow-x: auto; background: #fff; border: 1.5px solid #d3e0dc; border-radius: .9rem; padding: 1rem; }
+.sh .card h2 { font-size: 1.1rem; margin: 0 0 .6rem; }
+.sh .card h2 small { font-weight: 500; color: #5f7772; font-size: .82rem; margin-left: .4rem; }
+.sh #map { height: 34rem; border-radius: .7rem; background: #e8eeec; }
+.sh .legend { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .6rem; font-size: .85rem; color: #46605b; align-items: center; }
+.sh .legend i { display: inline-block; width: 1rem; height: 1rem; border-radius: .2rem; margin-right: .25rem; vertical-align: -.15rem; border: 1px solid #0002; }
+.sh table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.sh th { text-align: left; font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; color: #5f7772; padding: .3rem .35rem; border-bottom: 1.5px solid #d3e0dc; }
+.sh td { padding: .45rem .35rem; border-bottom: 1px solid #e6eeeb; vertical-align: middle; }
+.sh tr.click { cursor: pointer; }
+.sh tr.click:hover td { background: #f3f8f6; }
+.sh .rank { font-weight: 800; color: #9b1c1c; width: 1.8rem; }
+.sh .bar { height: .55rem; border-radius: 999px; background: #e6eeeb; overflow: hidden; min-width: 4rem; }
+.sh .bar span { display: block; height: 100%; background: #c2410c; }
+.sh .num { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.sh .tr-rising { color: #b42318; font-weight: 800; }
+.sh .tr-falling { color: #1b7a3a; font-weight: 800; }
+.sh .tr-steady { color: #6b7b78; }
+.sh .med { font-weight: 650; }
+.sh .sub { color: #5f7772; font-size: .82rem; }
+.sh .chart { display: flex; align-items: flex-end; gap: 3px; height: 7rem; padding-top: .5rem; }
+.sh .chart div { flex: 1; background: #c2410c; border-radius: 3px 3px 0 0; min-height: 2px; position: relative; }
+.sh .chart div.ok { background: #d3e0dc; }
+.sh .axis { display: flex; justify-content: space-between; font-size: .75rem; color: #6b7b78; margin-top: .25rem; }
+.sh .alert { border-left: 5px solid #b42318; background: #fff5f4; border-radius: .5rem; padding: .55rem .7rem; margin-bottom: .5rem; cursor: pointer; }
+.sh .stack { display: grid; gap: 1rem; }
+.sh .how { font-size: .88rem; color: #46605b; line-height: 1.55; }
+.sh .how code { background: #eef3f1; border-radius: .3rem; padding: 0 .3rem; }
+.sh .login { max-width: 26rem; margin: 3rem auto; }
+.sh .login input { width: 100%; min-height: 2.75rem; font: inherit; padding: .5rem; border: 1.5px solid #819b93; border-radius: .5rem; margin: .5rem 0 .75rem; }
+.sh .err { color: #9b1c1c; font-weight: 600; }
+.sh .back { background: none; border: 0; font: inherit; font-weight: 700; color: #134e4a; cursor: pointer; padding: 0; margin-bottom: .4rem; }
+.sh .dlist { max-height: 22rem; overflow-y: auto; }
+.sh .dlist thead th { position: sticky; top: 0; background: #fff; }
+.sh tr.sel td { background: #e3f1ee; }
+.sh .dot { display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; margin-right: .4rem; border: 1px solid #0003; }
+.sh .empty { color: #5f7772; padding: 1rem 0; }
+.sh .leaflet-tooltip.dt { font: 600 13px system-ui, sans-serif; }
+@media (max-width: 900px) { .sh .grid { grid-template-columns: 1fr; } .sh #map { height: 24rem; } }
+@media (max-width: 600px) { .sh .pcol { display: none; } .sh td, .sh th { padding: .4rem .25rem; } }
