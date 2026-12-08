@@ -197,7 +197,7 @@ export default function ShortageDashboard() {
                   <thead><tr><th>#</th><th>{t("district")}</th><th>{t("worst")}</th><th className="num">{t("rate")}</th><th className="num pcol">{t("allNot")}</th></tr></thead>
                   <tbody>
                     {districts.map((c, i) => (
-                      <tr key={c.district} className={`click${c.district === district ? " sel" : ""}`} onClick={() => setDistrict(c.district === district ? null : c.district)}>
+                      <tr key={c.district} className={`click${c.district === district ? " sel" : ""}`} onClick={() => { setDistrict(c.district === district ? null : c.district); if (window.innerWidth < 900) document.getElementById("map")?.scrollIntoView({ behavior: "smooth", block: "center" }); }}>
                         <td className="rank">{i + 1}</td>
                         <td><span className="dot" style={{ background: colorFor(c.worst_rate) }} /><b>{c.district}</b>{c.rising > 0 && <span className="tr-rising"> ↑{c.rising}</span>}</td>
                         <td>{c.worst_medicine ?? "-"}</td>
