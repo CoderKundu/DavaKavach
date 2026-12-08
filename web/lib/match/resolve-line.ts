@@ -169,6 +169,7 @@ export async function decideInputLine(params: {
           line_no: line.line_no,
           status: "confirm_by_symptom",
           read_as: null,
+          input_text: queryText,
           medicine: null,
           flags: { locked: false, lock_reasons: [], rx_schedule: null, banned_fdc: false },
           switch_allowed: false,
@@ -246,11 +247,22 @@ export async function decideInputLine(params: {
   }
 
   // 2) Exact or prefix brand lookup in brands
+  // Also match unit-attached suffixes seen across Neon `brands` (mg, mcg, gm, g, ml, iu, miu)
   const exactPrefixRows = (await sql`
     SELECT id, name, name_norm, manufacturer, mrp, pack_size, mrp_per_unit, salt_key, banned_fdc
     FROM brands
     WHERE salt_key IS NOT NULL
-      AND (name_norm = ${qNorm} OR name_norm LIKE ${qNorm + " %"})
+      AND (
+        name_norm = ${qNorm}
+        OR name_norm LIKE ${qNorm + " %"}
+        OR name_norm LIKE ${qNorm + "mg%"}
+        OR name_norm LIKE ${qNorm + "mcg%"}
+        OR name_norm LIKE ${qNorm + "gm%"}
+        OR name_norm LIKE ${qNorm + "g %"}
+        OR name_norm LIKE ${qNorm + "ml%"}
+        OR name_norm LIKE ${qNorm + "iu%"}
+        OR name_norm LIKE ${qNorm + "miu%"}
+      )
     ORDER BY length(name_norm) ASC
     LIMIT 20
   `) as BrandHitRow[];
@@ -284,6 +296,7 @@ export async function decideInputLine(params: {
             line_no: line.line_no,
             status: "confirm_by_symptom",
             read_as: null, // NEVER reveal candidate name before symptom pick!
+            input_text: queryText,
             medicine: null,
             flags: { locked: false, lock_reasons: [], rx_schedule: null, banned_fdc: false },
             switch_allowed: false,
@@ -441,6 +454,7 @@ export async function decideInputLine(params: {
         line_no: line.line_no,
         status: "confirm_by_symptom",
         read_as: null, // NEVER reveal candidate name before symptom pick!
+        input_text: queryText,
         medicine: null,
         flags: { locked: false, lock_reasons: [], rx_schedule: null, banned_fdc: false },
         switch_allowed: false,

@@ -161,6 +161,33 @@ const FILLER_WORDS = new Set([
   "gel", "malham", "inhaler", "sachet", "powder",
 ]);
 
+/**
+ * Common Hindi/Hinglish/English symptom & body-part words.
+ * If a segment consists ONLY of these words (plus fillers), it is a symptom
+ * description — NEVER a medicine name. We never prescribe medicines for symptoms.
+ */
+const SYMPTOM_WORDS = new Set([
+  // Hindi / Hinglish symptoms & body parts (after Devanagari transliteration)
+  "sar", "sir", "sira", "matha", "dard", "darda", "bukhar", "bukhaar", "tap",
+  "khansi", "khasi", "khaansi", "jukam", "zukam", "sardi", "jukaam", "zukaam",
+  "pet", "pait", "gala", "gale", "kamar", "ghutne", "pair", "hath", "aankh",
+  "kaan", "dant", "daant", "seene", "chhati", "badan", "jism", "sharir",
+  "jalan", "gas", "gais", "acidity", "khatti", "dakar", "kabz", "kabj",
+  "ulti", "ultee", "matli", "dast", "loose", "motion", "chakkar", "ghabrahat",
+  "kamzori", "thakan", "khujli", "sujan", "ghav", "chot", "neend", "nind",
+  "tanav", "saans", "sans", "dama", "allergy", "elarji",
+  "ho", "raha", "rahi", "rahe", "lag", "bahut", "tez", "halka", "halki",
+  "zyada", "jyada", "nahi", "aa", "aata", "aati",
+  // English symptoms
+  "fever", "headache", "cold", "cough", "pain", "ache", "aching", "body",
+  "stomach", "throat", "sore", "vomit", "vomiting", "nausea", "diarrhea",
+  "diarrhoea", "dizzy", "dizziness", "weakness", "fatigue", "itch", "itching",
+  "rash", "swelling", "burn", "burning", "heartburn", "constipation",
+  "migraine", "flu", "viral", "chills", "shivering", "breathless", "asthma",
+  "insomnia", "stress", "anxiety", "feeling", "sick", "unwell", "ill", "bad",
+  "high", "low", "severe", "mild", "having", "suffering", "from", "with",
+]);
+
 function detectForm(segment: string): string {
   for (const [re, form] of FORM_PATTERNS) {
     if (re.test(segment)) return form;
@@ -195,6 +222,7 @@ export function parseBilingualTextToLines(rawText: string): {
   language_detected: "hi" | "en" | "hinglish" | "other";
   normalized_text: string;
   lines: RawSpokenLine[];
+  symptom_only: boolean;
 } {
   const language_detected = detectTextLanguage(rawText);
   // First normalize Devanagari delimiters before transliterating
@@ -213,6 +241,7 @@ export function parseBilingualTextToLines(rawText: string): {
     .filter((s) => s.length > 0);
 
   const lines: RawSpokenLine[] = [];
+  let sawSymptomSegment = false;
 
   for (const seg of rawSegments) {
     if (lines.length >= 5) break;
@@ -234,6 +263,15 @@ export function parseBilingualTextToLines(rawText: string): {
       // Keep single-letter suffixes like "D" when attached to a brand ("Pan D"), drop stray filler letters
       if (low.length === 1 && !/^[a-z0-9]$/.test(low)) continue;
       kept.push(tok);
+    }
+
+    if (kept.length === 0) continue;
+
+    // If every remaining token in this segment is a symptom/body-part word (and no mg/mcg strength),
+    // treat it as a symptom description, NOT a medicine name.
+    if (!strength && kept.every((t) => SYMPTOM_WORDS.has(t.toLowerCase()))) {
+      sawSymptomSegment = true;
+      continue;
     }
 
     const cleanedName = kept.join(" ").trim();
@@ -261,5 +299,6 @@ export function parseBilingualTextToLines(rawText: string): {
     language_detected,
     normalized_text: latin,
     lines,
+    symptom_only: lines.length === 0 && sawSymptomSegment,
   };
 }

@@ -1,12 +1,14 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { LineResult, SchemeCard } from "@/lib/levels";
+import { savePlanSession } from "@/lib/plan-session";
 import type { ESanjeevaniCard } from "@/lib/rules";
 import LineDecisionCard from "./LineDecisionCard";
-import NearbyPlacesPanel from "./NearbyPlacesPanel";
+import RequestProgressChecklist from "./RequestProgressChecklist";
+import { useLang } from "@/lib/useLang";
 
-type Lang = "hi" | "en";
 type InputMode = "server" | "browser";
 
 interface QuotaStatus {
@@ -39,6 +41,7 @@ interface VoiceSessionResult {
   transcript: string;
   language_detected: string;
   needs_repeat: boolean;
+  symptom_only?: boolean;
   lines: LineResult[];
   schemes: SchemeCard[];
   esanjeevani: ESanjeevaniCard;
@@ -102,11 +105,14 @@ function dedupeSchemes(all: SchemeCard[]): SchemeCard[] {
 }
 
 export default function VoiceIngestionCard() {
-  const [lang, setLang] = useState<Lang>("hi");
+  const router = useRouter();
+  const [lang, setLang] = useLang("hi");
   const [mode, setMode] = useState<InputMode>("server");
   const [status, setStatus] = useState<QuotaStatus | null>(null);
   const [recording, setRecording] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [progressKind, setProgressKind] = useState<"voice" | "text">("text");
+  const [progressStage, setProgressStage] = useState<0 | 1 | 2 | 3>(0);
   const [elapsedMs, setElapsedMs] = useState(0);
   const [session, setSession] = useState<VoiceSessionResult | null>(null);
   const [typedQuery, setTypedQuery] = useState("");
@@ -180,7 +186,10 @@ export default function VoiceIngestionCard() {
       overrideModel?: string
     ) => {
       setBusy(true);
+      setProgressKind("text");
+      setProgressStage(1);
       setErrorMsg(null);
+      const t2 = window.setTimeout(() => setProgressStage(2), 350);
       try {
         const res = await fetch("/api/text/ingest", {
           method: "POST",
@@ -191,6 +200,7 @@ export default function VoiceIngestionCard() {
             device_id: getDeviceId(),
           }),
         });
+        setProgressStage(3);
         const payload = (await res.json()) as VoiceSessionResult &
           ApiErrorPayload;
         if (!res.ok) {
@@ -215,7 +225,9 @@ export default function VoiceIngestionCard() {
             : "Could not look up medicine. Please try again."
         );
       } finally {
+        window.clearTimeout(t2);
         setBusy(false);
+        setProgressStage(0);
       }
     },
     [lang]
@@ -224,7 +236,10 @@ export default function VoiceIngestionCard() {
   const uploadAudio = useCallback(
     async (blob: Blob, durationMs: number) => {
       setBusy(true);
+      setProgressKind("voice");
+      setProgressStage(1);
       setErrorMsg(null);
+      const t2 = window.setTimeout(() => setProgressStage(2), 450);
       try {
         const fd = new FormData();
         const ext = blob.type.includes("mp4") ? "m4a" : "webm";
@@ -238,6 +253,7 @@ export default function VoiceIngestionCard() {
           body: fd,
         });
 
+        setProgressStage(3);
         const payload = (await res.json()) as VoiceSessionResult &
           ApiErrorPayload;
 
@@ -262,7 +278,9 @@ export default function VoiceIngestionCard() {
             : "Network error. Please check your connection and try again."
         );
       } finally {
+        window.clearTimeout(t2);
         setBusy(false);
+        setProgressStage(0);
       }
     },
     [lang, refreshStatus]
@@ -716,6 +734,86 @@ export default function VoiceIngestionCard() {
         )}
       </div>
 
+      {/* Live Step-by-Step Progress Checklist while processing voice or text */}
+      {busy && progressStage > 0 && (
+        <RequestProgressChecklist
+          title={
+            progressKind === "voice"
+              ? lang === "hi"
+                ? "आपकी आवाज़ समझकर दवाएँ खोजी जा रही हैं"
+                : "Processing your voice request"
+              : lang === "hi"
+                ? "आपकी दवाओं की जाँच हो रही है"
+                : "Checking your medicines"
+          }
+          steps={
+            progressKind === "voice"
+              ? [
+                  {
+                    id: "audio",
+                    label:
+                      lang === "hi"
+                        ? "आवाज़ सुरक्षित रूप से प्राप्त हुई"
+                        : "Voice audio captured (24 kbps)",
+                    status: progressStage > 1 ? "done" : "in_progress",
+                  },
+                  {
+                    id: "stt",
+                    label:
+                      lang === "hi"
+                        ? "हिंदी/अंग्रेज़ी बोली से दवाओं के नाम निकालना"
+                        : "Transcribing speech & extracting medicine names",
+                    status:
+                      progressStage > 2
+                        ? "done"
+                        : progressStage === 2
+                          ? "in_progress"
+                          : "pending",
+                  },
+                  {
+                    id: "match",
+                    label:
+                      lang === "hi"
+                        ? "मुफ़्त सरकारी दवा, जन औषधि, सुरक्षा लॉक और 2 प्लान बनाना"
+                        : "Checking L1 Govt Free, L2 Jan Aushadhi, safety locks & 2 plans",
+                    status: progressStage >= 3 ? "in_progress" : "pending",
+                  },
+                ]
+              : [
+                  {
+                    id: "norm",
+                    label:
+                      lang === "hi"
+                        ? "हिंदी/अंग्रेज़ी दवा के नाम समझना"
+                        : "Normalizing Hindi/Hinglish/English medicine names",
+                    status: progressStage > 1 ? "done" : "in_progress",
+                  },
+                  {
+                    id: "match",
+                    label:
+                      lang === "hi"
+                        ? "सरकारी मुफ़्त सूची (L1), जन औषधि (L2) और सुरक्षा लॉक जाँचना"
+                        : "Checking UP Govt Free (L1), Jan Aushadhi (L2) & safety locks",
+                    status:
+                      progressStage > 2
+                        ? "done"
+                        : progressStage === 2
+                          ? "in_progress"
+                          : "pending",
+                  },
+                  {
+                    id: "plans",
+                    label:
+                      lang === "hi"
+                        ? "सबसे सस्ता और पक्का प्लान तैयार करना"
+                        : "Building Cheapest & Confirmed Pickup plans",
+                    status: progressStage >= 3 ? "in_progress" : "pending",
+                  },
+                ]
+          }
+        />
+      )}
+
       {/* Transcript + Live Resolved Medicine Cards */}
       {session && (
         <div className="space-y-3">
@@ -748,12 +846,27 @@ export default function VoiceIngestionCard() {
             </div>
           </div>
 
-          {/* Empty / silence guidance */}
+          {/* Empty / symptom-only guidance */}
           {session.lines.length === 0 && (
-            <div className="rounded-2xl bg-amber-50 border border-amber-200 p-4 text-xs text-amber-900">
-              {lang === "hi"
-                ? "कोई दवा का नाम नहीं सुनाई दिया। कृपया दोबारा बोलें या ऊपर बॉक्स में नाम लिखें।"
-                : "No medicine name detected. Please speak again or type the name above."}
+            <div className="rounded-2xl bg-amber-50 border border-amber-200 p-4 text-xs text-amber-950 space-y-1">
+              <div className="font-bold">
+                {session.symptom_only
+                  ? lang === "hi"
+                    ? "🩺 हम लक्षणों के आधार पर दवा का सुझाव नहीं देते"
+                    : "🩺 We do not prescribe medicines for symptoms"
+                  : lang === "hi"
+                    ? "कोई दवा का नाम नहीं मिला"
+                    : "No medicine name detected"}
+              </div>
+              <p>
+                {session.symptom_only
+                  ? lang === "hi"
+                    ? "कृपया डॉक्टर की पर्ची या दवा का नाम लिखें, या नीचे ई-संजीवनी पर मुफ़्त सरकारी डॉक्टर से सलाह लें।"
+                    : "Please enter a prescribed medicine name above, or consult a free government doctor on e-Sanjeevani below."
+                  : lang === "hi"
+                    ? "कोई दवा का नाम नहीं सुनाई दिया। कृपया दोबारा बोलें या ऊपर बॉक्स में नाम लिखें।"
+                    : "No medicine name detected. Please speak again or type the name above."}
+              </p>
             </div>
           )}
 
@@ -770,31 +883,68 @@ export default function VoiceIngestionCard() {
             />
           ))}
 
-          {/* Scheme Cards */}
-          {session.schemes.length > 0 && (
-            <div className="rounded-2xl bg-white border border-slate-200 p-4 space-y-2">
-              <h2 className="text-xs font-bold uppercase tracking-wide text-slate-600">
-                📋 {lang === "hi" ? "सरकारी योजनाएँ" : "Government Schemes"}
-              </h2>
-              {session.schemes.map((sc) => (
-                <div
-                  key={sc.scheme}
-                  className="rounded-xl bg-slate-50 border border-slate-200/80 p-2.5 text-xs space-y-0.5"
-                >
-                  <div className="font-bold text-teal-900">{sc.scheme}</div>
-                  <p className="text-slate-800">
-                    {lang === "hi" ? sc.message_hi : sc.message_en}
-                  </p>
-                  <p className="text-[11px] text-slate-500">
-                    {lang === "hi" ? sc.carry_hi : sc.carry_en}
-                  </p>
-                </div>
-              ))}
-            </div>
-          )}
+          {/* Gate: Require all pending medicine choices before proceeding to /plan */}
+          {session.lines.length > 0 &&
+            (() => {
+              const pendingCount = session.lines.filter(
+                (l) =>
+                  l.status === "confirm_by_symptom" || l.status === "ambiguous"
+              ).length;
+              const matchedCount = session.lines.filter(
+                (l) => l.status === "matched"
+              ).length;
 
-          {/* Nearby Jan Aushadhi Kendras & Free Govt Hospitals (PostGIS + Google Maps) */}
-          <NearbyPlacesPanel lines={session.lines} lang={lang} />
+              if (pendingCount > 0) {
+                return (
+                  <div className="rounded-2xl bg-amber-50 border-2 border-amber-300 p-4 text-xs text-amber-950 space-y-1">
+                    <div className="font-bold">
+                      ⏳{" "}
+                      {lang === "hi"
+                        ? `${pendingCount} दवा की पुष्टि अभी बाकी है`
+                        : `${pendingCount} medicine${pendingCount > 1 ? "s" : ""} still need confirmation`}
+                    </div>
+                    <p className="text-amber-900">
+                      {lang === "hi"
+                        ? "ऊपर सभी दवाओं के सही विकल्प चुनें — उसके बाद आपका बचत प्लान और टोकन पेज खुलेगा।"
+                        : "Select the options for every medicine above to unlock your Savings Plan and Hold Token page."}
+                    </p>
+                  </div>
+                );
+              }
+
+              if (matchedCount > 0) {
+                return (
+                  <div className="rounded-2xl bg-teal-50 border-2 border-teal-700 p-4 space-y-2.5">
+                    <div className="text-xs font-bold text-teal-950">
+                      ✅{" "}
+                      {lang === "hi"
+                        ? `सभी ${session.lines.length} दवाओं की पुष्टि हो गई!`
+                        : `All ${session.lines.length} medicine${session.lines.length > 1 ? "s" : ""} confirmed!`}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        savePlanSession({
+                          read_id: session.read_id,
+                          source: "voice",
+                          lines: session.lines,
+                          schemes: session.schemes,
+                          esanjeevani: session.esanjeevani,
+                          savedAt: Date.now(),
+                        });
+                        router.push("/plan");
+                      }}
+                      className="w-full rounded-xl bg-teal-700 hover:bg-teal-800 text-white py-3.5 px-4 text-sm font-extrabold shadow-sm active:scale-[0.99]"
+                    >
+                      {lang === "hi"
+                        ? "आगे बढ़ें — बचत प्लान और टोकन भेजें →"
+                        : "Continue — View Savings Plan & Send Hold Token →"}
+                    </button>
+                  </div>
+                );
+              }
+              return null;
+            })()}
 
           {/* e-Sanjeevani Free Tele-Consult Card (shown for locked/banned/unsure/not_found) */}
           {session.esanjeevani.show && (

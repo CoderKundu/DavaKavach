@@ -88,6 +88,7 @@ export interface LineResult {
     | "unsure"
     | "not_found";
   read_as: string | null;
+  input_text?: string | null;
   medicine: {
     salt_key: string;
     display_en: string;

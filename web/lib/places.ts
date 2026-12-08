@@ -248,6 +248,27 @@ async function queryGovtFacilities(params: {
   limit: number;
 }): Promise<RawGovtRow[]> {
   const sql = getSql();
+  // Prioritize real hospitals (DH / CHC / PHC) over village Sub-Centres (SHC),
+  // because NHM SHC coordinates are often village-level approximate pins and
+  // SHCs carry far fewer EDL medicines than PHCs/CHCs/DHs.
+  const majorLevels = params.levels.filter((lv) => lv !== "SHC");
+
+  if (majorLevels.length > 0) {
+    const majorRows = (await sql`
+      SELECT p.id::text AS id, p.name, p.facility_level, p.address, p.district, p.pincode,
+             pd.directions_url,
+             ST_Distance(p.location, ST_SetSRID(ST_MakePoint(${params.lon}, ${params.lat}), 4326)::geography) AS dist_m
+      FROM places p
+      JOIN place_directions pd ON pd.id = p.id
+      WHERE p.type = 'govt'
+        AND p.facility_level = ANY(${majorLevels}::text[])
+        AND ST_DWithin(p.location, ST_SetSRID(ST_MakePoint(${params.lon}, ${params.lat}), 4326)::geography, ${params.radiusM})
+      ORDER BY p.location <-> ST_SetSRID(ST_MakePoint(${params.lon}, ${params.lat}), 4326)::geography
+      LIMIT ${params.limit}
+    `) as RawGovtRow[];
+    if (majorRows.length > 0) return majorRows;
+  }
+
   if (params.levels.length > 0) {
     return (await sql`
       SELECT p.id::text AS id, p.name, p.facility_level, p.address, p.district, p.pincode,

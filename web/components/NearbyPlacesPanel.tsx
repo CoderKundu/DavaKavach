@@ -62,28 +62,43 @@ export default function NearbyPlacesPanel({
     [lines]
   );
 
-  const holdableLines = useMemo(
+  const holdableLines = useMemo(() => {
+    const seen = new Set<string>();
+    const out: LineResult[] = [];
+    for (const l of eligibleLines) {
+      if (
+        l.levels?.L2_jan_aushadhi &&
+        l.levels.L2_jan_aushadhi.hold_allowed &&
+        l.medicine
+      ) {
+        const sk = l.medicine.salt_key;
+        if (!seen.has(sk)) {
+          seen.add(sk);
+          out.push(l);
+        }
+      }
+    }
+    return out;
+  }, [eligibleLines]);
+
+  const saltSignature = useMemo(
     () =>
-      eligibleLines.filter(
-        (l) =>
-          l.levels?.L2_jan_aushadhi &&
-          l.levels.L2_jan_aushadhi.hold_allowed &&
-          l.medicine
-      ),
+      eligibleLines
+        .map((l) => l.medicine!.salt_key)
+        .sort()
+        .join("|"),
     [eligibleLines]
   );
 
-  // Default-check all holdable L2 medicines when lines change
+  // Reset stale nearby results & rebuild selectedSalts when medicine list changes
   useEffect(() => {
-    setSelectedSalts((prev) => {
-      const next = { ...prev };
-      for (const l of holdableLines) {
-        const sk = l.medicine!.salt_key;
-        if (next[sk] === undefined) next[sk] = true;
-      }
-      return next;
-    });
-  }, [holdableLines]);
+    setNearby(null);
+    const next: Record<string, boolean> = {};
+    for (const l of holdableLines) {
+      next[l.medicine!.salt_key] = true;
+    }
+    setSelectedSalts(next);
+  }, [saltSignature, holdableLines]);
 
   // Restore any active hold request after page reload
   useEffect(() => {
@@ -351,7 +366,10 @@ export default function NearbyPlacesPanel({
   };
 
   return (
-    <div className="rounded-2xl bg-emerald-50/60 border border-emerald-200 p-4 space-y-3">
+    <div
+      id="nearby-stores-section"
+      className="rounded-2xl bg-emerald-50/60 border border-emerald-200 p-4 space-y-3 scroll-mt-16"
+    >
       <div>
         <h3 className="text-sm font-bold text-emerald-950">
           📍{" "}
@@ -722,8 +740,8 @@ export default function NearbyPlacesPanel({
             >
               🏪{" "}
               {lang === "hi"
-                ? `जन औषधि (${nearby.ja_kendra.length})`
-                : `Jan Aushadhi (${nearby.ja_kendra.length})`}
+                ? `जन औषधि (${Math.min(nearby.ja_kendra.length, 4)})`
+                : `Jan Aushadhi (${Math.min(nearby.ja_kendra.length, 4)})`}
             </button>
             <button
               type="button"
@@ -736,8 +754,8 @@ export default function NearbyPlacesPanel({
             >
               🏥{" "}
               {lang === "hi"
-                ? `सरकारी अस्पताल (${nearby.govt.length})`
-                : `Govt Free (${nearby.govt.length})`}
+                ? `सरकारी अस्पताल (${Math.min(nearby.govt.length, 4)})`
+                : `Govt Free (${Math.min(nearby.govt.length, 4)})`}
             </button>
           </div>
 

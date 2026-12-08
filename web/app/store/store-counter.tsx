@@ -141,7 +141,14 @@ export default function StoreCounter({ operatorToken }: { operatorToken?: string
   useEffect(() => {
     if (!shift || !hasPending || muted) return;
     function ring() {
-      if (audio.current) playStoreAlert(audio.current);
+      if (!audio.current) return;
+      if (audio.current.state === "suspended") {
+        void audio.current.resume().then(() => {
+          if (audio.current) playStoreAlert(audio.current);
+        });
+      } else {
+        playStoreAlert(audio.current);
+      }
     }
     ring();
     const timer = window.setInterval(ring, 3000);

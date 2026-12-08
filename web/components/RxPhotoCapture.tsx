@@ -1,19 +1,23 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { LineResult, SchemeCard } from "@/lib/levels";
+import { savePlanSession } from "@/lib/plan-session";
 import LineDecisionCard from "./LineDecisionCard";
-import NearbyPlacesPanel from "./NearbyPlacesPanel";
 import RequestProgressChecklist from "./RequestProgressChecklist";
-
-type Lang = "hi" | "en";
+import { useLang } from "@/lib/useLang";
 
 interface ESanjeevaniBlock {
   show: boolean;
-  reason_hi: string;
-  reason_en: string;
-  copy_text_hi: string;
-  copy_text_en: string;
+  title_hi?: string;
+  title_en?: string;
+  summary_hi?: string;
+  summary_en?: string;
+  reason_hi?: string;
+  reason_en?: string;
+  copy_text_hi?: string;
+  copy_text_en?: string;
   url: string;
 }
 
@@ -208,7 +212,8 @@ async function renderProtectedHighResBlob(
 }
 
 export default function RxPhotoCapture() {
-  const [lang, setLang] = useState<Lang>("hi");
+  const router = useRouter();
+  const [lang, setLang] = useLang("hi");
   const [file, setFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [curtainPct, setCurtainPct] = useState<number>(18);
@@ -826,36 +831,90 @@ export default function RxPhotoCapture() {
                 />
               ))}
 
-              {/* Nearby Jan Aushadhi Kendras & Free Govt Hospitals (PostGIS + Google Maps) */}
-              <NearbyPlacesPanel lines={result.lines} lang={lang} />
+              {/* Gate: Require all pending medicine choices before proceeding to /plan */}
+              {result.lines.length > 0 &&
+                (() => {
+                  const pendingCount = result.lines.filter(
+                    (l) =>
+                      l.status === "confirm_by_symptom" ||
+                      l.status === "ambiguous"
+                  ).length;
+                  const matchedCount = result.lines.filter(
+                    (l) => l.status === "matched"
+                  ).length;
 
-              {/* Schemes */}
-              {result.schemes.length > 0 && (
-                <div className="rounded-2xl bg-indigo-50/70 border border-indigo-200 p-3 space-y-2">
-                  <div className="text-xs font-bold text-indigo-950">
-                    🏛️{" "}
-                    {lang === "hi"
-                      ? "सरकारी सहायता योजनाएँ"
-                      : "Government Assistance Schemes"}
-                  </div>
-                  {result.schemes.map((s) => (
-                    <div
-                      key={s.scheme}
-                      className="rounded-xl bg-white border border-indigo-100 p-2.5 text-xs space-y-1"
-                    >
-                      <div className="font-bold text-slate-900 uppercase">
-                        {s.scheme}
+                  if (pendingCount > 0) {
+                    return (
+                      <div className="rounded-2xl bg-amber-50 border-2 border-amber-300 p-4 text-xs text-amber-950 space-y-1">
+                        <div className="font-bold">
+                          ⏳{" "}
+                          {lang === "hi"
+                            ? `${pendingCount} दवा की पुष्टि अभी बाकी है`
+                            : `${pendingCount} medicine${pendingCount > 1 ? "s" : ""} still need confirmation`}
+                        </div>
+                        <p className="text-amber-900">
+                          {lang === "hi"
+                            ? "ऊपर सभी दवाओं के सही विकल्प चुनें — उसके बाद आपका बचत प्लान और टोकन पेज खुलेगा।"
+                            : "Select the options for every medicine above to unlock your Savings Plan and Hold Token page."}
+                        </p>
                       </div>
-                      <p className="text-slate-700">
-                        {lang === "hi" ? s.message_hi : s.message_en}
-                      </p>
-                      <div className="text-[11px] font-medium text-indigo-800">
-                        🪪 {lang === "hi" ? s.carry_hi : s.carry_en}
+                    );
+                  }
+
+                  if (matchedCount > 0) {
+                    return (
+                      <div className="rounded-2xl bg-teal-50 border-2 border-teal-700 p-4 space-y-2.5">
+                        <div className="text-xs font-bold text-teal-950">
+                          ✅{" "}
+                          {lang === "hi"
+                            ? `सभी ${result.lines.length} दवाओं की पुष्टि हो गई!`
+                            : `All ${result.lines.length} medicine${result.lines.length > 1 ? "s" : ""} confirmed!`}
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            savePlanSession({
+                              read_id: result.read_id,
+                              source: "scan",
+                              lines: result.lines,
+                              schemes: result.schemes,
+                              esanjeevani: result.esanjeevani.show
+                                ? {
+                                    show: true,
+                                    title_en:
+                                      result.esanjeevani.title_en ||
+                                      "Free Govt Doctor Consult (e-Sanjeevani)",
+                                    title_hi:
+                                      result.esanjeevani.title_hi ||
+                                      "निःशुल्क सरकारी डॉक्टर सलाह (e-Sanjeevani)",
+                                    summary_en:
+                                      result.esanjeevani.summary_en ||
+                                      result.esanjeevani.copy_text_en ||
+                                      result.esanjeevani.reason_en ||
+                                      "",
+                                    summary_hi:
+                                      result.esanjeevani.summary_hi ||
+                                      result.esanjeevani.copy_text_hi ||
+                                      result.esanjeevani.reason_hi ||
+                                      "",
+                                    url: result.esanjeevani.url,
+                                  }
+                                : null,
+                              savedAt: Date.now(),
+                            });
+                            router.push("/plan");
+                          }}
+                          className="w-full rounded-xl bg-teal-700 hover:bg-teal-800 text-white py-3.5 px-4 text-sm font-extrabold shadow-sm active:scale-[0.99]"
+                        >
+                          {lang === "hi"
+                            ? "आगे बढ़ें — बचत प्लान और टोकन भेजें →"
+                            : "Continue — View Savings Plan & Send Hold Token →"}
+                        </button>
                       </div>
-                    </div>
-                  ))}
-                </div>
-              )}
+                    );
+                  }
+                  return null;
+                })()}
 
               {/* e-Sanjeevani handoff */}
               {result.esanjeevani.show && (
@@ -868,17 +927,17 @@ export default function RxPhotoCapture() {
                   </div>
                   <p className="text-xs text-amber-900">
                     {lang === "hi"
-                      ? result.esanjeevani.reason_hi
-                      : result.esanjeevani.reason_en}
+                      ? result.esanjeevani.summary_hi || result.esanjeevani.reason_hi
+                      : result.esanjeevani.summary_en || result.esanjeevani.reason_en}
                   </p>
                   <div className="flex flex-wrap gap-2">
                     <button
                       type="button"
                       onClick={() =>
                         handleCopyESanjeevani(
-                          lang === "hi"
-                            ? result.esanjeevani.copy_text_hi
-                            : result.esanjeevani.copy_text_en
+                          (lang === "hi"
+                            ? result.esanjeevani.summary_hi || result.esanjeevani.copy_text_hi
+                            : result.esanjeevani.summary_en || result.esanjeevani.copy_text_en) || ""
                         )
                       }
                       className="rounded-xl bg-white border border-amber-300 px-3 py-1.5 text-xs font-semibold text-amber-950"
