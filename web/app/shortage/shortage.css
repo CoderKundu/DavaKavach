@@ -52,6 +52,10 @@
 .sh .login input { width: 100%; min-height: 2.75rem; font: inherit; padding: .5rem; border: 1.5px solid #819b93; border-radius: .5rem; margin: .5rem 0 .75rem; }
 .sh .err { color: #9b1c1c; font-weight: 600; }
 .sh .back { background: none; border: 0; font: inherit; font-weight: 700; color: #134e4a; cursor: pointer; padding: 0; margin-bottom: .4rem; }
+.sh .dlist { max-height: 22rem; overflow-y: auto; }
+.sh .dlist thead th { position: sticky; top: 0; background: #fff; }
+.sh tr.sel td { background: #e3f1ee; }
+.sh .dot { display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; margin-right: .4rem; border: 1px solid #0003; }
 .sh .empty { color: #5f7772; padding: 1rem 0; }
 .sh .leaflet-tooltip.dt { font: 600 13px system-ui, sans-serif; }
 @media (max-width: 900px) { .sh .grid { grid-template-columns: 1fr; } .sh #map { height: 24rem; } }

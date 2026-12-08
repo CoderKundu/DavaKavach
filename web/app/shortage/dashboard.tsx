@@ -41,7 +41,12 @@ const T = {
   essential: { hi: "मुफ़्त सूची", en: "Free list" },
   highRisk: { hi: "बदल नहीं सकते", en: "Can't switch" },
   kendras: { hi: "सबसे ज़्यादा कमी वाले Kendra", en: "Kendras reporting most shortages" },
-  back: { hi: "← पूरा उत्तर प्रदेश", en: "← All of Uttar Pradesh" },
+  back: { hi: "← ज़ूम आउट: पूरा उत्तर प्रदेश", en: "← Zoom out: all of Uttar Pradesh" },
+  distRank: { hi: "ज़िले, सबसे ज़्यादा कमी पहले", en: "Districts, most shortage first" },
+  distRankSub: { hi: "ज़िले पर क्लिक करें, नक्शा वहाँ ज़ूम होगा", en: "click a district to zoom the map in" },
+  worst: { hi: "सबसे ज़्यादा कमी वाली दवा", en: "Worst medicine" },
+  allNot: { hi: "कुल नहीं मिली", en: "All not in stock" },
+  of: { hi: "में से", en: "of" },
   none: { hi: "इस अवधि में कोई कमी दर्ज नहीं", en: "No shortages recorded in this period" },
   how: { hi: "रैंकिंग कैसे बनती है", en: "How the ranking works" },
   login: { hi: "अधिकारी लॉग इन", en: "Officer sign in" },
@@ -114,6 +119,8 @@ export default function ShortageDashboard() {
   const totals = detail?.totals ?? summary?.totals;
   const rows = detail ? detail.medicines : summary?.top ?? [];
   const daily = detail?.daily ?? summary?.daily ?? [];
+  const districts = summary?.districts ?? [];
+  const distPos = district ? districts.findIndex((c) => c.district === district) + 1 : 0;
 
   function speak() {
     if (!summary || typeof window === "undefined" || !window.speechSynthesis) return;
@@ -138,6 +145,7 @@ export default function ShortageDashboard() {
       <header className="top">
         <div>
           <h1>{detail ? `${detail.district} · ${days} ${t("days")}` : t("title")}</h1>
+          {detail && distPos > 0 && <p><b>#{distPos}</b> {lang === "hi" ? `(${districts.length} ज़िलों ${t("of")}, सबसे ज़्यादा कमी के अनुसार)` : `of ${districts.length} districts by shortage`}</p>}
           <p>{t("sub")}</p>
         </div>
         <div className="controls">
@@ -169,9 +177,9 @@ export default function ShortageDashboard() {
 
       <div className="grid">
         <section className="card">
-          {detail && <button className="back" onClick={() => setDistrict(null)}>{t("back")}</button>}
+          {district && <button className="back" onClick={() => setDistrict(null)}>{t("back")}</button>}
           <h2>{t("map")}<small>{t("mapSub")}</small></h2>
-          <DistrictMap cells={summary?.districts ?? []} selected={district} onPick={setDistrict} lang={lang} />
+          <DistrictMap cells={districts} selected={district} onPick={setDistrict} lang={lang} />
           <div className="legend">
             {SCALE.map((s) => <span key={s.label}><i style={{ background: s.color }} />{s.label}</span>)}
             <span><i style={{ background: "#eef1f0" }} />{lang === "hi" ? "कम डेटा" : "too little data"}</span>
@@ -182,14 +190,36 @@ export default function ShortageDashboard() {
 
         <div className="stack">
           <section className="card">
+            <h2>{t("distRank")}<small>{t("distRankSub")}</small></h2>
+            {districts.length === 0 ? <p className="empty">{t("none")}</p> : (
+              <div className="dlist">
+                <table>
+                  <thead><tr><th>#</th><th>{t("district")}</th><th>{t("worst")}</th><th className="num">{t("rate")}</th><th className="num pcol">{t("allNot")}</th></tr></thead>
+                  <tbody>
+                    {districts.map((c, i) => (
+                      <tr key={c.district} className={`click${c.district === district ? " sel" : ""}`} onClick={() => setDistrict(c.district === district ? null : c.district)}>
+                        <td className="rank">{i + 1}</td>
+                        <td><span className="dot" style={{ background: colorFor(c.worst_rate) }} /><b>{c.district}</b>{c.rising > 0 && <span className="tr-rising"> ↑{c.rising}</span>}</td>
+                        <td>{c.worst_medicine ?? "-"}</td>
+                        <td className="num"><b>{pct(c.worst_rate)}</b></td>
+                        <td className="num pcol">{c.not_in_stock}/{c.asked}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </section>
+
+          <section className="card">
             <h2>{t("top")}{detail && <small>{detail.district}</small>}</h2>
             {rows.length === 0 ? <p className="empty">{t("none")}</p> : (
               <table>
                 <thead><tr><th>#</th><th>{t("med")}</th>{!detail && <th>{t("district")}</th>}<th className="pcol">{t("priority")}</th><th className="num">{t("rate")}</th><th>{t("trend")}</th></tr></thead>
                 <tbody>
-                  {rows.slice(0, 10).map((r) => (
+                  {rows.slice(0, 10).map((r, i) => (
                     <tr key={`${r.district}|${r.salt_key}`} className="click" onClick={() => setDistrict(r.district)}>
-                      <td className="rank">{r.rank}</td>
+                      <td className="rank">{detail ? i + 1 : r.rank}</td>
                       <td><div className="med">{r.name}</div>
                         <div className="sub">{r.not_in_stock}/{r.asked} · {r.kendras_short} Kendra{r.demand ? ` · ${lang === "hi" ? "माँग" : "demand"} ${r.demand}` : ""}
                           {r.essential && <> <span className="chip tag">{t("essential")}</span></>}
@@ -275,7 +305,7 @@ function DistrictMap({ cells, selected, onPick, lang }: { cells: Cell[]; selecte
       if (cancelled || !box.current || map.current) return;
       const m = L.map(box.current, { zoomSnap: 0.25, attributionControl: true }).setView([27.0, 80.9], 6.25);
       L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 10, minZoom: 5, attribution: "© OpenStreetMap · districts: india-maps-data",
+        maxZoom: 12, minZoom: 5, attribution: "© OpenStreetMap · districts: india-maps-data",
       }).addTo(m);
       map.current = m;
       const geo = await fetch("/geo/up-districts.geojson").then((r) => r.json());
@@ -288,6 +318,7 @@ function DistrictMap({ cells, selected, onPick, lang }: { cells: Cell[]; selecte
       }).addTo(m);
       m.fitBounds(layer.current.getBounds(), { padding: [8, 8] });
       restyle();
+      zoomTo();
     })();
     return () => { cancelled = true; map.current?.remove(); map.current = null; layer.current = null; };
   }, []);
@@ -299,7 +330,7 @@ function DistrictMap({ cells, selected, onPick, lang }: { cells: Cell[]; selecte
       const name = path.feature.properties.district;
       const c = names.get(name);
       path.setStyle({
-        fillColor: colorFor(c?.worst_rate), fillOpacity: c ? 0.82 : 0.45,
+        fillColor: colorFor(c?.worst_rate), fillOpacity: sel && sel !== name ? 0.3 : c ? 0.82 : 0.45,
         color: sel === name ? "#0b1f1c" : "#5f7772", weight: sel === name ? 3 : 0.8,
       });
       const tip = c
@@ -312,7 +343,21 @@ function DistrictMap({ cells, selected, onPick, lang }: { cells: Cell[]; selecte
     });
   }
 
+  function zoomTo() {
+    const m = map.current, g = layer.current;
+    if (!m || !g) return;
+    const sel = state.current.selected;
+    let target: { getBounds: () => import("leaflet").LatLngBounds } | null = null;
+    g.eachLayer((l) => {
+      const f = (l as unknown as { feature: { properties: { district: string } } }).feature;
+      if (sel && f.properties.district === sel) target = l as unknown as typeof target;
+    });
+    if (target) m.flyToBounds((target as { getBounds: () => import("leaflet").LatLngBounds }).getBounds(), { padding: [24, 24], maxZoom: 10, duration: 0.6 });
+    else m.flyToBounds(g.getBounds(), { padding: [8, 8], duration: 0.6 });
+  }
+
   useEffect(() => { restyle(); }, [byName, selected, lang]);
+  useEffect(() => { zoomTo(); }, [selected]);
 
   return <div id="map" ref={box} />;
 }
