@@ -11,6 +11,7 @@ import { dispatchStorePush, pushConfig } from "./store-push";
 const radiiKm = [2, 5, 10];
 const waveSeconds = 60;
 const searchSeconds = waveSeconds * radiiKm.length;
+const nearbyFullOfferWindowSeconds = 3;
 
 const location = z.union([
   z.object({ lat: z.number().min(-90).max(90), lon: z.number().min(-180).max(180) }).strict(),
@@ -74,6 +75,21 @@ async function liveOffers(client: PoolClient, id: string) {
     WHERE t.request_id = $1 AND t.status = 'yes' AND t.availability_expires_at > clock_timestamp()
     ORDER BY t.place_id`, [id]);
   return rows;
+}
+
+function isInitialNearbyWave(search: Search) {
+  return search.wave === 1 && !search.active_recovery_codes.length;
+}
+
+async function nearbyFullOfferDeadline(client: PoolClient, id: string, remaining: number[]) {
+  if (!remaining.length) return null;
+  // Use the first recorded complete offer so later responses cannot extend the window.
+  const { rows: [{ cutoff }] } = await client.query<{ cutoff: Date | null }>(`
+    SELECT min(answered_at) + make_interval(secs => $3) AS cutoff
+    FROM hold_request_targets WHERE request_id = $1 AND status = 'yes'
+      AND availability_expires_at > clock_timestamp() AND offered_codes @> $2::int[]`,
+    [id, remaining, nearbyFullOfferWindowSeconds]);
+  return cutoff;
 }
 
 async function awardPlan(client: PoolClient, search: Search, plan: PickupAssignment[]) {
@@ -160,18 +176,21 @@ async function advanceLocked(client: PoolClient, search: Search) {
   const { remaining: missing, stops } = await remainingItems(client, search);
   const remaining = currentSearchCodes(search, missing);
   const offers = await liveOffers(client, search.id);
-  const nearestWave = search.wave === 1 && !search.active_recovery_codes.length;
-  // The 2 km wave may wait for one store to cover everything. Later waves can
-  // settle as soon as their combined replies cover every outstanding line.
-  const full = nearestWave
-    ? offers.some((offer) => remaining.every((code) => offer.codes.includes(code)))
-    : remaining.every((code) => offers.some((offer) => offer.codes.includes(code)));
+  const nearestWave = isInitialNearbyWave(search);
 
   const { rows: [{ next_deadline }] } = await client.query<{ next_deadline: Date | null }>(
     "SELECT min(offer_expires_at) AS next_deadline FROM hold_request_targets WHERE request_id = $1 AND status = 'pinged'", [search.id]);
-  if (remaining.length && next_deadline && !full) {
-    await client.query("UPDATE prescription_searches SET advance_at = $2 WHERE request_id = $1", [search.id, next_deadline]);
-    return;
+  if (remaining.length && next_deadline) {
+    if (nearestWave) {
+      const cutoff = await nearbyFullOfferDeadline(client, search.id, remaining);
+      const scheduled = await client.query(`UPDATE prescription_searches SET advance_at = least($2::timestamptz, $3::timestamptz)
+        WHERE request_id = $1 AND ($3::timestamptz IS NULL OR $3::timestamptz > clock_timestamp())`,
+        [search.id, next_deadline, cutoff]);
+      if (scheduled.rowCount) return;
+    } else if (!remaining.every((code) => offers.some((offer) => offer.codes.includes(code)))) {
+      await client.query("UPDATE prescription_searches SET advance_at = $2 WHERE request_id = $1", [search.id, next_deadline]);
+      return;
+    }
   }
   const plan = choosePickupPlan(offers, remaining, stops, nearestWave);
   if (plan.length) await awardPlan(client, search, plan);
@@ -307,11 +326,15 @@ export async function submitAvailability(placeId: string, input: z.infer<typeof 
     const medicines = new Map(search.items.map((item) => [item.drug_code, item]));
     const offered = reports.filter((report) => report.on_hand_packs - (used.get(report.drug_code) ?? 0)
       >= medicines.get(report.drug_code)!.qty_packs).map((report) => report.drug_code);
+    const cutoff = isInitialNearbyWave(search)
+      ? await nearbyFullOfferDeadline(client, search.id, currentSearchCodes(search, (await remainingItems(client, search)).remaining))
+      : null;
     const updated = await client.query(`UPDATE hold_request_targets SET status = $4, offered_codes = $5,
        reported_packs = $6, answered_at = clock_timestamp(), availability_expires_at = $7::timestamptz + interval '5 seconds'
        WHERE request_id = $1 AND place_id = $2 AND offer_id = $3 AND offer_expires_at > clock_timestamp()
-         AND $7::timestamptz > clock_timestamp()`, [search.id, placeId, input.offer_id,
-      offered.length ? "yes" : "not_in_stock", offered, JSON.stringify(reports), search.deadline_at]);
+         AND $7::timestamptz > clock_timestamp() AND ($8::timestamptz IS NULL OR $8::timestamptz > clock_timestamp())`,
+      [search.id, placeId, input.offer_id, offered.length ? "yes" : "not_in_stock", offered, JSON.stringify(reports),
+        search.deadline_at, cutoff]);
     if (!updated.rowCount) throw new ApiError(409, "request_closed");
     for (const report of reports) {
       await recordStock(client, placeId, medicines.get(report.drug_code)!.salt_key, report.on_hand_packs > 0);

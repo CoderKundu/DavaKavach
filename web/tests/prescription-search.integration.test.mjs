@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { randomBytes, randomInt, randomUUID } from "node:crypto";
 import test from "node:test";
+import { setTimeout as delay } from "node:timers/promises";
 import { Pool } from "pg";
 import { sealTicket } from "../lib/ticket.ts";
 
@@ -150,14 +151,44 @@ test("expanding prescription search and pickup", async (t) => {
       checked(await call("holds/requests", { patient: search.patient, input: search.input }), 201);
       assert.equal((await call("store/reply", { cookie: near.cookie, input: { request_id: search.id, answer: "yes" } })).status, 404);
       const replies = await Promise.all([offer(near, search, [a, b], first), offer(backup, search, [a, b], second)]);
-      assert.deepEqual(replies.map((res) => res.status).sort(), [200, 409]);
+      assert.deepEqual(replies.map((res) => res.status), [200, 200]);
       const settled = await state(search);
       assert.equal(settled.status, "held");
       assert.equal(settled.holds.length, 1);
       assert.deepEqual(new Set(settled.holds[0].codes), new Set([a, b]));
       assert.equal((await db.query("SELECT count(*)::int AS n FROM prescription_hold_lines WHERE request_id=$1", [search.id])).rows[0].n, 2);
-      const winner = stores.find((store) => store.id === settled.holds[0].place_id);
-      checked(await call(`store/holds/${settled.holds[0].token}/collect`, { cookie: winner.cookie, input: {} }));
+      assert.equal(settled.holds[0].place_id, near.id);
+      checked(await call(`store/holds/${settled.holds[0].token}/collect`, { cookie: near.cookie, input: {} }));
+    });
+
+    await t.test("the nearer full offer wins after a farther store replies first", async () => {
+      const search = await start([0, 1]);
+      assert.equal(checked(await offer(backup, search, [a, b])).status, "recorded");
+      assert.deepEqual((await state(search)).holds, []);
+      assert.equal(checked(await offer(near, search, [a, b])).status, "held");
+      const { holds } = await state(search);
+      assert.equal(holds.length, 1);
+      const [hold] = holds;
+      assert.equal(hold.place_id, near.id);
+      checked(await call(`store/holds/${hold.token}/collect`, { cookie: near.cookie, input: {} }));
+    });
+
+    await t.test("the worker settles the first complete offer when the three-second window expires", async () => {
+      const search = await start([0, 1]);
+      const lateOffer = await pending(near, search);
+      checked(await offer(backup, search, [a, b]));
+      const { rows: [{ window_seconds }] } = await db.query(`SELECT
+        extract(epoch FROM s.advance_at - t.answered_at)::numeric(6,2)::float8 AS window_seconds
+        FROM prescription_searches s JOIN hold_request_targets t ON t.request_id = s.request_id
+        WHERE s.request_id = $1 AND t.place_id = $2`, [search.id, backup.id]);
+      assert.equal(window_seconds, 3);
+      await delay(3100);
+      assert.equal((await offer(near, search, [a, b], lateOffer)).status, 409);
+      checked(await call("internal/prescription-search", { admin: true, input: {} }));
+      const { rows } = await db.query("SELECT token, place_id FROM holds WHERE request_id = $1", [search.id]);
+      assert.equal(rows.length, 1);
+      assert.equal(rows[0].place_id, backup.id);
+      checked(await call(`store/holds/${rows[0].token}/collect`, { cookie: backup.cookie, input: {} }));
     });
 
     await t.test("the 2 km broadcast includes every eligible store, including a sixth store", async () => {
@@ -168,6 +199,7 @@ test("expanding prescription search and pickup", async (t) => {
       assert.deepEqual(new Set(rows.map((row) => row.place_id)), new Set([near, backup, ...extraStores].map((store) => store.id)));
       const extra = extraStores.at(-1);
       checked(await offer(extra, search, [a]));
+      for (const store of [near, backup, ...extraStores.slice(0, -1)]) checked(await offer(store, search, []));
       const { holds: [hold] } = await state(search);
       assert.equal(hold.place_id, extra.id);
       checked(await call(`store/holds/${hold.token}/collect`, { cookie: extra.cookie, input: {} }));
@@ -293,6 +325,7 @@ test("expanding prescription search and pickup", async (t) => {
       const search = await start([0]);
       const cancelledOffer = await pending(backup, search);
       checked(await offer(near, search, [a]));
+      await delay(3100);
       const [hold] = (await state(search)).holds;
       const release = () => call(`store/holds/${hold.token}/unfulfilled`, { cookie: near.cookie, input: {} });
       checked(await release());
@@ -341,8 +374,11 @@ test("expanding prescription search and pickup", async (t) => {
       const first = await start([0]);
       const second = await start([0]);
       const [reply1, reply2] = await Promise.all([offer(near, first, [a]), offer(near, second, [a])]);
-      assert.deepEqual([checked(reply1).status, checked(reply2).status].sort(), ["held", "recorded"]);
-      const losing = reply1.data.status === "held" ? second : first;
+      assert.deepEqual([checked(reply1).offered_codes.length, checked(reply2).offered_codes.length].sort(), [0, 1]);
+      const backupReplies = await Promise.all([offer(backup, first, []), offer(backup, second, [])]);
+      backupReplies.forEach((reply) => checked(reply));
+      const [winning, losing] = reply1.data.offered_codes.length ? [first, second] : [second, first];
+      assert.equal((await state(winning)).holds.length, 1);
       assert.deepEqual((await state(losing)).holds, []);
       await action(losing, "stop");
     });
