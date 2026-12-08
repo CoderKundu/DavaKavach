@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getSql } from "@/lib/db";
+import { db } from "@/lib/store/db";
 import { apiError } from "@/lib/errors";
 
 export const runtime = "nodejs";
@@ -8,8 +8,7 @@ export const dynamic = "force-dynamic";
 export async function GET() {
   const t0 = performance.now();
   try {
-    const sql = getSql();
-    await sql`SELECT 1 AS ok`;
+    await db().query("SELECT 1 AS ok");
     const dbMs = Math.round(performance.now() - t0);
 
     return NextResponse.json({

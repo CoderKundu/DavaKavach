@@ -17,7 +17,33 @@ Prescription photo → salt match → free govt medicine / Jan Aushadhi generic 
 | `.env.example` | Required environment variable template (copy to `.env.local`, never commit real secrets) |
 | `davakavach-log.md` | Running decision log |
 
-The app itself (Next.js PWA + API routes on Vercel, Neon Postgres) is built on site, 8–9 Dec.
+The Next.js app in `web/` includes patient ingestion and the Jan Aushadhi store counter. Patient-side hold routes are described in the backend contract.
+
+## Run the store counter
+
+1. Copy `.env.example` to `web/.env.local`. Run app commands from `web/`, beginning with `npm ci`. Set `DATABASE_URL` to your demo database and generate a private session key with `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`. Set that value as `STORE_SESSION_KEY`.
+2. On the demo database, apply `davakavach-db/sql/008_demo_store.sql`, `009_store_auth.sql`, `010_store_followup.sql`, and `011_store_offer_queue.sql` after the reference schema and learning tables are loaded. Run `SELECT store_uid, operator_token FROM places WHERE code = 'DEMO-LKO-01';` privately to obtain the store entry link.
+3. Run `npm run dev` and open `http://localhost:3000/store/t/<operator_token>`. Enter `LKO-01` and set a first-time PIN. On the counter phone, tap **Test sound** to check its media volume, then tap **Start shift**. Keep the counter open in the foreground. It checks for requests every three seconds and repeats the chime while requests are pending.
+
+The patient-side handler should validate medicine eligibility and create the request and ranked store targets in one transaction with `queueStoreOffers()`, then call `runStoreOffers()` through Next.js `after()` after commit. Each of up to three stores gets a 20-second window. Use the contract's `items` shape with `salt_key`, `drug_code`, and `qty_packs`. The order and stock records are available to the future patient and reporting APIs. See the [store deployment handoff](docs/store-testing-and-deployment.md).
+
+For a store-only smoke test, insert a waiting request and target the demo store in the demo database. Use a medicine already checked against the eligibility rules. Confirm that the request appears, **Hold all items** yields a pickup token, and **Mark collected** records pickup. With two test stores, submit both acceptances concurrently and verify that exactly one hold exists for the request.
+
+### Run the store integration tests
+
+Create a disposable local PostgreSQL database named `davakavach_store_test`. Apply `001_schema.sql`, `004_learning.sql`, `009_store_auth.sql`, `010_store_followup.sql`, and `011_store_offer_queue.sql` from `davakavach-db/sql` to it. Start the app with `DATABASE_URL` pointing to that database and a test `STORE_SESSION_KEY`. Set `STORE_TEST_DATABASE_URL` to the same database URL and `STORE_TEST_ORIGIN` to the local app origin (defaults to `http://127.0.0.1:3218`), then run `npm run test:store`. The suite creates and removes its own synthetic stores and requests.
+
+For a manual preview, run `npm run store:preview -- --links-only` to print both local store links. Open the second store in a separate browser profile or private session so its login cookie does not replace the first. Set a first-time PIN for each, then start both shifts. Run `npm run store:preview` to send a request. If `DK-LOCAL` does not reply within 20 seconds, `DK-BACKUP` gets its own 20-second offer.
+
+### Locked-screen phone alerts
+
+The Next.js app sends background notifications from its own server function. Generate a VAPID key pair with `npx web-push generate-vapid-keys`. In the application's private environment set `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` (a valid `mailto:` or HTTPS contact for the project), and a random `ADMIN_SECRET` for the demo and internal dispatch endpoint. See the [deployment handoff and store test checklist](docs/store-testing-and-deployment.md).
+
+On the phone, open the counter through a **trusted HTTPS** address. On Android, use Chrome. On iPhone, add it to the Home Screen and open the installed app. Sign in and tap **Enable phone notifications**. Lock the phone, then trigger a fresh demo request. The phone OS controls the lock-screen sound. **Test sound** checks the separate foreground chime.
+
+### Patient integration after a store cannot fulfil a hold
+
+The store route `POST /api/store/holds/{token}/unfulfilled` invalidates an active token and marks the original request `unfulfilled` in the same transaction. Keep this status distinct from expiry and patient cancellation when implementing patient polling. A patient-owned retry should revalidate the original item identifiers and quantities, exclude the store that could not fulfil the hold, and create a new request only after the patient chooses **Try other stores**. The stored item list is sufficient for retry. The prescription image is not part of the hold.
 
 ## Not in git
 
