@@ -8,7 +8,7 @@ The synthetic counter demo offers one store at a time. Patient prescription sear
 
 ## Vercel and Neon
 
-1. Deploy the revision containing the store backend to the intended Vercel environment with `web/` as the project root. Apply `009_store_auth.sql`, `010_store_followup.sql`, `011_store_offer_queue.sql`, and `012_prescription_search.sql` to that environment's database after its normal schema. Use `008_demo_store.sql` to create a simulated store if the demo database needs one.
+1. Deploy the revision containing the store backend to the intended Vercel environment with `web/` as the project root. Apply migrations `009` through `013` to that environment's database after its normal schema. If upgrading an existing prescription search deployment, apply `013` with the web app and worker update so they use the same schema. Use `008_demo_store.sql` to create a simulated store if the demo database needs one.
 2. Set `DATABASE_URL`, `STORE_SESSION_KEY`, `ADMIN_SECRET`, `VAPID_SUBJECT`, `VAPID_PUBLIC_KEY`, and `VAPID_PRIVATE_KEY` as server-side environment variables. Generate independent random 32-byte values for the session and admin keys. Use `npx web-push generate-vapid-keys` for the VAPID pair and use the project's real contact for the subject. Keep the VAPID pair stable across deployments.
 3. Set `DEMO_MODE=1` in the demo environment to restrict searches to simulated stores. For a patient search deployment, configure `USER_HASH_SALT` and `TICKET_KEY` and run the worker against the intended app hostname.
 4. Open the store on the final HTTPS hostname in Android Chrome and enable notifications. Lock the phone, then trigger a demo request with the host and store ID for the test environment. The demo endpoint sends from the Next.js server.

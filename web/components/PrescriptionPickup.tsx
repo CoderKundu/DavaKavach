@@ -7,12 +7,10 @@ type Lang = "hi" | "en";
 type SearchItem = { drug_code: number; generic_name: string; unit_size: string | null; qty_packs: number; prescription_required: boolean };
 type Pickup = { token: string; name: string; address: string | null; metres: number | null; is_demo: boolean;
   status: "active" | "collected" | "expired" | "unfulfilled"; expires_at: string; codes: number[]; released_codes: number[] };
-type ExtraOption = { expires_at: string; base_items: number; extra_items: number;
-  stops: { id: string; name: string; address: string | null; codes: number[] }[] };
 type Search = { id: string; status: string; radius_km: number; deadline_at: string; items: SearchItem[];
-  holds: Pickup[]; extra_option: ExtraOption | null; pickup_limit: number; can_retry: boolean; approximate_location: boolean };
+  holds: Pickup[]; can_retry: boolean; approximate_location: boolean };
 type SearchLocation = { lat: number; lon: number } | { pincode: string };
-type Action = "stop" | "retry" | "approve_extra_stop" | "keep_pickup_limit";
+type Action = "stop" | "retry";
 
 const keyStorage = "davakavach.pickup-key";
 const historyStorage = "davakavach.pickup-history";
@@ -54,7 +52,6 @@ export default function PrescriptionPickup({ lines = [], lang = "en" }: { lines?
   const [location, setLocation] = useState<SearchLocation | null>(null);
   const [locating, setLocating] = useState(false);
   const [pincode, setPincode] = useState("");
-  const [limit, setLimit] = useState<1 | 2>(2);
   const [packs, setPacks] = useState<Record<number, string>>({});
   const [excluded, setExcluded] = useState<number[]>([]);
   const [busy, setBusy] = useState(false);
@@ -134,7 +131,7 @@ export default function PrescriptionPickup({ lines = [], lang = "en" }: { lines?
     setBusy(true);
     setError("");
     try {
-      const created = await request(lang, undefined, { request_id: requestId, pickup_limit: limit,
+      const created = await request(lang, undefined, { request_id: requestId,
         location: location ?? { pincode }, items: selected.map(({ ticket, number }) => ({ ticket, qty_packs: Number(packs[number] ?? 1) })) });
       const latest = [created.id, ...history().filter((saved) => saved !== created.id)].slice(0, 8);
       localStorage.setItem(historyStorage, JSON.stringify(latest));
@@ -210,12 +207,6 @@ export default function PrescriptionPickup({ lines = [], lang = "en" }: { lines?
           {location ? tr("Location selected", "स्थान चुना गया") : tr("Use my location", "मेरे स्थान का उपयोग करें")}
         </button>
       </div>
-      <label className="grid gap-1 text-sm">{tr("Pickup preference", "दवा लेने की पसंद")}
-        <select className={inputClass} value={limit} onChange={(event) => setLimit(event.target.value === "1" ? 1 : 2)}>
-          <option value={2}>{tr("Up to two pharmacies", "अधिकतम दो फ़ार्मेसी")}</option>
-          <option value={1}>{tr("One pharmacy only", "सिर्फ़ एक फ़ार्मेसी")}</option>
-        </select>
-      </label>
       <button className={primary} disabled={busy || locating || !selected.length || selected.length > 5 || duplicates}>
         {busy ? tr("Starting…", "शुरू हो रही है…") : tr("Ask nearby pharmacies", "पास की फ़ार्मेसी से पूछें")}
       </button>
@@ -224,8 +215,8 @@ export default function PrescriptionPickup({ lines = [], lang = "en" }: { lines?
     {search && <>
       <div role="status" className="space-y-1 text-sm">
         <p className="font-semibold">{tr(`${filled.size} of ${search.items.length} medicines reserved or collected`, `${search.items.length} में से ${filled.size} दवाएँ रखी गईं या मिल गईं`)}</p>
-        {open && !search.extra_option && <p>{tr(`Checking pharmacies within ${search.radius_km} km${search.approximate_location ? " of your PIN code area" : ""}.`,
-          `${search.radius_km} किमी के अंदर फ़ार्मेसी खोज रहे हैं।`)}</p>}
+        {open && <p>{tr(`Checking pharmacies within ${search.radius_km} km${search.approximate_location ? " of your PIN code area" : ""}${filled.size ? " for the remaining medicines" : ""}.`,
+          filled.size ? `बाकी दवाओं के लिए ${search.radius_km} किमी के अंदर फ़ार्मेसी खोज रहे हैं।` : `${search.radius_km} किमी के अंदर फ़ार्मेसी खोज रहे हैं।`)}</p>}
         {search.status === "cancelled" && <p>{tr("Search stopped. Your existing holds are still available.", "खोज रुक गई। पहले से रखी गई दवाएँ उपलब्ध हैं।")}</p>}
         {search.status === "not_in_stock" && <p>{tr("The pharmacies we contacted couldn’t fill your request.", "जिन फ़ार्मेसी से पूछा गया, वे दवाएँ नहीं दे सकीं।")}</p>}
         {(["held", "no_answer"].includes(search.status) && missing.length > 0 && !hasReleased) &&
@@ -253,16 +244,6 @@ export default function PrescriptionPickup({ lines = [], lang = "en" }: { lines?
       </article>)}
       {missing.length > 0 && <div className="text-sm"><strong>{open ? tr("Awaiting a hold", "होल्ड की प्रतीक्षा") : tr("Still missing", "अब भी बाकी")}</strong>
         <ul className="list-disc pl-5">{missing.map((item) => <li key={item.drug_code}>{item.generic_name}</li>)}</ul></div>}
-      {search.extra_option && <article className="space-y-2 rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm">
-        <h3 className="font-bold">{tr("A third pickup can fill more medicines", "तीसरी फ़ार्मेसी पर और दवाएँ मिल सकती हैं")}</h3>
-        <p>{tr(`Choose by ${clock(search.extra_option.expires_at)}. With three stops, ${search.extra_option.extra_items - search.extra_option.base_items} additional medicine(s) can be held.`,
-          `${clock(search.extra_option.expires_at)} तक चुनें। तीसरी फ़ार्मेसी से और दवाएँ रखी जा सकती हैं।`)}</p>
-        <ul className="list-disc pl-5">{search.extra_option.stops.map((stop) => <li key={stop.id}>{stop.name} · {itemNames(stop.codes)}</li>)}</ul>
-        <div className="flex flex-wrap gap-2">
-          <button disabled={busy} className={primary} onClick={() => void act("approve_extra_stop")}>{tr("Allow a third pickup", "तीसरी फ़ार्मेसी चुनें")}</button>
-          <button disabled={busy} className={secondary} onClick={() => void act("keep_pickup_limit")}>{tr("Keep my pickup limit", "मेरी सीमा रखें")}</button>
-        </div>
-      </article>}
       <div className="flex flex-wrap gap-2">
         {open && <button disabled={busy} className={secondary} onClick={() => void act("stop")}>
           {tr("Stop searching, keep holds", "खोज रोकें, होल्ड रखें")}

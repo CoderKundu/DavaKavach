@@ -34,10 +34,10 @@ test("expanding prescription search and pickup", async (t) => {
     assert.equal(response.status, status, JSON.stringify(response.data));
     return response.data;
   }
-  async function start(indexes, patient = newPatient(), pickup_limit = 2) {
+  async function start(indexes, patient = newPatient()) {
     const id = randomUUID();
     searches.push(id);
-    const input = { request_id: id, location, pickup_limit, items: indexes.map((index) => ({
+    const input = { request_id: id, location, items: indexes.map((index) => ({
       ticket: medicine[index].ticket, qty_packs: 1,
     })) };
     checked(await call("holds/requests", { patient, input }), 201);
@@ -61,6 +61,23 @@ test("expanding prescription search and pickup", async (t) => {
     return call("store/availability", { cookie: store.cookie, input });
   }
 
+  async function register(lon) {
+    const uid = `${tag.slice(0, 24)}-${stores.length}`;
+    const operatorToken = randomBytes(32).toString("hex");
+    const { rows: [{ id }] } = await db.query(`INSERT INTO places (type, name, district, store_uid, operator_token, is_demo, location)
+      VALUES ('ja_kendra', $1, $2, $1, $3, true, ST_SetSRID(ST_MakePoint($4, $5), 4326)::geography) RETURNING id`,
+      [uid, tag, operatorToken, lon, location.lat]);
+    const store = { id, cookie: undefined };
+    stores.push(store);
+    const credentials = { store_uid: uid, operator_token: operatorToken };
+    checked(await call("store/pin", { input: { ...credentials, new_pin: "4307" } }), 201);
+    const signedIn = await call("store/login", { input: { ...credentials, pin: "4307" } });
+    checked(signedIn);
+    store.cookie = signedIn.cookie.split(";")[0];
+    checked(await call("store/shift", { input: { accepting: true }, cookie: store.cookie }));
+    return store;
+  }
+
   try {
     for (let index = 0; index < 4; index++) {
       const code = randomInt(1_000_000_000, 2_000_000_000);
@@ -70,21 +87,7 @@ test("expanding prescription search and pickup", async (t) => {
       medicine.push({ code, ticket: sealTicket({ kind: "hold", line_no: index + 1, read_id: tag, salt_key: key, drug_code: code }) });
     }
     await db.query("REFRESH MATERIALIZED VIEW medicine_options");
-    for (const [rank, lon] of [80.909, 80.916, 80.937, 80.97].entries()) {
-      const uid = `${tag.slice(0, 24)}-${rank}`;
-      const operatorToken = randomBytes(32).toString("hex");
-      const { rows: [{ id }] } = await db.query(`INSERT INTO places (type, name, district, store_uid, operator_token, is_demo, location)
-        VALUES ('ja_kendra', $1, $2, $1, $3, true, ST_SetSRID(ST_MakePoint($4, $5), 4326)::geography) RETURNING id`,
-        [uid, tag, operatorToken, lon, location.lat]);
-      const store = { id, cookie: undefined };
-      stores.push(store);
-      const credentials = { store_uid: uid, operator_token: operatorToken };
-      checked(await call("store/pin", { input: { ...credentials, new_pin: "4307" } }), 201);
-      const signedIn = await call("store/login", { input: { ...credentials, pin: "4307" } });
-      checked(signedIn);
-      store.cookie = signedIn.cookie.split(";")[0];
-      checked(await call("store/shift", { input: { accepting: true }, cookie: store.cookie }));
-    }
+    for (const lon of [80.909, 80.916, 80.937, 80.97]) await register(lon);
     const [near, backup, middle, far] = stores;
     const [a, b, c, d] = medicine.map(({ code }) => code);
 
@@ -107,35 +110,80 @@ test("expanding prescription search and pickup", async (t) => {
       checked(await call(`store/holds/${settled.holds[0].token}/collect`, { cookie: winner.cookie, input: {} }));
     });
 
-    await t.test("split minimizes pickup stops, then retries only the released line", async () => {
-      const search = await start([0, 1, 2]);
+    await t.test("the 2 km broadcast includes every eligible store, including a sixth store", async () => {
+      const extraStores = [];
+      for (const lon of [80.912, 80.913, 80.914, 80.915]) extraStores.push(await register(lon));
+      const search = await start([0]);
+      const { rows } = await db.query("SELECT place_id FROM hold_request_targets WHERE request_id=$1 AND status='pinged'", [search.id]);
+      assert.deepEqual(new Set(rows.map((row) => row.place_id)), new Set([near, backup, ...extraStores].map((store) => store.id)));
+      const extra = extraStores.at(-1);
+      checked(await offer(extra, search, [a]));
+      const { holds: [hold] } = await state(search);
+      assert.equal(hold.place_id, extra.id);
+      checked(await call(`store/holds/${hold.token}/collect`, { cookie: extra.cookie, input: {} }));
+      for (const store of extraStores) checked(await call("store/shift", { input: { accepting: false }, cookie: store.cookie }));
+    });
+
+    await t.test("split coverage within 2 km completes without a wider search", async () => {
+      const search = await start([0, 1]);
       checked(await offer(near, search, [a]));
       checked(await offer(backup, search, [b]));
-      assert.equal((await state(search)).radius_km, 5);
-      assert.equal(await pending(near, search), undefined);
-      checked(await offer(middle, search, [b, c]));
       const settled = await state(search);
+      assert.equal(settled.radius_km, 2);
       assert.equal(settled.status, "held");
       assert.equal(settled.holds.length, 2);
-      const pickup = settled.holds.find((hold) => hold.place_id === middle.id);
-      assert.deepEqual(new Set(pickup.codes), new Set([b, c]));
-      const release = checked(await call(`store/holds/${pickup.token}/unfulfilled`, { cookie: middle.cookie, input: { drug_codes: [c] } }));
+      assert.equal(await pending(middle, search), undefined);
+      for (const hold of settled.holds) checked(await call(`store/holds/${hold.token}/collect`, {
+        cookie: stores.find((store) => store.id === hold.place_id).cookie, input: {},
+      }));
+    });
+
+    await t.test("the store with the most lines keeps its hold while 5 km and 10 km receive only gaps", async () => {
+      const search = await start([0, 1, 2, 3]);
+      checked(await offer(near, search, [a]));
+      checked(await offer(backup, search, [a, b]));
+      const firstWave = await state(search);
+      assert.equal(firstWave.radius_km, 5);
+      assert.equal(firstWave.status, "waiting");
+      assert.equal(firstWave.holds.length, 1);
+      const [pickup] = firstWave.holds;
+      assert.equal(pickup.place_id, backup.id);
+      assert.deepEqual(new Set(pickup.codes), new Set([a, b]));
+      assert.equal(await pending(near, search), undefined);
+      const middleRequest = await pending(middle, search);
+      assert.deepEqual(new Set(middleRequest.items.map((item) => item.drug_code)), new Set([c, d]));
+      checked(await offer(middle, search, [a, b, c], middleRequest));
+      const secondWave = await state(search);
+      assert.equal(secondWave.radius_km, 10);
+      assert.equal(secondWave.holds.length, 2);
+      assert.deepEqual(secondWave.holds.find((hold) => hold.place_id === middle.id).codes, [c]);
+      const farRequest = await pending(far, search);
+      assert.deepEqual(farRequest.items.map((item) => item.drug_code), [d]);
+      checked(await offer(far, search, [a, b, c, d], farRequest));
+      const settled = await state(search);
+      assert.equal(settled.status, "held");
+      assert.equal(settled.holds.length, 3);
+      assert.deepEqual(settled.holds.find((hold) => hold.token === pickup.token).codes, pickup.codes);
+      assert.equal("pickup_limit" in settled, false);
+      const release = checked(await call(`store/holds/${pickup.token}/unfulfilled`, { cookie: backup.cookie, input: { drug_codes: [b] } }));
       assert.equal(release.status, "active");
       const released = (await state(search)).holds.find((hold) => hold.token === pickup.token);
-      assert.deepEqual(released.codes, [b]);
-      assert.deepEqual(released.released_codes, [c]);
+      assert.deepEqual(released.codes, [a]);
+      assert.deepEqual(released.released_codes, [b]);
       await action(search, "retry");
-      assert.deepEqual((await pending(near, search)).items.map((item) => item.drug_code), [c]);
-      assert.equal(await pending(middle, search), undefined);
+      assert.deepEqual((await pending(near, search)).items.map((item) => item.drug_code), [b]);
+      assert.equal(await pending(backup, search), undefined);
       const cancelled = await action(search, "stop");
       assert.equal(cancelled.status, "cancelled");
-      assert.equal(cancelled.holds.filter((hold) => hold.status === "active").length, 2);
+      assert.equal(cancelled.holds.filter((hold) => hold.status === "active").length, 3);
       for (const hold of cancelled.holds) checked(await call(`store/holds/${hold.token}/collect`, {
         cookie: stores.find((store) => store.id === hold.place_id).cookie, input: {},
       }));
     });
 
-    await t.test("worker expires silent offers, and a third pickup requires approval", async () => {
+    await t.test("worker expires silence and combines wider offers without waiting for one store", async () => {
+      const otherMiddle = await register(80.942);
+      const silentMiddle = await register(80.947);
       const search = await start([1, 2, 3]);
       checked(await offer(near, search, [b]));
       const stale = await pending(backup, search);
@@ -143,15 +191,16 @@ test("expanding prescription search and pickup", async (t) => {
       await db.query("UPDATE prescription_searches SET advance_at=now()-interval '1 second' WHERE request_id=$1", [search.id]);
       checked(await call("internal/prescription-search", { admin: true, input: {} }));
       assert.equal((await offer(backup, search, [b, c, d], stale)).status, 409);
+      assert.ok(await pending(silentMiddle, search));
       checked(await offer(middle, search, [c]));
-      checked(await offer(far, search, [d]));
-      const decision = await state(search);
-      assert.equal(decision.radius_km, 10);
-      assert.equal(decision.extra_option.base_items, 2);
-      assert.equal(decision.extra_option.extra_items, 3);
-      assert.deepEqual(decision.holds, []);
-      const approved = await action(search, "approve_extra_stop");
-      assert.equal(approved.holds.length, 3);
+      checked(await offer(otherMiddle, search, [d]));
+      const settled = await state(search);
+      assert.equal(settled.radius_km, 5);
+      assert.equal(settled.status, "held");
+      assert.equal(settled.holds.length, 3);
+      assert.equal(await pending(far, search), undefined);
+      assert.equal(await pending(silentMiddle, search), undefined);
+      assert.equal("extra_option" in settled, false);
     });
 
     await t.test("concurrent patients cannot reserve the same last pack", async () => {

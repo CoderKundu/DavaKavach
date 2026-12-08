@@ -32,6 +32,7 @@ export async function dispatchStorePush(requestId: string) {
       WHERE r.id = $1 AND t.status = 'pinged' AND r.status = 'waiting'
         AND LEAST(r.deadline_at, t.offer_expires_at) > now()
         AND d.sent_at IS NULL AND coalesce(d.attempts, 0) < 3 AND coalesce(d.retry_at, now()) <= now()
+      ORDER BY coalesce(d.attempts, 0), s.id LIMIT 24
     ), claims AS (
       INSERT INTO store_push_deliveries (subscription_id, request_id, attempts, retry_at, offer_id)
       SELECT subscription_id, request_id, 1, now() + interval '30 seconds', offer_id FROM candidates

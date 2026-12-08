@@ -11,8 +11,6 @@ import { dispatchStorePush, pushConfig } from "./store-push";
 const radiiKm = [2, 5, 10];
 const waveSeconds = 60;
 const searchSeconds = waveSeconds * radiiKm.length;
-const extraSeconds = 30;
-const pharmaciesPerWave = 5;
 
 const location = z.union([
   z.object({ lat: z.number().min(-90).max(90), lon: z.number().min(-180).max(180) }).strict(),
@@ -21,11 +19,10 @@ const location = z.union([
 export const searchInput = z.object({
   request_id: z.string().uuid(),
   location,
-  pickup_limit: z.union([z.literal(1), z.literal(2)]).optional(),
   items: z.array(z.object({ ticket: z.string().min(1).max(2048), qty_packs: z.number().int().min(1).max(5) })).min(1).max(5),
 });
 export const searchAction = z.object({
-  action: z.enum(["stop", "retry", "approve_extra_stop", "keep_pickup_limit"]),
+  action: z.enum(["stop", "retry"]),
 });
 export const availabilityInput = z.object({
   request_id: z.string().uuid(),
@@ -35,8 +32,7 @@ export const availabilityInput = z.object({
 
 type Item = { drug_code: number; salt_key: string; qty_packs: number };
 type Search = {
-  id: string; items: Item[]; status: string; deadline_at: Date; pickup_limit: number;
-  wave: number; extra_until: Date | null; advance_at: Date; attempts: number;
+  id: string; items: Item[]; status: string; deadline_at: Date; wave: number; attempts: number;
 };
 type Target = { status: string; requested_codes: number[]; reported_packs: z.infer<typeof availabilityInput>["items"] | null };
 
@@ -50,7 +46,7 @@ export function patientKey(req: Request) {
 
 async function lockSearch(client: PoolClient, id: string, owner?: string) {
   const { rows: [search] } = await client.query<Search>(`
-    SELECT r.id, r.items, r.status, r.deadline_at, s.pickup_limit, s.wave, s.extra_until, s.advance_at, s.attempts
+    SELECT r.id, r.items, r.status, r.deadline_at, s.wave, s.attempts
     FROM hold_requests r JOIN prescription_searches s ON s.request_id = r.id
     WHERE r.id = $1 AND ($2::text IS NULL OR r.user_hash = $2) FOR UPDATE OF r`, [id, owner ?? null]);
   if (!search) throw new ApiError(404, "not_found");
@@ -79,7 +75,7 @@ async function liveOffers(client: PoolClient, id: string) {
   return rows;
 }
 
-async function finish(client: PoolClient, search: Search, plan: PickupAssignment[], stopped = false) {
+async function awardPlan(client: PoolClient, search: Search, plan: PickupAssignment[]) {
   await client.query(`UPDATE prescription_hold_lines l SET released_at = clock_timestamp()
     FROM holds h WHERE h.token = l.token AND l.request_id = $1 AND l.released_at IS NULL
       AND h.status = 'active' AND h.expires_at <= clock_timestamp()`, [search.id]);
@@ -96,34 +92,42 @@ async function finish(client: PoolClient, search: Search, plan: PickupAssignment
       SELECT $1, $2, drug_code, qty_packs FROM jsonb_to_recordset($3::jsonb) AS i(drug_code int, qty_packs int)
       WHERE drug_code = ANY($4::int[])`, [search.id, token, JSON.stringify(search.items), assignment.codes]);
   }
-  await client.query(`UPDATE hold_request_targets SET status = $2, answered_at = clock_timestamp()
-    WHERE request_id = $1 AND status = 'pinged'`, [search.id, stopped ? "cancelled" : "timeout"]);
+}
+
+async function closeWave(client: PoolClient, id: string) {
+  // Retain the pharmacy's reply for idempotency, and release any provisional stock
+  // allocation once the confirmed lines have taken its place in the transaction.
+  await client.query(`UPDATE hold_request_targets SET
+      status = CASE WHEN status = 'pinged' THEN 'cancelled' ELSE status END,
+      answered_at = coalesce(answered_at, clock_timestamp()), availability_expires_at = NULL
+    WHERE request_id = $1 AND (status = 'pinged' OR availability_expires_at IS NOT NULL)`, [id]);
+}
+
+async function finish(client: PoolClient, id: string, stopped = false) {
   await client.query(`UPDATE hold_requests r SET status = CASE
       WHEN $2 THEN 'cancelled'
-      WHEN EXISTS (SELECT 1 FROM prescription_hold_lines l WHERE l.request_id = r.id AND l.released_at IS NULL) THEN 'held'
+      WHEN EXISTS (SELECT 1 FROM prescription_hold_lines l JOIN holds h ON h.token = l.token
+        WHERE l.request_id = r.id AND l.released_at IS NULL
+          AND (h.status = 'collected' OR (h.status = 'active' AND h.expires_at > clock_timestamp()))) THEN 'held'
       WHEN EXISTS (SELECT 1 FROM hold_request_targets t WHERE t.request_id = r.id)
        AND NOT EXISTS (SELECT 1 FROM hold_request_targets t WHERE t.request_id = r.id AND t.status <> 'not_in_stock') THEN 'not_in_stock'
-      ELSE 'no_answer' END WHERE r.id = $1`, [search.id, stopped]);
-  await client.query("UPDATE prescription_searches SET extra_until = NULL WHERE request_id = $1", [search.id]);
+      ELSE 'no_answer' END WHERE r.id = $1`, [id, stopped]);
 }
 
 async function openWave(client: PoolClient, search: Search, wave: number, remaining: number[]) {
   const inserted = await client.query(`
     INSERT INTO hold_request_targets (request_id, place_id, status, offer_id, requested_codes, offer_expires_at)
     SELECT r.id, p.id, 'pinged', gen_random_uuid(), $3::int[],
-           least(r.deadline_at, clock_timestamp() + make_interval(secs => $5))
+           least(r.deadline_at, statement_timestamp() + make_interval(secs => $4))
     FROM hold_requests r JOIN prescription_searches s ON s.request_id = r.id
     JOIN places p ON ST_DWithin(p.location, s.origin, $2)
     WHERE r.id = $1 AND r.deadline_at > clock_timestamp()
       AND p.accepts_holds AND p.operator_token IS NOT NULL AND p.operator_pin_hash IS NOT NULL
-      AND p.accepting_searches_until > clock_timestamp() AND p.is_demo = $6
+      AND p.accepting_searches_until > clock_timestamp() AND p.is_demo = $5
       AND NOT EXISTS (SELECT 1 FROM hold_request_targets t WHERE t.request_id = r.id AND t.place_id = p.id)
       AND NOT EXISTS (SELECT 1 FROM holds h JOIN prescription_hold_lines l ON l.token = h.token
         WHERE h.request_id = r.id AND h.place_id = p.id AND l.released_by_store AND l.drug_code = ANY($3::int[]))
-    ORDER BY ST_Distance(p.location, s.origin) - 150 * (
-      SELECT count(*) FROM stock_answers a JOIN ja_products j ON j.salt_key = a.salt_key
-      WHERE a.place_id = p.id AND a.expires_at > clock_timestamp() AND a.in_stock AND j.drug_code = ANY($3::int[])
-    ), p.id LIMIT $4`, [search.id, radiiKm[wave - 1] * 1000, remaining, pharmaciesPerWave, waveSeconds, process.env.DEMO_MODE === "1"]);
+    ORDER BY p.id`, [search.id, radiiKm[wave - 1] * 1000, remaining, waveSeconds, process.env.DEMO_MODE === "1"]);
   if (!inserted.rowCount) return false;
   await client.query(`UPDATE prescription_searches SET wave = $2, offers_sent = offers_sent + $3,
     advance_at = (SELECT min(offer_expires_at) FROM hold_request_targets WHERE request_id = $1 AND status = 'pinged')
@@ -131,46 +135,34 @@ async function openWave(client: PoolClient, search: Search, wave: number, remain
   return true;
 }
 
-function coverage(plan: PickupAssignment[]) {
-  return plan.reduce((count, stop) => count + stop.codes.length, 0);
-}
-
 async function advanceLocked(client: PoolClient, search: Search) {
   if (search.status !== "waiting") return;
-  const { rows: [{ now }] } = await client.query<{ now: Date }>("SELECT clock_timestamp() AS now");
-  if (search.extra_until && search.extra_until > now) return;
-
   await client.query(`UPDATE hold_request_targets SET status = 'timeout', answered_at = clock_timestamp()
     WHERE request_id = $1 AND status = 'pinged' AND offer_expires_at <= clock_timestamp()`, [search.id]);
   const { remaining, stops } = await remainingItems(client, search);
   const offers = await liveOffers(client, search.id);
-  const plan = choosePickupPlan(offers, remaining, stops, search.pickup_limit);
-  const full = coverage(plan) === remaining.length;
-  if (search.extra_until || (full && plan.length <= 1)) return finish(client, search, plan);
+  const nearestWave = search.wave === 1;
+  // The 2 km wave may wait for one store to cover everything. Later waves can
+  // settle as soon as their combined replies cover every outstanding line.
+  const full = nearestWave
+    ? offers.some((offer) => remaining.every((code) => offer.codes.includes(code)))
+    : remaining.every((code) => offers.some((offer) => offer.codes.includes(code)));
 
   const { rows: [{ next_deadline }] } = await client.query<{ next_deadline: Date | null }>(
     "SELECT min(offer_expires_at) AS next_deadline FROM hold_request_targets WHERE request_id = $1 AND status = 'pinged'", [search.id]);
-  if (next_deadline && now < search.deadline_at) {
+  if (remaining.length && next_deadline && !full) {
     await client.query("UPDATE prescription_searches SET advance_at = $2 WHERE request_id = $1", [search.id, next_deadline]);
     return;
   }
-  if (full && search.wave >= 2) return finish(client, search, plan);
+  const plan = choosePickupPlan(offers, remaining, stops, nearestWave);
+  if (plan.length) await awardPlan(client, search, plan);
+  await closeWave(client, search.id);
 
-  for (let wave = search.wave + 1; wave <= radiiKm.length && now < search.deadline_at; wave++) {
-    if (await openWave(client, search, wave, remaining)) return;
+  const gaps = plan.length ? (await remainingItems(client, search)).remaining : remaining;
+  for (let wave = search.wave + 1; gaps.length && wave <= radiiKm.length; wave++) {
+    if (await openWave(client, search, wave, gaps)) return;
   }
-
-  if (search.pickup_limit === 2) {
-    const widerPlan = choosePickupPlan(offers, remaining, stops, 3);
-    if (coverage(widerPlan) > coverage(plan)) {
-      await client.query(`UPDATE prescription_searches SET
-        extra_until = clock_timestamp() + make_interval(secs => $2),
-        advance_at = clock_timestamp() + make_interval(secs => $2), wave = $3
-        WHERE request_id = $1`, [search.id, extraSeconds, radiiKm.length]);
-      return;
-    }
-  }
-  await finish(client, search, plan);
+  await finish(client, search.id);
 }
 
 export async function createSearch(owner: string, input: z.infer<typeof searchInput>) {
@@ -207,8 +199,7 @@ export async function createSearch(owner: string, input: z.infer<typeof searchIn
     await client.query(`INSERT INTO hold_requests (id, items, user_hash, pincode, deadline_at)
       VALUES ($1, $2, $3, $4, clock_timestamp() + make_interval(secs => $5))`,
       [input.request_id, JSON.stringify(items), owner, pincode, searchSeconds]);
-    await client.query("INSERT INTO prescription_searches (request_id, origin, pickup_limit) VALUES ($1, $2, $3)",
-      [input.request_id, origin.point, input.pickup_limit ?? 2]);
+    await client.query("INSERT INTO prescription_searches (request_id, origin) VALUES ($1, $2)", [input.request_id, origin.point]);
     await advanceLocked(client, await lockSearch(client, input.request_id, owner));
     return input.request_id;
   });
@@ -261,10 +252,10 @@ export async function submitAvailability(placeId: string, input: z.infer<typeof 
     const offered = reports.filter((report) => report.on_hand_packs - (used.get(report.drug_code) ?? 0)
       >= medicines.get(report.drug_code)!.qty_packs).map((report) => report.drug_code);
     const updated = await client.query(`UPDATE hold_request_targets SET status = $4, offered_codes = $5,
-       reported_packs = $6, answered_at = clock_timestamp(), availability_expires_at = $7::timestamptz + make_interval(secs => $8)
+       reported_packs = $6, answered_at = clock_timestamp(), availability_expires_at = $7::timestamptz + interval '5 seconds'
        WHERE request_id = $1 AND place_id = $2 AND offer_id = $3 AND offer_expires_at > clock_timestamp()
          AND $7::timestamptz > clock_timestamp()`, [search.id, placeId, input.offer_id,
-      offered.length ? "yes" : "not_in_stock", offered, JSON.stringify(reports), search.deadline_at, extraSeconds + 5]);
+      offered.length ? "yes" : "not_in_stock", offered, JSON.stringify(reports), search.deadline_at]);
     if (!updated.rowCount) throw new ApiError(409, "request_closed");
     for (const report of reports) {
       await recordStock(client, placeId, medicines.get(report.drug_code)!.salt_key, report.on_hand_packs > 0);
@@ -279,37 +270,30 @@ export async function submitAvailability(placeId: string, input: z.infer<typeof 
 export async function updateSearch(owner: string, id: string, action: z.infer<typeof searchAction>["action"]) {
   return transaction(async (client) => {
     const search = await lockSearch(client, id, owner);
-    const { remaining, stops } = await remainingItems(client, search);
     if (action === "stop") {
-      if (search.status === "waiting") await finish(client, search, [], true);
-    } else if (action === "retry") {
-      if (search.status === "waiting" || !remaining.length) throw new ApiError(409, "request_closed");
-      if (search.attempts >= 3) throw new ApiError(429, "search_rate_limit");
-      await validateProducts(client, search.items.filter((item) => remaining.includes(item.drug_code)));
-      await client.query("DELETE FROM store_push_deliveries WHERE request_id = $1", [id]);
-      await client.query("DELETE FROM hold_request_targets WHERE request_id = $1", [id]);
-      await client.query(`UPDATE hold_requests SET status = 'waiting', deadline_at = clock_timestamp() + make_interval(secs => $2)
-        WHERE id = $1`, [id, searchSeconds]);
-      await client.query(`UPDATE prescription_searches SET wave = 0, extra_until = null, advance_at = clock_timestamp(),
-        attempts = attempts + 1 WHERE request_id = $1`, [id]);
-      await advanceLocked(client, await lockSearch(client, id, owner));
-    } else {
-      if (search.status !== "waiting" || !search.extra_until || search.extra_until.getTime() <= Date.now()) {
-        throw new ApiError(409, "request_closed");
+      if (search.status === "waiting") {
+        await closeWave(client, id);
+        await finish(client, id, true);
       }
-      const limit = action === "approve_extra_stop" ? 3 : search.pickup_limit;
-      const plan = choosePickupPlan(await liveOffers(client, id), remaining, stops, limit);
-      if (action === "approve_extra_stop") {
-        await client.query("UPDATE prescription_searches SET pickup_limit = $2 WHERE request_id = $1", [id, limit]);
-      }
-      await finish(client, search, plan);
+      return;
     }
+
+    const { remaining } = await remainingItems(client, search);
+    if (search.status === "waiting" || !remaining.length) throw new ApiError(409, "request_closed");
+    if (search.attempts >= 3) throw new ApiError(429, "search_rate_limit");
+    await validateProducts(client, search.items.filter((item) => remaining.includes(item.drug_code)));
+    await client.query("DELETE FROM store_push_deliveries WHERE request_id = $1", [id]);
+    await client.query("DELETE FROM hold_request_targets WHERE request_id = $1", [id]);
+    await client.query(`UPDATE hold_requests SET status = 'waiting', deadline_at = clock_timestamp() + make_interval(secs => $2)
+      WHERE id = $1`, [id, searchSeconds]);
+    await client.query(`UPDATE prescription_searches SET wave = 0, advance_at = clock_timestamp(),
+      attempts = attempts + 1 WHERE request_id = $1`, [id]);
+    await advanceLocked(client, await lockSearch(client, id, owner));
   });
 }
 
 export async function readSearch(owner: string, id: string) {
-  const { rows: [search] } = await db().query(`SELECT r.id, r.status, r.deadline_at, r.pincode, s.wave, s.extra_until,
-    s.attempts, s.pickup_limit, (s.advance_at <= clock_timestamp()) AS due
+  const { rows: [search] } = await db().query(`SELECT r.status, r.pincode, (s.advance_at <= clock_timestamp()) AS due
     FROM hold_requests r JOIN prescription_searches s ON s.request_id = r.id WHERE r.id = $1 AND r.user_hash = $2`, [id, owner]);
   if (!search) throw new ApiError(404, "not_found");
   if (search.status === "waiting" && search.due) {
@@ -329,21 +313,8 @@ export async function readSearch(owner: string, id: string) {
       EXISTS (SELECT 1 FROM rx_schedule r WHERE r.salt = ANY(j.salts) AND r.schedule IN ('H','H1')) AS prescription_required
       FROM jsonb_to_recordset($1::jsonb) AS i(drug_code int, qty_packs int)
       JOIN ja_products j ON j.drug_code = i.drug_code ORDER BY j.drug_code`, [JSON.stringify(current.items)]);
-    let extraOption = null;
-    if (current.status === "waiting" && current.extra_until && current.extra_until.getTime() > Date.now()) {
-      const { remaining, stops } = await remainingItems(client, current);
-      const offers = await liveOffers(client, id);
-      const base = choosePickupPlan(offers, remaining, stops, current.pickup_limit);
-      const extra = choosePickupPlan(offers, remaining, stops, 3);
-      if (coverage(extra) > coverage(base)) {
-        const { rows: stores } = await client.query("SELECT id, name, address FROM places WHERE id = ANY($1::bigint[])",
-          [extra.map((stop) => stop.place_id)]);
-        extraOption = { expires_at: current.extra_until, base_items: coverage(base), extra_items: coverage(extra),
-          stops: extra.map((stop) => ({ ...stores.find((store) => store.id === stop.place_id), codes: stop.codes })) };
-      }
-    }
     return { id, status: current.status, radius_km: radiiKm[current.wave - 1] ?? 10, deadline_at: current.deadline_at,
-      items, holds, pickup_limit: current.pickup_limit, extra_option: extraOption, can_retry: current.attempts < 3,
+      items, holds, can_retry: current.attempts < 3,
       approximate_location: Boolean(search.pincode) };
   });
 }
@@ -364,13 +335,14 @@ export async function runSearchTick() {
     }
   }
   if (!pushConfig()) return;
-  const { rows: dispatch } = await db().query<{ request_id: string }>(`SELECT DISTINCT t.request_id
+  const { rows: dispatch } = await db().query<{ request_id: string }>(`SELECT t.request_id
     FROM hold_request_targets t JOIN hold_requests r ON r.id = t.request_id
     JOIN store_push_subscriptions s ON s.place_id = t.place_id
     LEFT JOIN store_push_deliveries d ON d.request_id = t.request_id AND d.subscription_id = s.id
     WHERE t.offer_id IS NOT NULL AND t.status = 'pinged' AND r.status = 'waiting'
       AND t.offer_expires_at > now() AND r.deadline_at > now() AND d.sent_at IS NULL
-      AND coalesce(d.attempts, 0) < 3 AND coalesce(d.retry_at, now()) <= now() LIMIT 24`);
+      AND coalesce(d.attempts, 0) < 3 AND coalesce(d.retry_at, now()) <= now()
+    GROUP BY t.request_id ORDER BY min(t.offer_expires_at), t.request_id LIMIT 24`);
   for (let i = 0; i < dispatch.length; i += 4) {
     await Promise.all(dispatch.slice(i, i + 4).map(({ request_id }) => notifySearch(request_id)));
   }
