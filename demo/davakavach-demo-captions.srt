@@ -1,0 +1,259 @@
+1
+00:00:00,500 --> 00:00:06,660
+In Uttar Pradesh, about two-thirds of health spending comes straight out of people's own pockets,
+
+2
+00:00:06,660 --> 00:00:10,517
+and around thirty rupees of every hundred goes on medicines.
+
+3
+00:00:10,517 --> 00:00:15,743
+The same medicine can cost up to fourteen times more, depending only on the brand.
+
+4
+00:00:15,743 --> 00:00:17,610
+Patients just don't know it.
+
+5
+00:00:18,400 --> 00:00:20,253
+Doctors write brand names.
+
+6
+00:00:20,253 --> 00:00:23,827
+Free government medicine lists sit in separate PDFs.
+
+7
+00:00:23,827 --> 00:00:29,320
+Even among Jan Aushadhi customers, only twenty-one percent knew the official app.
+
+8
+00:00:30,100 --> 00:00:36,997
+DavaKavach turns one prescription photo into an answer for every medicine, in Hindi or English.
+
+9
+00:00:36,997 --> 00:00:39,698
+Free at a government facility first,
+
+10
+00:00:39,698 --> 00:00:43,253
+then the same medicine at a Jan Aushadhi Kendra,
+
+11
+00:00:43,253 --> 00:00:45,670
+then an identical cheaper brand.
+
+12
+00:00:45,670 --> 00:00:46,453
+Our rule:
+
+13
+00:00:46,453 --> 00:00:48,230
+AI reads, code decides.
+
+14
+00:00:49,000 --> 00:00:56,299
+The patient photographs a real prescription and drags a privacy curtain over their name, age and date.
+
+15
+00:00:56,299 --> 00:01:03,809
+It's painted onto the photo on the phone, so those details never leave it, and the photo is never stored.
+
+16
+00:01:03,809 --> 00:01:08,652
+Each medicine is matched on exact salt, strength, form and release.
+
+17
+00:01:08,652 --> 00:01:15,460
+Augmentin 625 is free at the district hospital, or fifty-seven percent cheaper at Jan Aushadhi.
+
+18
+00:01:16,300 --> 00:01:20,353
+Pan-D and Enzoflam aren't certain, so the app won't pick.
+
+19
+00:01:20,353 --> 00:01:27,840
+Typing Pan-D from the strip matches the slow-release capsule, eighty-three percent cheaper at Jan Aushadhi.
+
+20
+00:01:27,840 --> 00:01:34,846
+For Enzoflam, the patient taps 'not sure', and the app writes a note for a free e-Sanjeevani doctor.
+
+21
+00:01:34,846 --> 00:01:39,860
+Thyroid, blood-thinner, heart and seizure medicines are never switched.
+
+22
+00:01:40,700 --> 00:01:50,751
+The patient picks a plan: the antibiotic free at the district hospital plus Jan Aushadhi, or a confirmed Jan Aushadhi pickup with a token.
+
+23
+00:01:50,751 --> 00:01:55,490
+One tap asks Kendras within two kilometres, then five, then ten.
+
+24
+00:01:56,300 --> 00:02:01,038
+On the Kendra side, staff sign in from a private link with a store ID and PIN.
+
+25
+00:02:01,038 --> 00:02:04,058
+A request arrives with a chime and a phone alert.
+
+26
+00:02:04,058 --> 00:02:08,262
+The pharmacist marks each medicine in stock or not, with pack counts.
+
+27
+00:02:08,262 --> 00:02:10,276
+The closest complete offer wins,
+
+28
+00:02:10,276 --> 00:02:12,585
+the medicines are held for two hours,
+
+29
+00:02:12,585 --> 00:02:16,020
+and at pickup the token is checked and marked collected.
+
+30
+00:02:16,800 --> 00:02:19,785
+The patient gets a pickup token with directions,
+
+31
+00:02:19,785 --> 00:02:24,502
+and a voice guide in Hindi or English explains where to go and what to carry:
+
+32
+00:02:24,502 --> 00:02:27,010
+the token and the original prescription.
+
+33
+00:02:27,800 --> 00:02:32,154
+Every "not in stock" tap feeds the Health Department's shortage map.
+
+34
+00:02:32,154 --> 00:02:35,823
+The ranking pulls small samples toward the state average,
+
+35
+00:02:35,823 --> 00:02:37,316
+weighs patient demand,
+
+36
+00:02:37,316 --> 00:02:40,675
+gives priority to free-list and high-risk medicines,
+
+37
+00:02:40,675 --> 00:02:44,469
+and flags any medicine whose shortage rate jumps this week.
+
+38
+00:02:44,469 --> 00:02:47,578
+Officers can zoom into a district and export it.
+
+39
+00:02:47,578 --> 00:02:49,320
+No patient data is stored.
+
+40
+00:02:50,100 --> 00:02:51,918
+Here is the whole system.
+
+41
+00:02:51,918 --> 00:02:59,259
+Three front ends, for the patient, the Kendra and the health officer, call one set of stateless API routes.
+
+42
+00:02:59,259 --> 00:03:04,782
+Only one step touches AI: Gemini reads the photo twice and returns fixed fields.
+
+43
+00:03:04,782 --> 00:03:09,631
+Everything after that is code: the salt-key matcher, the safety rules,
+
+44
+00:03:09,631 --> 00:03:14,952
+the three-level price router, and the hold engine that asks Kendras in waves.
+
+45
+00:03:14,952 --> 00:03:18,454
+It all runs on one Postgres database with PostGIS,
+
+46
+00:03:18,454 --> 00:03:22,360
+built from official public data, joined on the salt key.
+
+47
+00:03:23,200 --> 00:03:24,913
+The boundary is strict:
+
+48
+00:03:24,913 --> 00:03:28,817
+the vision model only returns fixed fields, read twice,
+
+49
+00:03:28,817 --> 00:03:32,996
+and if the two reads disagree on strength, that line stops.
+
+50
+00:03:32,996 --> 00:03:35,394
+On a thousand sampled test cases,
+
+51
+00:03:35,394 --> 00:03:38,545
+it was right ninety-one percent of the time,
+
+52
+00:03:38,545 --> 00:03:42,450
+with zero unsafe matches, in about a third of a second.
+
+53
+00:03:43,300 --> 00:03:51,438
+One full visit costs about one rupee forty: thirty-four paise to read the photo, and about a rupee for the AI voice guide.
+
+54
+00:03:51,438 --> 00:03:54,916
+With the phone's own voice, it's under forty paise.
+
+55
+00:03:54,916 --> 00:04:05,220
+An average Jan Aushadhi visit saves about one hundred and eighty-five rupees, so one switch in every hundred and thirty searches pays for the whole system.
+
+56
+00:04:05,1000 --> 00:04:15,484
+For this prescription, four hundred and eighty-five rupees of branded medicine drops to about eighty-five, with the free antibiotic and Jan Aushadhi.
+
+57
+00:04:15,484 --> 00:04:22,770
+Across a thousand medicines in our catalogue, the Jan Aushadhi version is typically about seventy percent cheaper.
+
+58
+00:04:23,600 --> 00:04:24,555
+What's next.
+
+59
+00:04:24,555 --> 00:04:32,471
+Reading and voice move to Indian models, like BharatGen's Patram, Sarvam Vision and Bhashini, on government cloud.
+
+60
+00:04:32,471 --> 00:04:37,521
+A medicine we don't know triggers a background search of pharmacy sites;
+
+61
+00:04:37,521 --> 00:04:43,526
+when two agree on the price, a pharmacist approves it, so the catalogue keeps growing.
+
+62
+00:04:43,526 --> 00:04:47,620
+Live Jan Aushadhi inventory powers holds and token checks,
+
+63
+00:04:47,620 --> 00:04:50,350
+and the same backend runs on WhatsApp.
+
+64
+00:04:51,200 --> 00:04:52,106
+DavaKavach.
+
+65
+00:04:52,106 --> 00:04:56,010
+The right medicine, at the right price, close to home.
